@@ -322,3 +322,9 @@
 - [09:10] ИСПРАВЛЕНИЕ ГРАБЛИ №17: в restart_baseline_newbuild.py добавлен kill_port(8110) — убивает ВСЕ процессы, слушающие порт, перед стартом (защита от зомби-дублей SO_REUSEADDR).
 - [09:11] Базовый сервер возвращён (scripts/restart_baseline_newbuild.py, исправленный): Q2_K_XL full GPU / 256k / q8_0 KV / MTP n3 / mmproj, НОВЫЙ билд 50f068f, :8110. Загрузка OK: единственный слушатель PID 31896, VRAM 15928 MiB, health 200.
 - Очередь (TASKS.md): B14 ✅ закрыт. Следующие: A7 (i1 vs UD — ждёт даунлоад mradermacher i1, HF троттлит ~0.3 МБ/с → многочасовой, отложен), A8 (presence_penalty), B3 (ik_llama IQ4_KS — ждёт выхода), C2/C4 (не скачаны), D1/D2/D3/D4/D6, E-мониторинг. Прод-gemma :8089 не тронута (не запущена).
+
+## Журнал (ручной проход 2026-08-29, репозиторий результатов)
+- [09:35] Создан репозиторий **realmagnum/benchmark-models** на gitea (приватный) — единое хранилище результатов: docs/, scripts/, corpus/, RESULTS/, логи тестов. Исключены .gitignore: runtime-*/ (сборки llama.cpp), src-llama/, downloads/kld/ (5.7ГБ), downloads/*.exe (CUDA 3.2ГБ), downloads/build_ninja.log (247МБ).
+- [09:35] Первый коммит (324 файла, 9d556d6) запушен в main.
+- [09:36] Крон-сторож c05d88a1cb8b обновлён: пункт 6 — после КАЖДОЙ проверки и промежуточного результата делать `git add -A && git commit && git push origin main` в realmagnum/benchmark-models. Пин (deepseek/deepseek-v4-flash) сохранён.
+- ПРАВИЛО с этого момента: все наработки (отчёты, скрипты, FINDINGS, этот лог) фиксируются коммитом сразу после создания — репа = источник истины результатов.
