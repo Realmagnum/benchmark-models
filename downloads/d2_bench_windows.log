@@ -1,0 +1,29 @@
+=== WIN d0 (512/128, r3) ===
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 16379 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 16379 MiB
+| model                          |       size |     params | backend    | ngl | threads | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -----: | -----: | --: | --------------: | -------------------: |
+| qwen35moe 35B.A3B Q2_K - Medium |  11.70 GiB |    35.51 B | CUDA       | 999 |      12 |   q8_0 |   q8_0 |   1 |           pp512 |      2326.88 ± 86.07 |
+| qwen35moe 35B.A3B Q2_K - Medium |  11.70 GiB |    35.51 B | CUDA       | 999 |      12 |   q8_0 |   q8_0 |   1 |           tg128 |         87.33 ± 0.15 |
+
+build: 50f068f (1)
+=== WIN 32k (32768/128, r1) ===
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 16379 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 16379 MiB
+| model                          |       size |     params | backend    | ngl | threads | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -----: | -----: | --: | --------------: | -------------------: |
+| qwen35moe 35B.A3B Q2_K - Medium |  11.70 GiB |    35.51 B | CUDA       | 999 |      12 |   q8_0 |   q8_0 |   1 |         pp32768 |       1999.70 ± 0.00 |
+| qwen35moe 35B.A3B Q2_K - Medium |  11.70 GiB |    35.51 B | CUDA       | 999 |      12 |   q8_0 |   q8_0 |   1 |           tg128 |         87.99 ± 0.00 |
+
+build: 50f068f (1)
+=== WIN 131k (131072/64, r1) ===
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 16379 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 16379 MiB
+| model                          |       size |     params | backend    | ngl | threads | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -----: | -----: | --: | --------------: | -------------------: |
+| qwen35moe 35B.A3B Q2_K - Medium |  11.70 GiB |    35.51 B | CUDA       | 999 |      12 |   q8_0 |   q8_0 |   1 |        pp131072 |       1407.53 ± 0.00 |
+| qwen35moe 35B.A3B Q2_K - Medium |  11.70 GiB |    35.51 B | CUDA       | 999 |      12 |   q8_0 |   q8_0 |   1 |            tg64 |         85.80 ± 0.00 |
+
+build: 50f068f (1)
+D2_WINDOWS_BENCH_DONE
+RC=0
