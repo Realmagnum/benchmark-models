@@ -411,3 +411,16 @@
 632.04.351.122 I slot      release: id  1 | task 964 | stop processing: n_tokens = 86016, truncated = 0
 633.22.241.008 I slot print_timing: id  0 | task 1007 | prompt processing, n_tokens =   2048, progress = 0.02, t =  65.94 s / 31.06 tokens per second
 634.41.708.901 I slot print_timing: id  0 | task 1007 | prompt processing, n_tokens =   4096, progress = 0.04, t = 145.15 s / 28.22 tokens per second
+636.00.119.174 W srv          stop: cancel task, id_task = 1007
+636.02.805.942 I slot      release: id  0 | task 1007 | stop processing: n_tokens = 6144, truncated = 0
+636.05.061.769 I slot get_availabl: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.798 (> 0.100 thold), f_keep = 1.000
+636.05.061.874 I slot launch_slot_: id  1 | task 1013 | processing task, is_child = 0
+637.21.500.287 I slot print_timing: id  1 | task 1013 | prompt processing, n_tokens =   2048, progress = 0.82, t =  64.42 s / 31.79 tokens per second
+638.41.012.198 I slot print_timing: id  1 | task 1013 | prompt processing, n_tokens =   4096, progress = 0.84, t = 143.70 s / 28.50 tokens per second
+640.02.077.808 I slot print_timing: id  1 | task 1013 | prompt processing, n_tokens =   6144, progress = 0.86, t = 224.53 s / 27.36 tokens per second
+641.24.674.775 I slot print_timing: id  1 | task 1013 | prompt processing, n_tokens =   8192, progress = 0.87, t = 306.86 s / 26.70 tokens per second
+642.48.911.807 I slot print_timing: id  1 | task 1013 | prompt processing, n_tokens =  10240, progress = 0.89, t = 390.83 s / 26.20 tokens per second
+644.14.618.565 I slot print_timing: id  1 | task 1013 | prompt processing, n_tokens =  12288, progress = 0.91, t = 476.32 s / 25.80 tokens per second
+645.41.948.336 I slot print_timing: id  1 | task 1013 | prompt processing, n_tokens =  14336, progress = 0.93, t = 563.38 s / 25.45 tokens per second
+647.10.915.386 I slot print_timing: id  1 | task 1013 | prompt processing, n_tokens =  16384, progress = 0.95, t = 652.08 s / 25.13 tokens per second
+648.41.422.229 I slot print_timing: id  1 | task 1013 | prompt processing, n_tokens =  18432, progress = 0.97, t = 742.34 s / 24.83 tokens per second
