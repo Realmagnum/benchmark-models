@@ -1,0 +1,14 @@
+<HEAD><TITLE>404 Not Found</TITLE></HEAD>
+<BODY></pre><H2>404 Not Found</H2>
+<b>The requested URL:</b>  <font color=blue> http://lib.ru/SF/LUKJANENKO/labirint.txt </font>:<br>Can't open /SF/LUKJANENKO/labirint.txt.<br>
+<b>Referer:</b> <br>
+<p>
+По всем проблемам пишите <a href=mailto:max&#64lib&#46ru>max&#64lib&#46ru</a><br>
+<hr noshade>
+<dl>
+<li><a href=/>Возврат в Библиотеку (lib.ru)</a><br>
+<li><a href=./>Возврат в текущий раздел</a><br>
+<li>Возможно, эта страница найдется на <a href=Mirrors>зеркалах библиотеки</a>
+<li><form action=GrepSearch method=GET><b>Поиск в текущем разделе:</b><small> <INPUT TYPE=text NAME=Search> </small></form>
+</dl>
+</BODY>

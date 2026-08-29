@@ -1,0 +1,38 @@
+0.00.028.436 W Setting 'enable_thinking' via --chat-template-kwargs is deprecated. Use --reasoning on / --reasoning off instead.
+0.00.028.579 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.116.099 W srv  llama_server: -----------------
+0.00.116.109 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.00.116.109 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.00.116.110 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.00.116.110 W srv  llama_server: -----------------
+0.00.132.778 I srv    load_model: loading model 'D:/LMStudio/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-MTP-UD-Q4_K_XL.gguf'
+0.01.346.512 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 999, abort
+0.01.804.672 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.09.319.913 I cmn          init: llama threadpool init, n_threads = 12
+0.09.858.522 I common_speculative_init_result: creating MTP draft context against the target model 'D:/LMStudio/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-MTP-UD-Q4_K_XL.gguf'
+0.10.294.942 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+0.10.445.085 I srv          init: chat template supports preserving reasoning, consider enabling it via --reasoning-preserve
+0.10.445.105 I srv  llama_server: model loaded
+0.10.445.107 I srv  llama_server: listening on http://127.0.0.1:8110
+0.24.931.926 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
+0.24.931.969 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
+0.32.315.481 I slot print_timing: id  3 | task 0 | prompt processing, n_tokens =     50, progress = 0.93, t =   7.33 s / 6.82 tokens per second
+0.39.478.793 I slot print_timing: id  3 | task 0 | n_gen =    101, tg =  14.64 t/s, tg_3s =  14.79 t/s
+0.42.533.944 I slot print_timing: id  3 | task 0 | n_gen =    159, tg =  15.98 t/s, tg_3s =  18.98 t/s
+0.45.575.409 I slot print_timing: id  3 | task 0 | n_gen =    242, tg =  18.64 t/s, tg_3s =  27.29 t/s
+0.45.901.357 I slot print_timing: id  3 | task 0 | prompt eval time =    7716.62 ms /    54 tokens (  142.90 ms per token,     7.00 tokens per second)
+0.45.901.365 I slot print_timing: id  3 | task 0 |        eval time =   13252.51 ms /   256 tokens (   51.97 ms per token,    19.24 tokens per second)
+0.45.901.366 I slot print_timing: id  3 | task 0 |       total time =   20969.13 ms /   310 tokens
+0.45.901.367 I slot print_timing: id  3 | task 0 |    graphs reused =         89
+0.45.901.373 I slot print_timing: id  3 | task 0 | draft acceptance = 0.61111 (  165 accepted /   270 generated), mean len =  2.83
+0.45.901.435 I slot      release: id  3 | task 0 | stop processing: n_tokens = 309, truncated = 0
+0.45.904.654 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.444 (> 0.100 thold), f_keep = 0.078
+0.45.948.165 I slot launch_slot_: id  3 | task 93 | processing task, is_child = 0
+0.49.480.654 I slot print_timing: id  3 | task 93 | n_gen =    113, tg =  37.31 t/s, tg_3s =  37.64 t/s
+0.52.493.563 I slot print_timing: id  3 | task 93 | n_gen =    213, tg =  35.25 t/s, tg_3s =  33.19 t/s
+0.54.108.625 I slot print_timing: id  3 | task 93 | prompt eval time =     530.54 ms /    54 tokens (    9.82 ms per token,   101.78 tokens per second)
+0.54.108.633 I slot print_timing: id  3 | task 93 |        eval time =    7629.75 ms /   256 tokens (   29.92 ms per token,    33.42 tokens per second)
+0.54.108.635 I slot print_timing: id  3 | task 93 |       total time =    8160.29 ms /   310 tokens
+0.54.108.636 I slot print_timing: id  3 | task 93 |    graphs reused =        185
+0.54.108.642 I slot print_timing: id  3 | task 93 | draft acceptance = 0.52365 (  155 accepted /   296 generated), mean len =  2.57
+0.54.108.684 I slot      release: id  3 | task 93 | stop processing: n_tokens = 309, truncated = 0

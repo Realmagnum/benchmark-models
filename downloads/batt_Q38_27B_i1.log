@@ -1,0 +1,1232 @@
+Setting 'enable_thinking' via --chat-template-kwargs is deprecated. Use --reasoning on / --reasoning off instead.
+INFO [                    main] build info | tid="11352" timestamp=1787245979 build=1 commit="8337e4c"
+INFO [                    main] system info | tid="11352" timestamp=1787245979 n_threads=6 n_threads_batch=-1 total_threads=12 system_info="AVX = 1 | AVX_VNNI = 0 | AVX2 = 1 | AVX512 = 0 | AVX512_VBMI = 0 | AVX512_VNNI = 0 | AVX512_BF16 = 0 | FMA = 1 | NEON = 0 | SVE = 0 | ARM_FMA = 0 | F16C = 1 | FP16_VA = 0 | WASM_SIMD = 0 | SSE3 = 1 | SSSE3 = 1 | VSX = 0 | MATMUL_INT8 = 0 | "
+ggml_cuda_init: found 1 CUDA devices:
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 16379 MiB
+CUDA0: using device CUDA0 - 15235 MiB free
+llama_model_loader: loaded meta data with 43 key-value pairs and 851 tensors from D:/LMStudio/models/cHunter789/Qwen3.8-27B-i1-IQ4_KS_KT-GGUF/Qwen3.8-27B.i1-IQ4_KT-attn_qkv-IQ4_KS.gguf (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = qwen35
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                     general.sampling.top_k i32              = 20
+llama_model_loader: - kv   3:                     general.sampling.top_p f32              = 0.950000
+llama_model_loader: - kv   4:                      general.sampling.temp f32              = 1.000000
+llama_model_loader: - kv   5:                               general.name str              = Qwen3.8
+llama_model_loader: - kv   6:                         general.size_label str              = 27B
+llama_model_loader: - kv   7:                            general.license str              = apache-2.0
+llama_model_loader: - kv   8:                               general.tags arr[str,1]       = ["image-text-to-text"]
+llama_model_loader: - kv   9:                         qwen35.block_count u32              = 64
+llama_model_loader: - kv  10:                      qwen35.context_length u32              = 262144
+llama_model_loader: - kv  11:                    qwen35.embedding_length u32              = 5120
+llama_model_loader: - kv  12:                 qwen35.feed_forward_length u32              = 17408
+llama_model_loader: - kv  13:                qwen35.attention.head_count u32              = 24
+llama_model_loader: - kv  14:             qwen35.attention.head_count_kv u32              = 4
+llama_model_loader: - kv  15:             qwen35.rope.dimension_sections arr[i32,4]       = [11, 11, 10, 0]
+llama_model_loader: - kv  16:                      qwen35.rope.freq_base f32              = 10000000.000000
+llama_model_loader: - kv  17:    qwen35.attention.layer_norm_rms_epsilon f32              = 0.000001
+llama_model_loader: - kv  18:                qwen35.attention.key_length u32              = 256
+llama_model_loader: - kv  19:              qwen35.attention.value_length u32              = 256
+llama_model_loader: - kv  20:                          general.file_type u32              = 145
+llama_model_loader: - kv  21:                     qwen35.ssm.conv_kernel u32              = 4
+llama_model_loader: - kv  22:                      qwen35.ssm.state_size u32              = 128
+llama_model_loader: - kv  23:                     qwen35.ssm.group_count u32              = 16
+llama_model_loader: - kv  24:                  qwen35.ssm.time_step_rank u32              = 48
+llama_model_loader: - kv  25:                      qwen35.ssm.inner_size u32              = 6144
+llama_model_loader: - kv  26:             qwen35.full_attention_interval u32              = 4
+llama_model_loader: - kv  27:                qwen35.rope.dimension_count u32              = 64
+llama_model_loader: - kv  28:               general.quantization_version u32              = 2
+llama_model_loader: - kv  29:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  30:                         tokenizer.ggml.pre str              = qwen35
+llama_model_loader: - kv  31:                      tokenizer.ggml.tokens arr[str,248320]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  32:                  tokenizer.ggml.token_type arr[i32,248320]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  33:                      tokenizer.ggml.merges arr[str,247587]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+llama_model_loader: - kv  34:                tokenizer.ggml.eos_token_id u32              = 248046
+llama_model_loader: - kv  35:            tokenizer.ggml.padding_token_id u32              = 248044
+llama_model_loader: - kv  36:                tokenizer.ggml.bos_token_id u32              = 248044
+llama_model_loader: - kv  37:               tokenizer.ggml.add_bos_token bool             = false
+llama_model_loader: - kv  38:                    tokenizer.chat_template str              = {%- set image_count = namespace(value...
+llama_model_loader: - kv  39:                      quantize.imatrix.file str              = Qwen3.8-27B.imatrix.mradermacher-uber...
+llama_model_loader: - kv  40:                   quantize.imatrix.dataset str              = imatrix-training-full-3
+llama_model_loader: - kv  41:             quantize.imatrix.entries_count i32              = 497
+llama_model_loader: - kv  42:              quantize.imatrix.chunks_count i32              = 319
+llama_model_loader: - type  f32:  449 tensors
+llama_model_loader: - type q8_0:    3 tensors
+llama_model_loader: - type iq5_k:    1 tensors
+llama_model_loader: - type iq6_k:    4 tensors
+llama_model_loader: - type iq4_ks:  122 tensors
+llama_model_loader: - type iq5_ks:   16 tensors
+llama_model_loader: - type iq4_kt:  256 tensors
+load: 0 unused tokens
+load: printing all EOG tokens:
+load:   - 248044 ('<|endoftext|>')
+load:   - 248046 ('<|im_end|>')
+load:   - 248063 ('<|fim_pad|>')
+load:   - 248064 ('<|repo_name|>')
+load:   - 248065 ('<|file_sep|>')
+load: special tokens cache size = 33
+load: token to piece cache size = 1.7581 MB
+llm_load_print_meta: format           = GGUF V3 (latest)
+llm_load_print_meta: arch             = qwen35
+llm_load_print_meta: n_ctx_train      = 262144
+llm_load_print_meta: n_embd           = 5120
+llm_load_print_meta: n_layer          = 64
+llm_load_print_meta: n_head           = 24
+llm_load_print_meta: n_head_kv        = 4
+llm_load_print_meta: n_rot            = 64
+llm_load_print_meta: n_swa            = 0
+llm_load_print_meta: n_swa_pattern    = 1
+llm_load_print_meta: n_embd_head_k    = 256
+llm_load_print_meta: n_embd_head_v    = 256
+llm_load_print_meta: n_gqa            = 6
+llm_load_print_meta: n_embd_k_gqa     = 1024
+llm_load_print_meta: n_embd_v_gqa     = 1024
+llm_load_print_meta: f_norm_eps       = 0.0e+00
+llm_load_print_meta: f_norm_rms_eps   = 1.0e-06
+llm_load_print_meta: f_clamp_kqv      = 0.0e+00
+llm_load_print_meta: f_max_alibi_bias = 0.0e+00
+llm_load_print_meta: f_logit_scale    = 0.0e+00
+llm_load_print_meta: n_ff             = 17408
+llm_load_print_meta: n_expert         = 0
+llm_load_print_meta: n_expert_used    = 0
+llm_load_print_meta: causal attn      = 1
+llm_load_print_meta: pooling type     = 0
+llm_load_print_meta: rope type        = 40
+llm_load_print_meta: rope scaling     = linear
+llm_load_print_meta: freq_base_train  = 10000000.0
+llm_load_print_meta: freq_scale_train = 1
+llm_load_print_meta: n_ctx_orig_yarn  = 262144
+llm_load_print_meta: rope_finetuned   = unknown
+llm_load_print_meta: mrope sections   = [11, 11, 10, 0]
+llm_load_print_meta: ssm_d_conv       = 4
+llm_load_print_meta: ssm_d_inner      = 6144
+llm_load_print_meta: ssm_d_state      = 128
+llm_load_print_meta: ssm_dt_rank      = 48
+llm_load_print_meta: ssm_n_group      = 16
+llm_load_print_meta: model type       = 27B
+llm_load_print_meta: model ftype      = IQ4_KS - 4.25 bpw
+llm_load_print_meta: model params     = 26.896 B
+llm_load_print_meta: model size       = 13.739 GiB (4.388 BPW) 
+llm_load_print_meta: repeating layers = 11.667 GiB (4.115 BPW, 24.353 B parameters)
+llm_load_print_meta: general.name     = Qwen3.8
+print_info: vocab type            = BPE
+print_info: n_vocab               = 248320
+print_info: n_merges              = 247587
+print_info: BOS token             = 248044 '<|endoftext|>'
+print_info: EOS token             = 248046 '<|im_end|>'
+print_info: EOT token             = 248046 '<|im_end|>'
+print_info: PAD token             = 248044 '<|endoftext|>'
+print_info: LF token              = 198 'Ċ'
+print_info: FIM PRE token         = 248060 '<|fim_prefix|>'
+print_info: FIM SUF token         = 248062 '<|fim_suffix|>'
+print_info: FIM MID token         = 248061 '<|fim_middle|>'
+print_info: FIM PAD token         = 248063 '<|fim_pad|>'
+print_info: FIM REP token         = 248064 '<|repo_name|>'
+print_info: FIM SEP token         = 248065 '<|file_sep|>'
+print_info: EOG token             = 248044 '<|endoftext|>'
+print_info: EOG token             = 248046 '<|im_end|>'
+print_info: EOG token             = 248063 '<|fim_pad|>'
+print_info: EOG token             = 248064 '<|repo_name|>'
+print_info: EOG token             = 248065 '<|file_sep|>'
+print_info: max token length      = 256
+======================================= HAVE_FANCY_SIMD is NOT defined
+------------------- Layer sizes:
+Layer  0:    203.22,      3.12,    206.34       98.00  MiB
+Layer  1:    196.19,      3.12,    199.31       98.00  MiB
+Layer  2:    196.19,      3.12,    199.31       98.00  MiB
+Layer  3:    180.58,     36.00,    216.58       98.00  MiB
+Layer  4:    187.31,      3.12,    190.42       98.00  MiB
+Layer  5:    187.31,      3.12,    190.42       98.00  MiB
+Layer  6:    187.31,      3.12,    190.42       98.00  MiB
+Layer  7:    180.58,     36.00,    216.58       98.00  MiB
+Layer  8:    187.31,      3.12,    190.42       98.00  MiB
+Layer  9:    187.31,      3.12,    190.42       98.00  MiB
+Layer 10:    187.31,      3.12,    190.42       98.00  MiB
+Layer 11:    180.58,     36.00,    216.58       98.00  MiB
+Layer 12:    187.31,      3.12,    190.42       98.00  MiB
+Layer 13:    187.31,      3.12,    190.42       98.00  MiB
+Layer 14:    187.31,      3.12,    190.42       98.00  MiB
+Layer 15:    180.58,     36.00,    216.58       98.00  MiB
+Layer 16:    187.31,      3.12,    190.42       98.00  MiB
+Layer 17:    187.31,      3.12,    190.42       98.00  MiB
+Layer 18:    187.31,      3.12,    190.42       98.00  MiB
+Layer 19:    180.58,     36.00,    216.58       98.00  MiB
+Layer 20:    187.31,      3.12,    190.42       98.00  MiB
+Layer 21:    187.31,      3.12,    190.42       98.00  MiB
+Layer 22:    187.31,      3.12,    190.42       98.00  MiB
+Layer 23:    180.58,     36.00,    216.58       98.00  MiB
+Layer 24:    187.31,      3.12,    190.42       98.00  MiB
+Layer 25:    187.31,      3.12,    190.42       98.00  MiB
+Layer 26:    187.31,      3.12,    190.42       98.00  MiB
+Layer 27:    180.58,     36.00,    216.58       98.00  MiB
+Layer 28:    187.31,      3.12,    190.42       98.00  MiB
+Layer 29:    187.31,      3.12,    190.42       98.00  MiB
+Layer 30:    187.31,      3.12,    190.42       98.00  MiB
+Layer 31:    180.58,     36.00,    216.58       98.00  MiB
+Layer 32:    187.31,      3.12,    190.42       98.00  MiB
+Layer 33:    187.31,      3.12,    190.42       98.00  MiB
+Layer 34:    187.31,      3.12,    190.42       98.00  MiB
+Layer 35:    180.58,     36.00,    216.58       98.00  MiB
+Layer 36:    187.31,      3.12,    190.42       98.00  MiB
+Layer 37:    187.31,      3.12,    190.42       98.00  MiB
+Layer 38:    187.31,      3.12,    190.42       98.00  MiB
+Layer 39:    180.58,     36.00,    216.58       98.00  MiB
+Layer 40:    187.31,      3.12,    190.42       98.00  MiB
+Layer 41:    187.31,      3.12,    190.42       98.00  MiB
+Layer 42:    187.31,      3.12,    190.42       98.00  MiB
+Layer 43:    180.58,     36.00,    216.58       98.00  MiB
+Layer 44:    187.31,      3.12,    190.42       98.00  MiB
+Layer 45:    187.31,      3.12,    190.42       98.00  MiB
+Layer 46:    187.31,      3.12,    190.42       98.00  MiB
+Layer 47:    180.58,     36.00,    216.58       98.00  MiB
+Layer 48:    187.31,      3.12,    190.42       98.00  MiB
+Layer 49:    187.31,      3.12,    190.42       98.00  MiB
+Layer 50:    187.31,      3.12,    190.42       98.00  MiB
+Layer 51:    180.58,     36.00,    216.58       98.00  MiB
+Layer 52:    187.31,      3.12,    190.42       98.00  MiB
+Layer 53:    187.31,      3.12,    190.42       98.00  MiB
+Layer 54:    187.31,      3.12,    190.42       98.00  MiB
+Layer 55:    180.58,     36.00,    216.58       98.00  MiB
+Layer 56:    187.31,      3.12,    190.42       98.00  MiB
+Layer 57:    187.31,      3.12,    190.42       98.00  MiB
+Layer 58:    187.31,      3.12,    190.42       98.00  MiB
+Layer 59:    180.58,     36.00,    216.58       98.00  MiB
+Layer 60:    196.19,      3.12,    199.31       98.00  MiB
+Layer 61:    196.19,      3.12,    199.31       98.00  MiB
+Layer 62:    203.22,      3.12,    206.34       98.00  MiB
+Layer 63:    180.58,     36.00,    216.58       98.00  MiB
+Layer 64:    833.59,    387.00,   1220.59 MiB (output layer)
+--------------------------------------------------------------------------
+Total   :  11947.31,   1112.62,  13059.93 MiB
+Memory required for model tensors + cache: 13894 MiB
+Memory available on all devices - compute: 14113 MiB
+llm_load_tensors: ggml ctx size =    0.88 MiB
+llm_load_tensors: offloading 64 repeating layers to GPU
+llm_load_tensors: offloading non-repeating layers to GPU
+llm_load_tensors: offloaded 65/65 layers to GPU
+llm_load_tensors:        CPU buffer size =  1288.28 MiB
+llm_load_tensors:      CUDA0 buffer size = 12780.93 MiB
+.......................................................................................
+llama_init_from_model: n_ctx         = 32768
+llama_init_from_model: n_batch       = 2048
+llama_init_from_model: n_ubatch      = 512
+llama_init_from_model: flash_attn    = 1
+llama_init_from_model: attn_max_b    = 256
+llama_init_from_model: fused_moe     = 1
+llama_init_from_model: grouped er    = 0
+llama_init_from_model: fused_up_gate = 1
+llama_init_from_model: fused_mmad    = 1
+llama_init_from_model: rope_cache    = 0
+llama_init_from_model: graph_reuse   = 1
+llama_init_from_model: k_cache_hadam = 1
+llama_init_from_model: v_cache_hadam = 1
+llama_init_from_model: split_mode_graph_scheduling = 0
+llama_init_from_model: reduce_type   = f16
+llama_init_from_model: sched_async   = 0
+llama_init_from_model: ser           = -1, 0
+llama_init_from_model: freq_base     = 10000000.0
+llama_init_from_model: freq_scale    = 1
+llama_kv_cache_init:      CUDA0 KV buffer size =   725.63 MiB
+llama_init_from_model: KV self size  =  576.00 MiB, K (q4_0):  288.00 MiB, V (q4_0):  288.00 MiB
+llama_init_from_model:  CUDA_Host  output buffer size =     0.95 MiB
+llama_init_from_model:      CUDA0 compute buffer size =   505.00 MiB
+llama_init_from_model:  CUDA_Host compute buffer size =    42.01 MiB
+llama_init_from_model: graph nodes  = 3189
+llama_init_from_model: graph splits = 2
+llama_init_from_model: enabling only_active_experts scheduling
+INFO [                    init] initializing slots | tid="11352" timestamp=1787245987 n_slots=1
+srv          init: Exclude reasoning tokens when selecting slot based on similarity: start: <think>, end: </think>
+use `--reasoning-tokens none` to disable.
+INFO [                    init] new slot | tid="11352" timestamp=1787245987 id_slot=0 n_ctx_slot=32768
+prompt cache is enabled, size limit: 8192 MiB
+use `--cache-ram 0` to disable the prompt cache
+init: chat template, example_format: '<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+'
+INFO [                    main] model loaded | tid="11352" timestamp=1787245987
+INFO [                    main] HTTP server listening | tid="11352" timestamp=1787245987 hostname="127.0.0.1" port="8106" n_threads_http="11"
+INFO [              slots_idle] all slots are idle | tid="11352" timestamp=1787245987
+INFO [     process_single_task] slot data | tid="11352" timestamp=1787245987 id_task=0 n_idle_slots=1 n_processing_slots=0
+INFO [     process_single_task] slot data | tid="11352" timestamp=1787245987 id_task=1 n_idle_slots=1 n_processing_slots=0
+INFO [      log_server_request] request | tid="22040" timestamp=1787245987 remote_addr="127.0.0.1" remote_port=50852 status=200 method="GET" path="/health" params={}
+INFO [     process_single_task] slot data | tid="11352" timestamp=1787245987 id_task=2 n_idle_slots=1 n_processing_slots=0
+INFO [      log_server_request] request | tid="12316" timestamp=1787245987 remote_addr="127.0.0.1" remote_port=50849 status=200 method="GET" path="/health" params={}
+INFO [              slots_idle] all slots are idle | tid="11352" timestamp=1787245987
+INFO [      log_server_request] request | tid="13764" timestamp=1787245987 remote_addr="127.0.0.1" remote_port=50857 status=200 method="GET" path="/health" params={}
+INFO [     process_single_task] slot data | tid="11352" timestamp=1787245988 id_task=3 n_idle_slots=1 n_processing_slots=0
+INFO [              slots_idle] all slots are idle | tid="11352" timestamp=1787245988
+INFO [      log_server_request] request | tid="9412" timestamp=1787245988 remote_addr="127.0.0.1" remote_port=50864 status=200 method="GET" path="/health" params={}
+INFO [     process_single_task] slot data | tid="11352" timestamp=1787245988 id_task=4 n_idle_slots=1 n_processing_slots=0
+INFO [              slots_idle] all slots are idle | tid="11352" timestamp=1787245988
+INFO [      log_server_request] request | tid="1700" timestamp=1787245988 remote_addr="127.0.0.1" remote_port=50865 status=200 method="GET" path="/health" params={}
+======== Prompt cache: cache size: 0, n_keep: 0, n_discarded_prompt: 0, cache_ram_n_min: 0, f_keep: 0.00, cache_ram_similarity: 0.50
+WARN [   launch_slot_with_task] %s
+ | ="ctx_shift is not supported by recurrent model, it will be disabled"
+INFO [   launch_slot_with_task] slot is processing task | tid="11352" timestamp=1787245988 id_slot=0 id_task=5
+======== Cache: cache_size = 0, n_past =  0, n_past_prompt = 0
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787245988 id_slot=0 id_task=5 p0=0
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787245988 id_slot=0 id_task=5 p0=10
+slot print_timing: id  0 | task 5 | 
+prompt eval time =     265.99 ms /    15 tokens (   17.73 ms per token,    56.39 tokens per second)
+       eval time =     563.68 ms /    11 tokens (   51.24 ms per token,    19.51 tokens per second)
+      total time =     829.67 ms /    26 tokens
+INFO [      log_server_request] request | tid="23444" timestamp=1787245989 remote_addr="127.0.0.1" remote_port=50866 status=200 method="POST" path="/v1/chat/completions" params={}
+INFO [           release_slots] slot released | tid="11352" timestamp=1787245989 id_slot=0 id_task=5 n_ctx=32768 n_past=25 n_system_tokens=0 n_cache_tokens=25 truncated=false
+INFO [              slots_idle] all slots are idle | tid="11352" timestamp=1787245989
+======== Prompt cache: cache size: 25, n_keep: 0, n_discarded_prompt: 0, cache_ram_n_min: 0, f_keep: 0.14, cache_ram_similarity: 0.50
+updating prompt cache
+ - saving prompt with length 25, total state size = 150.067 MiB
+prompt cache save took 49.13 ms
+ - looking for better prompt, base f_keep = 0.136, sim = 0.171, n_keep = 0, n_discarded_prompt = 0
+ - cache state: 1 prompts, 150.067 MiB (limits: 8192.000 MiB, 0 tokens, 1364 est)
+   - prompt 00000238A78063D0:      25 tokens,       0 discarded, checkpoints:  0,   150.067 MiB
+prompt cache load took 0.03 ms
+INFO [   launch_slot_with_task] slot is processing task | tid="11352" timestamp=1787245989 id_slot=0 id_task=18
+======== Cache: cache_size = 25, n_past =  3, n_past_prompt = 3
+slot apply_checkp: id  0 | task 18 | n_past = 3, slot.prompt.tokens.size() = 25, seq_id = 0, pos_min = 24
+slot apply_checkp: id  0 | task 18 | forcing full prompt re-processing due to lack of cache data (likely due to SWA, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787245989 id_slot=0 id_task=18 p0=0
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787245989 id_slot=0 id_task=18 p0=11
+slot print_timing: id  0 | task 18 | 
+prompt eval time =     143.70 ms /    16 tokens (    8.98 ms per token,   111.34 tokens per second)
+       eval time =      55.77 ms /     2 tokens (   27.88 ms per token,    35.86 tokens per second)
+      total time =     199.47 ms /    18 tokens
+INFO [      log_server_request] request | tid="17868" timestamp=1787245989 remote_addr="127.0.0.1" remote_port=50867 status=200 method="POST" path="/v1/chat/completions" params={}
+INFO [           release_slots] slot released | tid="11352" timestamp=1787245989 id_slot=0 id_task=18 n_ctx=32768 n_past=17 n_system_tokens=0 n_cache_tokens=17 truncated=false
+INFO [              slots_idle] all slots are idle | tid="11352" timestamp=1787245989
+======== Prompt cache: cache size: 17, n_keep: 0, n_discarded_prompt: 0, cache_ram_n_min: 0, f_keep: 0.21, cache_ram_similarity: 0.50
+updating prompt cache
+ - saving prompt with length 17, total state size = 149.926 MiB
+prompt cache save took 49.50 ms
+ - looking for better prompt, base f_keep = 0.214, sim = 0.188, n_keep = 0, n_discarded_prompt = 0
+ - cache state: 2 prompts, 299.994 MiB (limits: 8192.000 MiB, 0 tokens, 1146 est)
+   - prompt 00000238A78063D0:      25 tokens,       0 discarded, checkpoints:  0,   150.067 MiB
+   - prompt 00000238A7805C50:      17 tokens,       0 discarded, checkpoints:  0,   149.926 MiB
+prompt cache load took 0.04 ms
+INFO [   launch_slot_with_task] slot is processing task | tid="11352" timestamp=1787245989 id_slot=0 id_task=22
+======== Cache: cache_size = 17, n_past =  3, n_past_prompt = 3
+slot apply_checkp: id  0 | task 22 | n_past = 3, slot.prompt.tokens.size() = 17, seq_id = 0, pos_min = 16
+slot apply_checkp: id  0 | task 22 | forcing full prompt re-processing due to lack of cache data (likely due to SWA, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787245989 id_slot=0 id_task=22 p0=0
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787245989 id_slot=0 id_task=22 p0=16
+slot print_timing: id  0 | task 22 | 
+prompt eval time =     144.17 ms /    21 tokens (    6.87 ms per token,   145.67 tokens per second)
+       eval time =   11134.92 ms /   200 tokens (   55.67 ms per token,    17.96 tokens per second)
+      total time =   11279.08 ms /   221 tokens
+INFO [      log_server_request] request | tid="15840" timestamp=1787246000 remote_addr="127.0.0.1" remote_port=50868 status=200 method="POST" path="/v1/chat/completions" params={}
+slot create_check: id  0 | task 22 | created context checkpoint 1 of 32 (pos_min = 219, pos_max = 219, n_tokens = 220, size = 149.629 MiB, took 53.43 ms)
+INFO [           release_slots] slot released | tid="11352" timestamp=1787246000 id_slot=0 id_task=22 n_ctx=32768 n_past=220 n_system_tokens=0 n_cache_tokens=220 truncated=false
+INFO [              slots_idle] all slots are idle | tid="11352" timestamp=1787246000
+======== Prompt cache: cache size: 220, n_keep: 0, n_discarded_prompt: 0, cache_ram_n_min: 0, f_keep: 0.01, cache_ram_similarity: 0.50
+updating prompt cache
+ - saving prompt with length 220, total state size = 153.496 MiB
+prompt cache save took 83.72 ms
+ - looking for better prompt, base f_keep = 0.014, sim = 0.026, n_keep = 0, n_discarded_prompt = 0
+ - cache state: 3 prompts, 603.119 MiB (limits: 8192.000 MiB, 0 tokens, 3558 est)
+   - prompt 00000238A78063D0:      25 tokens,       0 discarded, checkpoints:  0,   150.067 MiB
+   - prompt 00000238A7805C50:      17 tokens,       0 discarded, checkpoints:  0,   149.926 MiB
+   - prompt 00000238A7805A10:     220 tokens,       0 discarded, checkpoints:  1,   303.125 MiB
+prompt cache load took 0.09 ms
+INFO [   launch_slot_with_task] slot is processing task | tid="11352" timestamp=1787246001 id_slot=0 id_task=224
+======== Cache: cache_size = 220, n_past =  3, n_past_prompt = 3
+slot apply_checkp: id  0 | task 224 | n_past = 3, slot.prompt.tokens.size() = 220, seq_id = 0, pos_min = 219
+slot apply_checkp: id  0 | task 224 | forcing full prompt re-processing due to lack of cache data (likely due to SWA, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+slot apply_checkp: id  0 | task 224 | erased invalidated context checkpoint (pos_min = 219, pos_max = 219, size = 149.629 MiB)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246001 id_slot=0 id_task=224 p0=0
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246001 id_slot=0 id_task=224 p0=14
+slot print_timing: id  0 | task 224 | 
+prompt eval time =     152.09 ms /    19 tokens (    8.00 ms per token,   124.93 tokens per second)
+       eval time =   11129.46 ms /   200 tokens (   55.65 ms per token,    17.97 tokens per second)
+      total time =   11281.55 ms /   219 tokens
+INFO [      log_server_request] request | tid="22236" timestamp=1787246012 remote_addr="127.0.0.1" remote_port=63272 status=200 method="POST" path="/v1/chat/completions" params={}
+slot create_check: id  0 | task 224 | created context checkpoint 1 of 32 (pos_min = 217, pos_max = 217, n_tokens = 218, size = 149.629 MiB, took 53.05 ms)
+INFO [           release_slots] slot released | tid="11352" timestamp=1787246012 id_slot=0 id_task=224 n_ctx=32768 n_past=218 n_system_tokens=0 n_cache_tokens=218 truncated=false
+INFO [              slots_idle] all slots are idle | tid="11352" timestamp=1787246012
+======== Prompt cache: cache size: 218, n_keep: 0, n_discarded_prompt: 0, cache_ram_n_min: 0, f_keep: 0.01, cache_ram_similarity: 0.50
+updating prompt cache
+ - saving prompt with length 218, total state size = 153.461 MiB
+prompt cache save took 101.74 ms
+ - looking for better prompt, base f_keep = 0.014, sim = 0.026, n_keep = 0, n_discarded_prompt = 0
+ - cache state: 4 prompts, 906.209 MiB (limits: 8192.000 MiB, 0 tokens, 4339 est)
+   - prompt 00000238A78063D0:      25 tokens,       0 discarded, checkpoints:  0,   150.067 MiB
+   - prompt 00000238A7805C50:      17 tokens,       0 discarded, checkpoints:  0,   149.926 MiB
+   - prompt 00000238A7805A10:     220 tokens,       0 discarded, checkpoints:  1,   303.125 MiB
+   - prompt 00000238A7807090:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+prompt cache load took 0.19 ms
+INFO [   launch_slot_with_task] slot is processing task | tid="11352" timestamp=1787246012 id_slot=0 id_task=426
+======== Cache: cache_size = 218, n_past =  3, n_past_prompt = 3
+slot apply_checkp: id  0 | task 426 | n_past = 3, slot.prompt.tokens.size() = 218, seq_id = 0, pos_min = 217
+slot apply_checkp: id  0 | task 426 | forcing full prompt re-processing due to lack of cache data (likely due to SWA, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+slot apply_checkp: id  0 | task 426 | erased invalidated context checkpoint (pos_min = 217, pos_max = 217, size = 149.629 MiB)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246012 id_slot=0 id_task=426 p0=0
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246012 id_slot=0 id_task=426 p0=15
+slot print_timing: id  0 | task 426 | 
+prompt eval time =     159.38 ms /    20 tokens (    7.97 ms per token,   125.48 tokens per second)
+       eval time =    8441.41 ms /   152 tokens (   55.54 ms per token,    18.01 tokens per second)
+      total time =    8600.79 ms /   172 tokens
+INFO [      log_server_request] request | tid="22388" timestamp=1787246021 remote_addr="127.0.0.1" remote_port=63288 status=200 method="POST" path="/v1/chat/completions" params={}
+slot create_check: id  0 | task 426 | created context checkpoint 1 of 32 (pos_min = 170, pos_max = 170, n_tokens = 171, size = 149.629 MiB, took 41.24 ms)
+INFO [           release_slots] slot released | tid="11352" timestamp=1787246021 id_slot=0 id_task=426 n_ctx=32768 n_past=171 n_system_tokens=0 n_cache_tokens=171 truncated=false
+INFO [              slots_idle] all slots are idle | tid="11352" timestamp=1787246021
+======== Prompt cache: cache size: 171, n_keep: 0, n_discarded_prompt: 0, cache_ram_n_min: 0, f_keep: 0.02, cache_ram_similarity: 0.50
+updating prompt cache
+ - saving prompt with length 171, total state size = 152.635 MiB
+prompt cache save took 78.92 ms
+ - looking for better prompt, base f_keep = 0.018, sim = 0.033, n_keep = 0, n_discarded_prompt = 0
+ - cache state: 5 prompts, 1208.473 MiB (limits: 8192.000 MiB, 0 tokens, 4413 est)
+   - prompt 00000238A78063D0:      25 tokens,       0 discarded, checkpoints:  0,   150.067 MiB
+   - prompt 00000238A7805C50:      17 tokens,       0 discarded, checkpoints:  0,   149.926 MiB
+   - prompt 00000238A7805A10:     220 tokens,       0 discarded, checkpoints:  1,   303.125 MiB
+   - prompt 00000238A7807090:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7807150:     171 tokens,       0 discarded, checkpoints:  1,   302.263 MiB
+prompt cache load took 0.13 ms
+INFO [   launch_slot_with_task] slot is processing task | tid="11352" timestamp=1787246021 id_slot=0 id_task=580
+======== Cache: cache_size = 171, n_past =  3, n_past_prompt = 3
+slot apply_checkp: id  0 | task 580 | n_past = 3, slot.prompt.tokens.size() = 171, seq_id = 0, pos_min = 170
+slot apply_checkp: id  0 | task 580 | forcing full prompt re-processing due to lack of cache data (likely due to SWA, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+slot apply_checkp: id  0 | task 580 | erased invalidated context checkpoint (pos_min = 170, pos_max = 170, size = 149.629 MiB)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246021 id_slot=0 id_task=580 p0=0
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246021 id_slot=0 id_task=580 p0=13
+slot print_timing: id  0 | task 580 | 
+prompt eval time =     148.69 ms /    18 tokens (    8.26 ms per token,   121.06 tokens per second)
+       eval time =    5255.10 ms /    95 tokens (   55.32 ms per token,    18.08 tokens per second)
+      total time =    5403.79 ms /   113 tokens
+INFO [      log_server_request] request | tid="21044" timestamp=1787246026 remote_addr="127.0.0.1" remote_port=63296 status=200 method="POST" path="/v1/chat/completions" params={}
+slot create_check: id  0 | task 580 | created context checkpoint 1 of 32 (pos_min = 111, pos_max = 111, n_tokens = 112, size = 149.628 MiB, took 41.68 ms)
+INFO [           release_slots] slot released | tid="11352" timestamp=1787246026 id_slot=0 id_task=580 n_ctx=32768 n_past=112 n_system_tokens=0 n_cache_tokens=112 truncated=false
+INFO [              slots_idle] all slots are idle | tid="11352" timestamp=1787246026
+======== Prompt cache: cache size: 112, n_keep: 0, n_discarded_prompt: 0, cache_ram_n_min: 0, f_keep: 0.03, cache_ram_similarity: 0.50
+updating prompt cache
+ - saving prompt with length 112, total state size = 151.597 MiB
+prompt cache save took 81.15 ms
+ - looking for better prompt, base f_keep = 0.028, sim = 0.048, n_keep = 0, n_discarded_prompt = 0
+ - cache state: 6 prompts, 1509.698 MiB (limits: 8192.000 MiB, 0 tokens, 4140 est)
+   - prompt 00000238A78063D0:      25 tokens,       0 discarded, checkpoints:  0,   150.067 MiB
+   - prompt 00000238A7805C50:      17 tokens,       0 discarded, checkpoints:  0,   149.926 MiB
+   - prompt 00000238A7805A10:     220 tokens,       0 discarded, checkpoints:  1,   303.125 MiB
+   - prompt 00000238A7807090:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7807150:     171 tokens,       0 discarded, checkpoints:  1,   302.263 MiB
+   - prompt 00000238A7805D10:     112 tokens,       0 discarded, checkpoints:  1,   301.225 MiB
+prompt cache load took 0.14 ms
+INFO [   launch_slot_with_task] slot is processing task | tid="11352" timestamp=1787246026 id_slot=0 id_task=677
+======== Cache: cache_size = 112, n_past =  3, n_past_prompt = 3
+slot apply_checkp: id  0 | task 677 | n_past = 3, slot.prompt.tokens.size() = 112, seq_id = 0, pos_min = 111
+slot apply_checkp: id  0 | task 677 | forcing full prompt re-processing due to lack of cache data (likely due to SWA, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+slot apply_checkp: id  0 | task 677 | erased invalidated context checkpoint (pos_min = 111, pos_max = 111, size = 149.628 MiB)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246026 id_slot=0 id_task=677 p0=0
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246026 id_slot=0 id_task=677 p0=14
+slot print_timing: id  0 | task 677 | 
+prompt eval time =     148.05 ms /    19 tokens (    7.79 ms per token,   128.33 tokens per second)
+       eval time =   11133.19 ms /   200 tokens (   55.67 ms per token,    17.96 tokens per second)
+      total time =   11281.25 ms /   219 tokens
+INFO [      log_server_request] request | tid="22040" timestamp=1787246038 remote_addr="127.0.0.1" remote_port=63304 status=200 method="POST" path="/v1/chat/completions" params={}
+slot create_check: id  0 | task 677 | created context checkpoint 1 of 32 (pos_min = 217, pos_max = 217, n_tokens = 218, size = 149.629 MiB, took 44.76 ms)
+INFO [           release_slots] slot released | tid="11352" timestamp=1787246038 id_slot=0 id_task=677 n_ctx=32768 n_past=218 n_system_tokens=0 n_cache_tokens=218 truncated=false
+INFO [              slots_idle] all slots are idle | tid="11352" timestamp=1787246038
+======== Prompt cache: cache size: 218, n_keep: 0, n_discarded_prompt: 0, cache_ram_n_min: 0, f_keep: 0.01, cache_ram_similarity: 0.50
+updating prompt cache
+ - saving prompt with length 218, total state size = 153.461 MiB
+prompt cache save took 79.92 ms
+ - looking for better prompt, base f_keep = 0.014, sim = 0.025, n_keep = 0, n_discarded_prompt = 0
+ - cache state: 7 prompts, 1812.788 MiB (limits: 8192.000 MiB, 0 tokens, 4433 est)
+   - prompt 00000238A78063D0:      25 tokens,       0 discarded, checkpoints:  0,   150.067 MiB
+   - prompt 00000238A7805C50:      17 tokens,       0 discarded, checkpoints:  0,   149.926 MiB
+   - prompt 00000238A7805A10:     220 tokens,       0 discarded, checkpoints:  1,   303.125 MiB
+   - prompt 00000238A7807090:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7807150:     171 tokens,       0 discarded, checkpoints:  1,   302.263 MiB
+   - prompt 00000238A7805D10:     112 tokens,       0 discarded, checkpoints:  1,   301.225 MiB
+   - prompt 00000238A7806CD0:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+prompt cache load took 0.17 ms
+INFO [   launch_slot_with_task] slot is processing task | tid="11352" timestamp=1787246038 id_slot=0 id_task=879
+======== Cache: cache_size = 218, n_past =  3, n_past_prompt = 3
+slot apply_checkp: id  0 | task 879 | n_past = 3, slot.prompt.tokens.size() = 218, seq_id = 0, pos_min = 217
+slot apply_checkp: id  0 | task 879 | forcing full prompt re-processing due to lack of cache data (likely due to SWA, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+slot apply_checkp: id  0 | task 879 | erased invalidated context checkpoint (pos_min = 217, pos_max = 217, size = 149.629 MiB)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246038 id_slot=0 id_task=879 p0=0
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246038 id_slot=0 id_task=879 p0=20
+slot print_timing: id  0 | task 879 | 
+prompt eval time =     170.63 ms /    25 tokens (    6.83 ms per token,   146.51 tokens per second)
+       eval time =    2968.72 ms /    54 tokens (   54.98 ms per token,    18.19 tokens per second)
+      total time =    3139.35 ms /    79 tokens
+INFO [      log_server_request] request | tid="12316" timestamp=1787246041 remote_addr="127.0.0.1" remote_port=63317 status=200 method="POST" path="/v1/chat/completions" params={}
+slot create_check: id  0 | task 879 | created context checkpoint 1 of 32 (pos_min = 77, pos_max = 77, n_tokens = 78, size = 149.628 MiB, took 44.16 ms)
+INFO [           release_slots] slot released | tid="11352" timestamp=1787246041 id_slot=0 id_task=879 n_ctx=32768 n_past=78 n_system_tokens=0 n_cache_tokens=78 truncated=false
+INFO [              slots_idle] all slots are idle | tid="11352" timestamp=1787246041
+======== Prompt cache: cache size: 78, n_keep: 0, n_discarded_prompt: 0, cache_ram_n_min: 0, f_keep: 0.04, cache_ram_similarity: 0.50
+updating prompt cache
+ - saving prompt with length 78, total state size = 150.999 MiB
+prompt cache save took 78.03 ms
+ - looking for better prompt, base f_keep = 0.040, sim = 0.063, n_keep = 0, n_discarded_prompt = 0
+ - cache state: 8 prompts, 2113.416 MiB (limits: 8192.000 MiB, 0 tokens, 4104 est)
+   - prompt 00000238A78063D0:      25 tokens,       0 discarded, checkpoints:  0,   150.067 MiB
+   - prompt 00000238A7805C50:      17 tokens,       0 discarded, checkpoints:  0,   149.926 MiB
+   - prompt 00000238A7805A10:     220 tokens,       0 discarded, checkpoints:  1,   303.125 MiB
+   - prompt 00000238A7807090:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7807150:     171 tokens,       0 discarded, checkpoints:  1,   302.263 MiB
+   - prompt 00000238A7805D10:     112 tokens,       0 discarded, checkpoints:  1,   301.225 MiB
+   - prompt 00000238A7806CD0:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7805890:      78 tokens,       0 discarded, checkpoints:  1,   300.627 MiB
+prompt cache load took 0.20 ms
+INFO [   launch_slot_with_task] slot is processing task | tid="11352" timestamp=1787246041 id_slot=0 id_task=935
+======== Cache: cache_size = 78, n_past =  3, n_past_prompt = 3
+slot apply_checkp: id  0 | task 935 | n_past = 3, slot.prompt.tokens.size() = 78, seq_id = 0, pos_min = 77
+slot apply_checkp: id  0 | task 935 | forcing full prompt re-processing due to lack of cache data (likely due to SWA, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+slot apply_checkp: id  0 | task 935 | erased invalidated context checkpoint (pos_min = 77, pos_max = 77, size = 149.628 MiB)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246041 id_slot=0 id_task=935 p0=0
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246041 id_slot=0 id_task=935 p0=18
+slot print_timing: id  0 | task 935 | 
+prompt eval time =     155.10 ms /    23 tokens (    6.74 ms per token,   148.29 tokens per second)
+       eval time =    5752.27 ms /   104 tokens (   55.31 ms per token,    18.08 tokens per second)
+      total time =    5907.37 ms /   127 tokens
+INFO [      log_server_request] request | tid="13764" timestamp=1787246047 remote_addr="127.0.0.1" remote_port=63323 status=200 method="POST" path="/v1/chat/completions" params={}
+slot create_check: id  0 | task 935 | created context checkpoint 1 of 32 (pos_min = 125, pos_max = 125, n_tokens = 126, size = 149.628 MiB, took 44.72 ms)
+INFO [           release_slots] slot released | tid="11352" timestamp=1787246047 id_slot=0 id_task=935 n_ctx=32768 n_past=126 n_system_tokens=0 n_cache_tokens=126 truncated=false
+INFO [              slots_idle] all slots are idle | tid="11352" timestamp=1787246047
+======== Prompt cache: cache size: 126, n_keep: 0, n_discarded_prompt: 0, cache_ram_n_min: 0, f_keep: 0.02, cache_ram_similarity: 0.50
+updating prompt cache
+ - saving prompt with length 126, total state size = 151.843 MiB
+prompt cache save took 80.23 ms
+ - looking for better prompt, base f_keep = 0.024, sim = 0.042, n_keep = 0, n_discarded_prompt = 0
+ - cache state: 9 prompts, 2414.887 MiB (limits: 8192.000 MiB, 0 tokens, 4019 est)
+   - prompt 00000238A78063D0:      25 tokens,       0 discarded, checkpoints:  0,   150.067 MiB
+   - prompt 00000238A7805C50:      17 tokens,       0 discarded, checkpoints:  0,   149.926 MiB
+   - prompt 00000238A7805A10:     220 tokens,       0 discarded, checkpoints:  1,   303.125 MiB
+   - prompt 00000238A7807090:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7807150:     171 tokens,       0 discarded, checkpoints:  1,   302.263 MiB
+   - prompt 00000238A7805D10:     112 tokens,       0 discarded, checkpoints:  1,   301.225 MiB
+   - prompt 00000238A7806CD0:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7805890:      78 tokens,       0 discarded, checkpoints:  1,   300.627 MiB
+   - prompt 00000238A7806D90:     126 tokens,       0 discarded, checkpoints:  1,   301.472 MiB
+prompt cache load took 0.20 ms
+INFO [   launch_slot_with_task] slot is processing task | tid="11352" timestamp=1787246047 id_slot=0 id_task=1041
+======== Cache: cache_size = 126, n_past =  3, n_past_prompt = 3
+slot apply_checkp: id  0 | task 1041 | n_past = 3, slot.prompt.tokens.size() = 126, seq_id = 0, pos_min = 125
+slot apply_checkp: id  0 | task 1041 | forcing full prompt re-processing due to lack of cache data (likely due to SWA, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+slot apply_checkp: id  0 | task 1041 | erased invalidated context checkpoint (pos_min = 125, pos_max = 125, size = 149.628 MiB)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246047 id_slot=0 id_task=1041 p0=0
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246047 id_slot=0 id_task=1041 p0=17
+slot print_timing: id  0 | task 1041 | 
+prompt eval time =     157.29 ms /    22 tokens (    7.15 ms per token,   139.87 tokens per second)
+       eval time =      57.79 ms /     2 tokens (   28.89 ms per token,    34.61 tokens per second)
+      total time =     215.08 ms /    24 tokens
+INFO [      log_server_request] request | tid="9412" timestamp=1787246047 remote_addr="127.0.0.1" remote_port=63328 status=200 method="POST" path="/v1/chat/completions" params={}
+INFO [           release_slots] slot released | tid="11352" timestamp=1787246047 id_slot=0 id_task=1041 n_ctx=32768 n_past=23 n_system_tokens=0 n_cache_tokens=23 truncated=false
+INFO [              slots_idle] all slots are idle | tid="11352" timestamp=1787246047
+======== Prompt cache: cache size: 23, n_keep: 0, n_discarded_prompt: 0, cache_ram_n_min: 0, f_keep: 0.00, cache_ram_similarity: 0.50
+updating prompt cache
+ - saving prompt with length 23, total state size = 150.032 MiB
+prompt cache save took 46.03 ms
+ - looking for better prompt, base f_keep = 0.000, sim = 0.000, n_keep = 0, n_discarded_prompt = 0
+ - cache state: 10 prompts, 2564.919 MiB (limits: 8192.000 MiB, 0 tokens, 3858 est)
+   - prompt 00000238A78063D0:      25 tokens,       0 discarded, checkpoints:  0,   150.067 MiB
+   - prompt 00000238A7805C50:      17 tokens,       0 discarded, checkpoints:  0,   149.926 MiB
+   - prompt 00000238A7805A10:     220 tokens,       0 discarded, checkpoints:  1,   303.125 MiB
+   - prompt 00000238A7807090:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7807150:     171 tokens,       0 discarded, checkpoints:  1,   302.263 MiB
+   - prompt 00000238A7805D10:     112 tokens,       0 discarded, checkpoints:  1,   301.225 MiB
+   - prompt 00000238A7806CD0:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7805890:      78 tokens,       0 discarded, checkpoints:  1,   300.627 MiB
+   - prompt 00000238A7806D90:     126 tokens,       0 discarded, checkpoints:  1,   301.472 MiB
+   - prompt 00000238A7805950:      23 tokens,       0 discarded, checkpoints:  0,   150.032 MiB
+prompt cache load took 0.33 ms
+INFO [   launch_slot_with_task] slot is processing task | tid="11352" timestamp=1787246047 id_slot=0 id_task=1045
+======== Cache: cache_size = 23, n_past =  0, n_past_prompt = 0
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246047 id_slot=0 id_task=1045 p0=0
+slot create_check: id  0 | task 1045 | created context checkpoint 1 of 32 (pos_min = 696, pos_max = 696, n_tokens = 697, size = 149.633 MiB, took 145.59 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246048 id_slot=0 id_task=1045 p0=697
+slot create_check: id  0 | task 1045 | created context checkpoint 2 of 32 (pos_min = 702, pos_max = 702, n_tokens = 703, size = 149.633 MiB, took 51.66 ms)
+slot print_timing: id  0 | task 1045 | 
+prompt eval time =     892.18 ms /   702 tokens (    1.27 ms per token,   786.83 tokens per second)
+       eval time =    1796.36 ms /    32 tokens (   56.14 ms per token,    17.81 tokens per second)
+      total time =    2688.54 ms /   734 tokens
+INFO [      log_server_request] request | tid="1700" timestamp=1787246050 remote_addr="127.0.0.1" remote_port=63329 status=200 method="POST" path="/completion" params={}
+slot create_check: id  0 | task 1045 | created context checkpoint 3 of 32 (pos_min = 732, pos_max = 732, n_tokens = 733, size = 149.633 MiB, took 50.52 ms)
+INFO [           release_slots] slot released | tid="11352" timestamp=1787246050 id_slot=0 id_task=1045 n_ctx=32768 n_past=733 n_system_tokens=0 n_cache_tokens=733 truncated=false
+INFO [              slots_idle] all slots are idle | tid="11352" timestamp=1787246050
+======== Prompt cache: cache size: 733, n_keep: 0, n_discarded_prompt: 0, cache_ram_n_min: 0, f_keep: 0.00, cache_ram_similarity: 0.50
+updating prompt cache
+ - saving prompt with length 733, total state size = 162.518 MiB
+prompt cache save took 147.04 ms
+ - looking for better prompt, base f_keep = 0.000, sim = 0.000, n_keep = 0, n_discarded_prompt = 0
+ - cache state: 11 prompts, 3176.336 MiB (limits: 8192.000 MiB, 0 tokens, 5005 est)
+   - prompt 00000238A78063D0:      25 tokens,       0 discarded, checkpoints:  0,   150.067 MiB
+   - prompt 00000238A7805C50:      17 tokens,       0 discarded, checkpoints:  0,   149.926 MiB
+   - prompt 00000238A7805A10:     220 tokens,       0 discarded, checkpoints:  1,   303.125 MiB
+   - prompt 00000238A7807090:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7807150:     171 tokens,       0 discarded, checkpoints:  1,   302.263 MiB
+   - prompt 00000238A7805D10:     112 tokens,       0 discarded, checkpoints:  1,   301.225 MiB
+   - prompt 00000238A7806CD0:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7805890:      78 tokens,       0 discarded, checkpoints:  1,   300.627 MiB
+   - prompt 00000238A7806D90:     126 tokens,       0 discarded, checkpoints:  1,   301.472 MiB
+   - prompt 00000238A7805950:      23 tokens,       0 discarded, checkpoints:  0,   150.032 MiB
+   - prompt 00000238A7805B90:     733 tokens,       0 discarded, checkpoints:  3,   611.416 MiB
+prompt cache load took 0.25 ms
+INFO [   launch_slot_with_task] slot is processing task | tid="11352" timestamp=1787246050 id_slot=0 id_task=1079
+======== Cache: cache_size = 733, n_past =  0, n_past_prompt = 0
+slot apply_checkp: id  0 | task 1079 | erased invalidated context checkpoint (pos_min = 696, pos_max = 696, size = 149.633 MiB)
+slot apply_checkp: id  0 | task 1079 | erased invalidated context checkpoint (pos_min = 702, pos_max = 702, size = 149.633 MiB)
+slot apply_checkp: id  0 | task 1079 | erased invalidated context checkpoint (pos_min = 732, pos_max = 732, size = 149.633 MiB)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246050 id_slot=0 id_task=1079 p0=0
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246050 id_slot=0 id_task=1079 p0=8
+slot print_timing: id  0 | task 1079 | 
+prompt eval time =     174.22 ms /    13 tokens (   13.40 ms per token,    74.62 tokens per second)
+       eval time =   11135.83 ms /   200 tokens (   55.68 ms per token,    17.96 tokens per second)
+      total time =   11310.05 ms /   213 tokens
+INFO [      log_server_request] request | tid="23444" timestamp=1787246062 remote_addr="127.0.0.1" remote_port=63332 status=200 method="POST" path="/completion" params={}
+slot create_check: id  0 | task 1079 | created context checkpoint 1 of 32 (pos_min = 211, pos_max = 211, n_tokens = 212, size = 149.629 MiB, took 44.68 ms)
+INFO [           release_slots] slot released | tid="11352" timestamp=1787246062 id_slot=0 id_task=1079 n_ctx=32768 n_past=212 n_system_tokens=0 n_cache_tokens=212 truncated=false
+INFO [              slots_idle] all slots are idle | tid="11352" timestamp=1787246062
+======== Prompt cache: cache size: 212, n_keep: 0, n_discarded_prompt: 0, cache_ram_n_min: 0, f_keep: 0.00, cache_ram_similarity: 0.50
+updating prompt cache
+ - saving prompt with length 212, total state size = 153.356 MiB
+prompt cache save took 74.37 ms
+ - looking for better prompt, base f_keep = 0.000, sim = 0.000, n_keep = 0, n_discarded_prompt = 0
+ - cache state: 12 prompts, 3479.320 MiB (limits: 8192.000 MiB, 0 tokens, 5069 est)
+   - prompt 00000238A78063D0:      25 tokens,       0 discarded, checkpoints:  0,   150.067 MiB
+   - prompt 00000238A7805C50:      17 tokens,       0 discarded, checkpoints:  0,   149.926 MiB
+   - prompt 00000238A7805A10:     220 tokens,       0 discarded, checkpoints:  1,   303.125 MiB
+   - prompt 00000238A7807090:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7807150:     171 tokens,       0 discarded, checkpoints:  1,   302.263 MiB
+   - prompt 00000238A7805D10:     112 tokens,       0 discarded, checkpoints:  1,   301.225 MiB
+   - prompt 00000238A7806CD0:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7805890:      78 tokens,       0 discarded, checkpoints:  1,   300.627 MiB
+   - prompt 00000238A7806D90:     126 tokens,       0 discarded, checkpoints:  1,   301.472 MiB
+   - prompt 00000238A7805950:      23 tokens,       0 discarded, checkpoints:  0,   150.032 MiB
+   - prompt 00000238A7805B90:     733 tokens,       0 discarded, checkpoints:  3,   611.416 MiB
+   - prompt 00000238A7805F50:     212 tokens,       0 discarded, checkpoints:  1,   302.985 MiB
+prompt cache load took 0.40 ms
+INFO [   launch_slot_with_task] slot is processing task | tid="11352" timestamp=1787246062 id_slot=0 id_task=1281
+======== Cache: cache_size = 212, n_past =  0, n_past_prompt = 0
+slot apply_checkp: id  0 | task 1281 | erased invalidated context checkpoint (pos_min = 211, pos_max = 211, size = 149.629 MiB)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246062 id_slot=0 id_task=1281 p0=0
+slot create_check: id  0 | task 1281 | created context checkpoint 1 of 32 (pos_min = 349, pos_max = 349, n_tokens = 350, size = 149.630 MiB, took 195.12 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246062 id_slot=0 id_task=1281 p0=350
+slot print_timing: id  0 | task 1281 | 
+prompt eval time =     516.09 ms /   355 tokens (    1.45 ms per token,   687.87 tokens per second)
+       eval time =    1397.19 ms /    26 tokens (   53.74 ms per token,    18.61 tokens per second)
+      total time =    1913.28 ms /   381 tokens
+INFO [      log_server_request] request | tid="17868" timestamp=1787246064 remote_addr="127.0.0.1" remote_port=63341 status=200 method="POST" path="/v1/chat/completions" params={}
+slot create_check: id  0 | task 1281 | created context checkpoint 2 of 32 (pos_min = 379, pos_max = 379, n_tokens = 380, size = 149.630 MiB, took 53.01 ms)
+INFO [           release_slots] slot released | tid="11352" timestamp=1787246064 id_slot=0 id_task=1281 n_ctx=32768 n_past=380 n_system_tokens=0 n_cache_tokens=380 truncated=false
+INFO [              slots_idle] all slots are idle | tid="11352" timestamp=1787246064
+======== Prompt cache: cache size: 380, n_keep: 0, n_discarded_prompt: 0, cache_ram_n_min: 0, f_keep: 1.00, cache_ram_similarity: 0.50
+ - looking for better prompt, base f_keep = 1.000, sim = 0.963, n_keep = 0, n_discarded_prompt = 0
+ - cache state: 12 prompts, 3479.320 MiB (limits: 8192.000 MiB, 0 tokens, 5069 est)
+   - prompt 00000238A78063D0:      25 tokens,       0 discarded, checkpoints:  0,   150.067 MiB
+   - prompt 00000238A7805C50:      17 tokens,       0 discarded, checkpoints:  0,   149.926 MiB
+   - prompt 00000238A7805A10:     220 tokens,       0 discarded, checkpoints:  1,   303.125 MiB
+   - prompt 00000238A7807090:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7807150:     171 tokens,       0 discarded, checkpoints:  1,   302.263 MiB
+   - prompt 00000238A7805D10:     112 tokens,       0 discarded, checkpoints:  1,   301.225 MiB
+   - prompt 00000238A7806CD0:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7805890:      78 tokens,       0 discarded, checkpoints:  1,   300.627 MiB
+   - prompt 00000238A7806D90:     126 tokens,       0 discarded, checkpoints:  1,   301.472 MiB
+   - prompt 00000238A7805950:      23 tokens,       0 discarded, checkpoints:  0,   150.032 MiB
+   - prompt 00000238A7805B90:     733 tokens,       0 discarded, checkpoints:  3,   611.416 MiB
+   - prompt 00000238A7805F50:     212 tokens,       0 discarded, checkpoints:  1,   302.985 MiB
+prompt cache load took 0.37 ms
+INFO [   launch_slot_with_task] slot is processing task | tid="11352" timestamp=1787246064 id_slot=0 id_task=1309
+======== Cache: cache_size = 380, n_past =  380, n_past_prompt = 380
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246064 id_slot=0 id_task=1309 p0=380
+slot create_check: id  0 | task 1309 | created context checkpoint 3 of 32 (pos_min = 406, pos_max = 406, n_tokens = 407, size = 149.631 MiB, took 77.90 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246064 id_slot=0 id_task=1309 p0=407
+slot print_timing: id  0 | task 1309 | 
+prompt eval time =     201.65 ms /    32 tokens (    6.30 ms per token,   158.69 tokens per second)
+       eval time =    1671.34 ms /    31 tokens (   53.91 ms per token,    18.55 tokens per second)
+      total time =    1872.99 ms /    63 tokens
+INFO [      log_server_request] request | tid="15840" timestamp=1787246066 remote_addr="127.0.0.1" remote_port=63344 status=200 method="POST" path="/v1/chat/completions" params={}
+slot create_check: id  0 | task 1309 | created context checkpoint 4 of 32 (pos_min = 441, pos_max = 441, n_tokens = 442, size = 149.631 MiB, took 51.48 ms)
+INFO [           release_slots] slot released | tid="11352" timestamp=1787246066 id_slot=0 id_task=1309 n_ctx=32768 n_past=442 n_system_tokens=0 n_cache_tokens=442 truncated=false
+INFO [              slots_idle] all slots are idle | tid="11352" timestamp=1787246066
+======== Prompt cache: cache size: 442, n_keep: 0, n_discarded_prompt: 0, cache_ram_n_min: 0, f_keep: 0.78, cache_ram_similarity: 0.50
+ - looking for better prompt, base f_keep = 0.778, sim = 0.864, n_keep = 0, n_discarded_prompt = 0
+ - cache state: 12 prompts, 3479.320 MiB (limits: 8192.000 MiB, 0 tokens, 5069 est)
+   - prompt 00000238A78063D0:      25 tokens,       0 discarded, checkpoints:  0,   150.067 MiB
+   - prompt 00000238A7805C50:      17 tokens,       0 discarded, checkpoints:  0,   149.926 MiB
+   - prompt 00000238A7805A10:     220 tokens,       0 discarded, checkpoints:  1,   303.125 MiB
+   - prompt 00000238A7807090:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7807150:     171 tokens,       0 discarded, checkpoints:  1,   302.263 MiB
+   - prompt 00000238A7805D10:     112 tokens,       0 discarded, checkpoints:  1,   301.225 MiB
+   - prompt 00000238A7806CD0:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7805890:      78 tokens,       0 discarded, checkpoints:  1,   300.627 MiB
+   - prompt 00000238A7806D90:     126 tokens,       0 discarded, checkpoints:  1,   301.472 MiB
+   - prompt 00000238A7805950:      23 tokens,       0 discarded, checkpoints:  0,   150.032 MiB
+   - prompt 00000238A7805B90:     733 tokens,       0 discarded, checkpoints:  3,   611.416 MiB
+   - prompt 00000238A7805F50:     212 tokens,       0 discarded, checkpoints:  1,   302.985 MiB
+prompt cache load took 0.35 ms
+INFO [   launch_slot_with_task] slot is processing task | tid="11352" timestamp=1787246066 id_slot=0 id_task=1342
+======== Cache: cache_size = 442, n_past =  339, n_past_prompt = 339
+cache : 
+<|im_start|>user
+вызови get_weather для Москвы<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+<tool_call>
+<function=get_weather>
+<parameter
+prompt: 
+<|im_start|>user
+2+2?<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+
+slot apply_checkp: id  0 | task 1342 | n_past = 339, slot.prompt.tokens.size() = 442, seq_id = 0, pos_min = 441
+slot apply_checkp: id  0 | task 1342 | forcing full prompt re-processing due to lack of cache data (likely due to SWA, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+slot apply_checkp: id  0 | task 1342 | erased invalidated context checkpoint (pos_min = 349, pos_max = 349, size = 149.630 MiB)
+slot apply_checkp: id  0 | task 1342 | erased invalidated context checkpoint (pos_min = 379, pos_max = 379, size = 149.630 MiB)
+slot apply_checkp: id  0 | task 1342 | erased invalidated context checkpoint (pos_min = 406, pos_max = 406, size = 149.631 MiB)
+slot apply_checkp: id  0 | task 1342 | erased invalidated context checkpoint (pos_min = 441, pos_max = 441, size = 149.631 MiB)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246066 id_slot=0 id_task=1342 p0=0
+slot create_check: id  0 | task 1342 | created context checkpoint 1 of 32 (pos_min = 346, pos_max = 346, n_tokens = 347, size = 149.630 MiB, took 196.04 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246066 id_slot=0 id_task=1342 p0=347
+slot print_timing: id  0 | task 1342 | 
+prompt eval time =     552.40 ms /   352 tokens (    1.57 ms per token,   637.22 tokens per second)
+       eval time =    1953.38 ms /    36 tokens (   54.26 ms per token,    18.43 tokens per second)
+      total time =    2505.78 ms /   388 tokens
+INFO [      log_server_request] request | tid="22236" timestamp=1787246068 remote_addr="127.0.0.1" remote_port=63345 status=200 method="POST" path="/v1/chat/completions" params={}
+slot create_check: id  0 | task 1342 | created context checkpoint 2 of 32 (pos_min = 386, pos_max = 386, n_tokens = 387, size = 149.630 MiB, took 40.70 ms)
+INFO [           release_slots] slot released | tid="11352" timestamp=1787246068 id_slot=0 id_task=1342 n_ctx=32768 n_past=387 n_system_tokens=0 n_cache_tokens=387 truncated=false
+INFO [              slots_idle] all slots are idle | tid="11352" timestamp=1787246068
+======== Prompt cache: cache size: 387, n_keep: 0, n_discarded_prompt: 0, cache_ram_n_min: 0, f_keep: 1.00, cache_ram_similarity: 0.50
+ - looking for better prompt, base f_keep = 1.000, sim = 0.980, n_keep = 0, n_discarded_prompt = 0
+ - cache state: 12 prompts, 3479.320 MiB (limits: 8192.000 MiB, 0 tokens, 5069 est)
+   - prompt 00000238A78063D0:      25 tokens,       0 discarded, checkpoints:  0,   150.067 MiB
+   - prompt 00000238A7805C50:      17 tokens,       0 discarded, checkpoints:  0,   149.926 MiB
+   - prompt 00000238A7805A10:     220 tokens,       0 discarded, checkpoints:  1,   303.125 MiB
+   - prompt 00000238A7807090:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7807150:     171 tokens,       0 discarded, checkpoints:  1,   302.263 MiB
+   - prompt 00000238A7805D10:     112 tokens,       0 discarded, checkpoints:  1,   301.225 MiB
+   - prompt 00000238A7806CD0:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7805890:      78 tokens,       0 discarded, checkpoints:  1,   300.627 MiB
+   - prompt 00000238A7806D90:     126 tokens,       0 discarded, checkpoints:  1,   301.472 MiB
+   - prompt 00000238A7805950:      23 tokens,       0 discarded, checkpoints:  0,   150.032 MiB
+   - prompt 00000238A7805B90:     733 tokens,       0 discarded, checkpoints:  3,   611.416 MiB
+   - prompt 00000238A7805F50:     212 tokens,       0 discarded, checkpoints:  1,   302.985 MiB
+prompt cache load took 0.33 ms
+INFO [   launch_slot_with_task] slot is processing task | tid="11352" timestamp=1787246068 id_slot=0 id_task=1380
+======== Cache: cache_size = 387, n_past =  387, n_past_prompt = 387
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246068 id_slot=0 id_task=1380 p0=387
+slot create_check: id  0 | task 1380 | created context checkpoint 3 of 32 (pos_min = 400, pos_max = 400, n_tokens = 401, size = 149.631 MiB, took 76.35 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246068 id_slot=0 id_task=1380 p0=401
+slot print_timing: id  0 | task 1380 | 
+prompt eval time =     197.44 ms /    19 tokens (   10.39 ms per token,    96.23 tokens per second)
+       eval time =     447.44 ms /     9 tokens (   49.72 ms per token,    20.11 tokens per second)
+      total time =     644.89 ms /    28 tokens
+INFO [      log_server_request] request | tid="22388" timestamp=1787246069 remote_addr="127.0.0.1" remote_port=63346 status=200 method="POST" path="/v1/chat/completions" params={}
+slot create_check: id  0 | task 1380 | created context checkpoint 4 of 32 (pos_min = 413, pos_max = 413, n_tokens = 414, size = 149.631 MiB, took 45.15 ms)
+INFO [           release_slots] slot released | tid="11352" timestamp=1787246069 id_slot=0 id_task=1380 n_ctx=32768 n_past=414 n_system_tokens=0 n_cache_tokens=414 truncated=false
+INFO [              slots_idle] all slots are idle | tid="11352" timestamp=1787246069
+======== Prompt cache: cache size: 414, n_keep: 0, n_discarded_prompt: 0, cache_ram_n_min: 0, f_keep: 0.83, cache_ram_similarity: 0.50
+ - looking for better prompt, base f_keep = 0.831, sim = 0.863, n_keep = 0, n_discarded_prompt = 0
+ - cache state: 12 prompts, 3479.320 MiB (limits: 8192.000 MiB, 0 tokens, 5069 est)
+   - prompt 00000238A78063D0:      25 tokens,       0 discarded, checkpoints:  0,   150.067 MiB
+   - prompt 00000238A7805C50:      17 tokens,       0 discarded, checkpoints:  0,   149.926 MiB
+   - prompt 00000238A7805A10:     220 tokens,       0 discarded, checkpoints:  1,   303.125 MiB
+   - prompt 00000238A7807090:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7807150:     171 tokens,       0 discarded, checkpoints:  1,   302.263 MiB
+   - prompt 00000238A7805D10:     112 tokens,       0 discarded, checkpoints:  1,   301.225 MiB
+   - prompt 00000238A7806CD0:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7805890:      78 tokens,       0 discarded, checkpoints:  1,   300.627 MiB
+   - prompt 00000238A7806D90:     126 tokens,       0 discarded, checkpoints:  1,   301.472 MiB
+   - prompt 00000238A7805950:      23 tokens,       0 discarded, checkpoints:  0,   150.032 MiB
+   - prompt 00000238A7805B90:     733 tokens,       0 discarded, checkpoints:  3,   611.416 MiB
+   - prompt 00000238A7805F50:     212 tokens,       0 discarded, checkpoints:  1,   302.985 MiB
+prompt cache load took 0.34 ms
+INFO [   launch_slot_with_task] slot is processing task | tid="11352" timestamp=1787246069 id_slot=0 id_task=1391
+======== Cache: cache_size = 414, n_past =  339, n_past_prompt = 339
+cache : 
+<|im_start|>user
+2+2?<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+<tool_call>
+<function=add_numbers>
+<parameter=a>
+
+prompt: 
+<|im_start|>user
+сложи 12345 и 67890 через add_numbers, потом умножь результат на 
+slot apply_checkp: id  0 | task 1391 | n_past = 339, slot.prompt.tokens.size() = 414, seq_id = 0, pos_min = 413
+slot apply_checkp: id  0 | task 1391 | forcing full prompt re-processing due to lack of cache data (likely due to SWA, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+slot apply_checkp: id  0 | task 1391 | erased invalidated context checkpoint (pos_min = 346, pos_max = 346, size = 149.630 MiB)
+slot apply_checkp: id  0 | task 1391 | erased invalidated context checkpoint (pos_min = 386, pos_max = 386, size = 149.630 MiB)
+slot apply_checkp: id  0 | task 1391 | erased invalidated context checkpoint (pos_min = 400, pos_max = 400, size = 149.631 MiB)
+slot apply_checkp: id  0 | task 1391 | erased invalidated context checkpoint (pos_min = 413, pos_max = 413, size = 149.631 MiB)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246069 id_slot=0 id_task=1391 p0=0
+slot create_check: id  0 | task 1391 | created context checkpoint 1 of 32 (pos_min = 375, pos_max = 375, n_tokens = 376, size = 149.630 MiB, took 202.96 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246069 id_slot=0 id_task=1391 p0=376
+slot print_timing: id  0 | task 1391 | 
+prompt eval time =     548.25 ms /   381 tokens (    1.44 ms per token,   694.93 tokens per second)
+       eval time =    2399.71 ms /    44 tokens (   54.54 ms per token,    18.34 tokens per second)
+      total time =    2947.97 ms /   425 tokens
+INFO [      log_server_request] request | tid="21044" timestamp=1787246072 remote_addr="127.0.0.1" remote_port=63350 status=200 method="POST" path="/v1/chat/completions" params={}
+slot create_check: id  0 | task 1391 | created context checkpoint 2 of 32 (pos_min = 423, pos_max = 423, n_tokens = 424, size = 149.631 MiB, took 42.28 ms)
+INFO [           release_slots] slot released | tid="11352" timestamp=1787246072 id_slot=0 id_task=1391 n_ctx=32768 n_past=424 n_system_tokens=0 n_cache_tokens=424 truncated=false
+INFO [              slots_idle] all slots are idle | tid="11352" timestamp=1787246072
+======== Prompt cache: cache size: 424, n_keep: 0, n_discarded_prompt: 0, cache_ram_n_min: 0, f_keep: 1.00, cache_ram_similarity: 0.50
+ - looking for better prompt, base f_keep = 1.000, sim = 0.977, n_keep = 0, n_discarded_prompt = 0
+ - cache state: 12 prompts, 3479.320 MiB (limits: 8192.000 MiB, 0 tokens, 5069 est)
+   - prompt 00000238A78063D0:      25 tokens,       0 discarded, checkpoints:  0,   150.067 MiB
+   - prompt 00000238A7805C50:      17 tokens,       0 discarded, checkpoints:  0,   149.926 MiB
+   - prompt 00000238A7805A10:     220 tokens,       0 discarded, checkpoints:  1,   303.125 MiB
+   - prompt 00000238A7807090:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7807150:     171 tokens,       0 discarded, checkpoints:  1,   302.263 MiB
+   - prompt 00000238A7805D10:     112 tokens,       0 discarded, checkpoints:  1,   301.225 MiB
+   - prompt 00000238A7806CD0:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7805890:      78 tokens,       0 discarded, checkpoints:  1,   300.627 MiB
+   - prompt 00000238A7806D90:     126 tokens,       0 discarded, checkpoints:  1,   301.472 MiB
+   - prompt 00000238A7805950:      23 tokens,       0 discarded, checkpoints:  0,   150.032 MiB
+   - prompt 00000238A7805B90:     733 tokens,       0 discarded, checkpoints:  3,   611.416 MiB
+   - prompt 00000238A7805F50:     212 tokens,       0 discarded, checkpoints:  1,   302.985 MiB
+prompt cache load took 0.34 ms
+INFO [   launch_slot_with_task] slot is processing task | tid="11352" timestamp=1787246072 id_slot=0 id_task=1437
+======== Cache: cache_size = 424, n_past =  424, n_past_prompt = 424
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246072 id_slot=0 id_task=1437 p0=424
+slot create_check: id  0 | task 1437 | created context checkpoint 3 of 32 (pos_min = 441, pos_max = 441, n_tokens = 442, size = 149.631 MiB, took 70.66 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246072 id_slot=0 id_task=1437 p0=442
+slot print_timing: id  0 | task 1437 | 
+prompt eval time =     188.69 ms /    23 tokens (    8.20 ms per token,   121.89 tokens per second)
+       eval time =    3061.79 ms /    56 tokens (   54.67 ms per token,    18.29 tokens per second)
+      total time =    3250.48 ms /    79 tokens
+INFO [      log_server_request] request | tid="22040" timestamp=1787246075 remote_addr="127.0.0.1" remote_port=63353 status=200 method="POST" path="/v1/chat/completions" params={}
+slot create_check: id  0 | task 1437 | created context checkpoint 4 of 32 (pos_min = 501, pos_max = 501, n_tokens = 502, size = 149.631 MiB, took 56.15 ms)
+INFO [           release_slots] slot released | tid="11352" timestamp=1787246075 id_slot=0 id_task=1437 n_ctx=32768 n_past=502 n_system_tokens=0 n_cache_tokens=502 truncated=false
+INFO [              slots_idle] all slots are idle | tid="11352" timestamp=1787246075
+INFO [      log_server_request] request | tid="12316" timestamp=1787246075 remote_addr="127.0.0.1" remote_port=63360 status=500 method="POST" path="/v1/chat/completions" params={}
+======== Prompt cache: cache size: 502, n_keep: 0, n_discarded_prompt: 0, cache_ram_n_min: 0, f_keep: 0.00, cache_ram_similarity: 0.50
+updating prompt cache
+ - saving prompt with length 502, total state size = 158.456 MiB
+prompt cache save took 182.73 ms
+ - looking for better prompt, base f_keep = 0.000, sim = 0.000, n_keep = 0, n_discarded_prompt = 0
+ - cache state: 13 prompts, 4236.299 MiB (limits: 8192.000 MiB, 0 tokens, 5134 est)
+   - prompt 00000238A78063D0:      25 tokens,       0 discarded, checkpoints:  0,   150.067 MiB
+   - prompt 00000238A7805C50:      17 tokens,       0 discarded, checkpoints:  0,   149.926 MiB
+   - prompt 00000238A7805A10:     220 tokens,       0 discarded, checkpoints:  1,   303.125 MiB
+   - prompt 00000238A7807090:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7807150:     171 tokens,       0 discarded, checkpoints:  1,   302.263 MiB
+   - prompt 00000238A7805D10:     112 tokens,       0 discarded, checkpoints:  1,   301.225 MiB
+   - prompt 00000238A7806CD0:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7805890:      78 tokens,       0 discarded, checkpoints:  1,   300.627 MiB
+   - prompt 00000238A7806D90:     126 tokens,       0 discarded, checkpoints:  1,   301.472 MiB
+   - prompt 00000238A7805950:      23 tokens,       0 discarded, checkpoints:  0,   150.032 MiB
+   - prompt 00000238A7805B90:     733 tokens,       0 discarded, checkpoints:  3,   611.416 MiB
+   - prompt 00000238A7805F50:     212 tokens,       0 discarded, checkpoints:  1,   302.985 MiB
+   - prompt 00000238A78060D0:     502 tokens,       0 discarded, checkpoints:  4,   756.979 MiB
+prompt cache load took 5.85 ms
+INFO [   launch_slot_with_task] slot is processing task | tid="11352" timestamp=1787246076 id_slot=0 id_task=1495
+======== Cache: cache_size = 502, n_past =  0, n_past_prompt = 0
+slot apply_checkp: id  0 | task 1495 | erased invalidated context checkpoint (pos_min = 375, pos_max = 375, size = 149.630 MiB)
+slot apply_checkp: id  0 | task 1495 | erased invalidated context checkpoint (pos_min = 423, pos_max = 423, size = 149.631 MiB)
+slot apply_checkp: id  0 | task 1495 | erased invalidated context checkpoint (pos_min = 441, pos_max = 441, size = 149.631 MiB)
+slot apply_checkp: id  0 | task 1495 | erased invalidated context checkpoint (pos_min = 501, pos_max = 501, size = 149.631 MiB)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246076 id_slot=0 id_task=1495 p0=0
+slot create_check: id  0 | task 1495 | created context checkpoint 1 of 32 (pos_min = 2047, pos_max = 2047, n_tokens = 2048, size = 149.643 MiB, took 277.06 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246078 id_slot=0 id_task=1495 p0=2048
+slot create_check: id  0 | task 1495 | created context checkpoint 2 of 32 (pos_min = 4095, pos_max = 4095, n_tokens = 4096, size = 149.659 MiB, took 274.24 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246080 id_slot=0 id_task=1495 p0=4096
+slot create_check: id  0 | task 1495 | created context checkpoint 3 of 32 (pos_min = 6143, pos_max = 6143, n_tokens = 6144, size = 149.674 MiB, took 289.36 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246083 id_slot=0 id_task=1495 p0=6144
+slot create_check: id  0 | task 1495 | created context checkpoint 4 of 32 (pos_min = 8191, pos_max = 8191, n_tokens = 8192, size = 149.690 MiB, took 295.15 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246085 id_slot=0 id_task=1495 p0=8192
+slot create_check: id  0 | task 1495 | created context checkpoint 5 of 32 (pos_min = 10239, pos_max = 10239, n_tokens = 10240, size = 149.706 MiB, took 293.21 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246087 id_slot=0 id_task=1495 p0=10240
+slot create_check: id  0 | task 1495 | created context checkpoint 6 of 32 (pos_min = 12287, pos_max = 12287, n_tokens = 12288, size = 149.721 MiB, took 303.10 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246090 id_slot=0 id_task=1495 p0=12288
+slot create_check: id  0 | task 1495 | created context checkpoint 7 of 32 (pos_min = 14335, pos_max = 14335, n_tokens = 14336, size = 149.737 MiB, took 309.16 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246092 id_slot=0 id_task=1495 p0=14336
+slot create_check: id  0 | task 1495 | created context checkpoint 8 of 32 (pos_min = 16383, pos_max = 16383, n_tokens = 16384, size = 149.752 MiB, took 318.27 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246095 id_slot=0 id_task=1495 p0=16384
+slot create_check: id  0 | task 1495 | created context checkpoint 9 of 32 (pos_min = 18431, pos_max = 18431, n_tokens = 18432, size = 149.768 MiB, took 318.18 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246098 id_slot=0 id_task=1495 p0=18432
+slot create_check: id  0 | task 1495 | created context checkpoint 10 of 32 (pos_min = 20479, pos_max = 20479, n_tokens = 20480, size = 149.784 MiB, took 317.28 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246100 id_slot=0 id_task=1495 p0=20480
+slot create_check: id  0 | task 1495 | created context checkpoint 11 of 32 (pos_min = 22527, pos_max = 22527, n_tokens = 22528, size = 149.799 MiB, took 327.37 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246103 id_slot=0 id_task=1495 p0=22528
+slot create_check: id  0 | task 1495 | created context checkpoint 12 of 32 (pos_min = 24575, pos_max = 24575, n_tokens = 24576, size = 149.815 MiB, took 320.56 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246106 id_slot=0 id_task=1495 p0=24576
+slot create_check: id  0 | task 1495 | created context checkpoint 13 of 32 (pos_min = 26623, pos_max = 26623, n_tokens = 26624, size = 149.831 MiB, took 339.68 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246108 id_slot=0 id_task=1495 p0=26624
+slot create_check: id  0 | task 1495 | created context checkpoint 14 of 32 (pos_min = 28671, pos_max = 28671, n_tokens = 28672, size = 149.846 MiB, took 340.63 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246111 id_slot=0 id_task=1495 p0=28672
+slot create_check: id  0 | task 1495 | created context checkpoint 15 of 32 (pos_min = 29634, pos_max = 29634, n_tokens = 29635, size = 149.854 MiB, took 316.30 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246113 id_slot=0 id_task=1495 p0=29635
+slot create_check: id  0 | task 1495 | created context checkpoint 16 of 32 (pos_min = 29640, pos_max = 29640, n_tokens = 29641, size = 149.854 MiB, took 49.04 ms)
+slot print_timing: id  0 | task 1495 | 
+prompt eval time =   36992.27 ms / 29640 tokens (    1.25 ms per token,   801.25 tokens per second)
+       eval time =     567.20 ms /     8 tokens (   70.90 ms per token,    14.10 tokens per second)
+      total time =   37559.47 ms / 29648 tokens
+INFO [      log_server_request] request | tid="13764" timestamp=1787246113 remote_addr="127.0.0.1" remote_port=63361 status=200 method="POST" path="/completion" params={}
+slot create_check: id  0 | task 1495 | created context checkpoint 17 of 32 (pos_min = 29646, pos_max = 29646, n_tokens = 29647, size = 149.854 MiB, took 49.59 ms)
+INFO [           release_slots] slot released | tid="11352" timestamp=1787246113 id_slot=0 id_task=1495 n_ctx=32768 n_past=29647 n_system_tokens=0 n_cache_tokens=29647 truncated=false
+INFO [              slots_idle] all slots are idle | tid="11352" timestamp=1787246113
+======== Prompt cache: cache size: 29647, n_keep: 0, n_discarded_prompt: 0, cache_ram_n_min: 0, f_keep: 1.00, cache_ram_similarity: 0.50
+ - looking for better prompt, base f_keep = 1.000, sim = 1.000, n_keep = 0, n_discarded_prompt = 0
+ - cache state: 13 prompts, 4236.299 MiB (limits: 8192.000 MiB, 0 tokens, 5134 est)
+   - prompt 00000238A78063D0:      25 tokens,       0 discarded, checkpoints:  0,   150.067 MiB
+   - prompt 00000238A7805C50:      17 tokens,       0 discarded, checkpoints:  0,   149.926 MiB
+   - prompt 00000238A7805A10:     220 tokens,       0 discarded, checkpoints:  1,   303.125 MiB
+   - prompt 00000238A7807090:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7807150:     171 tokens,       0 discarded, checkpoints:  1,   302.263 MiB
+   - prompt 00000238A7805D10:     112 tokens,       0 discarded, checkpoints:  1,   301.225 MiB
+   - prompt 00000238A7806CD0:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7805890:      78 tokens,       0 discarded, checkpoints:  1,   300.627 MiB
+   - prompt 00000238A7806D90:     126 tokens,       0 discarded, checkpoints:  1,   301.472 MiB
+   - prompt 00000238A7805950:      23 tokens,       0 discarded, checkpoints:  0,   150.032 MiB
+   - prompt 00000238A7805B90:     733 tokens,       0 discarded, checkpoints:  3,   611.416 MiB
+   - prompt 00000238A7805F50:     212 tokens,       0 discarded, checkpoints:  1,   302.985 MiB
+   - prompt 00000238A78060D0:     502 tokens,       0 discarded, checkpoints:  4,   756.979 MiB
+prompt cache load took 6.44 ms
+INFO [   launch_slot_with_task] slot is processing task | tid="11352" timestamp=1787246113 id_slot=0 id_task=1519
+======== Cache: cache_size = 29647, n_past =  29640, n_past_prompt = 29640
+slot apply_checkp: id  0 | task 1519 | n_past = 29640, slot.prompt.tokens.size() = 29647, seq_id = 0, pos_min = 29646
+slot apply_checkp: id  0 | task 1519 | restored context checkpoint took  18.98 ms (pos_min = 29634, pos_max = 29634, n_tokens = 29635, n_past = 29635, size = 149.854 MiB)
+slot apply_checkp: id  0 | task 1519 | erased invalidated context checkpoint (pos_min = 29640, pos_max = 29640, size = 149.854 MiB)
+slot apply_checkp: id  0 | task 1519 | erased invalidated context checkpoint (pos_min = 29646, pos_max = 29646, size = 149.854 MiB)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246113 id_slot=0 id_task=1519 p0=29635
+slot create_check: id  0 | task 1519 | created context checkpoint 16 of 32 (pos_min = 29648, pos_max = 29648, n_tokens = 29649, size = 149.854 MiB, took 81.73 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246114 id_slot=0 id_task=1519 p0=29649
+slot print_timing: id  0 | task 1519 | 
+prompt eval time =     291.70 ms /    19 tokens (   15.35 ms per token,    65.14 tokens per second)
+       eval time =     517.43 ms /     8 tokens (   64.68 ms per token,    15.46 tokens per second)
+      total time =     809.13 ms /    27 tokens
+INFO [      log_server_request] request | tid="9412" timestamp=1787246114 remote_addr="127.0.0.1" remote_port=63437 status=200 method="POST" path="/completion" params={}
+slot create_check: id  0 | task 1519 | created context checkpoint 17 of 32 (pos_min = 29660, pos_max = 29660, n_tokens = 29661, size = 149.854 MiB, took 46.64 ms)
+INFO [           release_slots] slot released | tid="11352" timestamp=1787246114 id_slot=0 id_task=1519 n_ctx=32768 n_past=29661 n_system_tokens=0 n_cache_tokens=29661 truncated=false
+INFO [              slots_idle] all slots are idle | tid="11352" timestamp=1787246114
+======== Prompt cache: cache size: 29661, n_keep: 0, n_discarded_prompt: 0, cache_ram_n_min: 0, f_keep: 0.99, cache_ram_similarity: 0.50
+ - looking for better prompt, base f_keep = 0.994, sim = 0.997, n_keep = 0, n_discarded_prompt = 0
+ - cache state: 13 prompts, 4236.299 MiB (limits: 8192.000 MiB, 0 tokens, 5134 est)
+   - prompt 00000238A78063D0:      25 tokens,       0 discarded, checkpoints:  0,   150.067 MiB
+   - prompt 00000238A7805C50:      17 tokens,       0 discarded, checkpoints:  0,   149.926 MiB
+   - prompt 00000238A7805A10:     220 tokens,       0 discarded, checkpoints:  1,   303.125 MiB
+   - prompt 00000238A7807090:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7807150:     171 tokens,       0 discarded, checkpoints:  1,   302.263 MiB
+   - prompt 00000238A7805D10:     112 tokens,       0 discarded, checkpoints:  1,   301.225 MiB
+   - prompt 00000238A7806CD0:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7805890:      78 tokens,       0 discarded, checkpoints:  1,   300.627 MiB
+   - prompt 00000238A7806D90:     126 tokens,       0 discarded, checkpoints:  1,   301.472 MiB
+   - prompt 00000238A7805950:      23 tokens,       0 discarded, checkpoints:  0,   150.032 MiB
+   - prompt 00000238A7805B90:     733 tokens,       0 discarded, checkpoints:  3,   611.416 MiB
+   - prompt 00000238A7805F50:     212 tokens,       0 discarded, checkpoints:  1,   302.985 MiB
+   - prompt 00000238A78060D0:     502 tokens,       0 discarded, checkpoints:  4,   756.979 MiB
+prompt cache load took 5.65 ms
+INFO [   launch_slot_with_task] slot is processing task | tid="11352" timestamp=1787246114 id_slot=0 id_task=1529
+======== Cache: cache_size = 29661, n_past =  29484, n_past_prompt = 29484
+cache : ентами.
+
+Информационные технологии развиваются стремительными темпами. Современные системы обработки данных требуют всё более эффективных алгоритмов,
+prompt: ентами.
+
+ЗАДАЧА: полностью другой финал.
+
+slot apply_checkp: id  0 | task 1529 | n_past = 29484, slot.prompt.tokens.size() = 29661, seq_id = 0, pos_min = 29660
+slot apply_checkp: id  0 | task 1529 | restored context checkpoint took  19.04 ms (pos_min = 28671, pos_max = 28671, n_tokens = 28672, n_past = 28672, size = 149.846 MiB)
+slot apply_checkp: id  0 | task 1529 | erased invalidated context checkpoint (pos_min = 29634, pos_max = 29634, size = 149.854 MiB)
+slot apply_checkp: id  0 | task 1529 | erased invalidated context checkpoint (pos_min = 29648, pos_max = 29648, size = 149.854 MiB)
+slot apply_checkp: id  0 | task 1529 | erased invalidated context checkpoint (pos_min = 29660, pos_max = 29660, size = 149.854 MiB)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246114 id_slot=0 id_task=1529 p0=28672
+slot create_check: id  0 | task 1529 | created context checkpoint 15 of 32 (pos_min = 29488, pos_max = 29488, n_tokens = 29489, size = 149.852 MiB, took 230.06 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246116 id_slot=0 id_task=1529 p0=29489
+slot create_check: id  0 | task 1529 | created context checkpoint 16 of 32 (pos_min = 29494, pos_max = 29494, n_tokens = 29495, size = 149.852 MiB, took 51.54 ms)
+slot print_timing: id  0 | task 1529 | 
+prompt eval time =    1334.50 ms /   822 tokens (    1.62 ms per token,   615.96 tokens per second)
+       eval time =     569.67 ms /     8 tokens (   71.21 ms per token,    14.04 tokens per second)
+      total time =    1904.17 ms /   830 tokens
+INFO [      log_server_request] request | tid="1700" timestamp=1787246116 remote_addr="127.0.0.1" remote_port=63445 status=200 method="POST" path="/completion" params={}
+slot create_check: id  0 | task 1529 | created context checkpoint 17 of 32 (pos_min = 29500, pos_max = 29500, n_tokens = 29501, size = 149.853 MiB, took 42.91 ms)
+INFO [           release_slots] slot released | tid="11352" timestamp=1787246116 id_slot=0 id_task=1529 n_ctx=32768 n_past=29501 n_system_tokens=0 n_cache_tokens=29501 truncated=false
+INFO [              slots_idle] all slots are idle | tid="11352" timestamp=1787246116
+======== Prompt cache: cache size: 29501, n_keep: 0, n_discarded_prompt: 0, cache_ram_n_min: 0, f_keep: 0.00, cache_ram_similarity: 0.50
+updating prompt cache
+ - saving prompt with length 29501, total state size = 668.425 MiB
+prompt cache save took 712.14 ms
+ - looking for better prompt, base f_keep = 0.000, sim = 0.000, n_keep = 0, n_discarded_prompt = 0
+ - cache state: 14 prompts, 7450.706 MiB (limits: 8192.000 MiB, 0 tokens, 35355 est)
+   - prompt 00000238A78063D0:      25 tokens,       0 discarded, checkpoints:  0,   150.067 MiB
+   - prompt 00000238A7805C50:      17 tokens,       0 discarded, checkpoints:  0,   149.926 MiB
+   - prompt 00000238A7805A10:     220 tokens,       0 discarded, checkpoints:  1,   303.125 MiB
+   - prompt 00000238A7807090:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7807150:     171 tokens,       0 discarded, checkpoints:  1,   302.263 MiB
+   - prompt 00000238A7805D10:     112 tokens,       0 discarded, checkpoints:  1,   301.225 MiB
+   - prompt 00000238A7806CD0:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7805890:      78 tokens,       0 discarded, checkpoints:  1,   300.627 MiB
+   - prompt 00000238A7806D90:     126 tokens,       0 discarded, checkpoints:  1,   301.472 MiB
+   - prompt 00000238A7805950:      23 tokens,       0 discarded, checkpoints:  0,   150.032 MiB
+   - prompt 00000238A7805B90:     733 tokens,       0 discarded, checkpoints:  3,   611.416 MiB
+   - prompt 00000238A7805F50:     212 tokens,       0 discarded, checkpoints:  1,   302.985 MiB
+   - prompt 00000238A78060D0:     502 tokens,       0 discarded, checkpoints:  4,   756.979 MiB
+   - prompt 00000238A7806310:   29501 tokens,       0 discarded, checkpoints: 17,  3214.407 MiB
+prompt cache load took 6.03 ms
+INFO [   launch_slot_with_task] slot is processing task | tid="11352" timestamp=1787246117 id_slot=0 id_task=1539
+======== Cache: cache_size = 29501, n_past =  0, n_past_prompt = 0
+slot apply_checkp: id  0 | task 1539 | erased invalidated context checkpoint (pos_min = 2047, pos_max = 2047, size = 149.643 MiB)
+slot apply_checkp: id  0 | task 1539 | erased invalidated context checkpoint (pos_min = 4095, pos_max = 4095, size = 149.659 MiB)
+slot apply_checkp: id  0 | task 1539 | erased invalidated context checkpoint (pos_min = 6143, pos_max = 6143, size = 149.674 MiB)
+slot apply_checkp: id  0 | task 1539 | erased invalidated context checkpoint (pos_min = 8191, pos_max = 8191, size = 149.690 MiB)
+slot apply_checkp: id  0 | task 1539 | erased invalidated context checkpoint (pos_min = 10239, pos_max = 10239, size = 149.706 MiB)
+slot apply_checkp: id  0 | task 1539 | erased invalidated context checkpoint (pos_min = 12287, pos_max = 12287, size = 149.721 MiB)
+slot apply_checkp: id  0 | task 1539 | erased invalidated context checkpoint (pos_min = 14335, pos_max = 14335, size = 149.737 MiB)
+slot apply_checkp: id  0 | task 1539 | erased invalidated context checkpoint (pos_min = 16383, pos_max = 16383, size = 149.752 MiB)
+slot apply_checkp: id  0 | task 1539 | erased invalidated context checkpoint (pos_min = 18431, pos_max = 18431, size = 149.768 MiB)
+slot apply_checkp: id  0 | task 1539 | erased invalidated context checkpoint (pos_min = 20479, pos_max = 20479, size = 149.784 MiB)
+slot apply_checkp: id  0 | task 1539 | erased invalidated context checkpoint (pos_min = 22527, pos_max = 22527, size = 149.799 MiB)
+slot apply_checkp: id  0 | task 1539 | erased invalidated context checkpoint (pos_min = 24575, pos_max = 24575, size = 149.815 MiB)
+slot apply_checkp: id  0 | task 1539 | erased invalidated context checkpoint (pos_min = 26623, pos_max = 26623, size = 149.831 MiB)
+slot apply_checkp: id  0 | task 1539 | erased invalidated context checkpoint (pos_min = 28671, pos_max = 28671, size = 149.846 MiB)
+slot apply_checkp: id  0 | task 1539 | erased invalidated context checkpoint (pos_min = 29488, pos_max = 29488, size = 149.852 MiB)
+slot apply_checkp: id  0 | task 1539 | erased invalidated context checkpoint (pos_min = 29494, pos_max = 29494, size = 149.852 MiB)
+slot apply_checkp: id  0 | task 1539 | erased invalidated context checkpoint (pos_min = 29500, pos_max = 29500, size = 149.853 MiB)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246117 id_slot=0 id_task=1539 p0=0
+slot create_check: id  0 | task 1539 | created context checkpoint 1 of 32 (pos_min = 2047, pos_max = 2047, n_tokens = 2048, size = 149.643 MiB, took 279.08 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246119 id_slot=0 id_task=1539 p0=2048
+slot create_check: id  0 | task 1539 | created context checkpoint 2 of 32 (pos_min = 4095, pos_max = 4095, n_tokens = 4096, size = 149.659 MiB, took 270.09 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246122 id_slot=0 id_task=1539 p0=4096
+slot create_check: id  0 | task 1539 | created context checkpoint 3 of 32 (pos_min = 6143, pos_max = 6143, n_tokens = 6144, size = 149.674 MiB, took 279.21 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246124 id_slot=0 id_task=1539 p0=6144
+slot create_check: id  0 | task 1539 | created context checkpoint 4 of 32 (pos_min = 8191, pos_max = 8191, n_tokens = 8192, size = 149.690 MiB, took 280.46 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246127 id_slot=0 id_task=1539 p0=8192
+slot create_check: id  0 | task 1539 | created context checkpoint 5 of 32 (pos_min = 10239, pos_max = 10239, n_tokens = 10240, size = 149.706 MiB, took 295.54 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246129 id_slot=0 id_task=1539 p0=10240
+slot create_check: id  0 | task 1539 | created context checkpoint 6 of 32 (pos_min = 12287, pos_max = 12287, n_tokens = 12288, size = 149.721 MiB, took 287.80 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246131 id_slot=0 id_task=1539 p0=12288
+slot create_check: id  0 | task 1539 | created context checkpoint 7 of 32 (pos_min = 14335, pos_max = 14335, n_tokens = 14336, size = 149.737 MiB, took 299.47 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246134 id_slot=0 id_task=1539 p0=14336
+slot create_check: id  0 | task 1539 | created context checkpoint 8 of 32 (pos_min = 14995, pos_max = 14995, n_tokens = 14996, size = 149.742 MiB, took 126.14 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246135 id_slot=0 id_task=1539 p0=14996
+slot print_timing: id  0 | task 1539 | 
+prompt eval time =   17800.67 ms / 15001 tokens (    1.19 ms per token,   842.72 tokens per second)
+       eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+      total time =   17800.67 ms / 15002 tokens
+INFO [      log_server_request] request | tid="23444" timestamp=1787246135 remote_addr="127.0.0.1" remote_port=63463 status=200 method="POST" path="/completion" params={}
+slot create_check: id  0 | task 1539 | created context checkpoint 9 of 32 (pos_min = 15000, pos_max = 15000, n_tokens = 15001, size = 149.742 MiB, took 41.55 ms)
+INFO [           release_slots] slot released | tid="11352" timestamp=1787246135 id_slot=0 id_task=1539 n_ctx=32768 n_past=15001 n_system_tokens=0 n_cache_tokens=15001 truncated=false
+INFO [              slots_idle] all slots are idle | tid="11352" timestamp=1787246135
+======== Prompt cache: cache size: 15001, n_keep: 0, n_discarded_prompt: 0, cache_ram_n_min: 0, f_keep: 0.00, cache_ram_similarity: 0.50
+updating prompt cache
+ - saving prompt with length 15001, total state size = 413.431 MiB
+prompt cache save took 340.74 ms
+ - looking for better prompt, base f_keep = 0.000, sim = 0.000, n_keep = 0, n_discarded_prompt = 0
+ - found better prompt with f_keep = 0.999, sim = 0.997, n_keep = 0, n_discarded_prompt = 0
+ - cache state: 14 prompts, 5997.044 MiB (limits: 8192.000 MiB, 0 tokens, 24118 est)
+   - prompt 00000238A78063D0:      25 tokens,       0 discarded, checkpoints:  0,   150.067 MiB
+   - prompt 00000238A7805C50:      17 tokens,       0 discarded, checkpoints:  0,   149.926 MiB
+   - prompt 00000238A7805A10:     220 tokens,       0 discarded, checkpoints:  1,   303.125 MiB
+   - prompt 00000238A7807090:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7807150:     171 tokens,       0 discarded, checkpoints:  1,   302.263 MiB
+   - prompt 00000238A7805D10:     112 tokens,       0 discarded, checkpoints:  1,   301.225 MiB
+   - prompt 00000238A7806CD0:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7805890:      78 tokens,       0 discarded, checkpoints:  1,   300.627 MiB
+   - prompt 00000238A7806D90:     126 tokens,       0 discarded, checkpoints:  1,   301.472 MiB
+   - prompt 00000238A7805950:      23 tokens,       0 discarded, checkpoints:  0,   150.032 MiB
+   - prompt 00000238A7805B90:     733 tokens,       0 discarded, checkpoints:  3,   611.416 MiB
+   - prompt 00000238A7805F50:     212 tokens,       0 discarded, checkpoints:  1,   302.985 MiB
+   - prompt 00000238A78060D0:     502 tokens,       0 discarded, checkpoints:  4,   756.979 MiB
+   - prompt 00000238A7806010:   15001 tokens,       0 discarded, checkpoints:  9,  1760.745 MiB
+prompt cache load took 159.82 ms
+INFO [   launch_slot_with_task] slot is processing task | tid="11352" timestamp=1787246136 id_slot=0 id_task=1549
+======== Cache: cache_size = 29501, n_past =  29484, n_past_prompt = 29484
+slot apply_checkp: id  0 | task 1549 | n_past = 29484, slot.prompt.tokens.size() = 29501, seq_id = 0, pos_min = 29500
+slot apply_checkp: id  0 | task 1549 | restored context checkpoint took  22.41 ms (pos_min = 28671, pos_max = 28671, n_tokens = 28672, n_past = 28672, size = 149.846 MiB)
+slot apply_checkp: id  0 | task 1549 | erased invalidated context checkpoint (pos_min = 29488, pos_max = 29488, size = 149.852 MiB)
+slot apply_checkp: id  0 | task 1549 | erased invalidated context checkpoint (pos_min = 29494, pos_max = 29494, size = 149.852 MiB)
+slot apply_checkp: id  0 | task 1549 | erased invalidated context checkpoint (pos_min = 29500, pos_max = 29500, size = 149.853 MiB)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246136 id_slot=0 id_task=1549 p0=28672
+slot create_check: id  0 | task 1549 | created context checkpoint 15 of 32 (pos_min = 29634, pos_max = 29634, n_tokens = 29635, size = 149.854 MiB, took 312.49 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246137 id_slot=0 id_task=1549 p0=29635
+slot create_check: id  0 | task 1549 | created context checkpoint 16 of 32 (pos_min = 29640, pos_max = 29640, n_tokens = 29641, size = 149.854 MiB, took 40.52 ms)
+slot print_timing: id  0 | task 1549 | 
+prompt eval time =    1543.07 ms /   968 tokens (    1.59 ms per token,   627.32 tokens per second)
+       eval time =     554.18 ms /     8 tokens (   69.27 ms per token,    14.44 tokens per second)
+      total time =    2097.24 ms /   976 tokens
+INFO [      log_server_request] request | tid="17868" timestamp=1787246138 remote_addr="127.0.0.1" remote_port=55398 status=200 method="POST" path="/completion" params={}
+slot create_check: id  0 | task 1549 | created context checkpoint 17 of 32 (pos_min = 29646, pos_max = 29646, n_tokens = 29647, size = 149.854 MiB, took 43.50 ms)
+INFO [           release_slots] slot released | tid="11352" timestamp=1787246138 id_slot=0 id_task=1549 n_ctx=32768 n_past=29647 n_system_tokens=0 n_cache_tokens=29647 truncated=false
+INFO [              slots_idle] all slots are idle | tid="11352" timestamp=1787246138
+======== Prompt cache: cache size: 29647, n_keep: 0, n_discarded_prompt: 0, cache_ram_n_min: 0, f_keep: 0.00, cache_ram_similarity: 0.50
+updating prompt cache
+ - saving prompt with length 29647, total state size = 670.992 MiB
+prompt cache save took 777.08 ms
+ - looking for better prompt, base f_keep = 0.000, sim = 0.000, n_keep = 0, n_discarded_prompt = 0
+ - cache size limit reached, removing oldest entry (size = 150.067 MiB)
+ - cache size limit reached, removing oldest entry (size = 149.926 MiB)
+ - cache size limit reached, removing oldest entry (size = 303.125 MiB)
+ - cache size limit reached, removing oldest entry (size = 303.090 MiB)
+ - cache size limit reached, removing oldest entry (size = 302.263 MiB)
+ - cache state: 10 prompts, 8005.549 MiB (limits: 8192.000 MiB, 0 tokens, 47738 est)
+   - prompt 00000238A7805D10:     112 tokens,       0 discarded, checkpoints:  1,   301.225 MiB
+   - prompt 00000238A7806CD0:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7805890:      78 tokens,       0 discarded, checkpoints:  1,   300.627 MiB
+   - prompt 00000238A7806D90:     126 tokens,       0 discarded, checkpoints:  1,   301.472 MiB
+   - prompt 00000238A7805950:      23 tokens,       0 discarded, checkpoints:  0,   150.032 MiB
+   - prompt 00000238A7805B90:     733 tokens,       0 discarded, checkpoints:  3,   611.416 MiB
+   - prompt 00000238A7805F50:     212 tokens,       0 discarded, checkpoints:  1,   302.985 MiB
+   - prompt 00000238A78060D0:     502 tokens,       0 discarded, checkpoints:  4,   756.979 MiB
+   - prompt 00000238A7806010:   15001 tokens,       0 discarded, checkpoints:  9,  1760.745 MiB
+   - prompt 00000238A7806310:   29647 tokens,       0 discarded, checkpoints: 17,  3216.978 MiB
+prompt cache load took 112.30 ms
+INFO [   launch_slot_with_task] slot is processing task | tid="11352" timestamp=1787246139 id_slot=0 id_task=1559
+======== Cache: cache_size = 29647, n_past =  0, n_past_prompt = 0
+slot apply_checkp: id  0 | task 1559 | erased invalidated context checkpoint (pos_min = 2047, pos_max = 2047, size = 149.643 MiB)
+slot apply_checkp: id  0 | task 1559 | erased invalidated context checkpoint (pos_min = 4095, pos_max = 4095, size = 149.659 MiB)
+slot apply_checkp: id  0 | task 1559 | erased invalidated context checkpoint (pos_min = 6143, pos_max = 6143, size = 149.674 MiB)
+slot apply_checkp: id  0 | task 1559 | erased invalidated context checkpoint (pos_min = 8191, pos_max = 8191, size = 149.690 MiB)
+slot apply_checkp: id  0 | task 1559 | erased invalidated context checkpoint (pos_min = 10239, pos_max = 10239, size = 149.706 MiB)
+slot apply_checkp: id  0 | task 1559 | erased invalidated context checkpoint (pos_min = 12287, pos_max = 12287, size = 149.721 MiB)
+slot apply_checkp: id  0 | task 1559 | erased invalidated context checkpoint (pos_min = 14335, pos_max = 14335, size = 149.737 MiB)
+slot apply_checkp: id  0 | task 1559 | erased invalidated context checkpoint (pos_min = 16383, pos_max = 16383, size = 149.752 MiB)
+slot apply_checkp: id  0 | task 1559 | erased invalidated context checkpoint (pos_min = 18431, pos_max = 18431, size = 149.768 MiB)
+slot apply_checkp: id  0 | task 1559 | erased invalidated context checkpoint (pos_min = 20479, pos_max = 20479, size = 149.784 MiB)
+slot apply_checkp: id  0 | task 1559 | erased invalidated context checkpoint (pos_min = 22527, pos_max = 22527, size = 149.799 MiB)
+slot apply_checkp: id  0 | task 1559 | erased invalidated context checkpoint (pos_min = 24575, pos_max = 24575, size = 149.815 MiB)
+slot apply_checkp: id  0 | task 1559 | erased invalidated context checkpoint (pos_min = 26623, pos_max = 26623, size = 149.831 MiB)
+slot apply_checkp: id  0 | task 1559 | erased invalidated context checkpoint (pos_min = 28671, pos_max = 28671, size = 149.846 MiB)
+slot apply_checkp: id  0 | task 1559 | erased invalidated context checkpoint (pos_min = 29634, pos_max = 29634, size = 149.854 MiB)
+slot apply_checkp: id  0 | task 1559 | erased invalidated context checkpoint (pos_min = 29640, pos_max = 29640, size = 149.854 MiB)
+slot apply_checkp: id  0 | task 1559 | erased invalidated context checkpoint (pos_min = 29646, pos_max = 29646, size = 149.854 MiB)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246139 id_slot=0 id_task=1559 p0=0
+slot create_check: id  0 | task 1559 | created context checkpoint 1 of 32 (pos_min = 2047, pos_max = 2047, n_tokens = 2048, size = 149.643 MiB, took 278.65 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246141 id_slot=0 id_task=1559 p0=2048
+slot create_check: id  0 | task 1559 | created context checkpoint 2 of 32 (pos_min = 4095, pos_max = 4095, n_tokens = 4096, size = 149.659 MiB, took 271.50 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246143 id_slot=0 id_task=1559 p0=4096
+slot create_check: id  0 | task 1559 | created context checkpoint 3 of 32 (pos_min = 6143, pos_max = 6143, n_tokens = 6144, size = 149.674 MiB, took 277.40 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246146 id_slot=0 id_task=1559 p0=6144
+slot create_check: id  0 | task 1559 | created context checkpoint 4 of 32 (pos_min = 8191, pos_max = 8191, n_tokens = 8192, size = 149.690 MiB, took 280.42 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246148 id_slot=0 id_task=1559 p0=8192
+slot create_check: id  0 | task 1559 | created context checkpoint 5 of 32 (pos_min = 10239, pos_max = 10239, n_tokens = 10240, size = 149.706 MiB, took 284.66 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246151 id_slot=0 id_task=1559 p0=10240
+slot create_check: id  0 | task 1559 | created context checkpoint 6 of 32 (pos_min = 12287, pos_max = 12287, n_tokens = 12288, size = 149.721 MiB, took 289.36 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246153 id_slot=0 id_task=1559 p0=12288
+slot create_check: id  0 | task 1559 | created context checkpoint 7 of 32 (pos_min = 14065, pos_max = 14065, n_tokens = 14066, size = 149.735 MiB, took 170.74 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246155 id_slot=0 id_task=1559 p0=14066
+slot create_check: id  0 | task 1559 | created context checkpoint 8 of 32 (pos_min = 14071, pos_max = 14071, n_tokens = 14072, size = 149.735 MiB, took 40.51 ms)
+slot print_timing: id  0 | task 1559 | 
+prompt eval time =   16683.00 ms / 14071 tokens (    1.19 ms per token,   843.43 tokens per second)
+       eval time =     490.10 ms /     8 tokens (   61.26 ms per token,    16.32 tokens per second)
+      total time =   17173.10 ms / 14079 tokens
+INFO [      log_server_request] request | tid="15840" timestamp=1787246156 remote_addr="127.0.0.1" remote_port=55403 status=200 method="POST" path="/v1/chat/completions" params={}
+slot create_check: id  0 | task 1559 | created context checkpoint 9 of 32 (pos_min = 14077, pos_max = 14077, n_tokens = 14078, size = 149.735 MiB, took 40.06 ms)
+INFO [           release_slots] slot released | tid="11352" timestamp=1787246156 id_slot=0 id_task=1559 n_ctx=32768 n_past=14078 n_system_tokens=0 n_cache_tokens=14078 truncated=false
+INFO [              slots_idle] all slots are idle | tid="11352" timestamp=1787246156
+======== Prompt cache: cache size: 14078, n_keep: 0, n_discarded_prompt: 0, cache_ram_n_min: 0, f_keep: 1.00, cache_ram_similarity: 0.50
+ - looking for better prompt, base f_keep = 0.999, sim = 0.999, n_keep = 0, n_discarded_prompt = 0
+ - cache state: 10 prompts, 8005.549 MiB (limits: 8192.000 MiB, 0 tokens, 47738 est)
+   - prompt 00000238A7805D10:     112 tokens,       0 discarded, checkpoints:  1,   301.225 MiB
+   - prompt 00000238A7806CD0:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7805890:      78 tokens,       0 discarded, checkpoints:  1,   300.627 MiB
+   - prompt 00000238A7806D90:     126 tokens,       0 discarded, checkpoints:  1,   301.472 MiB
+   - prompt 00000238A7805950:      23 tokens,       0 discarded, checkpoints:  0,   150.032 MiB
+   - prompt 00000238A7805B90:     733 tokens,       0 discarded, checkpoints:  3,   611.416 MiB
+   - prompt 00000238A7805F50:     212 tokens,       0 discarded, checkpoints:  1,   302.985 MiB
+   - prompt 00000238A78060D0:     502 tokens,       0 discarded, checkpoints:  4,   756.979 MiB
+   - prompt 00000238A7806010:   15001 tokens,       0 discarded, checkpoints:  9,  1760.745 MiB
+   - prompt 00000238A7806310:   29647 tokens,       0 discarded, checkpoints: 17,  3216.978 MiB
+prompt cache load took 3.86 ms
+INFO [   launch_slot_with_task] slot is processing task | tid="11352" timestamp=1787246156 id_slot=0 id_task=1575
+======== Cache: cache_size = 14078, n_past =  14057, n_past_prompt = 14057
+cache : 
+Шаг 1: осмотрись.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+Принято. Я — агент
+prompt: 
+Шаг 2: действуй.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+
+slot apply_checkp: id  0 | task 1575 | n_past = 14057, slot.prompt.tokens.size() = 14078, seq_id = 0, pos_min = 14077
+slot apply_checkp: id  0 | task 1575 | restored context checkpoint took  17.78 ms (pos_min = 12287, pos_max = 12287, n_tokens = 12288, n_past = 12288, size = 149.721 MiB)
+slot apply_checkp: id  0 | task 1575 | erased invalidated context checkpoint (pos_min = 14065, pos_max = 14065, size = 149.735 MiB)
+slot apply_checkp: id  0 | task 1575 | erased invalidated context checkpoint (pos_min = 14071, pos_max = 14071, size = 149.735 MiB)
+slot apply_checkp: id  0 | task 1575 | erased invalidated context checkpoint (pos_min = 14077, pos_max = 14077, size = 149.735 MiB)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246156 id_slot=0 id_task=1575 p0=12288
+slot create_check: id  0 | task 1575 | created context checkpoint 7 of 32 (pos_min = 14065, pos_max = 14065, n_tokens = 14066, size = 149.735 MiB, took 173.04 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246158 id_slot=0 id_task=1575 p0=14066
+slot create_check: id  0 | task 1575 | created context checkpoint 8 of 32 (pos_min = 14071, pos_max = 14071, n_tokens = 14072, size = 149.735 MiB, took 42.83 ms)
+slot print_timing: id  0 | task 1575 | 
+prompt eval time =    2322.09 ms /  1783 tokens (    1.30 ms per token,   767.84 tokens per second)
+       eval time =     490.69 ms /     8 tokens (   61.34 ms per token,    16.30 tokens per second)
+      total time =    2812.78 ms /  1791 tokens
+INFO [      log_server_request] request | tid="22236" timestamp=1787246159 remote_addr="127.0.0.1" remote_port=55428 status=200 method="POST" path="/v1/chat/completions" params={}
+slot create_check: id  0 | task 1575 | created context checkpoint 9 of 32 (pos_min = 14077, pos_max = 14077, n_tokens = 14078, size = 149.735 MiB, took 41.42 ms)
+INFO [           release_slots] slot released | tid="11352" timestamp=1787246159 id_slot=0 id_task=1575 n_ctx=32768 n_past=14078 n_system_tokens=0 n_cache_tokens=14078 truncated=false
+INFO [              slots_idle] all slots are idle | tid="11352" timestamp=1787246159
+======== Prompt cache: cache size: 14078, n_keep: 0, n_discarded_prompt: 0, cache_ram_n_min: 0, f_keep: 1.00, cache_ram_similarity: 0.50
+ - looking for better prompt, base f_keep = 0.999, sim = 0.998, n_keep = 0, n_discarded_prompt = 0
+ - cache state: 10 prompts, 8005.549 MiB (limits: 8192.000 MiB, 0 tokens, 47738 est)
+   - prompt 00000238A7805D10:     112 tokens,       0 discarded, checkpoints:  1,   301.225 MiB
+   - prompt 00000238A7806CD0:     218 tokens,       0 discarded, checkpoints:  1,   303.090 MiB
+   - prompt 00000238A7805890:      78 tokens,       0 discarded, checkpoints:  1,   300.627 MiB
+   - prompt 00000238A7806D90:     126 tokens,       0 discarded, checkpoints:  1,   301.472 MiB
+   - prompt 00000238A7805950:      23 tokens,       0 discarded, checkpoints:  0,   150.032 MiB
+   - prompt 00000238A7805B90:     733 tokens,       0 discarded, checkpoints:  3,   611.416 MiB
+   - prompt 00000238A7805F50:     212 tokens,       0 discarded, checkpoints:  1,   302.985 MiB
+   - prompt 00000238A78060D0:     502 tokens,       0 discarded, checkpoints:  4,   756.979 MiB
+   - prompt 00000238A7806010:   15001 tokens,       0 discarded, checkpoints:  9,  1760.745 MiB
+   - prompt 00000238A7806310:   29647 tokens,       0 discarded, checkpoints: 17,  3216.978 MiB
+prompt cache load took 5.98 ms
+INFO [   launch_slot_with_task] slot is processing task | tid="11352" timestamp=1787246159 id_slot=0 id_task=1585
+======== Cache: cache_size = 14078, n_past =  14057, n_past_prompt = 14057
+cache : 
+Шаг 2: действуй.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+Принято. Я готов к
+prompt: 
+Шаг 1: осмотрись.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+Готов.<|im_end|>
+<|im_start|>user
+Шаг 2
+slot apply_checkp: id  0 | task 1585 | n_past = 14057, slot.prompt.tokens.size() = 14078, seq_id = 0, pos_min = 14077
+slot apply_checkp: id  0 | task 1585 | restored context checkpoint took  18.10 ms (pos_min = 12287, pos_max = 12287, n_tokens = 12288, n_past = 12288, size = 149.721 MiB)
+slot apply_checkp: id  0 | task 1585 | erased invalidated context checkpoint (pos_min = 14065, pos_max = 14065, size = 149.735 MiB)
+slot apply_checkp: id  0 | task 1585 | erased invalidated context checkpoint (pos_min = 14071, pos_max = 14071, size = 149.735 MiB)
+slot apply_checkp: id  0 | task 1585 | erased invalidated context checkpoint (pos_min = 14077, pos_max = 14077, size = 149.735 MiB)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246159 id_slot=0 id_task=1585 p0=12288
+slot create_check: id  0 | task 1585 | created context checkpoint 7 of 32 (pos_min = 14090, pos_max = 14090, n_tokens = 14091, size = 149.735 MiB, took 199.43 ms)
+INFO [    batch_pending_prompt] kv cache rm [p0, end) | tid="11352" timestamp=1787246161 id_slot=0 id_task=1585 p0=14091
+slot create_check: id  0 | task 1585 | created context checkpoint 8 of 32 (pos_min = 14096, pos_max = 14096, n_tokens = 14097, size = 149.735 MiB, took 45.00 ms)
+slot print_timing: id  0 | task 1585 | 
+prompt eval time =    2378.06 ms /  1808 tokens (    1.32 ms per token,   760.28 tokens per second)
+       eval time =     491.48 ms /     8 tokens (   61.43 ms per token,    16.28 tokens per second)
+      total time =    2869.54 ms /  1816 tokens
+INFO [      log_server_request] request | tid="22388" timestamp=1787246162 remote_addr="127.0.0.1" remote_port=55435 status=200 method="POST" path="/v1/chat/completions" params={}
+slot create_check: id  0 | task 1585 | created context checkpoint 9 of 32 (pos_min = 14102, pos_max = 14102, n_tokens = 14103, size = 149.735 MiB, took 41.84 ms)
+INFO [           release_slots] slot released | tid="11352" timestamp=1787246162 id_slot=0 id_task=1585 n_ctx=32768 n_past=14103 n_system_tokens=0 n_cache_tokens=14103 truncated=false
+INFO [              slots_idle] all slots are idle | tid="11352" timestamp=1787246162

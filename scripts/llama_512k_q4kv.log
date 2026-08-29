@@ -1,0 +1,20 @@
+0.00.020.785 W Setting 'enable_thinking' via --chat-template-kwargs is deprecated. Use --reasoning on / --reasoning off instead.
+0.00.020.929 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.104.546 W srv  llama_server: -----------------
+0.00.104.553 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.00.104.553 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.00.104.553 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.00.104.553 W srv  llama_server: -----------------
+0.00.119.431 I srv    load_model: loading model 'D:/LMStudio/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf'
+0.05.726.832 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.09.152.200 I cmn          init: llama threadpool init, n_threads = 12
+0.09.289.981 I common_speculative_init_result: creating MTP draft context against the target model 'D:/LMStudio/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf'
+0.09.376.037 W load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+0.09.376.043 W load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+0.09.376.043 W load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+
+0.10.383.596 I srv    load_model: loaded multimodal model, 'D:/LMStudio/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/mmproj-F32.gguf'
+0.10.497.469 I srv    load_model: initializing, n_slots = 2, n_ctx_slot = 262144, kv_unified = 'false'
+0.10.689.867 I srv          init: chat template supports preserving reasoning, consider enabling it via --reasoning-preserve
+0.10.689.889 I srv  llama_server: model loaded
+0.10.689.891 I srv  llama_server: listening on http://127.0.0.1:8095

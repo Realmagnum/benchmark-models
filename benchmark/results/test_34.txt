@@ -1,0 +1,8 @@
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | n_batch | n_ubatch | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | ------: | -------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    4096 |     1024 |   q8_0 |   q8_0 |   1 |          pp4096 |       2042.66 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    4096 |     1024 |   q8_0 |   q8_0 |   1 |           tg128 |         35.66 ± 0.00 |
+
+build: bec4772 (1)

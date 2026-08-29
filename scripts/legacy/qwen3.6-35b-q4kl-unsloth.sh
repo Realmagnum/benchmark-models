@@ -1,0 +1,10 @@
+#!/bin/bash
+# Qwen3.6-35B-A3B Q4_K_XL — fit mode
+/run/media/realmagnum/Data/Ubuntu/llama.cpp/build/bin/llama-server \
+  -m "/run/media/realmagnum/Data/Ubuntu/models/unsloth/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf" \
+  --mmproj "/run/media/realmagnum/Data/Ubuntu/models/unsloth/Qwen3.6-35B-A3B-GGUF/mmproj-F32.gguf" \
+  -fa on -t 12 \
+  -ctk q4_0 -ctv q4_0 \
+  -b 2048 -ub 1024 \
+  --fit on --fit-ctx 262144 \
+  --host 0.0.0.0 --port 1234

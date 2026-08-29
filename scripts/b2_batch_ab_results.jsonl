@@ -1,0 +1,6 @@
+{"tag": "A_b2048_ub512-run0", "pred_n": 251, "prompt_n": 9522, "tg": 43.53, "pp": 207.04, "pp_ms": null, "stop_type": "eos", "content_len": 732, "cfg": "A_b2048_ub512", "batch": 2048, "ubatch": 512, "vram_mb": 16014}
+{"tag": "A_b2048_ub512-run1", "pred_n": 256, "prompt_n": 9522, "tg": 46.03, "pp": 285.28, "pp_ms": null, "stop_type": "limit", "content_len": 767, "cfg": "A_b2048_ub512", "batch": 2048, "ubatch": 512, "vram_mb": 16014}
+{"tag": "A_b2048_ub512-run2", "pred_n": 256, "prompt_n": 9522, "tg": 49.67, "pp": 285.98, "pp_ms": null, "stop_type": "limit", "content_len": 763, "cfg": "A_b2048_ub512", "batch": 2048, "ubatch": 512, "vram_mb": 16014}
+{"tag": "B_b4096_ub4096-run0", "pred_n": 256, "prompt_n": 9523, "tg": 44.53, "pp": 191.82, "pp_ms": null, "stop_type": "limit", "content_len": 788, "cfg": "B_b4096_ub4096", "batch": 4096, "ubatch": 4096, "vram_mb": 15990}
+{"tag": "B_b4096_ub4096-run1", "pred_n": 256, "prompt_n": 9523, "tg": 44.0, "pp": 242.22, "pp_ms": null, "stop_type": "limit", "content_len": 784, "cfg": "B_b4096_ub4096", "batch": 4096, "ubatch": 4096, "vram_mb": 15990}
+{"tag": "B_b4096_ub4096-run2", "pred_n": 256, "prompt_n": 9523, "tg": 39.83, "pp": 240.09, "pp_ms": null, "stop_type": "limit", "content_len": 834, "cfg": "B_b4096_ub4096", "batch": 4096, "ubatch": 4096, "vram_mb": 15990}

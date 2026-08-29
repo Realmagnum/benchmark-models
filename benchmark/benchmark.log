@@ -1,0 +1,702 @@
+========================================================
+RTX 4060 Ti 16GB — Realistic Benchmark Suite
+Started: ср 08 июль 2026 05:09:12 MSK
+GPU: NVIDIA GeForce RTX 4060 Ti, 16380 MiB
+VRAM: 16GB — 35B Q4 models (20GB) won't fit fully
+========================================================
+
+====== PHASE 1: Gemma-4-12B (6.3GB, fits 16GB VRAM) ======
+
+[1] Gemma12B p512 n128 q80
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |   q8_0 |   q8_0 |   1 |           pp512 |      2168.35 ± 61.56 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |   q8_0 |   q8_0 |   1 |           tg128 |         35.70 ± 0.02 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=2168.35 t/s, tg=35.70 t/s, status=OK
+
+[2] Gemma12B p4096 n128 q80
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |   q8_0 |   q8_0 |   1 |          pp4096 |       2085.59 ± 0.87 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |   q8_0 |   q8_0 |   1 |           tg128 |         35.68 ± 0.05 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=35.68 t/s, status=OK
+
+[3] Gemma12B p32768 n128 q80
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | n_batch | n_ubatch | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | ------: | -------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    4096 |     1024 |   q8_0 |   q8_0 |   1 |         pp32768 |       1621.78 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    4096 |     1024 |   q8_0 |   q8_0 |   1 |           tg128 |         35.67 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=35.67 t/s, status=OK
+
+[4] Gemma12B p65536 n128 q40
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | n_batch | n_ubatch | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | ------: | -------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    4096 |     1024 |   q4_0 |   q4_0 |   1 |         pp65536 |       1305.83 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    4096 |     1024 |   q4_0 |   q4_0 |   1 |           tg128 |         35.59 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=35.59 t/s, status=OK
+
+[5] Gemma12B p131072 n128 q40
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | n_batch | n_ubatch | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | ------: | -------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    4096 |     1024 |   q4_0 |   q4_0 |   1 |        pp131072 |        934.08 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    4096 |     1024 |   q4_0 |   q4_0 |   1 |           tg128 |         35.61 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=35.61 t/s, status=OK
+
+[6] Gemma12B p262144 n128 q40
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+  >>> RESULT: pp=0 t/s, tg=0 t/s, status=FAIL
+
+[7] Gemma12B MTP p512 n128 q80
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+error: invalid parameter for argument: --spec-type
+usage: /run/media/realmagnum/Data/Ubuntu/llama.cpp/build/bin/llama-bench [options]
+
+options:
+  -h, --help
+  --numa <distribute|isolate|numactl>         numa mode (default: disabled)
+  -r, --repetitions <n>                       number of times to repeat each test (default: 5)
+  --prio <-1|0|1|2|3>                         process/thread priority (default: 0)
+  --delay <0...N> (seconds)                   delay between each test (default: 0)
+  -o, --output <csv|json|jsonl|md|sql>        output format printed to stdout (default: md)
+  -oe, --output-err <csv|json|jsonl|md|sql>   output format printed to stderr (default: none)
+  --list-devices                              list available devices and exit
+  -v, --verbose                               verbose output
+  --progress                                  print test progress indicators
+  --no-warmup                                 skip warmup runs before benchmarking
+  -fitt, --fit-target <MiB>                   fit model to device memory with this margin per device in MiB (default: off)
+  -fitc, --fit-ctx <n>                        minimum ctx size for --fit-target (default: 4096)
+
+test parameters:
+  -m, --model <filename>                      (default: models/7B/ggml-model-q4_0.gguf)
+  -hf, -hfr, --hf-repo <user>/<model>[:quant] Hugging Face model repository; quant is optional, case-insensitive
+                                              default to Q4_K_M, or falls back to the first file in the repo if Q4_K_M doesn't exist.
+                                              example: ggml-org/GLM-4.7-Flash-GGUF:Q4_K_M
+                                              (default: unused)
+  -hff, --hf-file <file>                      Hugging Face model file. If specified, it will override the quant in --hf-repo
+                                              (default: unused)
+  -hft, --hf-token <token>                    Hugging Face access token
+                                              (default: value from HF_TOKEN environment variable)
+  --offline                                   Offline mode: forces use of cache, prevents network access
+                                              (default: disabled)
+  -p, --n-prompt <n>                          (default: 512)
+  -n, --n-gen <n>                             (default: 128)
+  -pg <pp,tg>                                 (default: )
+  -d, --n-depth <n>                           (default: 0)
+  -b, --batch-size <n>                        (default: 2048)
+  -ub, --ubatch-size <n>                      (default: 512)
+  -ctk, --cache-type-k <t>                    (default: f16)
+  -ctv, --cache-type-v <t>                    (default: f16)
+  -t, --threads <n>                           (default: 6)
+  -C, --cpu-mask <hex,hex>                    (default: 0x0)
+  --cpu-strict <0|1>                          (default: 0)
+  --poll <0...100>                            (default: 50)
+  -ngl, --n-gpu-layers <n>                    (default: -1)
+  -ncmoe, --n-cpu-moe <n>                     (default: 0)
+  -sm, --split-mode <none|layer|row|tensor>   (default: layer)
+  -mg, --main-gpu <i>                         (default: 0)
+  -nkvo, --no-kv-offload <0|1>                (default: 0)
+  -fa, --flash-attn <on|off|auto>             (default: auto)
+  -dev, --device <dev0/dev1/...>              (default: auto)
+  -mmp, --mmap <0|1>                          (default: 1)
+  -dio, --direct-io <0|1>                     (default: 0)
+  -embd, --embeddings <0|1>                   (default: 0)
+  -ts, --tensor-split <ts0/ts1/..>            (default: 0)
+  -ot --override-tensor <tensor name pattern>=<buffer type>;...
+                                              (default: disabled)
+  -nopo, --no-op-offload <0|1>                (default: 0)
+  --no-host <0|1>                             (default: 0)
+
+Multiple values can be given for each parameter by separating them with ','
+or by specifying the parameter multiple times. Ranges can be given as
+'first-last' or 'first-last+step' or 'first-last*mult'.
+  >>> RESULT: pp=0 t/s, tg=0 t/s, status=FAIL
+
+====== PHASE 2: GigaChat3.1-10B (6.1GB) ======
+
+[8] GigaChat10B p512 n128 q80
+  Model: GigaChat3.1-10B-A1.8B-q4_K_M
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -----: | -----: | --: | --------------: | -------------------: |
+| deepseek2 ?B Q4_K - Medium     |   6.02 GiB |    10.67 B | CUDA       |  99 |      12 |   q8_0 |   q8_0 |   1 |           pp512 |       5134.64 ± 6.52 |
+| deepseek2 ?B Q4_K - Medium     |   6.02 GiB |    10.67 B | CUDA       |  99 |      12 |   q8_0 |   q8_0 |   1 |           tg128 |        173.75 ± 0.72 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=5134.64 t/s, tg=173.75 t/s, status=OK
+
+[9] GigaChat10B p65536 n128 q40
+  Model: GigaChat3.1-10B-A1.8B-q4_K_M
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | n_batch | n_ubatch | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | ------: | -------: | -----: | -----: | --: | --------------: | -------------------: |
+| deepseek2 ?B Q4_K - Medium     |   6.02 GiB |    10.67 B | CUDA       |  99 |      12 |    4096 |     1024 |   q4_0 |   q4_0 |   1 |         pp65536 |        552.54 ± 0.00 |
+| deepseek2 ?B Q4_K - Medium     |   6.02 GiB |    10.67 B | CUDA       |  99 |      12 |    4096 |     1024 |   q4_0 |   q4_0 |   1 |           tg128 |        173.93 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=173.93 t/s, status=OK
+
+====== PHASE 3: gpt-oss-20B (12GB) ======
+
+[10] gpt20B p512 n128 q40
+  Model: gpt-oss-20b-MXFP4
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -----: | -----: | --: | --------------: | -------------------: |
+| gpt-oss 20B MXFP4 MoE          |  11.27 GiB |    20.91 B | CUDA       |  99 |      12 |   q4_0 |   q4_0 |   1 |           pp512 |      3901.93 ± 52.01 |
+| gpt-oss 20B MXFP4 MoE          |  11.27 GiB |    20.91 B | CUDA       |  99 |      12 |   q4_0 |   q4_0 |   1 |           tg128 |         92.30 ± 0.14 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=3901.93 t/s, tg=92.30 t/s, status=OK
+
+[11] gpt20B p512 n128 ngl60
+  Model: gpt-oss-20b-MXFP4
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -----: | -----: | --: | --------------: | -------------------: |
+| gpt-oss 20B MXFP4 MoE          |  11.27 GiB |    20.91 B | CUDA       |  60 |      12 |   q4_0 |   q4_0 |   1 |           pp512 |      3904.50 ± 37.37 |
+| gpt-oss 20B MXFP4 MoE          |  11.27 GiB |    20.91 B | CUDA       |  60 |      12 |   q4_0 |   q4_0 |   1 |           tg128 |         92.32 ± 0.08 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=3904.50 t/s, tg=92.32 t/s, status=OK
+
+====== PHASE 4: Qwen35B Q3_K_XL (16GB) — partial offload ======
+
+[12] Qwen35B Q3 ngl=20 q40 p512
+  Model: Qwen3.6-35B-A3B-UD-Q3_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -----: | -----: | --: | --------------: | -------------------: |
+| qwen35moe 35B.A3B Q3_K - Medium |  15.68 GiB |    34.66 B | CUDA       |  20 |      12 |   q4_0 |   q4_0 |   1 |           pp512 |        595.67 ± 0.00 |
+| qwen35moe 35B.A3B Q3_K - Medium |  15.68 GiB |    34.66 B | CUDA       |  20 |      12 |   q4_0 |   q4_0 |   1 |           tg128 |         30.01 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=595.67 t/s, tg=30.01 t/s, status=OK
+
+[13] Qwen35B Q3 ngl=30 q40 p512
+  Model: Qwen3.6-35B-A3B-UD-Q3_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -----: | -----: | --: | --------------: | -------------------: |
+| qwen35moe 35B.A3B Q3_K - Medium |  15.68 GiB |    34.66 B | CUDA       |  30 |      12 |   q4_0 |   q4_0 |   1 |           pp512 |        817.83 ± 0.00 |
+| qwen35moe 35B.A3B Q3_K - Medium |  15.68 GiB |    34.66 B | CUDA       |  30 |      12 |   q4_0 |   q4_0 |   1 |           tg128 |         41.88 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=817.83 t/s, tg=41.88 t/s, status=OK
+
+[14] Qwen35B Q3 ngl=40 q40 p512
+  Model: Qwen3.6-35B-A3B-UD-Q3_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+llama_bench: error: failed to load model '/run/media/realmagnum/Data/Ubuntu/models/unsloth/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-Q3_K_XL.gguf'
+| model                          |       size |     params | backend    | ngl | threads | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -----: | -----: | --: | --------------: | -------------------: |
+  >>> RESULT: pp=0 t/s, tg=0 t/s, status=FAIL
+
+[15] Qwen35B Q3 ngl=50 q40 p512
+  Model: Qwen3.6-35B-A3B-UD-Q3_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+llama_bench: error: failed to load model '/run/media/realmagnum/Data/Ubuntu/models/unsloth/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-Q3_K_XL.gguf'
+| model                          |       size |     params | backend    | ngl | threads | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -----: | -----: | --: | --------------: | -------------------: |
+  >>> RESULT: pp=0 t/s, tg=0 t/s, status=FAIL
+
+[16] Qwen35B Q4 ngl=10 q40 p512
+  Model: Qwen3.6-35B-A3B-Q4_K_M
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -----: | -----: | --: | --------------: | -------------------: |
+| qwen35moe 35B.A3B Q4_K - Medium |  19.70 GiB |    34.66 B | CUDA       |  10 |      12 |   q4_0 |   q4_0 |   1 |           pp512 |        383.22 ± 0.00 |
+| qwen35moe 35B.A3B Q4_K - Medium |  19.70 GiB |    34.66 B | CUDA       |  10 |      12 |   q4_0 |   q4_0 |   1 |           tg128 |         31.24 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=383.22 t/s, tg=31.24 t/s, status=OK
+
+[17] Qwen35B Q4 ngl=20 q40 p512
+  Model: Qwen3.6-35B-A3B-Q4_K_M
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -----: | -----: | --: | --------------: | -------------------: |
+| qwen35moe 35B.A3B Q4_K - Medium |  19.70 GiB |    34.66 B | CUDA       |  20 |      12 |   q4_0 |   q4_0 |   1 |           pp512 |        513.76 ± 0.00 |
+| qwen35moe 35B.A3B Q4_K - Medium |  19.70 GiB |    34.66 B | CUDA       |  20 |      12 |   q4_0 |   q4_0 |   1 |           tg128 |         39.90 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=513.76 t/s, tg=39.90 t/s, status=OK
+
+[18] Qwen35B Q4 ngl=30 q40 p512
+  Model: Qwen3.6-35B-A3B-Q4_K_M
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -----: | -----: | --: | --------------: | -------------------: |
+/run/media/realmagnum/Data/Ubuntu/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:104: CUDA error
+[New LWP 219617]
+[New LWP 219616]
+[New LWP 219615]
+[New LWP 219614]
+[New LWP 219613]
+[New LWP 219612]
+[New LWP 219611]
+[New LWP 219610]
+[New LWP 219609]
+[New LWP 219608]
+[New LWP 219607]
+[New LWP 219582]
+[New LWP 219581]
+[New LWP 219580]
+[New LWP 219564]
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.ubuntu.com>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/x86_64-linux-gnu/libthread_db.so.1".
+__syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+⚠️ warning: 56	../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S: No such file or directory
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+56	in ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S
+#1  0x00007fbf340a067c in __internal_syscall_cancel (a1=<optimized out>, a2=<optimized out>, a3=<optimized out>, a4=<optimized out>, a5=0, a6=0, nr=61) at ./nptl/cancellation.c:49
+⚠️ warning: 49	./nptl/cancellation.c: No such file or directory
+#2  __syscall_cancel (a1=<optimized out>, a2=<optimized out>, a3=<optimized out>, a4=<optimized out>, a5=a5@entry=0, a6=a6@entry=0, nr=61) at ./nptl/cancellation.c:75
+75	in ./nptl/cancellation.c
+#3  0x00007fbf3411cdcf in __GI___wait4 (pid=<optimized out>, stat_loc=<optimized out>, options=<optimized out>, usage=<optimized out>) at ../sysdeps/unix/sysv/linux/wait4.c:30
+⚠️ warning: 30	../sysdeps/unix/sysv/linux/wait4.c: No such file or directory
+#4  0x00007fbf34319533 in ggml_print_backtrace () from /run/media/realmagnum/Data/Ubuntu/llama.cpp/build/bin/libggml-base.so.0
+#5  0x00007fbf343196e6 in ggml_abort () from /run/media/realmagnum/Data/Ubuntu/llama.cpp/build/bin/libggml-base.so.0
+#6  0x00007fbf26fe0627 in ggml_cuda_error(char const*, char const*, char const*, int, char const*) () from /run/media/realmagnum/Data/Ubuntu/llama.cpp/build/bin/libggml-cuda.so.0
+#7  0x00007fbf26feeda8 in ggml_cuda_mul_mat_cublas(ggml_backend_cuda_context&, ggml_tensor const*, ggml_tensor const*, ggml_tensor*) () from /run/media/realmagnum/Data/Ubuntu/llama.cpp/build/bin/libggml-cuda.so.0
+#8  0x00007fbf26ff3d39 in ggml_backend_cuda_graph_compute(ggml_backend*, ggml_cgraph*) () from /run/media/realmagnum/Data/Ubuntu/llama.cpp/build/bin/libggml-cuda.so.0
+#9  0x00007fbf34336cd3 in ggml_backend_sched_graph_compute_async () from /run/media/realmagnum/Data/Ubuntu/llama.cpp/build/bin/libggml-base.so.0
+#10 0x00007fbf338fe0f0 in llama_context::graph_compute(ggml_cgraph*, bool) () from /run/media/realmagnum/Data/Ubuntu/llama.cpp/build/bin/libllama.so.0
+#11 0x00007fbf339021a9 in llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&) () from /run/media/realmagnum/Data/Ubuntu/llama.cpp/build/bin/libllama.so.0
+#12 0x00007fbf33908bf8 in llama_context::decode(llama_batch const&) () from /run/media/realmagnum/Data/Ubuntu/llama.cpp/build/bin/libllama.so.0
+#13 0x00007fbf3390a9d2 in llama_decode () from /run/media/realmagnum/Data/Ubuntu/llama.cpp/build/bin/libllama.so.0
+#14 0x00007fbf346ff0cb in test_prompt(llama_context*, int, int, int) () from /run/media/realmagnum/Data/Ubuntu/llama.cpp/build/bin/libllama-bench-impl.so
+#15 0x00007fbf3471152e in llama_bench(int, char**) () from /run/media/realmagnum/Data/Ubuntu/llama.cpp/build/bin/libllama-bench-impl.so
+#16 0x00007fbf3402a601 in __libc_start_call_main (main=main@entry=0x5e1f1a6f02f0 <main>, argc=argc@entry=25, argv=argv@entry=0x7ffc80393bd8) at ../sysdeps/nptl/libc_start_call_main.h:59
+⚠️ warning: 59	../sysdeps/nptl/libc_start_call_main.h: No such file or directory
+#17 0x00007fbf3402a718 in __libc_start_main_impl (main=0x5e1f1a6f02f0 <main>, argc=25, argv=0x7ffc80393bd8, init=<optimized out>, fini=<optimized out>, rtld_fini=<optimized out>, stack_end=0x7ffc80393bc8) at ../csu/libc-start.c:360
+⚠️ warning: 360	../csu/libc-start.c: No such file or directory
+#18 0x00005e1f1a6f0325 in _start ()
+[Inferior 1 (process 219563) detached]
+  >>> RESULT: pp=0 t/s, tg=0 t/s, status=FAIL
+
+====== PHASE 5: Gemma12B Optimization ======
+
+[19] Gemma b=512 ub=128
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | n_batch | n_ubatch | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | ------: | -------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |     512 |      128 |   q8_0 |   q8_0 |   1 |          pp4096 |       1893.67 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |     512 |      128 |   q8_0 |   q8_0 |   1 |           tg128 |         35.51 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=35.51 t/s, status=OK
+
+[20] Gemma b=512 ub=256
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | n_batch | n_ubatch | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | ------: | -------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |     512 |      256 |   q8_0 |   q8_0 |   1 |          pp4096 |       2073.19 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |     512 |      256 |   q8_0 |   q8_0 |   1 |           tg128 |         35.35 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=35.35 t/s, status=OK
+
+[21] Gemma b=512 ub=512
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | n_batch | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | ------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |     512 |   q8_0 |   q8_0 |   1 |          pp4096 |       2057.11 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |     512 |   q8_0 |   q8_0 |   1 |           tg128 |         35.09 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=35.09 t/s, status=OK
+
+[22] Gemma b=512 ub=1024
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | n_batch | n_ubatch | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | ------: | -------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |     512 |     1024 |   q8_0 |   q8_0 |   1 |          pp4096 |       2061.98 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |     512 |     1024 |   q8_0 |   q8_0 |   1 |           tg128 |         35.18 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=35.18 t/s, status=OK
+
+[23] Gemma b=1024 ub=128
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | n_batch | n_ubatch | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | ------: | -------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    1024 |      128 |   q8_0 |   q8_0 |   1 |          pp4096 |       1911.52 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    1024 |      128 |   q8_0 |   q8_0 |   1 |           tg128 |         35.55 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=35.55 t/s, status=OK
+
+[24] Gemma b=1024 ub=256
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | n_batch | n_ubatch | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | ------: | -------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    1024 |      256 |   q8_0 |   q8_0 |   1 |          pp4096 |       2075.72 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    1024 |      256 |   q8_0 |   q8_0 |   1 |           tg128 |         35.50 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=35.50 t/s, status=OK
+
+[25] Gemma b=1024 ub=512
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | n_batch | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | ------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    1024 |   q8_0 |   q8_0 |   1 |          pp4096 |       2083.49 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    1024 |   q8_0 |   q8_0 |   1 |           tg128 |         35.63 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=35.63 t/s, status=OK
+
+[26] Gemma b=1024 ub=1024
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | n_batch | n_ubatch | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | ------: | -------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    1024 |     1024 |   q8_0 |   q8_0 |   1 |          pp4096 |       2008.66 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    1024 |     1024 |   q8_0 |   q8_0 |   1 |           tg128 |         35.88 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=35.88 t/s, status=OK
+
+[27] Gemma b=2048 ub=128
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | n_ubatch | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |      128 |   q8_0 |   q8_0 |   1 |          pp4096 |       1909.43 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |      128 |   q8_0 |   q8_0 |   1 |           tg128 |         35.63 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=35.63 t/s, status=OK
+
+[28] Gemma b=2048 ub=256
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | n_ubatch | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |      256 |   q8_0 |   q8_0 |   1 |          pp4096 |       2116.01 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |      256 |   q8_0 |   q8_0 |   1 |           tg128 |         36.16 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=36.16 t/s, status=OK
+
+[29] Gemma b=2048 ub=512
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |   q8_0 |   q8_0 |   1 |          pp4096 |       2104.44 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |   q8_0 |   q8_0 |   1 |           tg128 |         36.17 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=36.17 t/s, status=OK
+
+[30] Gemma b=2048 ub=1024
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | n_ubatch | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |     1024 |   q8_0 |   q8_0 |   1 |          pp4096 |       2061.43 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |     1024 |   q8_0 |   q8_0 |   1 |           tg128 |         36.17 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=36.17 t/s, status=OK
+
+[31] Gemma b=4096 ub=128
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | n_batch | n_ubatch | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | ------: | -------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    4096 |      128 |   q8_0 |   q8_0 |   1 |          pp4096 |       1917.11 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    4096 |      128 |   q8_0 |   q8_0 |   1 |           tg128 |         35.32 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=35.32 t/s, status=OK
+
+[32] Gemma b=4096 ub=256
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | n_batch | n_ubatch | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | ------: | -------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    4096 |      256 |   q8_0 |   q8_0 |   1 |          pp4096 |       2115.01 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    4096 |      256 |   q8_0 |   q8_0 |   1 |           tg128 |         35.15 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=35.15 t/s, status=OK
+
+[33] Gemma b=4096 ub=512
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | n_batch | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | ------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    4096 |   q8_0 |   q8_0 |   1 |          pp4096 |       2071.04 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    4096 |   q8_0 |   q8_0 |   1 |           tg128 |         35.67 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=35.67 t/s, status=OK
+
+[34] Gemma b=4096 ub=1024
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | n_batch | n_ubatch | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | ------: | -------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    4096 |     1024 |   q8_0 |   q8_0 |   1 |          pp4096 |       2042.66 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    4096 |     1024 |   q8_0 |   q8_0 |   1 |           tg128 |         35.66 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=35.66 t/s, status=OK
+
+[35] Gemma ctk=f16 p4096
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |   1 |          pp4096 |       2121.31 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |   1 |           tg128 |         35.65 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=35.65 t/s, status=OK
+
+[36] Gemma ctk=q8_0 p4096
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |   q8_0 |   q8_0 |   1 |          pp4096 |       2078.64 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |   q8_0 |   q8_0 |   1 |           tg128 |         35.48 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=35.48 t/s, status=OK
+
+[37] Gemma ctk=q5_1 p4096
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |   q5_1 |   q5_1 |   1 |          pp4096 |         23.55 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |   q5_1 |   q5_1 |   1 |           tg128 |         28.34 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=28.34 t/s, status=OK
+
+[38] Gemma ctk=q5_0 p4096
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |   q5_0 |   q5_0 |   1 |          pp4096 |         24.61 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |   q5_0 |   q5_0 |   1 |           tg128 |         28.21 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=28.21 t/s, status=OK
+
+[39] Gemma ctk=q4_1 p4096
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |   q4_1 |   q4_1 |   1 |          pp4096 |         84.89 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |   q4_1 |   q4_1 |   1 |           tg128 |         30.54 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=30.54 t/s, status=OK
+
+[40] Gemma ctk=q4_0 p4096
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |   q4_0 |   q4_0 |   1 |          pp4096 |       2132.35 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |   q4_0 |   q4_0 |   1 |           tg128 |         36.11 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=36.11 t/s, status=OK
+
+[41] Gemma no-mmap
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | type_k | type_v |  fa | mmap |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -----: | -----: | --: | ---: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |   q8_0 |   q8_0 |   1 |    0 |          pp4096 |       2107.58 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |   q8_0 |   q8_0 |   1 |    0 |           tg128 |         36.16 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=36.16 t/s, status=OK
+
+[42] Gemma no-host
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | type_k | type_v |  fa |  noh |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -----: | -----: | --: | ---: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |   q8_0 |   q8_0 |   1 |    1 |          pp4096 |       2106.81 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |   q8_0 |   q8_0 |   1 |    1 |           tg128 |         36.15 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=36.15 t/s, status=OK
+
+====== PHASE 6: Gemma12B Large Context ======
+
+[43] Gemma p=32768 ctk=q8_0
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | n_batch | n_ubatch | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | ------: | -------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    4096 |     1024 |   q8_0 |   q8_0 |   1 |         pp32768 |       1636.25 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    4096 |     1024 |   q8_0 |   q8_0 |   1 |           tg128 |         36.17 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=36.17 t/s, status=OK
+
+[44] Gemma p=32768 ctk=q4_0
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | n_batch | n_ubatch | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | ------: | -------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    4096 |     1024 |   q4_0 |   q4_0 |   1 |         pp32768 |       1650.69 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    4096 |     1024 |   q4_0 |   q4_0 |   1 |           tg128 |         36.11 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=36.11 t/s, status=OK
+
+[45] Gemma p=65536 ctk=q8_0
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | n_batch | n_ubatch | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | ------: | -------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    4096 |     1024 |   q8_0 |   q8_0 |   1 |         pp65536 |       1307.41 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    4096 |     1024 |   q8_0 |   q8_0 |   1 |           tg128 |         36.14 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=36.14 t/s, status=OK
+
+[46] Gemma p=65536 ctk=q4_0
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | n_batch | n_ubatch | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | ------: | -------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    4096 |     1024 |   q4_0 |   q4_0 |   1 |         pp65536 |       1316.34 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    4096 |     1024 |   q4_0 |   q4_0 |   1 |           tg128 |         35.77 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=35.77 t/s, status=OK
+
+[47] Gemma p=131072 ctk=q8_0
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | n_batch | n_ubatch | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | ------: | -------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    4096 |     1024 |   q8_0 |   q8_0 |   1 |        pp131072 |        934.31 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    4096 |     1024 |   q8_0 |   q8_0 |   1 |           tg128 |         36.02 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=36.02 t/s, status=OK
+
+[48] Gemma p=131072 ctk=q4_0
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+| model                          |       size |     params | backend    | ngl | threads | n_batch | n_ubatch | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | ------: | -------: | -----: | -----: | --: | --------------: | -------------------: |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    4096 |     1024 |   q4_0 |   q4_0 |   1 |        pp131072 |        942.95 ± 0.00 |
+| gemma4 ?B Q4_0                 |   6.24 GiB |    11.91 B | CUDA       |  99 |      12 |    4096 |     1024 |   q4_0 |   q4_0 |   1 |           tg128 |         36.11 ± 0.00 |
+
+build: bec4772 (1)
+  >>> RESULT: pp=0 t/s, tg=36.11 t/s, status=OK
+
+[49] Gemma p=262144 ctk=q8_0
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+  >>> RESULT: pp=0 t/s, tg=0 t/s, status=FAIL
+
+[50] Gemma p=262144 ctk=q4_0
+  Model: gemma-4-12B-it-qat-UD-Q4_K_XL
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15941 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15941 MiB
+  >>> RESULT: pp=0 t/s, tg=0 t/s, status=FAIL
+
+========================================================
+BENCHMARK COMPLETE: ср 08 июль 2026 06:26:01 MSK
+Results: /run/media/realmagnum/Data/Ubuntu/benchmark/results/all_results.csv
+========================================================

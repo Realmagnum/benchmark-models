@@ -1,0 +1,20 @@
+0.00.020.722 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.099.565 W srv  llama_server: -----------------
+0.00.099.571 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.00.099.571 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.00.099.571 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.00.099.571 W srv  llama_server: -----------------
+0.00.101.749 I srv    load_model: loading model 'D:/LMStudio/models/unsloth/North-Mini-Code-1.0-GGUF/North-Mini-Code-1.0-UD-Q2_K_XL.gguf'
+0.00.885.659 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.05.945.611 I cmn          init: llama threadpool init, n_threads = 12
+0.06.036.475 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 131072, kv_unified = 'false'
+0.06.044.100 I srv          init: chat template supports preserving reasoning, consider enabling it via --reasoning-preserve
+0.06.044.117 I srv  llama_server: model loaded
+0.06.044.119 I srv  llama_server: listening on http://127.0.0.1:8111
+0.06.946.351 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+0.06.946.380 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.07.110.794 I slot print_timing: id  0 | task 0 | prompt eval time =      60.91 ms /     5 tokens (   12.18 ms per token,    82.09 tokens per second)
+0.07.110.799 I slot print_timing: id  0 | task 0 |        eval time =     103.48 ms /     8 tokens (   14.78 ms per token,    67.64 tokens per second)
+0.07.110.800 I slot print_timing: id  0 | task 0 |       total time =     164.40 ms /    13 tokens
+0.07.110.801 I slot print_timing: id  0 | task 0 |    graphs reused =          7
+0.07.110.834 I slot      release: id  0 | task 0 | stop processing: n_tokens = 12, truncated = 0

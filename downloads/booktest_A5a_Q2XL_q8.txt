@@ -1,0 +1,35 @@
+=== BOOK-TEST A5a_Q2XL_q8 | книга: 429777 симв.
+
+--- 1. СЮЖЕТ (общее удержание) --- (prompt=107461, 84s)
+Pierre Bezukhov returns to Moscow after a disillusioning experience with Freemasonry and a strained marriage, finding himself adrift in a life of superficial social pleasures and intellectual confusion. Meanwhile, Natasha Rostova, engaged to Prince Andrei Bolkonsky, travels to Moscow with her family and becomes infatuated with the charming but dissolute Anatole Kuragin. Influenced by Anatole’s sister Hélène and manipulated by Anatole and his accomplice Dolokhov, Natasha agrees to elope with Anatole to avoid her engagement to Andrei. The abduction plot is thwarted at the last minute by the vigilance of Sonya and the intervention of the stern Maria Dmitrievna Akhrosimova, who exposes the scheme and locks Natasha in her room. Upon learning that Anatole is already secretly married, Natasha is devastated by the realization that her plan was based on a lie, leading to a profound emotional collapse. Prince Andrei, upon hearing of the scandal, is heartbroken but ultimately decides to break off the engagement, leaving Natasha to face the consequences of her actions with her family. The chapter concludes with Pierre confronting Anatole, highlighting the moral decay and social chaos that underpin the characters' personal tragedies.
+
+--- 2. ЦИТАТА ИЗ НАЧАЛА (точное цитирование) --- (prompt=107783, 2s)
+“Dear Brothers,” he began, blushing and stammering, with a written speech in his hand, “it is not sufficient to observe our mysteries in the seclusion of our lodge—we must act—act! We are drowsing, but we must act.”
+
+--- 3. ДИАЛОГ ИЗ СЕРЕДИНЫ (поиск в контексте) --- (prompt=107902, 5s)
+The scene takes place during the carriage ride back to Otrádnoe after the hunting expedition at "Uncle’s" house. Nicholas and Natásha are traveling together in a sleigh through the dark, damp night. After a long silence, Natásha suddenly breaks the quiet with a spontaneous, happy laugh and then speaks to her brother about her thoughts during the journey.
+
+Here is the verbatim dialogue surrounding the quote:
+
+“I know, I expect you thought of him,” said Nicholas, smiling as Natásha knew by the sound of his voice.
+
+“No,” said Natásha, though she had in reality been thinking about Prince Andrew at the same time as of the rest, and of how he would have liked “Uncle.” “And then I was saying to myself all the way, ‘How well Anísya carried herself, how well!’” And Nicholas heard her spontaneous, happy, ringing laughter. “And do you know,” she suddenly said, “I know that I shall never again be as happy and tranquil as I am now.”
+
+“Rubbish, nonsense, humbug!” exclaimed Nicholas, and he thought: “How charming this Natásha of mine is! I have no other friend like her and never shall have. Why should she marry? We might always drive about together!”
+
+--- 4. ЦИТАТА ИЗ КОНЦА (удержание хвоста) --- (prompt=108233, 4s)
+Dólokhov said this about Natásha Rostóva. The immediate context is a conversation between Dólokhov and Anatole Kurágin after Anatole describes Natásha’s attractions to him at supper following the opera.
+
+Here is the verbatim dialogue:
+
+“She’s first-rate, my dear fellow, but not for us,” replied Dólokhov.
+
+“I will tell my sister to ask her to dinner,” said Anatole. “Eh?”
+
+“You’d better wait till she’s married....”
+
+“You know, I adore little girls, they lose their heads at once,” pursued Anatole.
+
+“You have been caught once already by a ‘little girl,’” said Dólokhov who knew of Kurágin’s marriage. “Take care!”
+
+“Well, that can’t happen twice! Eh?” said Anatole, with a good-humored laugh.

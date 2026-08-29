@@ -1,0 +1,25 @@
+0.00.021.492 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.100.227 W srv  llama_server: -----------------
+0.00.100.233 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.00.100.234 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.00.100.234 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.00.100.234 W srv  llama_server: -----------------
+0.00.104.130 I srv    load_model: loading model 'D:/LMStudio/models/lmstudio-community/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf'
+0.01.045.625 W load: setting token '<|constrain|>' (200003) attribute to USER_DEFINED (16), old attributes: 8
+0.01.045.802 W load: setting token '<|message|>' (200008) attribute to USER_DEFINED (16), old attributes: 8
+0.01.049.789 W load: setting token '<|channel|>' (200005) attribute to USER_DEFINED (16), old attributes: 8
+0.01.049.794 W load: setting token '<|start|>' (200006) attribute to USER_DEFINED (16), old attributes: 8
+0.01.049.802 W load: special_eog_ids contains both '<|return|>' and '<|call|>', or '<|calls|>' and '<|flush|>' tokens, removing '<|end|>' token from EOG list
+0.05.316.098 W llama_context: n_ctx_seq (196608) > n_ctx_train (131072) -- possible training context overflow
+0.05.422.897 I cmn          init: llama threadpool init, n_threads = 12
+0.05.508.514 W srv    load_model: the slot context (196608) exceeds the training context of the model (131072) - capping
+0.05.551.209 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 131072, kv_unified = 'false'
+0.05.559.238 I srv  llama_server: model loaded
+0.05.559.244 I srv  llama_server: listening on http://127.0.0.1:8111
+0.05.913.773 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+0.05.913.800 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.06.035.989 I slot print_timing: id  0 | task 0 | prompt eval time =      32.51 ms /     4 tokens (    8.13 ms per token,   123.05 tokens per second)
+0.06.035.996 I slot print_timing: id  0 | task 0 |        eval time =      89.66 ms /     8 tokens (   12.81 ms per token,    78.07 tokens per second)
+0.06.035.997 I slot print_timing: id  0 | task 0 |       total time =     122.17 ms /    12 tokens
+0.06.035.998 I slot print_timing: id  0 | task 0 |    graphs reused =          7
+0.06.036.019 I slot      release: id  0 | task 0 | stop processing: n_tokens = 11, truncated = 0

@@ -1,0 +1,41 @@
+=== BOOK-TEST A4_Q2XL_q4 | книга: 429777 симв.
+
+--- 1. СЮЖЕТ (общее удержание) --- (prompt=107461, 85s)
+Pierre Bezukhov returns to Moscow after a failed attempt to reform Freemasonry, becoming a disillusioned socialite who seeks distraction through drinking and reading. Meanwhile, Natasha Rostova, engaged to Prince Andrei Bolkonsky, arrives in Moscow with her family and is introduced to high society by her husband’s wife, Hélène. Hélène facilitates Natasha’s meeting with the charming but dissolute Anatole Kurágin, who quickly captivates the young and impressionable Natasha. Despite her engagement to Andrei, Natasha becomes infatuated with Anatole and agrees to elope with him to avoid the scrutiny of her family and the reality of her broken engagement. Her cousin Sonya discovers the plot and alerts Marya Dmitrievna, who locks Natasha in her room and foils the abduction attempt. Anatole flees Moscow, and Natasha is left devastated upon learning he is already secretly married, leading to a public scandal that humiliates her family. The text concludes with Pierre confronting Anatole, who remains unrepentant, while Natasha is left to face the consequences of her rash actions and the collapse of her relationship with Prince Andrei.
+
+--- 2. ЦИТАТА ИЗ НАЧАЛА (точное цитирование) --- (prompt=107767, 2s)
+“Dear Brothers,” he began, blushing and stammering, with a written speech in his hand, “it is not sufficient to observe our mysteries in the seclusion of our lodge—we must act—act! We are drowsing, but we must act.”
+
+--- 3. ДИАЛОГ ИЗ СЕРЕДИНЫ (поиск в контексте) --- (prompt=107886, 7s)
+The scene takes place during the carriage ride home after the hunting expedition at "Uncle’s" estate. Natasha and Nicholas are riding together in a trap, and Natasha suddenly strikes up the tune of a hunting song she has been trying to learn. Nicholas asks her what she was thinking about during the ride, and after she dismisses her earlier thoughts about fairyland, she recalls her admiration for the housekeeper Anísya Fedorovna.
+
+Here is the verbatim dialogue surrounding the quote:
+
+“What were you thinking about just now, Nicholas?” inquired Natásha.
+
+They were fond of asking one another that question.
+
+“I?” said Nicholas, trying to remember. “Well, you see, first I thought that Rugáy, the red hound, was like Uncle, and that if he were a man he would always keep Uncle near him, if not for his riding, then for his manner. What a good fellow Uncle is! Don’t you think so?... Well, and you?”
+
+“I? Wait a bit, wait.... Yes, first I thought that we are driving along and imagining that we are going home, but that heaven knows where we are really going in the darkness, and that we shall arrive and suddenly find that we are not in Otrádnoe, but in Fairyland. And then I thought... No, nothing else.”
+
+“I know, I expect you thought of him,” said Nicholas, smiling as Natásha knew by the sound of his voice.
+
+“No,” said Natásha, though she had in reality been thinking about Prince Andrew at the same time as of the rest, and of how he would have liked “Uncle.” “And then I was saying to myself all the way, ‘How well Anísya carried herself, how well!’” And Nicholas heard her spontaneous, happy, ringing laughter. “And do you know,” she suddenly said, “I know that I shall never again be as happy and tranquil as I am now.”
+
+--- 4. ЦИТАТА ИЗ КОНЦА (удержание хвоста) --- (prompt=108354, 4s)
+Dólokhov said this about Natasha Rostova. The immediate context is that Anatole Kurágin has just described Natasha’s physical attractions to Dólokhov after the opera and expressed his intention to make love to her. Dólokhov advises Anatole to wait until she is married, knowing Anatole is already secretly married himself.
+
+Here is the verbatim dialogue:
+
+“She’s first-rate, my dear fellow, but not for us,” replied Dólokhov.
+
+“I will tell my sister to ask her to dinner,” said Anatole. “Eh?”
+
+“You’d better wait till she’s married....”
+
+“You know, I adore little girls, they lose their heads at once,” pursued Anatole.
+
+“You have been caught once already by a ‘little girl,’” said Dólokhov who knew of Kurágin’s marriage. “Take care!”
+
+“Well, that can’t happen twice! Eh?” said Anatole, with a good-humored laugh.

@@ -1,0 +1,20 @@
+0.00.021.795 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.111.714 W srv  llama_server: -----------------
+0.00.111.719 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.00.111.720 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.00.111.720 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.00.111.720 W srv  llama_server: -----------------
+0.00.126.420 I srv    load_model: loading model 'D:/LMStudio/models/unsloth/Qwen-AgentWorld-35B-A3B-GGUF/Qwen-AgentWorld-35B-A3B-UD-Q4_K_S.gguf'
+0.04.748.269 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.09.669.796 I cmn          init: llama threadpool init, n_threads = 12
+0.09.868.276 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 262144, kv_unified = 'false'
+0.09.875.428 I srv          init: chat template supports preserving reasoning, consider enabling it via --reasoning-preserve
+0.09.875.449 I srv  llama_server: model loaded
+0.09.875.453 I srv  llama_server: listening on http://127.0.0.1:8111
+0.10.059.204 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+0.10.059.234 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.10.424.152 I slot print_timing: id  0 | task 0 | prompt eval time =     150.44 ms /     4 tokens (   37.61 ms per token,    26.59 tokens per second)
+0.10.424.160 I slot print_timing: id  0 | task 0 |        eval time =     214.45 ms /     8 tokens (   30.64 ms per token,    32.64 tokens per second)
+0.10.424.162 I slot print_timing: id  0 | task 0 |       total time =     364.90 ms /    12 tokens
+0.10.424.163 I slot print_timing: id  0 | task 0 |    graphs reused =          7
+0.10.424.190 I slot      release: id  0 | task 0 | stop processing: n_tokens = 11, truncated = 0

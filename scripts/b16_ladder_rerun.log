@@ -1,0 +1,3 @@
+=== KV=Q3XL-locked2800-rerun лесенка 100k..250k ===
+[100k] prompt_n=4 PP=3.0 TG=0.8 wall=3.8s
+CSV:Q3XL-locked2800-rerun,4,3.0,0.8,3.8,2

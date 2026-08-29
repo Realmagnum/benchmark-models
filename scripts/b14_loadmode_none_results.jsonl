@@ -1,0 +1,4 @@
+{"tag": "server_ready", "ram0_mb": 18935, "ram1_mb": 46304}
+{"tag": "loadmode_none-run0", "prompt_n": 50032, "pred_n": 118, "tg": 48.15, "pp": 1381.98, "stop_type": "eos", "content_len": 473}
+{"tag": "loadmode_none-run1", "prompt_n": 50032, "pred_n": 91, "tg": 47.33, "pp": 1387.08, "stop_type": "eos", "content_len": 381}
+{"tag": "loadmode_none-run2", "prompt_n": 50032, "pred_n": 256, "tg": 52.18, "pp": 1386.76, "stop_type": "limit", "content_len": 977}

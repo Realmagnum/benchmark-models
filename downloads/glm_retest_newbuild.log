@@ -1,0 +1,3 @@
+d0: prompt_n=15 PP=38.7 TG=45.9 wall=1.8s pred_n=64
+@32k: prompt_n=32030 PP=17.3 TG=1.5 wall=1888.0s pred_n=64
+DONE

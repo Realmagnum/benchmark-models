@@ -1,0 +1,10 @@
+clocks locked
+{"tag": "ncmoe14-run0", "pred_n": 256, "tg": 15.72, "pp": 7.2, "stop_type": "limit", "content_len": 811, "ncmoe": 14}
+{"tag": "ncmoe14-run1", "pred_n": 256, "tg": 21.98, "pp": 42.23, "stop_type": "limit", "content_len": 931, "ncmoe": 14}
+{"tag": "ncmoe15-run0", "pred_n": 256, "tg": 18.93, "pp": 11.3, "stop_type": "limit", "content_len": 866, "ncmoe": 15}
+{"tag": "ncmoe15-run1", "pred_n": 256, "tg": 23.06, "pp": 42.85, "stop_type": "limit", "content_len": 871, "ncmoe": 15}
+{"tag": "ncmoe17-run0", "pred_n": 256, "tg": 19.4, "pp": 8.02, "stop_type": "limit", "content_len": 775, "ncmoe": 17}
+{"tag": "ncmoe17-run1", "pred_n": 256, "tg": 37.83, "pp": 99.79, "stop_type": "limit", "content_len": 908, "ncmoe": 17}
+{"tag": "ncmoe18-run0", "pred_n": 256, "tg": 19.24, "pp": 7.0, "stop_type": "limit", "content_len": 1002, "ncmoe": 18}
+{"tag": "ncmoe18-run1", "pred_n": 256, "tg": 33.42, "pp": 101.78, "stop_type": "limit", "content_len": 931, "ncmoe": 18}
+SWEEP DONE

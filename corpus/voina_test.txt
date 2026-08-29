@@ -1,0 +1,953 @@
+<html>
+<head>
+        <title>Lib.ru/Классика. Толстой Лев Николаевич. Собрание сочинений</title>
+</head>
+
+<body>
+<center>
+
+<h2><a href=http://lib.ru/>Lib.Ru</a>/<a href=http://lib.ru/LITRA/>Классика</a>:
+Толстой Лев Николаевич:
+<font color=#882222>Собрание сочинений</font></h2>
+
+<small>
+<noindex>
+<b><small>При поддержке Федерального агентства по печати и массовым коммуникациям</small></b><br>
+<a href=http://lib.ru/INPROZ/>Переводы</a>
+|Классика| 
+[<a href=http://lit.lib.ru/>Современная</a>]
+[<a href=http://samlib.ru/>Самиздат</a>]
+[<a href=http://world.lib.ru/>Заграница</a>]
+[<a href=http://artofwar.ru/>ArtOfWar</a>]
+</noindex>
+<br>
+
+<!------- Первый блок ссылок ------------->
+
+
+<a href=/><font color="#555555" size=-1><b>Lib.ru/Классика:</b></font></a>
+
+<!------------ Кнопка регистрации --------> 
+
+
+[<A HREF="/cgi-bin/login">Регистрация</A>]
+ 
+
+<!---------------------------------------->
+
+[<a href="/cgi-bin/seek">Найти</a>] 
+[<a href="/rating/top40/">Рейтинги</a>]
+[<a href="/rating/comment/">Обсуждения</a>]
+[<a href="/long.shtml">Новинки</a>]
+[<a href="/janr/index_janr_time23-1.shtml">Обзоры</a>]
+[<A HREF="/i/info/">Помощь</A>]
+
+
+<hr size=2 noshade>
+
+<!-------- Второй блок ссылок  ------->
+
+<nobr>
+[<A HREF="/"
+>Авторы</A>][<A HREF="/janr/"
+>Жанры</A>][<A HREF="/type/"
+>Формы</A>][<A HREF="/rating/litarea/"
+>Принадлежность</A>]
+</nobr>
+
+ 
+<nobr>
+Отсортировано по:[<A HREF=./>форме</A>][<A HREF="indexvote.shtml"
+>популярности</A>][<A HREF="indexdate.shtml"
+>дате</A>][<A HREF="indextitle.shtml"
+>названию</A>]
+</nobr>
+
+
+</small>
+</center>
+
+<!----   Блок шапки (сведения об авторе) ----------->
+
+<font color="#555555">
+<a href=about.shtml> 
+<img src=.photo2.jpg width=190 height=219 align=left hspace=4 vspace=2 border=0>
+</a> 
+<b><font color=#393939>Об авторе:</font></b><i>  
+выдающийся русский писатель, основатель толстовства как религиозно-этического учения.</i>
+</font>
+
+<p>
+
+
+<!------------------- Блок управления разделом -------------------------->
+<!------- Блок управления, появляется только у автора и модератора ------>
+
+
+
+<!----------------------------------------------------------------------->
+
+</p>
+
+
+<table width=50% align=right bgcolor="#e0e0e0" cellpadding=5>
+<tr><td>
+ <li><b>Aдpeс:</b> <u>&#103&#97&#98&#114&#105&#101&#108&#109&#118&#64&#121&#97&#104&#111&#111&#46&#99&#111&#109</u>
+ <li><b><a href=/rating/bday/><font color=#393939>Даты жизни:</font></a></b> 28/08/1828
+ -- 07/11/1910
+ <li><b><a href=/rating/town/><font color=#393939>Где жил(а):</font></a></b> Россия;,Ясная Поляна; Казань; Станица Старогладковская; Севастополь; Петербург; Москва;
+ <li><b><a href=/long.shtml><font color=#393939>Обновлялось:</font></a></b> 29/04/2026
+ <li><b><a href=/rating/size/><font color=#393939>Обьем:</font></a></b> 91815k/627
+ <li><b><a href=/rating/author/><font color=#393939>Рейтинг:</font></a></b> 4.14*1878
+ <li><b><a href=stat.shtml><font color=#393939>Посетителей:</font></a></b> 20577
+ <li><b>Принадлежность:</b> <a href=/rating/litarea/index_3.shtml style='color:#393939;'>Русская литература XIX в.</a>
+</td></tr>
+</td></tr></table>
+<br clear=all>
+<div style="float:right;" >
+<!-- Yandex.RTB R-A-381461-1 -->
+<div id="yandex_rtb_R-A-381461-1"></div>
+<script type="text/javascript">
+    (function(w, d, n, s, t) {
+        w[n] = w[n] || [];
+        w[n].push(function() {
+            Ya.Context.AdvManager.render({
+                blockId: "R-A-381461-1",
+                renderTo: "yandex_rtb_R-A-381461-1",
+                async: true
+            });
+        });
+        t = d.getElementsByTagName("script")[0];
+        s = d.createElement("script");
+        s.type = "text/javascript";
+        s.src = "//an.yandex.ru/system/context.js";
+        s.async = true;
+        t.parentNode.insertBefore(s, t);
+    })(this, this.document, "yandexContextAsyncCallbacks");
+</script>
+</div>
+
+<br clear=all>
+
+<!------------------ Врезка ЖАНРЫ ------------------>
+
+<table align=right cellspacing=10 cellpadding=5>
+<tr align=top>
+<td bgcolor="#e0e0e0">
+<b><a href=/janr/>ЖАНРЫ:</a></b><br><a href=/janr/index_janr_1-1.shtml>Проза</a> (21814) <br> 
+<a href=/janr/index_janr_2-1.shtml>Поэзия</a> (6287) <br> 
+<a href=/janr/index_janr_3-1.shtml>Драматургия</a> (2372) <br> 
+<a href=/janr/index_janr_4-1.shtml>Переводы</a> (12330) <br> 
+<a href=/janr/index_janr_5-1.shtml>Сказки</a> (1254) <br> 
+<a href=/janr/index_janr_6-1.shtml>Детская</a> (2168) <br> 
+<a href=/janr/index_janr_8-1.shtml>Мемуары</a> (3957) <br> 
+<a href=/janr/index_janr_9-1.shtml>История</a> (3471) <br> 
+<a href=/janr/index_janr_10-1.shtml>Публицистика</a> (21868) <br> 
+<a href=/janr/index_janr_11-1.shtml>Критика</a> (17290) <br> 
+<a href=/janr/index_janr_12-1.shtml>Философия</a> (1202) <br> 
+<a href=/janr/index_janr_13-1.shtml>Религия</a> (1742) <br> 
+<a href=/janr/index_janr_14-1.shtml>Политика</a> (603) <br> 
+<a href=/janr/index_janr_15-1.shtml>Историческая проза</a> (923) <br> 
+<a href=/janr/index_janr_16-1.shtml>Биографическая проза</a> (637) <br> 
+<a href=/janr/index_janr_17-1.shtml>Юмор и сатира</a> (1576) <br> 
+<a href=/janr/index_janr_18-1.shtml>Путешествия</a> (605) <br> 
+<a href=/janr/index_janr_19-1.shtml>Правоведение</a> (134) <br> 
+<a href=/janr/index_janr_20-1.shtml>Этнография</a> (341) <br> 
+<a href=/janr/index_janr_21-1.shtml>Приключения</a> (1212) <br> 
+<a href=/janr/index_janr_22-1.shtml>Педагогика</a> (189) <br> 
+<a href=/janr/index_janr_23-1.shtml>Психология</a> (74) <br> 
+<a href=/janr/index_janr_24-1.shtml>География</a> (377) <br> 
+<a href=/janr/index_janr_25-1.shtml>Справочная</a> (9810) <br> 
+<a href=/janr/index_janr_26-1.shtml>Антропология</a> (66) <br> 
+<a href=/janr/index_janr_27-1.shtml>Филология</a> (77) <br> 
+<a href=/janr/index_janr_28-1.shtml>Зоология</a> (104) <br> 
+<a href=/janr/index_janr_29-1.shtml>Эпистолярий</a> (2560) <br> 
+<a href=/janr/index_janr_30-1.shtml>Ботаника</a> (23) <br> 
+<a href=/janr/index_janr_31-1.shtml>Фантастика</a> (368) <br> 
+<a href=/janr/index_janr_32-1.shtml>Политэкономия</a> (35) <br> 
+<br><font size=-1><b>РУЛЕТКА:</b><br><a href=/s/starickij_m_p/text_0040.shtml>За двумя зайцами</a><br>
+<a href=/g/garraden_b/text_2018_bibliografia.shtml>Краткая библиография</a><br><br><font size=-1><b>ВСЕГО В ЖУРНАЛЕ:</b><br>&nbsp;<a href=/>Авторов:</a> <b>7104</b><br>
+&nbsp;<a href=/type/>Произведений:</a> <b>84326</b><br><br><font size=-1><b>20/08 <font color=red>ОТМЕЧАЕМ</font>:</b></font><br>&nbsp;<a href=/a/annenskij_i_f/>Анненский И.Ф.</a><br>
+&nbsp;<a href=/b/berdjaewa_l_j/>Бердяева Л.Ю.</a><br>
+&nbsp;<a href=/g/grigorow_l_m/>Григоров Л.М.</a><br>
+&nbsp;<a href=/g/grulew_m_w/>Грулев М.В.</a><br>
+&nbsp;<a href=/z/zelenoj_a_s/>Зеленой А.С.</a><br>
+&nbsp;<a href=/k/kazimirperxe_o/>Казимир-Перье О.</a><br>
+&nbsp;<a href=/k/koltonowskij_a_p/>Колтоновский А.П.</a><br>
+&nbsp;<a href=/k/koster_s_d/>Костер Ш.Д.</a><br>
+&nbsp;<a href=/l/lxwowa_n_g/>Львова Н.Г.</a><br>
+&nbsp;<a href=/m/mertwago_a_p/>Мертваго А.П.</a><br>
+&nbsp;<a href=/m/mihajlow_w_m/>Михайлов В.М.</a><br>
+&nbsp;<a href=/p/prus_b/>Прус Б.</a><br>
+&nbsp;<a href=/p/puankare_r/>Пуанкаре Р.</a><br>
+&nbsp;<a href=/r/radishew_a_n/>Радищев А.Н.</a><br>
+&nbsp;<a href=/u/uslar_p_k/>Услар П.К.</a><br>
+
+
+</td></tr>
+</table>
+
+
+
+
+
+<!--------- Блок ссылок на произведения ------------>
+<DL>
+
+<!-------- вместо <body> вставятся ссылки на произведения! ------>
+
+</small><p><font size=+1><b><a name=gr1>Романы:<gr0></b></font><br>
+
+<font color=#393939 size=-1><i></i></font></p>
+<DL><DT><li><A HREF=text_0039.shtml><b>Семейное счастье</b></A>&nbsp;<small>[1859]</small> <b>169k</b> &nbsp; <small>Оценка:<b>6.67*163</b> &nbsp;  Проза  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0039">Комментарии: 54 (16/12/2015)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0040.shtml><b>Война и мир. Том 1</b></A>&nbsp;<small>[1867]</small> <b>802k</b> &nbsp; <small>Оценка:<b>3.50*1587</b> &nbsp;  Проза  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0040">Комментарии: 142 (27/11/2017)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0050.shtml><b>Война и мир. Том 2</b></A>&nbsp;<small>[1868]</small> <b>820k</b> &nbsp; <small>Оценка:<b>3.81*439</b> &nbsp;  Проза  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0050">Комментарии: 16 (10/02/2016)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0060.shtml><b>Война и мир. Том 3</b></A>&nbsp;<small>[1868]</small> <b>917k</b> &nbsp; <small>Оценка:<b>3.72*432</b> &nbsp;  Проза  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0060">Комментарии: 3 (05/03/2018)</A> </small><br><DD><small><a href=/img/t/tolstoj_lew_nikolaewich/text_0060/index.shtml>Иллюстрации/приложения: 1 шт.</a></small></DL>
+<DL><DT><li><A HREF=text_0070.shtml><b>Война и мир. Том 4</b></A>&nbsp;<small>[1869]</small> <b>1608k</b> &nbsp; <small>Оценка:<b>3.79*237</b> &nbsp;  Проза  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0070">Комментарии: 28 (10/02/2016)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0073.shtml><b>Война и мир. Первый вариант романа</b></A>&nbsp;<small>[1866]</small> <b>2008k</b> &nbsp; <small>Оценка:<b>3.59*990</b> &nbsp;  Проза  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0073">Комментарии: 24 (23/04/2017)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0080.shtml><b>Анна Каренина</b></A>&nbsp;<small>[1877]</small> <b>1823k</b> &nbsp; <small>Оценка:<b>5.41*724</b> &nbsp;  Проза  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0080">Комментарии: 145 (01/06/2017)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0090.shtml><b>Воскресение</b></A>&nbsp;<small>[1899]</small> <b>1042k</b> &nbsp; <small>Оценка:<b>6.02*197</b> &nbsp;  Проза  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0090">Комментарии: 22 (21/01/2021)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_1860_dekabristy.shtml><b>Декабристы</b></A>&nbsp;<small>[1860]</small> <b>111k</b> &nbsp; <small> Проза </small><br></DL>
+
+</small><p><font size=+1><b><a name=gr2>Ранние повести:<gr0></b></font><br>
+
+<font color=#393939 size=-1><i></i></font></p>
+<DL><DT><li><A HREF=text_0010.shtml><b>Детство</b></A>&nbsp;<small>[1852]</small> <b>201k</b> &nbsp; <small>Оценка:<b>4.14*1878</b> &nbsp;  Проза, Детская  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0010">Комментарии: 65 (31/07/2014)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0020.shtml><b>Отрочество</b></A>&nbsp;<small>[1854]</small> <b>157k</b> &nbsp; <small>Оценка:<b>4.13*451</b> &nbsp;  Проза, Детская  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0020">Комментарии: 15 (02/03/2012)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0030.shtml><b>Юность</b></A>&nbsp;<small>[1857]</small> <b>322k</b> &nbsp; <small>Оценка:<b>4.44*549</b> &nbsp;  Проза  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0030">Комментарии: 22 (31/05/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0110.shtml><b>Два гусара</b></A>&nbsp;<small>[1856]</small> <b>119k</b> &nbsp; <small>Оценка:<b>5.30*29</b> &nbsp;  Проза  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0110">Комментарии: 6 (28/08/2016)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0130.shtml><b>Поликушка</b></A>&nbsp;<small>[1863]</small> <b>112k</b> &nbsp; <small>Оценка:<b>6.92*14</b> &nbsp;  Проза  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0130">Комментарии: 9 (06/05/2015)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0160.shtml><b>Казаки</b></A>&nbsp;<small>[1863]</small> <b>312k</b> &nbsp; <small>Оценка:<b>5.27*107</b> &nbsp;  Проза  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0160">Комментарии: 11 (31/05/2020)</A> </small><br><DD><font color="#555555">Кавказская повесть 1852 года.</font></DL>
+
+</small><p><font size=+1><b><a name=gr3>Поздние повести:<gr0></b></font><br>
+
+<font color=#393939 size=-1><i></i></font></p>
+<DL><DT><li><A HREF=text_0134.shtml><b>Холстомер</b></A>&nbsp;<small>[1886]</small> <b>75k</b> &nbsp; <small>Оценка:<b>5.26*103</b> &nbsp;  Проза  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0134">Комментарии: 15 (24/08/2020)</A> </small><br><DD><font color="#555555">История лошади.</font></DL>
+<DL><DT><li><A HREF=text_0136.shtml><b>Смерть Ивана Ильича</b></A>&nbsp;<small>[1886]</small> <b>124k</b> &nbsp; <small>Оценка:<b>5.53*170</b> &nbsp;  Проза  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0136">Комментарии: 37 (24/08/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0140.shtml><b>Дьявол</b></A>&nbsp;<small>[1889]</small> <b>93k</b> &nbsp; <small>Оценка:<b>5.72*82</b> &nbsp;  Проза  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0140">Комментарии: 36 (24/08/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0240.shtml><b>Крейцерова соната</b></A>&nbsp;<small>[1890]</small> <b>159k</b> &nbsp; <small>Оценка:<b>6.26*268</b> &nbsp;  Проза  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0240">Комментарии: 146 (24/08/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0245.shtml><b>Отец Сергий</b></A>&nbsp;<small>[1890]</small> <b>89k</b> &nbsp; <small>Оценка:<b>5.72*95</b> &nbsp;  Проза  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0245">Комментарии: 31 (31/05/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0250.shtml><b>Хаджи-Мурат</b></A>&nbsp;<small>[1896]</small> <b>242k</b> &nbsp; <small>Оценка:<b>3.99*432</b> &nbsp;  Проза  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0250">Комментарии: 39 (31/05/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_1020.shtml><b>Отец Сергий (варианты)</b></A>&nbsp;<small>[1890]</small> <b>18k</b> &nbsp; <small>Оценка:<b>4.97*13</b> &nbsp;  Проза </small><br></DL>
+
+</small><p><font size=+1><b><a name=gr4>Севастопольские рассказы:<gr0></b></font><br>
+
+<font color=#393939 size=-1><i></i></font></p>
+<DL><DT><li><A HREF=text_0260.shtml><b>Севастополь в декабре месяце</b></A>&nbsp;<small>[1855]</small> <b>31k</b> &nbsp; <small>Оценка:<b>4.39*321</b> &nbsp;  Проза  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0260">Комментарии: 9 (31/05/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0270.shtml><b>Севастополь в мае</b></A>&nbsp;<small>[1855]</small> <b>92k</b> &nbsp; <small>Оценка:<b>4.59*98</b> &nbsp;  Проза </small><br></DL>
+<DL><DT><li><A HREF=text_0280.shtml><b>Севастополь в августе 1855 года</b></A>&nbsp;<small>[1855]</small> <b>127k</b> &nbsp; <small>Оценка:<b>4.29*56</b> &nbsp;  Проза </small><br></DL>
+
+</small><p><font size=+1><b><a name=gr5>Рассказы:<gr0></b></font><br>
+
+<font color=#393939 size=-1><i></i></font></p>
+<DL><DT><li><A HREF=text_0120.shtml><b>Альберт</b></A>&nbsp;<small>[1858]</small> <b>147k</b> &nbsp; <small>Оценка:<b>6.19*31</b> &nbsp;  Проза  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0120">Комментарии: 3 (24/08/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0170.shtml><b>Набег</b></A>&nbsp;<small>[1853]</small> <b>58k</b> &nbsp; <small>Оценка:<b>4.35*27</b> &nbsp;  Проза  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0170">Комментарии: 2 (31/05/2020)</A> </small><br><DD><font color="#555555">Рассказ волонтера.</font></DL>
+<DL><DT><li><A HREF=text_0180.shtml><b>Рубка леса</b></A>&nbsp;<small>[1855]</small> <b>79k</b> &nbsp; <small>Оценка:<b>4.99*12</b> &nbsp;  Проза  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0180">Комментарии: 2 (31/05/2020)</A> </small><br><DD><font color="#555555">Рассказ юнкера.</font></DL>
+<DL><DT><li><A HREF=text_0190.shtml><b>Записки маркёра</b></A>&nbsp;<small>[1855]</small> <b>36k</b> &nbsp; <small>Оценка:<b>7.73*17</b> &nbsp;  Проза </small><br></DL>
+<DL><DT><li><A HREF=text_0195_utro_pomeshchika.shtml><b>Утро помещика</b></A>&nbsp;<small>[1856]</small> <b>105k</b> &nbsp; <small>Оценка:<b>7.11*12</b> &nbsp;  Проза </small><br></DL>
+<DL><DT><li><A HREF=text_0200.shtml><b>Метель</b></A>&nbsp;<small>[1856]</small> <b>59k</b> &nbsp; <small>Оценка:<b>5.13*44</b> &nbsp;  Проза  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0200">Комментарии: 13 (31/05/2020)</A> </small><br><DD><font color="#555555">С. Т. Аксаков в письме к И. С. Тургеневу: <i>"Скажите, пожалуйста, графу Толстому, что "Метель" - превосходный рассказ. Я могу об этом судить лучше многих: не один раз испытал я ужас зимних буранов и однажды потому только остался жив, что попал на стог сена и в нем ночевал"</i> (12 марта 1856 г.).</font></DL>
+<DL><DT><li><A HREF=text_0210.shtml><b>Разжалованный</b></A>&nbsp;<small>[1856]</small> <b>55k</b> &nbsp; <small>Оценка:<b>7.00*3</b> &nbsp;  Проза </small><br><DD><font color="#555555">(Из кавказских воспоминаний).</font></DL>
+<DL><DT><li><A HREF=text_0212.shtml><b>Три смерти</b></A>&nbsp;<small>[1859]</small> <b>29k</b> &nbsp; <small>Оценка:<b>5.80*8</b> &nbsp;  Проза </small><br></DL>
+<DL><DT><li><A HREF=text_0290.shtml><b>Хозяин и работник</b></A>&nbsp;<small>[1895]</small> <b>195k</b> &nbsp; <small>Оценка:<b>6.42*31</b> &nbsp;  Проза  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0290">Комментарии: 2 (31/05/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0300.shtml><b>Алеша Горшок</b></A>&nbsp;<small>[1905]</small> <b>11k</b> &nbsp; <small>Оценка:<b>5.57*52</b> &nbsp;  Проза  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0300">Комментарии: 12 (31/05/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0310.shtml><b>Ягоды</b></A>&nbsp;<small>[1905]</small> <b>22k</b> &nbsp; <small>Оценка:<b>4.27*24</b> &nbsp;  Проза  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0310">Комментарии: 5 (27/07/2021)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0320.shtml><b>Корней Васильев</b></A>&nbsp;<small>[1906]</small> <b>34k</b> &nbsp; <small>Оценка:<b>7.72*10</b> &nbsp;  Проза  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0320">Комментарии: 3 (27/07/2021)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_1570-1.shtml><b>Сказки</b></A>&nbsp;<small>[1910]</small> <b>23k</b> &nbsp; <small>Оценка:<b>5.52*18</b> &nbsp;  Проза  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_1570-1">Комментарии: 2 (23/05/2014)</A> </small><br><DD><font color="#555555">Работник Емельян и пустой барабан<br>
+Праведный судья</font></DL>
+<DL><DT><li><A HREF=text_1903_zapiski_sumashedshego.shtml><b>Записки сумасшедшего</b></A>&nbsp;<small>[1903]</small> <b>23k</b> &nbsp; <small>Оценка:<b>7.20*12</b> &nbsp;  Проза </small><br></DL>
+<DL><DT><li><A HREF=text_1906_bojeskoe_i_chelovecheskoe.shtml><b>Божеское и человеческое</b></A>&nbsp;<small>[1906]</small> <b>71k</b> &nbsp; <small>Оценка:<b>8.26*5</b> &nbsp;  Проза </small><br></DL>
+
+</small><p><font size=+1><b><a name=gr6>Драматические произведения:<gr0></b></font><br>
+
+<font color=#393939 size=-1><i></i></font></p>
+<DL><DT><li><A HREF=text_1886_pervyi_vinokur_ili_kak_chertenok_kraushku_zasluzhil.shtml><b>Первый винокур,</b></A>&nbsp;<small>[1886]</small> <b>36k</b> &nbsp; <small> Драматургия, Юмор и сатира </small><br><DD><font color="#555555"><b>или Как чертенок краюшку заслужил.</b><br><i>
+Комедия.</i></font></DL>
+<DL><DT><li><A HREF=text_1886_vlast_tmy.shtml><b>Власть тьмы,</b></A>&nbsp;<small>[1886]</small> <b>176k</b> &nbsp; <small> Драматургия </small><br><DD><font color="#555555"><b>или "Коготок увяз, всей птичке пропасть".</b><br><i>
+Драма в пяти действиях.</i></font></DL>
+
+</small><p><font size=+1><b><a name=gr7>Малоизвестные произведения:<gr0></b></font><br>
+
+<font color=#393939 size=-1><i></i></font></p>
+<DL><DT><li><A HREF=text_0630.shtml><b>Правила для педагогических курсов и заметки на тему народного образования</b></A>&nbsp;<small>[1875]</small> <b>19k</b> &nbsp; <small>Оценка:<b>7.36*7</b> &nbsp;  Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_0650.shtml><b>Первая ступень</b></A>&nbsp;<small>[1891]</small> <b>126k</b> &nbsp; <small>Оценка:<b>6.30*91</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0650">Комментарии: 24 (28/06/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0660-1.shtml><b>Два письма к М. Ганди</b></A>&nbsp;<small>[1909]</small> <b>14k</b> &nbsp; <small>Оценка:<b>7.63*18</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0660-1">Комментарии: 13 (31/05/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0680.shtml><b>Ответ польской женщине</b></A>&nbsp;<small>[1909]</small> <b>12k</b> &nbsp; <small>Оценка:<b>7.92*13</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0680">Комментарии: 2 (21/12/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0700.shtml><b>Благо любви</b></A>&nbsp;<small>[1908]</small> <b>6k</b> &nbsp; <small>Оценка:<b>6.19*41</b> &nbsp;  Религия  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0700">Комментарии: 14 (18/08/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0710.shtml><b>Время пришло</b></A>&nbsp;<small>[1908]</small> <b>15k</b> &nbsp; <small>Оценка:<b>6.39*21</b> &nbsp;  Религия  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0710">Комментарии: 7 (18/06/2012)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0720.shtml><b>К духовенству</b></A>&nbsp;<small>[1902]</small> <b>42k</b> &nbsp; <small>Оценка:<b>5.59*36</b> &nbsp;  Религия  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0720">Комментарии: 31 (31/05/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0720-1.shtml><b>Собрание малоизвестных философских, религиозных и публицистических произведений из 17-го тома Псс</b></A>&nbsp;<small>[1875]</small> <b>116k</b> &nbsp; <small>Оценка:<b>7.00*3</b> &nbsp;  Философия  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0720-1">Комментарии: 2 (28/06/2007)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0730.shtml><b>По поводу заключения В.А.Молочникова</b></A>&nbsp;<small>[1908]</small> <b>13k</b> &nbsp; <small>Оценка:<b>7.00*4</b> &nbsp;  Политика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0730">Комментарии: 3 (06/02/2011)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0730-1.shtml><b>Две войны</b></A>&nbsp;<small>[1898]</small> <b>13k</b> &nbsp; <small>Оценка:<b>5.00*6</b> &nbsp;  Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_0740.shtml><b>О душе и жизни ее вне известной и понятной нам жизни</b></A>&nbsp;<small>[1875]</small> <b>32k</b> &nbsp; <small>Оценка:<b>5.95*13</b> &nbsp;  Философия  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0740">Комментарии: 7 (31/05/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0740-1.shtml><b>Бессмысленные мечтания</b></A>&nbsp;<small>[1891]</small> <b>28k</b> &nbsp; <small>Оценка:<b>7.59*10</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0740-1">Комментарии: 4 (31/05/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0750.shtml><b>О значении христианской религии</b></A>&nbsp;<small>[1875]</small> <b>9k</b> &nbsp; <small>Оценка:<b>6.94*24</b> &nbsp;  Религия  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0750">Комментарии: 5 (31/05/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0750-1.shtml><b>Патриотизм или мир?</b></A>&nbsp;<small>[1896]</small> <b>18k</b> &nbsp; <small>Оценка:<b>6.42*95</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0750-1">Комментарии: 8 (31/05/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0770-1.shtml><b>Carthago Delenda Est</b></A>&nbsp;<small>[1896]</small> <b>16k</b> &nbsp; <small>Оценка:<b>8.00*11</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0770-1">Комментарии: 34 (25/02/2007)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0780.shtml><b>Доклад, приготовленный для конгресса о мире в Стокгольме</b></A>&nbsp;<small>[1909]</small> <b>17k</b> &nbsp; <small>Оценка:<b>5.79*9</b> &nbsp;  Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_0800.shtml><b>О безумии</b></A>&nbsp;<small>[1910]</small> <b>43k</b> &nbsp; <small>Оценка:<b>7.69*37</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0800">Комментарии: 25 (31/05/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0830.shtml><b>По поводу конгресса о мире (Письмо шведам)</b></A>&nbsp;<small>[1899]</small> <b>13k</b> &nbsp; <small> Религия  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0830">Комментарии: 1 (20/04/2017)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0840.shtml><b>Письмо студенту о праве</b></A>&nbsp;<small>[1909]</small> <b>17k</b> &nbsp; <small>Оценка:<b>5.23*17</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0840">Комментарии: 6 (31/05/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0850.shtml><b>О социализме (последняя статья Л.Н.Толстого)</b></A>&nbsp;<small>[1910]</small> <b>17k</b> &nbsp; <small>Оценка:<b>6.87*24</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0850">Комментарии: 18 (31/05/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0870.shtml><b>Неделание</b></A>&nbsp;<small>[1893]</small> <b>63k</b> &nbsp; <small>Оценка:<b>6.07*9</b> &nbsp;  Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_0950.shtml><b>Богу или мамоне?</b></A>&nbsp;<small>[1895]</small> <b>13k</b> &nbsp; <small>Оценка:<b>5.42*19</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0950">Комментарии: 37 (31/05/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0970.shtml><b>Приближение конца</b></A>&nbsp;<small>[1896]</small> <b>20k</b> &nbsp; <small>Оценка:<b>7.63*5</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0970">Комментарии: 2 (31/05/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0980.shtml><b>Письмо революционеру</b></A>&nbsp;<small>[1909]</small> <b>11k</b> &nbsp; <small>Оценка:<b>7.72*10</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0980">Комментарии: 30 (24/04/2017)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0990.shtml><b>Удивительные существа</b></A>&nbsp;<small>[1909]</small> <b>7k</b> &nbsp; <small>Оценка:<b>7.25*15</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0990">Комментарии: 11 (31/05/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_1010.shtml><b>Предисловье к статье Эдуарда Карпентера "Современная наука"</b></A>&nbsp;<small>[1896]</small> <b>19k</b> &nbsp; <small>Оценка:<b>2.90*4</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_1010">Комментарии: 3 (31/05/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_1030.shtml><b>Студенческое движение 1899 года</b></A>&nbsp;<small>[1899]</small> <b>3k</b> &nbsp; <small>Оценка:<b>5.62*4</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_1030">Комментарии: 3 (31/05/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_1180.shtml><b>Патриотизм и правительство</b></A>&nbsp;<small>[1900]</small> <b>48k</b> &nbsp; <small>Оценка:<b>5.67*133</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_1180">Комментарии: 38 (31/05/2020)</A> </small><br></DL>
+
+</small><p><font size=+1><b><a name=gr8>О религии:<gr0></b></font><br>
+
+<font color=#393939 size=-1><i></i></font></p>
+<DL><DT><li><A HREF=ispovedivarianty.shtml><b>Исповедь (планы и варианты)</b></A>&nbsp;<small>[1879]</small> <b>63k</b> &nbsp; <small>Оценка:<b>6.15*21</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/ispovedivarianty">Комментарии: 2 (31/05/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=ltolstoyzametkiverajizni.shtml><b>Моя жизнь и В чем моя вера ? (плановые заметки и варианты)</b></A>&nbsp;<small>[1884]</small> <b>4k</b> &nbsp; <small>Оценка:<b>6.53*8</b> &nbsp;  Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_0150.shtml><b>Исследование догматического богословия</b></A>&nbsp;<small>[1880]</small> <b>659k</b> &nbsp; <small>Оценка:<b>6.43*19</b> &nbsp;  Религия  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0150">Комментарии: 79 (21/09/2019)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0152.shtml><b>В чем моя вера?</b></A>&nbsp;<small>[1884]</small> <b>471k</b> &nbsp; <small>Оценка:<b>4.94*55</b> &nbsp;  Религия  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0152">Комментарии: 51 (31/05/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0440.shtml><b>Исповедь</b></A>&nbsp;<small>[1882]</small> <b>187k</b> &nbsp; <small>Оценка:<b>6.23*101</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0440">Комментарии: 34 (25/10/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0450.shtml><b>Царство Божие внутри вас...</b></A>&nbsp;<small>[1893]</small> <b>0k</b> &nbsp; <small>Оценка:<b>9.53*6</b> &nbsp;  Религия  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0450">Комментарии: 2 (17/07/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0470.shtml><b>Религия и нравственность</b></A>&nbsp;<small>[1893]</small> <b>55k</b> &nbsp; <small>Оценка:<b>6.67*27</b> &nbsp;  Религия  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0470">Комментарии: 8 (31/05/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0475.shtml><b>Христианское учение</b></A>&nbsp;<small>[1895]</small> <b>177k</b> &nbsp; <small>Оценка:<b>7.87*11</b> &nbsp;  Религия  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0475">Комментарии: 5 (31/05/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0480.shtml><b>Греческий учитель Сократ</b></A>&nbsp;<small>[1900]</small> <b>104k</b> &nbsp; <small>Оценка:<b>7.23*25</b> &nbsp;  Философия  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0480">Комментарии: 14 (29/08/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0498.shtml><b>Определение Святейшего Синода</b></A>&nbsp;<small>[1901]</small> <b>48k</b> &nbsp; <small>Оценка:<b>6.73*27</b> &nbsp;  Религия  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0498">Комментарии: 33 (31/05/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0500.shtml><b>Ответ Синоду</b></A>&nbsp;<small>[1901]</small> <b>24k</b> &nbsp; <small>Оценка:<b>6.84*101</b> &nbsp;  Религия  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0500">Комментарии: 64 (20/07/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0510.shtml><b>Соединение и перевод четырех Евангелий</b></A>&nbsp;<small>[1902]</small> <b>967k</b> &nbsp; <small>Оценка:<b>4.48*20</b> &nbsp;  Религия  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0510">Комментарии: 25 (20/05/2018)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0520.shtml><b>Учение Христа, изложенное для детей</b></A>&nbsp;<small>[1908]</small> <b>107k</b> &nbsp; <small>Оценка:<b>3.28*38</b> &nbsp;  Религия  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0520">Комментарии: 8 (31/05/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0540.shtml><b>Путь жизни</b></A>&nbsp;<small>[1910]</small> <b>925k</b> &nbsp; <small>Оценка:<b>6.71*34</b> &nbsp;  Религия  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0540">Комментарии: 16 (17/07/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0680-1.shtml><b>Не могу молчать (1-я редакция)</b></A>&nbsp;<small>[1908]</small> <b>20k</b> &nbsp; <small>Оценка:<b>4.96*31</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0680-1">Комментарии: 5 (31/05/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0690.shtml><b>Почему христианские народы вообще и в особенности русский находятся теперь в бедственном положении</b></A>&nbsp;<small>[1907]</small> <b>29k</b> &nbsp; <small>Оценка:<b>5.69*98</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0690">Комментарии: 23 (31/05/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0760-1.shtml><b>Что такое религия и в чем сущность ее</b></A>&nbsp;<small>[1902]</small> <b>93k</b> &nbsp; <small>Оценка:<b>6.79*21</b> &nbsp;  Религия </small><br></DL>
+<DL><DT><li><A HREF=text_0770.shtml><b>Церковь и государство</b></A>&nbsp;<small>[1891]</small> <b>22k</b> &nbsp; <small>Оценка:<b>6.32*15</b> &nbsp;  Публицистика, Религия  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0770">Комментарии: 13 (31/05/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0790.shtml><b>О веротерпимости</b></A>&nbsp;<small>[1901]</small> <b>17k</b> &nbsp; <small>Оценка:<b>7.63*5</b> &nbsp;  Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_0810.shtml><b>Славянскому съезду</b></A>&nbsp;<small>[1910]</small> <b>5k</b> &nbsp; <small>Оценка:<b>8.00*4</b> &nbsp;  Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_0820.shtml><b>Китайскому народу от христианина</b></A>&nbsp;<small>[1906]</small> <b>4k</b> &nbsp; <small>Оценка:<b>6.25*13</b> &nbsp;  Религия </small><br></DL>
+<DL><DT><li><A HREF=text_0860.shtml><b>Воззвание</b></A>&nbsp;<small>[1889]</small> <b>8k</b> &nbsp; <small>Оценка:<b>6.25*14</b> &nbsp;  Религия </small><br></DL>
+<DL><DT><li><A HREF=text_0930.shtml><b>Послесловие к книге Е.И.Попова "Жизнь и смерть Евдокима Никитича Дрожжина. 1866-1894"</b></A>&nbsp;<small>[1895]</small> <b>41k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_0940.shtml><b>Как читать евангелие и в чем его сущность?</b></A>&nbsp;<small>[1896]</small> <b>7k</b> &nbsp; <small>Оценка:<b>4.87*34</b> &nbsp;  Религия  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0940">Комментарии: 1 (22/03/2010)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_1110.shtml><b>Отрицает Иисуса как Искупителя</b></A>&nbsp;<small>[1909]</small> <b>69k</b> &nbsp; <small>Оценка:<b>4.13*8</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_1110">Комментарии: 22 (19/01/2014)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_1120.shtml><b>Против 7-ми таинств</b></A>&nbsp;<small>[2000]</small> <b>76k</b> &nbsp; <small>Оценка:<b>4.77*8</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_1120">Комментарии: 19 (20/05/2025)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_1130.shtml><b>Против обожествления Иисуса</b></A>&nbsp;<small>[1909]</small> <b>54k</b> &nbsp; <small>Оценка:<b>4.75*12</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_1130">Комментарии: 19 (04/03/2012)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_1140.shtml><b>Против троицы</b></A>&nbsp;<small>[1909]</small> <b>59k</b> &nbsp; <small>Оценка:<b>7.48*9</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_1140">Комментарии: 22 (19/12/2016)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_1150.shtml><b>Критика православного богослужения</b></A>&nbsp;<small>[1909]</small> <b>19k</b> &nbsp; <small>Оценка:<b>7.13*6</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_1150">Комментарии: 21 (20/06/2011)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_1220.shtml><b>Не могу молчать</b></A>&nbsp;<small>[1908]</small> <b>31k</b> &nbsp; <small>Оценка:<b>6.62*51</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_1220">Комментарии: 11 (31/05/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_1230.shtml><b>Закон насилия и закон любви</b></A>&nbsp;<small>[1908]</small> <b>162k</b> &nbsp; <small>Оценка:<b>4.53*20</b> &nbsp;  Религия  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_1230">Комментарии: 11 (31/05/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_1882_pismo_k_engelgardtu.shtml><b>Письмо к М. А. Энгельгардту</b></A>&nbsp;<small>[1882]</small> <b>42k</b> &nbsp; <small> Публицистика, Философия, Религия </small><br><DD><small><a href=/img/t/tolstoj_lew_nikolaewich/text_1882_pismo_k_engelgardtu/index.shtml>Иллюстрации/приложения: 1 шт.</a></small></DL>
+
+</small><p><font size=+1><b><a name=gr9>Публицистика:<gr0></b></font><br>
+
+<font color=#393939 size=-1><i></i></font></p>
+<DL><DT><li> <b>Толстой Л.Н., Бирюков П.И. </b> <A HREF=text_1570.shtml><b>Гонение на христиан в России в 1895 г</b></A>&nbsp;<small>[1895]</small> <b>213k</b> &nbsp; <small> Публицистика </small><br><DD><font color="#555555">1. Л.Н.Толстой. Письмо к редактору английской газеты <br>
+2. П.И.Бирюков. Гонение на христиан в России в 1895 г.<br>3. Л.Н.Толстой. Послесловие к статье П.И.Бирюкова...<br>4. Вопросы Л.Н.Толстого духобору.<br>5. Л.Н.Толстой. Письмо в иностранные газеты...<br>6. П.И.Бирюков, И.М.Трегубов, В.Г.Чертков. Помогите!<br>7. Л.Н.Толстой. Послесловие к воззванию "Помогите!"<br>8. П.И.Бирюков. Фрагменты из "Биографии Л.Н.Толстого".</font></DL>
+<DL><DT><li><A HREF=text_0760.shtml><b>О науке (Ответ крестьянину)</b></A>&nbsp;<small>[1909]</small> <b>72k</b> &nbsp; <small>Оценка:<b>4.38*13</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0760">Комментарии: 4 (20/07/2012)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_1060.shtml><b>Философические замечания на речи Ж.Ж. Руссо</b></A>&nbsp;<small>[1847]</small> <b>10k</b> &nbsp; <small>Оценка:<b>7.46*4</b> &nbsp;  Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_1250.shtml><b>Несколько слов по поводу книги "Война и мир"</b></A>&nbsp;<small>[1867]</small> <b>22k</b> &nbsp; <small>Оценка:<b>3.38*30</b> &nbsp;  Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_1470.shtml><b>Неизвестный автограф Льва Толстого</b></A>&nbsp;<small>[1887]</small> <b>7k</b> &nbsp; <small>Оценка:<b>5.91*9</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_1470">Комментарии: 3 (31/10/2009)</A> </small><br><DD><font color="#555555">Согласие против пьянства.</font></DL>
+<DL><DT><li><A HREF=text_1898_ob_iskusstve_oldorfo.shtml><b>Толстой об искусстве</b></A>&nbsp;<small>[1898]</small> <b>&#1122;</b>  <b>13k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_1909_o_vehah.shtml><b>О "Bexax"</b></A>&nbsp;<small>[1909]</small> <b>21k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_1910_izbrannye_pisma.shtml><b>Избранные письма Льва Толстого (1880 - 1910)</b></A>&nbsp;<small>[1910]</small> <b>6199k</b> &nbsp; <small> Эпистолярий  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_1910_izbrannye_pisma">Комментарии: 1 (03/12/2018)</A> </small><br><DD><font color="#555555">Составил В. С. Аньянов (2016).</font></DL>
+<DL><DT><li><A HREF=text_1910_mysli_iz_dnevnikov.shtml><b>Мысли из дневников Л. Н. Толстого (1881-1910)</b></A>&nbsp;<small>[1910]</small> <b>2175k</b> &nbsp; <small> Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_1910_mysli_iz_dnevnikov">Комментарии: 3 (04/12/2020)</A> </small><br><DD><font color="#555555">Составил В. С. Аньянов (2014).</font></DL>
+
+</small><p><font size=+1><b><a name=gr10>Мемуары и переписка:<gr0></b></font><br>
+
+<font color=#393939 size=-1><i></i></font></p>
+<DL><DT><li><A HREF=text_0340.shtml><b>Н. С. Лесков. Л. Н. Толстой: Переписка</b></A>&nbsp;<small>[1894]</small> <b>271k</b> &nbsp; <small>Оценка:<b>4.07*7</b> &nbsp;  Эпистолярий  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0340">Комментарии: 2 (07/04/2013)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_1410.shtml><b>Письмо к Л. Н. Толстому об И. С. Тургеневе</b></A>&nbsp;<small>[1961]</small> <b>5k</b> &nbsp; <small> Эпистолярий </small><br><DD><font color="#555555">Сообщение Н. Пузина</font></DL>
+<DL><DT><li><A HREF=text_1560.shtml><b>Лев Николаевич Толстой и Петр Васильевич Веригин. Переписка 1895 - 1910 годов</b></A>&nbsp;<small>[1910]</small> <b>207k</b> &nbsp; <small>Оценка:<b>3.31*6</b> &nbsp;  Эпистолярий  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_1560">Комментарии: 1 (05/09/2010)</A> </small><br><DD><small><a href=/img/t/tolstoj_lew_nikolaewich/text_1560/index.shtml>Иллюстрации/приложения: 1 шт.</a></small></DL>
+<DL><DT><li><A HREF=text_1590.shtml><b>Письмо Л. Н. Толстого в редакцию американской газеты "North American Newspaper"</b></A>&nbsp;<small>[1904]</small> <b>3k</b> &nbsp; <small> Эпистолярий </small><br><DD><small><a href=/img/t/tolstoj_lew_nikolaewich/text_1590/index.shtml>Иллюстрации/приложения: 1 шт.</a></small></DL>
+<DL><DT><li><A HREF=text_1857_pisma_k_ostrovskomu.shtml><b>Письма к А. Н. Островскому</b></A>&nbsp;<small>[1857]</small> <b>3k</b> &nbsp; <small> Эпистолярий </small><br></DL>
+<DL><DT><li><A HREF=text_1862_perepiska_s_botkinym_oldorfo.shtml><b>Переписка с В. П. Боткиным</b></A>&nbsp;<small>[1862]</small> <b>&#1122;</b>  <b>142k</b> &nbsp; <small> Эпистолярий </small><br></DL>
+<DL><DT><li><A HREF=text_1891_neizv_pismo.shtml><b>Неизвестное письмо Л. Н. Толстого</b></A>&nbsp;<small>[1891]</small> <b>6k</b> &nbsp; <small> Эпистолярий </small><br></DL>
+<DL><DT><li><A HREF=text_1894_perepiska_so_strahovym_oldorfo.shtml><b>Переписка с H. Н. Страховым</b></A>&nbsp;<small>[1894]</small> <b>&#1122;</b>  <b>1312k</b> &nbsp; <small> Эпистолярий </small><br></DL>
+<DL><DT><li><A HREF=text_1895_pisma_k_groyu_oldorfo.shtml><b>Письма к Н. Я. Гроту</b></A>&nbsp;<small>[1895]</small> <b>&#1122;</b>  <b>31k</b> &nbsp; <small> Эпистолярий </small><br></DL>
+<DL><DT><li><A HREF=text_1896_perepiska_so_strahovym.shtml><b>Переписка Н. Н. Страховым</b></A>&nbsp;<small>[1896]</small> <b>143k</b> &nbsp; <small> Эпистолярий </small><br></DL>
+<DL><DT><li><A HREF=text_1900_pisma_alexeeva.shtml><b>Письма П. С. Алексеева к Л. Н. Толстому</b></A>&nbsp;<small>[1900]</small> <b>64k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_1905_pisma_k_marksu_oldorfo.shtml><b>Письма к А. Ф. Марксу</b></A>&nbsp;<small>[1905]</small> <b>&#1122;</b>  <b>63k</b> &nbsp; <small> Эпистолярий </small><br></DL>
+<DL><DT><li><A HREF=text_1906_perepiska_s_yagnom.shtml><b>Переписка Л. Н. Толстого и А. А. Ягна</b></A>&nbsp;<small>[1906]</small> <b>55k</b> &nbsp; <small> Эпистолярий </small><br></DL>
+<DL><DT><li><A HREF=text_1909_fr_krestnik.shtml><b>Французский крестник Льва Толстого</b></A>&nbsp;<small>[1909]</small> <b>5k</b> &nbsp; <small> Эпистолярий </small><br></DL>
+<DL><DT><li><A HREF=text_1910_vosp_o_grote_oldorfo.shtml><b>Из воспоминаний о Н. Я. Гроте</b></A>&nbsp;<small>[1910]</small> <b>&#1122;</b>  <b>13k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Кохановская Н.С.</b> <A HREF=/k/kohanowskaja_n_s/text_1833_pismo_k_tolstomu.shtml><b>Письмо графу Л. Н. Толстому</b></A>&nbsp;<small>[1833]</small> <b>120k</b> &nbsp; <small> Эпистолярий </small><br></DL>
+<DL><DT><li> <b>Новоселов М.А.</b> <A HREF=/n/nowoselow_m_a/text_1901_otkrytoe_posmo_tolstomu.shtml><b>Открытое письмо графу Л. Н. Толстому</b></A>&nbsp;<small>[1901]</small> <b>38k</b> &nbsp; <small> Эпистолярий </small><br></DL>
+<DL><DT><li> <b>Новоселов М.А.</b> <A HREF=/n/nowoselow_m_a/text_1901_pisma_k_tolstomy.shtml><b>Письма к Л.Н. Толстому</b></A>&nbsp;<small>[1901]</small> <b>138k</b> &nbsp; <small> Эпистолярий </small><br></DL>
+<DL><DT><li> <b>Пыпин А.Н.</b> <A HREF=/p/pypin_a_n/text_1913_tolstoy_o_turgeneve_oldorfo.shtml><b>Л. Н. Толстой - об И. С. Тургеневе</b></A>&nbsp;<small>[1913]</small> <b>&#1122;</b>  <b>8k</b> &nbsp; <small> Эпистолярий </small><br></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1310.shtml><b>Письмо к Л.Н.Толстому</b></A>&nbsp;<small>[1903]</small> <b>15k</b> &nbsp; <small> Эпистолярий </small><br></DL>
+<DL><DT><li> <b>Страхов Н.Н.</b> <A HREF=/s/strahow_n_n/text_1875_iz_pisma.shtml><b>Из письма к Л. Н. Толстому</b></A>&nbsp;<small>[1875]</small> <b>1k</b> &nbsp; <small> Эпистолярий </small><br><DD><font color="#555555">О Вл. С. Соловьеве</font></DL>
+<DL><DT><li> <b>Страхов Н.Н.</b> <A HREF=/s/strahow_n_n/text_1878_01_perepiska.shtml><b>Л. Н. Толстой и H. H. Страхов: Полное собрание переписки. Том I</b></A>&nbsp;<small>[1878]</small> <b>960k</b> &nbsp; <small> Эпистолярий </small><br><DD><small><a href=/img/s/strahow_n_n/text_1878_01_perepiska/index.shtml>Иллюстрации/приложения: 4 шт.</a></small></DL>
+<DL><DT><li> <b>Страхов Н.Н.</b> <A HREF=/s/strahow_n_n/text_1878_02_perepiska.shtml><b>Л. Н. Толстой и H. H. Страхов: Полное собрание переписки. Том II</b></A>&nbsp;<small>[1896]</small> <b>1168k</b> &nbsp; <small> Эпистолярий </small><br></DL>
+<DL><DT><li> <b>Страхов Н.Н.</b> <A HREF=/s/strahow_n_n/text_1891_pismo_tolstomu.shtml><b>Письмо Л. Н. Толстому</b></A>&nbsp;<small>[1891]</small> <b>9k</b> &nbsp; <small> Эпистолярий </small><br></DL>
+<DL><DT><li> <b>Тургенев И.С.</b> <A HREF=/t/turgenew_i_s/text_1883_perepiska_tolstym.shtml><b>Переписка Л. Н. Толстым</b></A>&nbsp;<small>[1883]</small> <b>131k</b> &nbsp; <small> Эпистолярий </small><br></DL>
+<DL><DT><li> <b>Шахова Е.Н.</b> <A HREF=/s/shahowa_e_n/text_1885_otkrytoe_pismo_tolstomu.shtml><b>Открытое письмо  графу Льву Николаевичу Толстому</b></A>&nbsp;<small>[1885]</small> <b>16k</b> &nbsp; <small> Публицистика </small><br></DL>
+
+</small><p><font size=+1><b><a name=gr11>Об авторе:<gr0></b></font><br>
+
+<font color=#393939 size=-1><i></i></font></p>
+<DL><DT><li> <b>Абрикосов В.А. </b> <A HREF=text_1923_vstrecha_s_tolstym.shtml><b>Встреча с Л. Н. Толстым</b></A>&nbsp;<small>[1923]</small> <b>3k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Анненский И.Ф. </b> <A HREF=text_0332.shtml><b>Власть тьмы</b></A>&nbsp;<small>[1906]</small> <b>29k</b> &nbsp; <small>Оценка:<b>7.72*6</b> &nbsp;  Критика </small><br></DL>
+<DL><DT><li> <b>Антоний </b> <A HREF=text_1901_po_povodu_otveta.shtml><b>По поводу ответа Св. Синоду графа Л. Н. Толстого</b></A>&nbsp;<small>[1901]</small> <b>8k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Астафьев В.П. </b> <A HREF=text_1610.shtml><b>Творец и мыслитель</b></A>&nbsp;<small>[1979]</small> <b>7k</b> &nbsp; <small>Оценка:<b>4.63*7</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_1610">Комментарии: 3 (28/08/2020)</A> </small><br></DL>
+<DL><DT><li> <b>Бодянский И.А. </b> <A HREF=text_1908_bodyansky.shtml><b>Воспоминания о Ясной Поляне</b></A>&nbsp;<small>[1908]</small> <b>8k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Гаранина С. </b> <A HREF=text_0350.shtml><b>Л.Н.Толстой на цветном фото</b></A>&nbsp;<small>[1970]</small> <b>16k</b> &nbsp; <small>Оценка:<b>3.57*26</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0350">Комментарии: 1 (31/07/2015)</A> </small><br></DL>
+<DL><DT><li> <b>Гудзий Н.К. </b> <A HREF=text_1944_l_n_tolstoy.shtml><b>Лев Николаевич Толстой</b></A>&nbsp;<small>[1944]</small> <b>111k</b> &nbsp; <small> Публицистика, Биографическая проза </small><br><DD><font color="#555555">Очерк, опубликованный в серии "Жизнь замечательных людей".</font><DD><small><a href=/img/t/tolstoj_lew_nikolaewich/text_1944_l_n_tolstoy/index.shtml>Иллюстрации/приложения: 1 шт.</a></small></DL>
+<DL><DT><li> <b>Куприянов В.Г. </b> <A HREF=text_1910_kupriyanov.shtml><b>Торжество в Ясной Поляне</b></A>&nbsp;<small>[1910]</small> <b>11k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Лазебников А. </b> <A HREF=text_1959_lazebnikov.shtml><b>О нем писал Лев Толстой</b></A>&nbsp;<small>[1959]</small> <b>6k</b> &nbsp; <small> Публицистика </small><br><DD><small><a href=/img/t/tolstoj_lew_nikolaewich/text_1959_lazebnikov/index.shtml>Иллюстрации/приложения: 1 шт.</a></small></DL>
+<DL><DT><li> <b>Мейвор Д. </b> <A HREF=text_0380.shtml><b>Граф Лев Николаевич Толстой. 1898-1910</b></A>&nbsp;<small>[1923]</small> <b>66k</b> &nbsp; <small>Оценка:<b>1.51*4</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0380">Комментарии: 1 (05/04/2010)</A> </small><br></DL>
+<DL><DT><li> <b>Перпер И.И. </b> <A HREF=text_1909_perper.shtml><b>У Льва Николаевича Толстого и его друзей</b></A>&nbsp;<small>[1909]</small> <b>16k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Потемкин А. </b> <A HREF=text_1907_potemkin_oldorfo.shtml><b>К сегодняшнему 55-ти летнему юбилею Л. Н. Толстого</b></A>&nbsp;<small>[1907]</small> <b>&#1122;</b>  <b>4k</b> &nbsp; <small> Публицистика </small><br><DD><font color="#555555">(Беседа с сыном писателя. гр. Л. Л. Толстым).</font></DL>
+<DL><DT><li> <b>Сивков К. </b> <A HREF=text_1923_sivkov.shtml><b>Из прошлого Ясной Поляны</b></A>&nbsp;<small>[1923]</small> <b>4k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Толстая А.Л. </b> <A HREF=text_1923_ob_uhode_i_smerti_oldorfo.shtml><b>Об уходе и смерти Л. Н. Толстого</b></A>&nbsp;<small>[1923]</small> <b>&#1122;</b>  <b>85k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li><A HREF=text_0370.shtml><b>Уильям Эджертон. Толстой и толстовцы</b></A>&nbsp;<small>[1989]</small> <b>8k</b> &nbsp; <small>Оценка:<b>8.00*3</b> &nbsp;  Критика </small><br></DL>
+<DL><DT><li><A HREF=text_0390.shtml><b>Материалы о толстовцах из сб. "Возвращение памяти"</b></A>&nbsp;<small>[1991]</small> <b>158k</b> &nbsp; <small>Оценка:<b>5.23*7</b> &nbsp;  Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_0400.shtml><b>М.А.Рашковская, Е.Б.Рашковский. "Милые братья и сестры..."</b></A>&nbsp;<small>[1990]</small> <b>40k</b> &nbsp; <small>Оценка:<b>7.18*5</b> &nbsp;  Религия  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0400">Комментарии: 3 (31/05/2020)</A> </small><br><DD><font color="#555555">Страницы истории толстовского движения: 1914-1917 гг.</font></DL>
+<DL><DT><li><A HREF=text_0410.shtml><b>Г.В.Сегалин. Эвропатология личности и творчества Льва Толстого</b></A>&nbsp;<small>[1930]</small> <b>432k</b> &nbsp; <small>Оценка:<b>4.03*23</b> &nbsp;  Философия  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0410">Комментарии: 2 (27/08/2020)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0530.shtml><b>Людмила Гладкова. Об истинном искусстве</b></A>&nbsp;<small>[2000]</small> <b>21k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_1460.shtml><b>Толстой Л.Н.: биобиблиографическая справка</b></A>&nbsp;<small>[1990]</small> <b>58k</b> &nbsp; <small>Оценка:<b>3.77*32</b> &nbsp;  Справочная </small><br></DL>
+<DL><DT><li><A HREF=text_1490.shtml><b>Е. Д. Мелешко.  Христианская этика Л. Н. Толстого</b></A>&nbsp;<small>[2006]</small> <b>1211k</b> &nbsp; <small>Оценка:<b>4.89*18</b> &nbsp;  Критика, Философия </small><br></DL>
+<DL><DT><li><A HREF=text_1510.shtml><b>С. Э. Нуралова. Теккерей и Л.Н.Толстой</b></A>&nbsp;<small>[1989]</small> <b>25k</b> &nbsp; <small>Оценка:<b>2.85*7</b> &nbsp;  Критика </small><br></DL>
+<DL><DT><li><A HREF=text_1600.shtml><b>Г. Чистоклетов. Сюда приезжал Л.Н.Толстой</b></A>&nbsp;<small>[1976]</small> <b>20k</b> &nbsp; <small> Публицистика </small><br><DD><small><a href=/img/t/tolstoj_lew_nikolaewich/text_1600/index.shtml>Иллюстрации/приложения: 1 шт.</a></small></DL>
+<DL><DT><li><A HREF=text_1620.shtml><b>В. Лебрен. Лев Толстой (Человек, писатель и реформатор)</b></A>&nbsp;<small>[1978]</small> <b>300k</b> &nbsp; <small> Мемуары, Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_1620">Комментарии: 2 (31/08/2020)</A> </small><br><DD><font color="#555555"><i>Воспоминания Виктора Лебрена, соратника и секретаря Льва Николаевича Толстого</i>.</font><DD><small><a href=/img/t/tolstoj_lew_nikolaewich/text_1620/index.shtml>Иллюстрации/приложения: 3 шт.</a></small></DL>
+<DL><DT><li><A HREF=text_1891_gudayl.shtml><b>Октав Гудайль в Ясной Поляне</b></A>&nbsp;<small>[1891]</small> <b>7k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li><A HREF=text_1893_za_pravdu_oldorfo.shtml><b>За правду и за честь женщины. Cis-moll-соната, против "Крейцеровой сонаты" Л. Н. Толстого. Фон Аминтора. Перевод с немецкого М. Калмыкова. Спб., 1893 г</b></A>&nbsp;<small>[1893]</small> <b>&#1122;</b>  <b>5k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li><A HREF=text_1894_blumental.shtml><b>Блументаль у графа Л. Н. Толстого</b></A>&nbsp;<small>[1894]</small> <b>9k</b> &nbsp; <small> Мемуары </small><br><DD><font color="#555555">(Корреспонденция из Берлина)</font></DL>
+<DL><DT><li><A HREF=text_1894_serova.shtml><b>В. Серова. Встреча с Л. Н. Толстым на музыкальном поприще</b></A>&nbsp;<small>[1894]</small> <b>14k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li><A HREF=text_1895_conto.shtml><b>Conto. У гр. Л. Н. Толстого</b></A>&nbsp;<small>[1895]</small> <b>9k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li><A HREF=text_1895_iz_zhizni_oldorfo.shtml><b>Из частной жизни гр. Л. Н. Толстого</b></A>&nbsp;<small>[1895]</small> <b>&#1122;</b>  <b>5k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_1895_moskovskie_novosti.shtml><b>Московские новости</b></A>&nbsp;<small>[1895]</small> <b>1k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_1895_u_tolstogo.shtml><b>И. С. У графа Толстого в Ясной Поляне</b></A>&nbsp;<small>[1895]</small> <b>8k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li><A HREF=text_1895_vosp_oldorfo.shtml><b>Воспоминания о Л. Н. Толстом</b></A>&nbsp;<small>[1895]</small> <b>&#1122;</b>  <b>6k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li><A HREF=text_1896_v_chem_schastie.shtml><b>Нард. В чем счастье?</b></A>&nbsp;<small>[1896]</small> <b>12k</b> &nbsp; <small> Мемуары </small><br><DD><font color="#555555">(Беседа с Л. Н. Толстым)</font></DL>
+<DL><DT><li><A HREF=text_1897_iks.shtml><b>Икс. Граф Л. Н. Толстой в Петербурге</b></A>&nbsp;<small>[1897]</small> <b>11k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li><A HREF=text_1897_lombrozo.shtml><b>Из разговора с Ломброзо</b></A>&nbsp;<small>[1897]</small> <b>4k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li><A HREF=text_1898_poltavsky.shtml><b>М. Полтавский. У графа Толстого</b></A>&nbsp;<small>[1898]</small> <b>29k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li><A HREF=text_1898_v_moskve_u_grafa_tolstogo.shtml><b>Кн. Д. О. В Москве у гр. Л. Н. Толстого</b></A>&nbsp;<small>[1898]</small> <b>22k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li><A HREF=text_1898_v_sude.shtml><b>Граф Л. Н. Толстой в суде</b></A>&nbsp;<small>[1898]</small> <b>4k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li><A HREF=text_1900_raznye_raznosti.shtml><b>Разные разности</b></A>&nbsp;<small>[1900]</small> <b>4k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li><A HREF=text_1901_iz_yasnoy_polyany.shtml><b>Из Ясной Поляны</b></A>&nbsp;<small>[1901]</small> <b>2k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_1902_u_tolstogo.shtml><b>У Л. Н. Толстого</b></A>&nbsp;<small>[1902]</small> <b>7k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li><A HREF=text_1902_yalta.shtml><b>Болезнь Толстого. Ялта</b></A>&nbsp;<small>[1902]</small> <b>8k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li><A HREF=text_1902_zdorovie_tolstogo.shtml><b>Здоровье Л. Н. Толстого</b></A>&nbsp;<small>[1902]</small> <b>4k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_1904_nemetzky_zhurnalist.shtml><b>Немецкий журналист в Ясной Поляне</b></A>&nbsp;<small>[1904]</small> <b>6k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li><A HREF=text_1905_barkov.shtml><b>П. Барков. В Ясной Поляне</b></A>&nbsp;<small>[1905]</small> <b>8k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_1905_svedenia_iz_stolitzy.shtml><b>Сведения из столицы</b></A>&nbsp;<small>[1905]</small> <b>2k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_1906_buaye_u_tolstogo.shtml><b>Буайе у Толстого</b></A>&nbsp;<small>[1906]</small> <b>4k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_1906_rabochie_u_tolstogo.shtml><b>К. Т. Рабочие у Л. Н. Толстого</b></A>&nbsp;<small>[1906]</small> <b>5k</b> &nbsp; <small> Публицистика </small><br><DD><font color="#555555">(Рассказ рабочего)</font></DL>
+<DL><DT><li><A HREF=text_1907_vergezhsky.shtml><b>А. Вергежский. У Л. Н. Толстого</b></A>&nbsp;<small>[1907]</small> <b>12k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li><A HREF=text_1908_muzyka_v_yasnoy_polyane.shtml><b>Музыка в Ясной Поляне</b></A>&nbsp;<small>[1908]</small> <b>6k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li><A HREF=text_1908_tolstoy_i_deti.shtml><b>К. В. Л. Н. Толстой и дети</b></A>&nbsp;<small>[1908]</small> <b>6k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_1909_konenko.shtml><b>Владимир Коненко. У Льва Николаевича Толстого</b></A>&nbsp;<small>[1909]</small> <b>8k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_1909_tolstoy_v_moskve.shtml><b>Л. Н. Толстой в Москве</b></A>&nbsp;<small>[1909]</small> <b>4k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_1910_lustritzky.shtml><b>В. Люстрицкий. Лев Николаевич Толстой в Московской окружной лечебнице для душевнобольных</b></A>&nbsp;<small>[1910]</small> <b>13k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li><A HREF=text_1910_molochnikov.shtml><b>В. Молочников. Сутки в "Отрадном" с Л. Н. Толстым</b></A>&nbsp;<small>[1910]</small> <b>12k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li><A HREF=text_1910_tamanskaya.shtml><b>Т. Таманская. На пути в Козельск</b></A>&nbsp;<small>[1910]</small> <b>7k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li><A HREF=text_1911_novy_sbornik_oldorfo.shtml><b>Новый сборник писем Л. Н. Толстого...</b></A>&nbsp;<small>[1911]</small> <b>&#1122;</b>  <b>14k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li><A HREF=text_1915_tolstoy_i_alexandr_oldorfo.shtml><b>Александр III и Лев Толстой</b></A>&nbsp;<small>[1915]</small> <b>&#1122;</b>  <b>1k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_1915_vecher_pamyati_oldorfo.shtml><b>Вечер памяти Л. Н. Толстого</b></A>&nbsp;<small>[1915]</small> <b>&#1122;</b>  <b>1k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_1942_yasnaya_polyana.shtml><b>Ясная поляна</b></A>&nbsp;<small>[1942]</small> <b>433k</b> &nbsp; <small> Мемуары, Публицистика </small><br><DD><font color="#555555">Статьи, документы.</font><DD><small><a href=/img/t/tolstoj_lew_nikolaewich/text_1942_yasnaya_polyana/index.shtml>Иллюстрации/приложения: 42 шт.</a></small></DL>
+<DL><DT><li><A HREF=text_1959_oktyabr.shtml><b>Октябрь 1859 года</b></A>&nbsp;<small>[1959]</small> <b>2k</b> &nbsp; <small> Публицистика </small><br><DD><font color="#555555">Столетие школы в Ясной Поляне.</font></DL>
+<DL><DT><li><A HREF=text_1989_k_70_letiyu.shtml><b>К 70-летнему дню рождения Льва Толстого</b></A>&nbsp;<small>[1898]</small> <b>9k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Чудов Н.А. </b> <A HREF=text_1897_chudov.shtml><b>День в Ясной Поляне</b></A>&nbsp;<small>[1897]</small> <b>10k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Авсеенко В.Г.</b> <A HREF=/a/awseenko_w_g/text_1907_uchtel_oldorfo.shtml><b>Учитель жизни</b></A>&nbsp;<small>[1907]</small> <b>&#1122;</b>  <b>4k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Аггеев К.М.</b> <A HREF=/a/aggeew_k_m/text_1901_tolstoy.shtml><b>По поводу толков в современном образованном обществе, возбужденных посланием св. Синода о графе Л. Толстом</b></A>&nbsp;<small>[1901]</small> <b>61k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Алданов М.А.</b> <A HREF=/a/aldanow_m_a/text_1923_zagadka_tolstogo.shtml><b>Загадка Толстого</b></A>&nbsp;<small>[1923]</small> <b>221k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Алданов М.А.</b> <A HREF=/a/aldanow_m_a/text_1937_pechorinskiy_roman_tolstogo.shtml><b>Печоринский роман Толстого</b></A>&nbsp;<small>[1937]</small> <b>58k</b> &nbsp; <small> Публицистика, Историческая проза </small><br></DL>
+<DL><DT><li> <b>Алданов М.А.</b> <A HREF=/a/aldanow_m_a/text_1938_o_tolstom.shtml><b>О Толстом</b></A>&nbsp;<small>[1938]</small> <b>19k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Амфитеатров А.В.</b> <A HREF=/a/amfiteatrow_a_w/text_1909_i_moya_vstrecha.shtml><b>И моя встреча с Л.Н. Толстым</b></A>&nbsp;<small>[1909]</small> <b>25k</b> &nbsp; <small> Публицистика </small><br><DD><font color="#555555">Юбилейный отголосок.</font></DL>
+<DL><DT><li> <b>Амфитеатров А.В.</b> <A HREF=/a/amfiteatrow_a_w/text_1911_01_pestrye_glavy_oldorfo.shtml><b>Пестрые главы</b></A>&nbsp;<small>[1910]</small> <b>&#1122;</b>  <b>85k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555"><Л. Н. Толстой>.</font></DL>
+<DL><DT><li> <b>Амфитеатров А.В.</b> <A HREF=/a/amfiteatrow_a_w/text_1914_tolstoy.shtml><b>Л. Н. Толстой</b></A>&nbsp;<small>[1914]</small> <b>167k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Амфитеатров А.В.</b> <A HREF=/a/amfiteatrow_a_w/text_1928_tolstoy_na_dne.shtml><b>Лев Толстой "на дне"</b></A>&nbsp;<small>[1928]</small> <b>22k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Ан-Ский С.А.</b> <A HREF=/a/anskij_s_a/text_1911_tolstoy_oldorfo-1.shtml><b>Лев Николаевич Толстой</b></A>&nbsp;<small>[1911]</small> <b>&#1122;</b>  <b>13k</b> &nbsp; <small> Публицистика </small><br><DD><small><a href=/img/a/anskij_s_a/text_1911_tolstoy_oldorfo-1/index.shtml>Иллюстрации/приложения: 1 шт.</a></small></DL>
+<DL><DT><li> <b>Андреев Л.Н.</b> <A HREF=/a/andreew_l_n/text_1910_u_tolstogo.shtml><b>Леонид Андреев у Л. Н. Толстого</b></A>&nbsp;<small>[1910]</small> <b>17k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Андреев Л.Н.</b> <A HREF=/a/andreew_l_n/text_1911_za_polgoda_do_smerti.shtml><b>За полгода до смерти</b></A>&nbsp;<small>[1911]</small> <b>17k</b> &nbsp; <small> Мемуары, Публицистика </small><br><DD><font color="#555555">О <a href="http://az.lib.ru/t/tolstoj_lew_nikolaewich/">Льве Толстом</a>.</font></DL>
+<DL><DT><li> <b>Анучин Д.Н.</b> <A HREF=/a/anuchin_d_n/text_1908_neskolko_chasov.shtml><b>Несколько часов в Ясной Поляне</b></A>&nbsp;<small>[1908]</small> <b>26k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Арабажин К.И.</b> <A HREF=/a/arabazhin_k_i/text_1909_tolstoy_oldorfo.shtml><b>Л. Н. Толстой</b></A>&nbsp;<small>[1909]</small> <b>&#1122;</b>  <b>150k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">(Как личность, художник и мыслитель).</font></DL>
+<DL><DT><li> <b>Белоголовый Н.А.</b> <A HREF=/b/belogolowyj_n_a/text_1895_tolstoy_oldorfo.shtml><b>Свидание с гр. Л. Н. Толстым</b></A>&nbsp;<small>[1895]</small> <b>&#1122;</b>  <b>25k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Белый А.</b> <A HREF=/b/belyj_a/text_1934_vosp_o_tolstom.shtml><b>Воспоминания о Л. Н. Толстом</b></A>&nbsp;<small>[1934]</small> <b>18k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Беляев Ю.Д.</b> <A HREF=/b/beljaew_j_d/text_1903_v_yasnoy_polyane.shtml><b>В Ясной Поляне</b></A>&nbsp;<small>[1903]</small> <b>14k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Беляев Ю.Д.</b> <A HREF=/b/beljaew_j_d/text_1906_u_tolstogo.shtml><b>У гр. Л. Н. Толстого</b></A>&nbsp;<small>[1906]</small> <b>10k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Бердяев Н.А.</b> <A HREF=/b/berdjaew_n_a/text_1911_o_relig_soznanii.shtml><b>Ветхий и новый завет в религиозном сознании Л. Толстого</b></A>&nbsp;<small>[1911]</small> <b>49k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Бердяев Н.А.</b> <A HREF=/b/berdjaew_n_a/text_1912_tolstoy.shtml><b>Л. Толстой</b></A>&nbsp;<small>[1912]</small> <b>13k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Бердяев Н.А.</b> <A HREF=/b/berdjaew_n_a/text_1928_tri_ubilea.shtml><b>Три юбилея</b></A>&nbsp;<small>[1928]</small> <b>45k</b> &nbsp; <small> Публицистика </small><br><DD><font color="#555555">(Л. Толстой, Ген. Ибсен, Н.Ф. Федоров).</font></DL>
+<DL><DT><li> <b>Берс С.А.</b> <A HREF=/b/bers_s_a/text_1893_vospominania_o_tolstom2.shtml><b>Воспоминания о графе Л. Н. Толстом</b></A>&nbsp;<small>[1893]</small> <b>115k</b> &nbsp; <small> Мемуары </small><br><DD><font color="#555555">(В октябре и ноябре 1891 г.)</font></DL>
+<DL><DT><li> <b>Берс С.А.</b> <A HREF=/b/bers_s_a/text_1894_vospominania_o_tolstom1.shtml><b>Воспоминания о графе Л. Н. Толстом</b></A>&nbsp;<small>[1894]</small> <b>48k</b> &nbsp; <small> Мемуары </small><br><DD><font color="#555555">C восстановлением купюр цензурного происхождения по автографу (ГМТ, No 10973).</font></DL>
+<DL><DT><li> <b>Бибикова-Раевская Е.И.</b> <A HREF=/b/bibikowaraewskaja_e_i/text_1899_tolstoy.shtml><b>Лев Николаевич Толстой среди голодающих</b></A>&nbsp;<small>[1899]</small> <b>234k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Бирюков П.И.</b> <A HREF=/b/birjukow_p_i/text_1905_tolstoy01.shtml><b>Биография Л.Н.Толстого (том 1, 1-я часть)</b></A>&nbsp;<small>[1905]</small> <b>452k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Бирюков П.И.</b> <A HREF=/b/birjukow_p_i/text_1905_tolstoy02.shtml><b>Биография Л.Н.Толстого (том 1, 2-я часть)</b></A>&nbsp;<small>[1905]</small> <b>418k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Бирюков П.И.</b> <A HREF=/b/birjukow_p_i/text_1905_tolstoy03.shtml><b>Биография Л.Н.Толстого (том 2, 1-я часть)</b></A>&nbsp;<small>[1905]</small> <b>384k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Бирюков П.И.</b> <A HREF=/b/birjukow_p_i/text_1905_tolstoy04.shtml><b>Биография Л.Н.Толстого (том 2, 2-я часть)</b></A>&nbsp;<small>[1905]</small> <b>413k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Бирюков П.И.</b> <A HREF=/b/birjukow_p_i/text_1905_tolstoy05.shtml><b>Биография Л. Н. Толстого (том третий)</b></A>&nbsp;<small>[1915]</small> <b>1173k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Бирюков П.И.</b> <A HREF=/b/birjukow_p_i/text_1922_tolstoy06.shtml><b>Биография Л. Н. Толстого (том четвертый)</b></A>&nbsp;<small>[1922]</small> <b>947k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Бирюков П.И.</b> <A HREF=/b/birjukow_p_i/text_1923_moi_dva_greha.shtml><b>Мои два греха</b></A>&nbsp;<small>[1923]</small> <b>10k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Богданович А.И.</b> <A HREF=/b/bogdanowich_a_i/text_1898_10_krit_zametki_oldorfo.shtml><b>Критические заметки</b></A>&nbsp;<small>[1898]</small> <b>&#1122;</b>  <b>56k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Последние произведения г. Чехова: "Человек в футляре", "Крыжовник", "Любовь".- Пессимизм автора.- Безысходно-мрачное настроения рассказов.- Субъективизм, преобладающий в них.- Первая народная выставка в Петербурге.- Ее недостатки.- Возможное значение подобных выставок.- 70-ти-летие Льва Николаевича Толстого.</font></DL>
+<DL><DT><li> <b>Брешко-Брешковский Н.Н.</b> <A HREF=/b/breshkobreshkowskij_n_n/text_1907_tolstoy_oldorfo.shtml><b>Моя поездка в Ясную поляну</b></A>&nbsp;<small>[1907]</small> <b>&#1122;</b>  <b>3k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Брешко-Брешковский Н.Н.</b> <A HREF=/b/breshkobreshkowskij_n_n/text_1907_u_lva_tolstogo.shtml><b>В Ясной Поляне у графа Льва Николаевича Толстого</b></A>&nbsp;<small>[1907]</small> <b>14k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Буланже П.А.</b> <A HREF=/b/bulanzhe_p_a/text_0010.shtml><b>Болезнь Л. Н. Толстого в 1901-1902 годах</b></A>&nbsp;<small>[1911]</small> <b>38k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Буланже П.А.</b> <A HREF=/b/bulanzhe_p_a/text_0020.shtml><b>Толстой и Чертков</b></A>&nbsp;<small>[1911]</small> <b>28k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Булгаков В.Ф.</b> <A HREF=/b/bulgakow_w_f/text_0020.shtml><b>Христианская этика</b></A>&nbsp;<small>[1917]</small> <b>576k</b> &nbsp; <small> Публицистика, Философия </small><br><DD><font color="#555555"><b>Систематические очерки мировоззрения Л.Н. Толстого</b></font></DL>
+<DL><DT><li> <b>Булгаков В.Ф.</b> <A HREF=/b/bulgakow_w_f/text_1908_v_yasnoy_polyane.shtml><b>В Ясной Поляне</b></A>&nbsp;<small>[1908]</small> <b>5k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Булгаков С.Н.</b> <A HREF=/b/bulgakow_s_n/text_0130oldorfo.shtml><b>Л. Н. Толстой</b></A>&nbsp;<small>[1912]</small> <b>61k</b> &nbsp; <small> Публицистика, Критика </small><br><DD><font color="#555555">На смерть Толстого<br>
+Толстой и Церковь<br>Человек и художник<br><i>В основу настоящего очерка легла расширенная и переработанная речь, произнесенная 16 ноября 1910 года в студенческом собрании и напечатанная въ "Русской Мысли", 1910, XI.</I></font></DL>
+<DL><DT><li> <b>Булгаков Ф.И.</b> <A HREF=/b/bulgakow_f_i/text_1893_iz_zhizni_zapada10_oldorfo.shtml><b>Из общественной и литературной хроники Запада</b></A>&nbsp;<small>[1893]</small> <b>&#1122;</b>  <b>88k</b> &nbsp; <small> Публицистика </small><br><DD><font color="#555555">Из семейных воспоминаний о графе Л. Н. Толстом.- Предки и родственники Л. Н. Толстого, в его произведениях.- Из детства и военной службы его.- Гр. Л. Н. Толстой, как семьянин.- Как подготовлялся роман "Война и Мир".- О воспитании детей Л. Н. Толстого и о жизни его в "Ясной Поляне".- Уменье его во все вложить душу.- Влияние Ж.-Ж. Руссо на идеи Толстого.- Простота образа жизни графа.- Ненависть его в железным дорогам.- Мнение о докторах.- Лев Толстой, как педагог.- Проект его народной семинарии.- Период его религиозности.- Пушкин и Лев Толстой.- Действие музыки на Л. Н.- О портрете его, писанном Крамским.- Страсть Толстого к охоте.- Несчастные приключения с ним на охоте.- Исторические работы его о Петре Великом и декабристах.- Изучение Бородинского поля.- Увлечение античными классиками.- Английский "Институт журналистов".- Влияние прессы в Англии.- Организация английских газет.- Чудеса прессы.- Нравственная ответственность ежедневной печати и уважение в ней англичан.- О национальном эгоизме англичан.- Значение "Athenaeum"а".- Английские "reviews" и "magazines".- Книжное дело в Англии.- Дешевые издания классиков.- Подвижные и бесплатные библиотеки.- Их влияние на образование и культуру народа.</font></DL>
+<DL><DT><li> <b>Бунин И.А.</b> <A HREF=/b/bunin_i_a/text_1850-1.shtml><b>Освобождение Толстого</b></A>&nbsp;<small>[1937]</small> <b>386k</b> &nbsp; <small> Мемуары, Публицистика </small><br></DL>
+<DL><DT><li> <b>Величкина В.М.</b> <A HREF=/w/welichkina_w_m/text_1912_05_u_tolstogo_oldorfo.shtml><b>У Л. Н. Толстого в голодный 1892 год</b></A>&nbsp;<small>[1912]</small> <b>&#1122;</b>  <b>76k</b> &nbsp; <small> Мемуары </small><br><DD><font color="#555555">Часть первая.</font></DL>
+<DL><DT><li> <b>Величкина В.М.</b> <A HREF=/w/welichkina_w_m/text_1912_06_u_tolstogo_oldorfo.shtml><b>У Л. Н. Толстого в голодный 1892 год</b></A>&nbsp;<small>[1912]</small> <b>&#1122;</b>  <b>77k</b> &nbsp; <small> Мемуары </small><br><DD><font color="#555555">Часть вторая.</font></DL>
+<DL><DT><li> <b>Величкина В.М.</b> <A HREF=/w/welichkina_w_m/text_1912_07_u_tolstogo_oldorfo.shtml><b>У Л. Н. Толстого в голодный 1892 год</b></A>&nbsp;<small>[1912]</small> <b>&#1122;</b>  <b>61k</b> &nbsp; <small> Мемуары </small><br><DD><font color="#555555">Часть третья.</font></DL>
+<DL><DT><li> <b>Венгеров С.А.</b> <A HREF=/w/wengerow_s_a/text_1901_tolstoy_l_n.shtml><b>Толстой Лев Николаевич</b></A>&nbsp;<small>[1901]</small> <b>47k</b> &nbsp; <small> Критика, Справочная </small><br></DL>
+<DL><DT><li> <b>Воровский В.В.</b> <A HREF=/w/worowskij_w_w/text_1908_tolstoy.shtml><b>Толстой и Белоглавек</b></A>&nbsp;<small>[1908]</small> <b>4k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Воровский В.В.</b> <A HREF=/w/worowskij_w_w/text_1908_v_podzemnom.shtml><b>В подземном царстве</b></A>&nbsp;<small>[1908]</small> <b>8k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Воровский В.В.</b> <A HREF=/w/worowskij_w_w/text_1910_anekdot.shtml><b>Анекдот</b></A>&nbsp;<small>[1910]</small> <b>3k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Георгиевский Г.П.</b> <A HREF=/g/georgiewskij_g_p/text_1912_tolstoy_i_fedorov.shtml><b>Л. H. Толстой и Н. Ф. Федоров</b></A>&nbsp;<small>[1912]</small> <b>48k</b> &nbsp; <small> Мемуары </small><br><DD><font color="#555555">Из личных воспоминаний.</font></DL>
+<DL><DT><li> <b>Гермониус А.К.</b> <A HREF=/g/germonius_a_k/text_1897_u_tolstogo.shtml><b>В Ясной Поляне</b></A>&nbsp;<small>[1897]</small> <b>18k</b> &nbsp; <small> Публицистика </small><br><DD><font color="#555555">II. У Льва Толстого</font></DL>
+<DL><DT><li> <b>Гершензон М.О.</b> <A HREF=/g/gershenzon_m_o/text_1919_tolstoy_oldorfo.shtml><b>Л. Н. Толстой в 1855-1862 гг</b></A>&nbsp;<small>[1919]</small> <b>&#1122;</b>  <b>97k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Гиппиус З.Н.</b> <A HREF=/g/gippius_z_n/text_1908_tolstoy_i_plehanov.shtml><b>Толстой и Плеханов</b></A>&nbsp;<small>[1908]</small> <b>12k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Гиппиус З.Н.</b> <A HREF=/g/gippius_z_n/text_1910_slova_tolstogo.shtml><b>Слова Толстого</b></A>&nbsp;<small>[1910]</small> <b>6k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Гиппиус З.Н.</b> <A HREF=/g/gippius_z_n/text_1928_okolo_tolstogo.shtml><b>Около Толстого</b></A>&nbsp;<small>[1928]</small> <b>13k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Гиппиус З.Н.</b> <A HREF=/g/gippius_z_n/text_1932_48_let.shtml><b>48 лет</b></A>&nbsp;<small>[1932]</small> <b>16k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Трагедия Толстого и его жены</font></DL>
+<DL><DT><li> <b>Глинка А.С.</b> <A HREF=/g/glinka_a_s/text_1916_o_pravde_i_krivde_oldorfo.shtml><b>О правде и кривде</b></A>&nbsp;<small>[1916]</small> <b>&#1122;</b>  <b>128k</b> &nbsp; <small> Публицистика </small><br><DD><font color="#555555">(К вопросу о семейном разладе Л. Н. Толстого).</font></DL>
+<DL><DT><li> <b>Горбунов-Посадов И.И.</b> <A HREF=/g/gorbunowposadow_i_i/text_0100.shtml><b>Толстой и судьбы человечества</b></A>&nbsp;<small>[1928]</small> <b>33k</b> &nbsp; <small> Мемуары, Публицистика </small><br><DD><font color="#555555"><i>Выступление на торжественном собрании,
+посвященном 100-летию. Л.Н.Толстого<br>    Москва, Политехнический музей,       14 сентября 1928 г. </i></font></DL>
+<DL><DT><li> <b>Горский А.К.</b> <A HREF=/g/gorskij_a_k/text_1928_naterialy_diklada.shtml><b>Материалы обсуждения в ГАХН доклада А. К. Горского "Л. Н. Толстой и Н. Ф. Федоров"</b></A>&nbsp;<small>[1928]</small> <b>20k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Горький М.</b> <A HREF=/g/gorxkij_m/text_1919_tolstoy.shtml><b>Лев Толстой</b></A>&nbsp;<small>[1919]</small> <b>104k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Грибовский В.М.</b> <A HREF=/g/gribowskij_w_m/text_1886_u_grafa_tolstogo.shtml><b>У графа Л. Н. Толстого</b></A>&nbsp;<small>[1886]</small> <b>51k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Данилевский Г.П.</b> <A HREF=/d/danilewskij_g_p/text_1886_poezdka_v_yasnuyu_polyanu.shtml><b>Поездка в Ясную Поляну</b></A>&nbsp;<small>[1886]</small> <b>41k</b> &nbsp; <small> Мемуары </small><br><DD><font color="#555555">(Поместье графа Л. Н. Толстого)</font></DL>
+<DL><DT><li> <b>Дивильковский А.А.</b> <A HREF=/d/diwilxkowskij_a_a/text_1912_tolstoy_i_russo.shtml><b>Толстой и Руссо</b></A>&nbsp;<small>[1912]</small> <b>122k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Дудоров-Орловец П.П.</b> <A HREF=/o/orlowec_p/text_1910_zhizn_poslednie_dni_tolstogo.shtml><b>Жизнь, значение, последние дни Л. Н. Толстого</b></A>&nbsp;<small>[1910]</small> <b>38k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Дурылин С.Н.</b> <A HREF=/d/durylin_s_n/text_1929_u_tolstogo.shtml><b>У Толстого и о Толстом</b></A>&nbsp;<small>[1929]</small> <b>116k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Ежов Н.М.</b> <A HREF=/e/ezhow_n_m/text_1899_u_tolstogo.shtml><b>У графа Л. Н. Толстого</b></A>&nbsp;<small>[1899]</small> <b>8k</b> &nbsp; <small> Проза </small><br></DL>
+<DL><DT><li> <b>Елпатьевский С.Я.</b> <A HREF=/e/elpatxewskij_s_j/text_1912_tolstoy_oldorfo.shtml><b>Лев Николаевич Толстой</b></A>&nbsp;<small>[1912]</small> <b>&#1122;</b>  <b>98k</b> &nbsp; <small> Мемуары </small><br><DD><font color="#555555">Воспоминания и характеристика.</font></DL>
+<DL><DT><li> <b>Желтов Ф.А.</b> <A HREF=/z/zheltow_f_a/text_1918_tolstoy.shtml><b>Воспоминания о знакомстве с Л.Н. Толстым</b></A>&nbsp;<small>[1918]</small> <b>6k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Жиркевич А.В.</b> <A HREF=/z/zhirkewich_a_w/text_0040.shtml><b>Три встречи с Толстым</b></A>&nbsp;<small>[1915]</small> <b>96k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Зайцев Б.К.</b> <A HREF=/z/zajcew_b_k/text_1928_tolstoy.shtml><b>Толстой</b></A>&nbsp;<small>[1928]</small> <b>12k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Заметки.</font></DL>
+<DL><DT><li> <b>Зенгер А.В.</b> <A HREF=/z/zenger_a_w/text_1904_u_tolstogo.shtml><b>У Толстого</b></A>&nbsp;<small>[1904]</small> <b>17k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Иванов В.И.</b> <A HREF=/i/iwanow_w_i/text_1911_lev_tilstoy_i_kultura.shtml><b>Лев Толстой и культура</b></A>&nbsp;<small>[1911]</small> <b>27k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Иванов-Разумник Р.В.</b> <A HREF=/i/iwanowrazumnik_r_w/text_1913_lev_tolstoy_oldorfo.shtml><b>Лев Толстой</b></A>&nbsp;<small>[1913]</small> <b>&#1122;</b>  <b>349k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Измайлов А.А.</b> <A HREF=/i/izmajlow_a_a/text_1907_u_lva_tolstogo.shtml><b>У Льва Толстого</b></A>&nbsp;<small>[1907]</small> <b>24k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Ильинский И.В.</b> <A HREF=/i/ilxinskij_i_w/text_1912_vosp.shtml><b>Мои поездки в Ясную Поляну</b></A>&nbsp;<small>[1912]</small> <b>66k</b> &nbsp; <small> Мемуары </small><br><DD><font color="#555555">(Из юношеских воспоминаний).</font></DL>
+<DL><DT><li> <b>Иоанн К.</b> <A HREF=/i/ioann_k/text_1910_iz_dnevnika_ioanna_kronshtadskogo.shtml><b>Из дневника о. Иоанна Кронштадтского в обличение лжеучения графа Л. Толстого</b></A>&nbsp;<small>[1910]</small> <b>64k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Каценбоген С.З.</b> <A HREF=/k/kacenbogen_s_z/text_1928_tolstoy.shtml><b>Л. Н. Толстой</b></A>&nbsp;<small>[1928]</small> <b>23k</b> &nbsp; <small> Публицистика </small><br><DD><font color="#555555">(Социально-политические и философские воззрения).<br>
+Доклад на торжественном заседании пленума Саратовского Горсовета 1-го октября 1928 г., по поводу столетнего юбилея со дня рождения Л. Н. Толстого.</font></DL>
+<DL><DT><li> <b>Клечковский М.М.</b> <A HREF=/k/klechkowskij_m_m/text_1923_vosp_o_tolstom.shtml><b>Воспоминания о Л. Н. Толстом</b></A>&nbsp;<small>[1923]</small> <b>13k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Ковалевский М.М.</b> <A HREF=/k/kowalewskij_m_m/text_1913_russo.shtml><b>Можно ли считать Толстого продолжателем Руссо?</b></A>&nbsp;<small>[1913]</small> <b>26k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Кони А.Ф.</b> <A HREF=/k/koni_a_f/text_0430.shtml><b>Лев Николаевич Толстой</b></A>&nbsp;<small>[1908]</small> <b>119k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Короленко В.Г.</b> <A HREF=/k/korolenko_w_g/text_0820.shtml><b>(О Л. Н. Толстом)</b></A>&nbsp;<small>[1910]</small> <b>93k</b> &nbsp; <small> Мемуары </small><br><DD><font color="#555555">Лев Николаевич Толстой<br>
+Великий пилигрим <i>(Три встречи с Л. Н. Толстым)</i><br>Умер</font></DL>
+<DL><DT><li> <b>Короленко В.Г.</b> <A HREF=/k/korolenko_w_g/text_0950.shtml><b>Разговор с Толстым</b></A>&nbsp;<small>[1922]</small> <b>12k</b> &nbsp; <small> Мемуары </small><br><DD><font color="#555555">Максимализм и государственность</font></DL>
+<DL><DT><li> <b>Короленко В.Г.</b> <A HREF=/k/korolenko_w_g/text_1070-1.shtml><b>К десятилетию со дня смерти Л. Н. Толстого</b></A>&nbsp;<small>[1920]</small> <b>20k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Коц А.Я.</b> <A HREF=/k/koc_a_j/text_0040.shtml><b>Мои две встречи с Л. Н. Толстым</b></A>&nbsp;<small>[1939]</small> <b>21k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Крюков Ф.Д.</b> <A HREF=/k/krjukow_f_d/text_1910_dva_mira.shtml><b>Два мира</b></A>&nbsp;<small>[1910]</small> <b>9k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Кугульский С.Л.</b> <A HREF=/k/kugulxskij_s_l/text_1895_den_v_tolstogo.shtml><b>День у Толстого</b></A>&nbsp;<small>[1895]</small> <b>4k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Кузминская Т.А.</b> <A HREF=/k/kuzminskaja_t_a/text_moya_zhizn_doma_i_v_yasnoy_polyane.shtml><b>Моя жизнь дома и в Ясной Поляне</b></A>&nbsp;<small>[1924]</small> <b>904k</b> &nbsp; <small> Мемуары  <A HREF="/comment/t/tolstoj_lew_nikolaewich//k/kuzminskaja_t_a/text_moya_zhizn_doma_i_v_yasnoy_polyane">Комментарии:  ()</A> </small><br></DL>
+<DL><DT><li> <b>Купчинский Ф.П.</b> <A HREF=/k/kupchinskij_f_p/text_1909_tishina.shtml><b>Тишина</b></A>&nbsp;<small>[1909]</small> <b>9k</b> &nbsp; <small> Мемуары </small><br><DD><font color="#555555">(У Льва Николаевича Толстого)</font></DL>
+<DL><DT><li> <b>Лавров П.Л.</b> <A HREF=/l/lawrow_p_l/text_1886_starye_voprosy.shtml><b>Старые вопросы</b></A>&nbsp;<small>[1886]</small> <b>153k</b> &nbsp; <small> Публицистика </small><br><DD><font color="#555555">(Учение графа Л. Н. Толстого)</font></DL>
+<DL><DT><li> <b>Лопатин Н.П.</b> <A HREF=/l/lopatin_n_p/text_1909_vesti_iz_yasnoy_polyamy.shtml><b>Вести из Ясной Поляны</b></A>&nbsp;<small>[1909]</small> <b>7k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Меньшиков М.О.</b> <A HREF=/m/menxshikow_m_o/text_1899_velikoe_detstvo_oldorfo.shtml><b>Великое детство</b></A>&nbsp;<small>[1899]</small> <b>&#1122;</b>  <b>23k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">По поводу 40-летия литературной деятельности гр. Л. Н. Толстого.</font></DL>
+<DL><DT><li> <b>Меньшиков М.О.</b> <A HREF=/m/menxshikow_m_o/text_1902_iz_zaoisnyh_knizhek.shtml><b>Из записных книжек</b></A>&nbsp;<small>[1902]</small> <b>58k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Мережковский Д.С.</b> <A HREF=/m/merezhkowskij_d_s/text_1902_tolstoy_i_dostoevsky.shtml><b>Л. Толстой и Достоевский</b></A>&nbsp;<small>[1902]</small> <b>1712k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Жизнь, творчество и религия</font></DL>
+<DL><DT><li> <b>Мережковский Д.С.</b> <A HREF=/m/merezhkowskij_d_s/text_1910_zelenaya_palochka.shtml><b>Зеленая палочка</b></A>&nbsp;<small>[1910]</small> <b>5k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Мережковский Д.С.</b> <A HREF=/m/merezhkowskij_d_s/text_1922_tolstoy.shtml><b>Л. Толстой и большевизм</b></A>&nbsp;<small>[1922]</small> <b>12k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Мечников Л.И.</b> <A HREF=/m/mechnikow_l_i/text_1886_pisma.shtml><b>Три письма</b></A>&nbsp;<small>[1886]</small> <b>19k</b> &nbsp; <small> Эпистолярий </small><br><DD><font color="#555555">(Революционный эмигрант о Толстом и толстовщине).<br><I>
+Альманах "Прометей", 1967.</i></font></DL>
+<DL><DT><li> <b>Минский Н.М.</b> <A HREF=/m/minskij_n_m/text_0150.shtml><b>Толстой и реформация</b></A>&nbsp;<small>[1909]</small> <b>23k</b> &nbsp; <small> Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich//m/minskij_n_m/text_0150">Комментарии:  ()</A> </small><br></DL>
+<DL><DT><li> <b>Митропольский И.И.</b> <A HREF=/m/mitropolxskij_i_i/text_1909_v_yasnoy_polyane.shtml><b>В Ясной Поляне</b></A>&nbsp;<small>[1909]</small> <b>2k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Михайловский Н.К.</b> <A HREF=/m/mihajlowskij_n_k/text_1500.shtml><b>О г. Розанове, его великих открытиях, его маханальности и философической порнографии.- Несколько слов о г. Мережковском и Л. Толстом</b></A>&nbsp;<small>[1902]</small> <b>62k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Модель Г.И.</b> <A HREF=/m/modelx_g_i/text_1901_tolstoy.shtml><b>Граф Л. Н. Толстой в Ясной Поляне</b></A>&nbsp;<small>[1901]</small> <b>13k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Молчанов А.Н.</b> <A HREF=/m/molchanow_a_n/text_1890_v_yasnoy_polyane.shtml><b>В Ясной Поляне</b></A>&nbsp;<small>[1890]</small> <b>16k</b> &nbsp; <small> Мемуары, Публицистика </small><br></DL>
+<DL><DT><li> <b>Морозов Н.А.</b> <A HREF=/m/morozow_n_a/text_1908_svidanie_s_tolstym.shtml><b>Свидание с Л. Н. Толстым</b></A>&nbsp;<small>[1908]</small> <b>5k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Мочульский К.В.</b> <A HREF=/m/mochulxskij_k_w/text_1939_5_tolstoy.shtml><b>Толстой (1828-1910)</b></A>&nbsp;<small>[1939]</small> <b>40k</b> &nbsp; <small> Публицистика, Критика </small><br></DL>
+<DL><DT><li> <b>Мошин А.Н.</b> <A HREF=/m/moshin_a_n/text_0010.shtml><b>Воспоминания кн. Голицына</b></A>&nbsp;<small>[1908]</small> <b>8k</b> &nbsp; <small> Мемуары </small><br><DD><font color="#555555">(Некрасов, Достоевский, гр. Л.Н. Толстой в эпоху "Войны и мира", Ги де Мопассан)</font></DL>
+<DL><DT><li> <b>Мошин А.Н.</b> <A HREF=/m/moshin_a_n/text_1903_poezdka_v_yasnuyu_polyanu.shtml><b>Поездка в Ясную Поляну</b></A>&nbsp;<small>[1903]</small> <b>9k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Мускатблит Ф.Г.</b> <A HREF=/m/muskatblit_f_g/text_1902_beseda_s_tolstym.shtml><b>Беседа с Л. Н. Толстым</b></A>&nbsp;<small>[1902]</small> <b>13k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Наживин И.Ф.</b> <A HREF=/n/nazhiwin_i_f/text_1927_dusha_tolstogo.shtml><b>Душа Толстого</b></A>&nbsp;<small>[1927]</small> <b>581k</b> &nbsp; <small> Проза, Биографическая проза  <A HREF="/comment/t/tolstoj_lew_nikolaewich//n/nazhiwin_i_f/text_1927_dusha_tolstogo">Комментарии:  ()</A> </small><br><DD><font color="#555555">(<b>Неопалимая купина</b>)</font></DL>
+<DL><DT><li> <b>Никольский Н.М.</b> <A HREF=/n/nikolxskij_n_m/text_1900_progulka.shtml><b>Прогулка с Л. Н. Толстым</b></A>&nbsp;<small>[1900]</small> <b>13k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Оболенский А.Д.</b> <A HREF=/o/obolenskij_a_d/text_1923_dve_vstrechi_s_tolstym.shtml><b>Две встречи с Л. Н. Толстым</b></A>&nbsp;<small>[1923]</small> <b>29k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Оболенский Л.Е.</b> <A HREF=/o/obolenskij_l_e/text_0020.shtml><b>Из "Литературных воспоминаний и характеристик"</b></A>&nbsp;<small>[1904]</small> <b>21k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Окрейц С.С.</b> <A HREF=/o/okrejc_s_s/text_1900_u_grafa_tolstogo.shtml><b>У графа Л. Н. Толстого</b></A>&nbsp;<small>[1900]</small> <b>13k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Олден-Уорд М.</b> <A HREF=/o/oldenuord_m/text_1900_the_prophets_of_the_19_century-oldorfo.shtml><b>Три биографии</b></A>&nbsp;<small>[1900]</small> <b>&#1122;</b>  <b>222k</b> &nbsp; <small> Переводы, Публицистика, Биографическая проза </small><br><DD><font color="#555555">(<b>Prophets of the Nineteenth Century: Carlyle, Ruskin, Tolstoi</b>).<br>
+<a href="http://az.lib.ru/k/karlejlx_t/">Томасъ Карлейль</a>.<br><a href="http://az.lib.ru/r/reskin_d/">Джонъ Рескинъ</a>.<br><a href="http://az.lib.ru/t/tolstoj_lew_nikolaewich/">Левъ Толстой.</a></font><DD><small><a href=/img/o/oldenuord_m/text_1900_the_prophets_of_the_19_century-oldorfo/index.shtml>Иллюстрации/приложения: 3 шт.</a></small></DL>
+<DL><DT><li> <b>Орлов М.Н.</b> <A HREF=/o/orlow_m_n/text_1907_vosp_o_tolstom_oldorfo.shtml><b>Воспоминания о Л. Н. Толстом</b></A>&nbsp;<small>[1907]</small> <b>&#1122;</b>  <b>53k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Павленко П.А.</b> <A HREF=/p/pawlenko_p_a/text_1940_o_tolstom.shtml><b>О Л. Н. Толстом</b></A>&nbsp;<small>[1940]</small> <b>3k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Перцов П.П.</b> <A HREF=/p/percow_p_p/text_0010.shtml><b>Литературные афоризмы</b></A>&nbsp;<small>[1897]</small> <b>75k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">I. О Пушкине. Фрагменты<br>
+II. Гоголь<br>III. Лермонтов<br>IV. Тургенев<br>V. Достоевский<br>VI. Лев Толстой<br>VII. <a href="http://az.lib.ru/r/rozanow_w_w/">Розанов</a></font></DL>
+<DL><DT><li> <b>Петров Г.С.</b> <A HREF=/p/petrow_g_s/text_1908_u_tolstogo.shtml><b>У Л. Н. Толстого</b></A>&nbsp;<small>[1908]</small> <b>11k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Плеханов Г.В.</b> <A HREF=/p/plehanow_g_w/text_1921_tolstoy_i_priroda.shtml><b>Толстой и природа</b></A>&nbsp;<small>[1921]</small> <b>9k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Полнер Т.И.</b> <A HREF=/p/polner_t_i/text_1920_o_tolstom.shtml><b>О Толстом (Клочки воспоминаний)</b></A>&nbsp;<small>[1920]</small> <b>39k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Полнер Т.И.</b> <A HREF=/p/polner_t_i/text_1928_lev_tostoy_i_ego_zhena.shtml><b>Лев Толстой и его жена. История одной любви</b></A>&nbsp;<small>[1928]</small> <b>409k</b> &nbsp; <small> Публицистика, Биографическая проза  <A HREF="/comment/t/tolstoj_lew_nikolaewich//p/polner_t_i/text_1928_lev_tostoy_i_ego_zhena">Комментарии:  ()</A> </small><br></DL>
+<DL><DT><li> <b>Попов И.И.</b> <A HREF=/p/popow_i_i/text_1903_iz_zapisnoy_knizki_turista.shtml><b>Из записной книжки туриста</b></A>&nbsp;<small>[1903]</small> <b>17k</b> &nbsp; <small> Мемуары </small><br><DD><font color="#555555">(Ясная Поляна)</font></DL>
+<DL><DT><li> <b>Пришвин М.М.</b> <A HREF=/p/prishwin_m_m/text_14_otkliki_na_smert_tolstogo.shtml><b>Отклики на смерть Толстого</b></A>&nbsp;<small>[1910]</small> <b>31k</b> &nbsp; <small> Проза, Публицистика </small><br><DD><font color="#555555"><i>Цикл "<b>Новая Земля</b>".</i></font></DL>
+<DL><DT><li> <b>Пругавин А.С.</b> <A HREF=/p/prugawin_a_s/text_1911_lev_tolstoy_oldorfo.shtml><b>Лев Толстой и "богочеловеки"</b></A>&nbsp;<small>[1911]</small> <b>&#1122;</b>  <b>51k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Ракшанин Н.О.</b> <A HREF=/r/rakshanin_n_o/text_1894_u_tolstogo.shtml><b>У гр. Л. Н. Толстого</b></A>&nbsp;<small>[1894]</small> <b>10k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Ракшанин Н.О.</b> <A HREF=/r/rakshanin_n_o/text_1896_tolstoy.shtml><b>Беседа с графом Л. Н. Толстым</b></A>&nbsp;<small>[1896]</small> <b>14k</b> &nbsp; <small> Публицистика </small><br><DD><font color="#555555">(Впечатления)</font></DL>
+<DL><DT><li> <b>Репин И.Е.</b> <A HREF=/r/repin_i_e/text_0040.shtml><b>О графе Льве Николаевиче Толстом</b></A>&nbsp;<small>[1925]</small> <b>19k</b> &nbsp; <small> Мемуары </small><br><DD><font color="#555555">(Мои личные впечатления и воспоминания)</font></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1270.shtml><b>Поездка в Ясную Поляну</b></A>&nbsp;<small>[1908]</small> <b>22k</b> &nbsp; <small> Эпистолярий </small><br></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1898_tolstoy.shtml><b>Гр. Л.H. Толстой</b></A>&nbsp;<small>[1898]</small> <b>23k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1900_novaya_rabota.shtml><b>Новая работа о Толстом и Достоевском</b></A>&nbsp;<small>[1900]</small> <b>22k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Лев Толстой и Достоевский. Д. Мережковского. "Мир Искусства". 1900. NoNo 1-12.</font></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1907_2_nazakate_dney.shtml><b>На закате дней</b></A>&nbsp;<small>[1907]</small> <b>15k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Л. Толстой и быт.</font></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1907_3_nazakate_dney.shtml><b>На закате дней</b></A>&nbsp;<small>[1907]</small> <b>11k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Л. Толстой и интеллигенция.</font></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1907_nazakate_dney.shtml><b>На закате дней</b></A>&nbsp;<small>[1907]</small> <b>27k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">К 55-летию литературной деятельности Л.Н. Толстого.</font></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1908_80_letie_rozhdeniya_tolstogo.shtml><b>80-летие рождения гр. Л.Н. Толстого</b></A>&nbsp;<small>[1908]</small> <b>8k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1908_chego_nedostaet_tolstomu.shtml><b>Чего недостает Толстому?</b></A>&nbsp;<small>[1908]</small> <b>7k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1908_krasota_molchaniya.shtml><b>Красота молчания</b></A>&nbsp;<small>[1908]</small> <b>4k</b> &nbsp; <small> Публицистика </small><br><DD><font color="#555555">(К юбилею Л. Н. Толстого)</font></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1908_odno_vosp_o_tolstom.shtml><b>Одно воспоминание о Л. Н. Толстом</b></A>&nbsp;<small>[1908]</small> <b>15k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1908_tolstoy.shtml><b>Л.Н. Толстой</b></A>&nbsp;<small>[1908]</small> <b>21k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1908_tolstoy_mezhdy_velikimi.shtml><b>Толстой между великими мира</b></A>&nbsp;<small>[1908]</small> <b>17k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1908_veliky_mir_serdza.shtml><b>Великий мир сердца</b></A>&nbsp;<small>[1908]</small> <b>19k</b> &nbsp; <small> Публицистика </small><br><DD><font color="#555555">(Нечто о Л.Н. Толстом).</font></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1910_gde_zhe_pokoy.shtml><b>Где же "покой" Толстому?</b></A>&nbsp;<small>[1910]</small> <b>3k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1910_gr_tolstoy.shtml><b>Гр. Л. Н. Толстой</b></A>&nbsp;<small>[1910]</small> <b>18k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1910_konchina_tolstogo.shtml><b>Кончина Л.Н. Толстого</b></A>&nbsp;<small>[1910]</small> <b>2k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1910_pered_grobom_tolstogo.shtml><b>Перед гробом Толстого</b></A>&nbsp;<small>[1910]</small> <b>5k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1910_tolstoy.shtml><b>Толстой и крапивенские аборигены</b></A>&nbsp;<small>[1910]</small> <b>10k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1910_tolstoy_i_grot.shtml><b>Л.Н. Толстой и Н.Я. Грот</b></A>&nbsp;<small>[1911]</small> <b>25k</b> &nbsp; <small> Публицистика </small><br><DD><font color="#555555">(Предсмертные мысли Л.Н. Толстого).</font></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1910_yazychestvo.shtml><b>Язычество и христианство в Ясной Поляне</b></A>&nbsp;<small>[1910]</small> <b>16k</b> &nbsp; <small> Публицистика </small><br><DD><font color="#555555">(К уходу Л.Н. Толстого).</font></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1911_rokovoe.shtml><b>Роковое в "наследии" Толстого...</b></A>&nbsp;<small>[1911]</small> <b>20k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1912_tolstoy_i_russkaya_tzerkov.shtml><b>Л. Н. Толстой и Русская Церковь</b></A>&nbsp;<small>[1912]</small> <b>30k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Розенберг В.А.</b> <A HREF=/r/rozenberg_w_a/text_1913_tolstoy_i_vedomosti_oldorfo.shtml><b>Л. Н. Толстой и "Русские Ведомости"</b></A>&nbsp;<small>[1913]</small> <b>&#1122;</b>  <b>28k</b> &nbsp; <small> Мемуары </small><br><DD><small><a href=/img/r/rozenberg_w_a/text_1913_tolstoy_i_vedomosti_oldorfo/index.shtml>Иллюстрации/приложения: 2 шт.</a></small></DL>
+<DL><DT><li> <b>Садовской Б.А.</b> <A HREF=/s/sadowskoj_b_a/text_1911_tolstoy_i_smert.shtml><b>Толстой и смерть</b></A>&nbsp;<small>[1911]</small> <b>12k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Сафонов С.А.</b> <A HREF=/s/safonow_s_a/text_1899_beseda_s_tolstym.shtml><b>Беседа с Л. Н. Толстым</b></A>&nbsp;<small>[1899]</small> <b>7k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Свенцицкий В.П.</b> <A HREF=/s/swencickij_w_p/text_0130_venok.shtml><b>Венок на могилу Льва Толстого</b></A>&nbsp;<small>[1912]</small> <b>84k</b> &nbsp; <small> Биографическая проза </small><br></DL>
+<DL><DT><li> <b>Сергеенко П.А.</b> <A HREF=/s/sergeenko_p_a/text_1906_v_yasnoy_polyane.shtml><b>В Ясной Поляне</b></A>&nbsp;<small>[1906]</small> <b>25k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Сергеенко П.А.</b> <A HREF=/s/sergeenko_p_a/text_1908_hertzen_i_tolstoy.shtml><b>Герцен и Толстой</b></A>&nbsp;<small>[1908]</small> <b>12k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Сергеенко П.А.</b> <A HREF=/s/sergeenko_p_a/text_1908_v_yasnoy_polyane.shtml><b>В Ясной Поляне</b></A>&nbsp;<small>[1908]</small> <b>18k</b> &nbsp; <small> Публицистика </small><br><DD><font color="#555555">(Вечерние курсы)</font></DL>
+<DL><DT><li> <b>Сергеенко П.А.</b> <A HREF=/s/sergeenko_p_a/text_1910_vecher_v_yasnoy.shtml><b>Вечер в "Ясной"</b></A>&nbsp;<small>[1910]</small> <b>9k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Скайлер Ю.</b> <A HREF=/s/skajler_e/text_1889_count_leo_tolstoy_twenty_years_ago.shtml><b>Граф Л. Н. Толстой двадцать лет назад</b></A>&nbsp;<small>[1889]</small> <b>13k</b> &nbsp; <small> Переводы, Мемуары </small><br><DD><font color="#555555"><i>(Отрывки)</i>.<br><b>
+Count <a href="http://az.lib.ru/t/tolstoj_lew_nikolaewich/indexvote.shtml">Leo Tolstoy</a> twenty years ago</b>.</font><DD><small><a href=/img/s/skajler_e/text_1889_count_leo_tolstoy_twenty_years_ago/index.shtml>Иллюстрации/приложения: 1 шт.</a></small></DL>
+<DL><DT><li> <b>Скиталец</b> <A HREF=/s/skitalec/text_1934_lev_tolstoy.shtml><b>Лев Толстой (Встречи)</b></A>&nbsp;<small>[1934]</small> <b>18k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Соловьев-Андреевич Е.А.</b> <A HREF=/s/solowxewandreewich_e_a/text_0030.shtml><b>Л. Н. Толстой. Его жизнь и литературная деятельность</b></A>&nbsp;<small>[1895]</small> <b>354k</b> &nbsp; <small> Биографическая проза </small><br><DD><font color="#555555">Биографическая библиотека Флорентия Павленкова</font><DD><small><a href=/img/s/solowxewandreewich_e_a/text_0030/index.shtml>Иллюстрации/приложения: 1 шт.</a></small></DL>
+<DL><DT><li> <b>Соловьев-Андреевич Е.А.</b> <A HREF=/s/solowxewandreewich_e_a/text_1903_v_yasnoy_polyane.shtml><b>В Ясной Поляне</b></A>&nbsp;<small>[1903]</small> <b>19k</b> &nbsp; <small> Публицистика </small><br><DD><font color="#555555">Части I, IV, IX.</font></DL>
+<DL><DT><li> <b>Сперанский В.Н.</b> <A HREF=/s/speranskij_w_n/text_1913_tolstoy_lev.shtml><b>Толстой, Лев Николаевич</b></A>&nbsp;<small>[1913]</small> <b>6k</b> &nbsp; <small> Публицистика, Философия, Справочная </small><br><DD><small><a href=/img/s/speranskij_w_n/text_1913_tolstoy_lev/index.shtml>Иллюстрации/приложения: 1 шт.</a></small></DL>
+<DL><DT><li> <b>Спиро С.П.</b> <A HREF=/s/spiro_s_p/text_1909_tolstoy_o_gogole.shtml><b>Толстой о Гоголе</b></A>&nbsp;<small>[1909]</small> <b>6k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Спиро С.П.</b> <A HREF=/s/spiro_s_p/text_1909_tolstoy_o_mechnikove.shtml><b>Толстой о И. И. Мечникове</b></A>&nbsp;<small>[1909]</small> <b>5k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Спиро С.П.</b> <A HREF=/s/spiro_s_p/text_1909_tolstoy_o_vehah.shtml><b>Л. H. Толстой о "Вехах"</b></A>&nbsp;<small>[1909]</small> <b>5k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Срезневский В.И.</b> <A HREF=/s/sreznewskij_w_i/text_1923_otluchenie_tolstogo_oldorfo.shtml><b>Отражение в русском обществе отлучения Л. Н. Толстого от церкви</b></A>&nbsp;<small>[1923]</small> <b>&#1122;</b>  <b>65k</b> &nbsp; <small> Публицистика </small><br><DD><font color="#555555">(По сведениям департамента полиции.)</font></DL>
+<DL><DT><li> <b>Срезневский В.И.</b> <A HREF=/s/sreznewskij_w_i/text_1923_tolstoy_v_peterburge.shtml><b>Л. Н. Толстой в Петербурге в феврале 1897 г</b></A>&nbsp;<small>[1923]</small> <b>20k</b> &nbsp; <small> Публицистика </small><br><DD><font color="#555555">(по данным Петроградского Охранного Отделения).</font></DL>
+<DL><DT><li> <b>Стасов В.В.</b> <A HREF=/s/stasow_w_w/text_1877_portret_tolstogo.shtml><b>Портрет Льва Толстого</b></A>&nbsp;<small>[1877]</small> <b>6k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Страхов Н.Н.</b> <A HREF=/s/strahow_n_n/text_1891_tolki_o_tolstom.shtml><b>Толки о Л.Н. Толстом</b></A>&nbsp;<small>[1891]</small> <b>62k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Струве П.Б.</b> <A HREF=/s/struwe_p_b/text_1910_tolstoy.shtml><b>Жизнь и смерть Льва Толстого</b></A>&nbsp;<small>[1910]</small> <b>11k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Суворин А.С.</b> <A HREF=/s/suworin_a_s/text_1891_zametki.shtml><b>Литературные заметки</b></A>&nbsp;<small>[1891]</small> <b>3k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Сумбатов-Южин А.И.</b> <A HREF=/s/sumbatowjuzhin_a_i/text_1906_tri_vstrechi.shtml><b>Три встречи</b></A>&nbsp;<small>[1906]</small> <b>9k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Сухотина-Толстая Т.Л.</b> <A HREF=/s/suhotinatolstaja_t_l/text_0020.shtml><b>Воспоминания</b></A>&nbsp;<small>[1950]</small> <b>880k</b> &nbsp; <small> Мемуары  <A HREF="/comment/t/tolstoj_lew_nikolaewich//s/suhotinatolstaja_t_l/text_0020">Комментарии:  ()</A> </small><br><DD><font color="#555555">Детство Тани Толстой в Ясной Поляне<br>
+Отрочество Тани Толстой<br>Друзья и гости Ясной Поляны<br><i>Иван Сергеевич Тургенев<br>Николай Николаевич Ге<br>Л. А. Сулержицкий<br>Швед Абраам фон Бунде<br>"Старушка Шмидт"<br></i>О том, как мы с отцом решали земельный вопрос<br>О смерти моего отца и об отдаленных причинах его ухода<br>Зарницы памяти</font></DL>
+<DL><DT><li> <b>Сухотина-Толстая Т.Л.</b> <A HREF=/s/suhotinatolstaja_t_l/text_0030.shtml><b>Дневник</b></A>&nbsp;<small>[1932]</small> <b>1105k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Сухотина-Толстая Т.Л.</b> <A HREF=/s/suhotinatolstaja_t_l/text_1923_iz_dnevnika_oldorfo.shtml><b>Из дневника T. Л. Толстой (Сухотиной)</b></A>&nbsp;<small>[1923]</small> <b>&#1122;</b>  <b>42k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Тищенко Ф.Ф.</b> <A HREF=/t/tishenko_f_f/text_1909_tolstoy_u_chertkova.shtml><b>Л. Н. Толстой у В. Г. Черткова</b></A>&nbsp;<small>[1909]</small> <b>2k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Толстая С.А.</b> <A HREF=/t/tolstaja_s_a/text_0010.shtml><b>Дневники (1897-1909)</b></A>&nbsp;<small>[1910]</small> <b>757k</b> &nbsp; <small> Мемуары  <A HREF="/comment/t/tolstoj_lew_nikolaewich//t/tolstaja_s_a/text_0010">Комментарии:  ()</A> </small><br><DD><font color="#555555">Редакция и предисловие С. Л. Толстого
+Примечания С. Л. Толстого и Г. А. Волкова<br>М., Кооперативное издательство "Север", 1932.<br>К сожалению, при сканировании пропущены развороты стр. 266-267 и 270-271.</font></DL>
+<DL><DT><li> <b>Толстая С.А.</b> <A HREF=/t/tolstaja_s_a/text_0020.shtml><b>Дневник (1910)</b></A>&nbsp;<small>[1910]</small> <b>275k</b> &nbsp; <small> Мемуары  <A HREF="/comment/t/tolstoj_lew_nikolaewich//t/tolstaja_s_a/text_0020">Комментарии:  ()</A> </small><br></DL>
+<DL><DT><li> <b>Толстая С.А.</b> <A HREF=/t/tolstaja_s_a/text_0030.shtml><b>Ежедневники</b></A>&nbsp;<small>[1919]</small> <b>759k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Толстой И.Л.</b> <A HREF=/t/tolstoj_i_l/text_0050.shtml><b>Мои воспоминания</b></A>&nbsp;<small>[1913]</small> <b>637k</b> &nbsp; <small> Мемуары  <A HREF="/comment/t/tolstoj_lew_nikolaewich//t/tolstoj_i_l/text_0050">Комментарии:  ()</A> </small><br></DL>
+<DL><DT><li> <b>Толстой С.Л.</b> <A HREF=/t/tolstoj_s_l/text_1923_tolstoy_umor.shtml><b>Юмор в разговорах Л. Н. Толстого</b></A>&nbsp;<small>[1923]</small> <b>24k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Толстой С.Л.</b> <A HREF=/t/tolstoj_s_l/text_1923_v_astapove.shtml><b>В Астапове</b></A>&nbsp;<small>[1923]</small> <b>24k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Успенский Н.В.</b> <A HREF=/u/uspenskij_n_w/text_0130.shtml><b>Гр. Л. Н. Толстой</b></A>&nbsp;<small>[1889]</small> <b>15k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Успенский Н.В.</b> <A HREF=/u/uspenskij_n_w/text_0140.shtml><b>Гр. Л. Н. Толстой в Москве</b></A>&nbsp;<small>[1889]</small> <b>7k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Успенский Н.В.</b> <A HREF=/u/uspenskij_n_w/text_0150.shtml><b>Вести о гр. Л. Н. Толстом</b></A>&nbsp;<small>[1889]</small> <b>17k</b> &nbsp; <small> Мемуары  <A HREF="/comment/t/tolstoj_lew_nikolaewich//u/uspenskij_n_w/text_0150">Комментарии:  ()</A> </small><br></DL>
+<DL><DT><li> <b>Федоров Н.Ф.</b> <A HREF=/f/fedorow_n_f/text_1903_tolstoy.shtml><b>Толстой и братское единение</b></A>&nbsp;<small>[1903]</small> <b>16k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Франк С.Л.</b> <A HREF=/f/frank_s_l/text_1910_pamyati_tolstogo.shtml><b>Памяти Льва Толстого</b></A>&nbsp;<small>[1910]</small> <b>31k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Хирьяков А.М.</b> <A HREF=/h/hirxjakow_a_m/text_1908_posle_ubileya.shtml><b>После юбилея</b></A>&nbsp;<small>[1908]</small> <b>3k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Хирьяков А.М.</b> <A HREF=/h/hirxjakow_a_m/text_1910_poslednya_vstrecha.shtml><b>Последняя встреча с Л. Н. Толстым</b></A>&nbsp;<small>[1910]</small> <b>4k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Хирьяков А.М.</b> <A HREF=/h/hirxjakow_a_m/text_1913_o_tolstom_oldorfo.shtml><b>Воспоминание о Л. Н. Толстом</b></A>&nbsp;<small>[1913]</small> <b>&#1122;</b>  <b>1k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Ходасевич В.Ф.</b> <A HREF=/h/hodasewich_w_f/text_1935_uhod_tolstogo.shtml><b>Уход Толстого</b></A>&nbsp;<small>[1935]</small> <b>22k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Черткова А.К.</b> <A HREF=/c/chertkowa_a_k/text_0010.shtml><b>Из воспоминаний о Л. Н. Толстом</b></A>&nbsp;<small>[1926]</small> <b>63k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Шестов Л.И.</b> <A HREF=/s/shestow_l_i/text_1908_razrushauschy_miry.shtml><b>Разрушающий и созидающий миры</b></A>&nbsp;<small>[1908]</small> <b>102k</b> &nbsp; <small> Публицистика </small><br><DD><font color="#555555">(По поводу 80-летнего юбилея Толстого).</font></DL>
+<DL><DT><li> <b>Шестов Л.И.</b> <A HREF=/s/shestow_l_i/text_1935_yasnaya_polyana.shtml><b>Ясная Поляна и Астапово</b></A>&nbsp;<small>[1935]</small> <b>45k</b> &nbsp; <small> Публицистика </small><br><DD><font color="#555555">(К двадцатипятилетию со дня смерти Л. Толстого).</font></DL>
+<DL><DT><li> <b>Шкляр Е.Л.</b> <A HREF=/s/shkljar_e_l/text_1921_dostoevasky.shtml><b>Достоевский и Толстой</b></A>&nbsp;<small>[1921]</small> <b>3k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">(Лекции <a href="http://az.lib.ru/b/belyj_a/">А. Белаго</a> и <a href="http://az.lib.ru/g/gidoni_a_i/">А. Гидони</a>).</font></DL>
+<DL><DT><li> <b>Шмелев И.С.</b> <A HREF=/s/shmelew_i_s/text_1937_kak_ya_hodil_k_tolstomu.shtml><b>Как я ходил к Толстому</b></A>&nbsp;<small>[1937]</small> <b>19k</b> &nbsp; <small> Проза </small><br></DL>
+<DL><DT><li> <b>Шохор-Троцкий К.С.</b> <A HREF=/s/shohortrockij_k_s/text_1926_k_ubileyu.shtml><b>К юбилею отлучения Толстого</b></A>&nbsp;<small>[1926]</small> <b>6k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Шохор-Троцкий К.С.</b> <A HREF=/s/shohortrockij_k_s/text_1939_tolstoy_i_studenty.shtml><b>Толстой и студенческое движение 1899 г</b></A>&nbsp;<small>[1939]</small> <b>48k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Щеголев П.Е.</b> <A HREF=/s/shegolew_p_e/text_0170.shtml><b>Встречи с Толстым</b></A>&nbsp;<small>[1928]</small> <b>33k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Энгельгардт Н.А.</b> <A HREF=/e/engelxgardt_n_a/text_1900_u_tolstogo.shtml><b>У гр. Льва Ник. Толстого</b></A>&nbsp;<small>[1900]</small> <b>9k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Эфрон С.К.</b> <A HREF=/e/efron_s_k/text_1902_gilyarov.shtml><b>Н. Гиляров-Платонов и Гр. Л. Толстой</b></A>&nbsp;<small>[1902]</small> <b>17k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Яцимирский А.И.</b> <A HREF=/j/jacimirskij_a_i/text_1902_vosp_oldorfo.shtml><b>Воспоминания писателей-самородков о их старших собратьях</b></A>&nbsp;<small>[1902]</small> <b>&#1122;</b>  <b>83k</b> &nbsp; <small> Публицистика </small><br><DD><font color="#555555">(H. В. и Г. И. Успенские, Я. П. Полонский, B. М. Гаршин, Н. П. Огарев, гр. Л. Н. Толстой и др.).<br><I>
+Текст издания: журнал "Русская Мысль", кн.XI, 1902</i>.</font></DL>
+
+</small><p><font size=+1><b><a name=gr12>Полное собрание сочинений:<gr0></b></font><br>
+
+<font color=#393939 size=-1><i></i></font></p>
+<DL><DT><li><A HREF=text_0880.shtml><b>Том 49, Записки христианина, Дневники 1881-1887, Полное Собрание Сочинений</b></A>&nbsp;<small>[1881]</small> <b>279k</b> &nbsp; <small>Оценка:<b>4.03*8</b> &nbsp;  Мемуары  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0880">Комментарии: 1 (02/12/2004)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_0960.shtml><b>Том 57, Дневники и записные книжки 1909, Полное собрание сочинений</b></A>&nbsp;<small>[1909]</small> <b>504k</b> &nbsp; <small>Оценка:<b>4.13*6</b> &nbsp;  Мемуары </small><br></DL>
+<DL><DT><li><A HREF=text_1040.shtml><b>Том 52, Дневники и записные книжки 1891 - 1894, Полное Собрание Сочинений</b></A>&nbsp;<small>[1891]</small> <b>512k</b> &nbsp; <small>Оценка:<b>4.29*5</b> &nbsp;  Мемуары </small><br></DL>
+<DL><DT><li><A HREF=text_1050.shtml><b>Том 58, Дневники и записные книжки, 1910, Полное собрание сочинений</b></A>&nbsp;<small>[1910]</small> <b>419k</b> &nbsp; <small>Оценка:<b>4.90*16</b> &nbsp;  Мемуары  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_1050">Комментарии: 5 (09/03/2013)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_1100.shtml><b>Том 67, Письма 1894, Полное собрание сочинений</b></A>&nbsp;<small>[1894]</small> <b>686k</b> &nbsp; <small>Оценка:<b>6.00*3</b> &nbsp;  Эпистолярий </small><br></DL>
+<DL><DT><li><A HREF=text_1190.shtml><b>Том 90. Полное собрание сочинений</b></A>&nbsp;<small>[1958]</small> <b>822k</b> &nbsp; <small>Оценка:<b>4.28*13</b> &nbsp;  Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_1200.shtml><b>Том 39. Статьи 1893-1898</b></A>&nbsp;<small>[1956]</small> <b>552k</b> &nbsp; <small> Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_1200">Комментарии: 1 (06/11/2011)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_1210.shtml><b>Том 23. Произведения 1879-1884, Полное собрание сочинений</b></A>&nbsp;<small>[1958]</small> <b>1384k</b> &nbsp; <small> Религия  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_1210">Комментарии: 1 (28/01/2010)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_1240.shtml><b>Том 37, Произведения 1906-1910, Полное собрание сочинений</b></A>&nbsp;<small>[1956]</small> <b>985k</b> &nbsp; <small>Оценка:<b>8.00*3</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_1240">Комментарии: 1 (07/12/2018)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_1260.shtml><b>Том 28. Царство божие внутри вас, Полное собрание сочинений</b></A>&nbsp;<small>[1893]</small> <b>937k</b> &nbsp; <small>Оценка:<b>4.56*23</b> &nbsp;  Религия  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_1260">Комментарии: 15 (16/01/2019)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_1270.shtml><b>Том 34. Произведения 1900-1903, Полное собрание сочинений</b></A>&nbsp;<small>[1952]</small> <b>1317k</b> &nbsp; <small>Оценка:<b>3.84*9</b> &nbsp;  Драматургия </small><br></DL>
+<DL><DT><li><A HREF=text_1280.shtml><b>Том 35. Произведения 1902-1904, Полное собрание сочинений</b></A>&nbsp;<small>[1950]</small> <b>1731k</b> &nbsp; <small>Оценка:<b>4.97*14</b> &nbsp;  Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_1290.shtml><b>Том 45. Произведения 1910, Полное собрание сочинений</b></A>&nbsp;<small>[1956]</small> <b>1117k</b> &nbsp; <small> Религия </small><br></DL>
+<DL><DT><li><A HREF=text_1300.shtml><b>Том 30, Произведения 1882-1889, Полное собрание сочинений</b></A>&nbsp;<small>[1951]</small> <b>1438k</b> &nbsp; <small>Оценка:<b>3.40*4</b> &nbsp;  Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_1300">Комментарии: 2 (13/01/2009)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_1310.shtml><b>Том 31. Произведения 1890-1900, Полное собрание сочинений</b></A>&nbsp;<small>[1954]</small> <b>692k</b> &nbsp; <small>Оценка:<b>5.83*4</b> &nbsp;  Проза  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_1310">Комментарии: 1 (26/09/2008)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_1320.shtml><b>Том 29, Произведения 1891-1894, Полное собрание сочинений</b></A>&nbsp;<small>[1954]</small> <b>965k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_1330.shtml><b>Том 84, Письма к жене С. А. Толстой 1887-1910, Полное собрание сочинений</b></A>&nbsp;<small>[1949]</small> <b>857k</b> &nbsp; <small>Оценка:<b>4.56*7</b> &nbsp;  Эпистолярий </small><br></DL>
+<DL><DT><li><A HREF=text_1340.shtml><b>Том 53, Дневники и записные книжки 1895-1899, Полное собрание сочинений</b></A>&nbsp;<small>[1953]</small> <b>766k</b> &nbsp; <small>Оценка:<b>6.00*3</b> &nbsp;  Мемуары  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_1340">Комментарии: 1 (06/05/2006)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_1360.shtml><b>Том 50, Дневники и записные книжки 1888-1889, Полное собрание сочинений</b></A>&nbsp;<small>[1952]</small> <b>483k</b> &nbsp; <small>Оценка:<b>8.00*4</b> &nbsp;  Мемуары  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_1360">Комментарии: 1 (16/11/2006)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_1360-1.shtml><b>Том 51, Дневники и записные книжки 1890, Полное собрание сочинений</b></A>&nbsp;<small>[1952]</small> <b>315k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li><A HREF=text_1370.shtml><b>Том 77, Письма 1907, Полное собрание сочинений</b></A>&nbsp;<small>[1956]</small> <b>780k</b> &nbsp; <small>Оценка:<b>5.84*6</b> &nbsp;  Эпистолярий </small><br></DL>
+<DL><DT><li><A HREF=text_1380.shtml><b>Том 24. Произведения 1880-1884, Полное собрание сочинений</b></A>&nbsp;<small>[1957]</small> <b>2199k</b> &nbsp; <small> Религия  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_1380">Комментарии: 5 (11/07/2011)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_1390.shtml><b>Том 41. Произведения 1904-1908, Полное собрание сочинений</b></A>&nbsp;<small>[1957]</small> <b>1271k</b> &nbsp; <small>Оценка:<b>7.29*10</b> &nbsp;  Философия  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_1390">Комментарии: 1 (26/05/2013)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_1400.shtml><b>Том 87, Письма к В. Г. Черткову, 1890-1896, Полное собрание сочинений</b></A>&nbsp;<small>[1937]</small> <b>1028k</b> &nbsp; <small>Оценка:<b>1.78*7</b> &nbsp;  Эпистолярий </small><br></DL>
+<DL><DT><li><A HREF=text_1430.shtml><b>Том 65, Письма 1890-1891 (январь-июнь), Полное собрание сочинений</b></A>&nbsp;<small>[1953]</small> <b>763k</b> &nbsp; <small> Эпистолярий </small><br></DL>
+<DL><DT><li><A HREF=text_1440.shtml><b>Том 42. Произведения 1904-1908, Полное собрание сочинений</b></A>&nbsp;<small>[1957]</small> <b>1918k</b> &nbsp; <small>Оценка:<b>7.46*4</b> &nbsp;  Философия  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_1440">Комментарии: 1 (08/11/2011)</A> </small><br></DL>
+<DL><DT><li><A HREF=text_1450.shtml><b>Том 70, Письма 1897, Полное собрание сочинений</b></A>&nbsp;<small>[1954]</small> <b>511k</b> &nbsp; <small>Оценка:<b>7.00*3</b> &nbsp;  Эпистолярий </small><br></DL>
+<DL><DT><li><A HREF=text_1480.shtml><b>Том 71, Письма 1898, Полное собрание сочинений</b></A>&nbsp;<small>[1954]</small> <b>634k</b> &nbsp; <small> Эпистолярий </small><br></DL>
+<DL><DT><li><A HREF=text_1550.shtml><b>"Как четвертого числа..."</b></A>&nbsp;<small>[1855]</small> <b>7k</b> &nbsp; <small>Оценка:<b>7.36*7</b> &nbsp;  Поэзия </small><br></DL>
+<DL><DT><li><A HREF=text_1610-1.shtml><b>"Как восьмого сентября..."</b></A>&nbsp;<small>[1855]</small> <b>8k</b> &nbsp; <small> Поэзия </small><br></DL>
+
+</small><p><font size=+1><b><a name=gr13>О творчестве автора:<gr0></b></font><br>
+
+<font color=#393939 size=-1><i></i></font></p>
+<DL><DT><li> <b>Калинцев И. </b> <A HREF=text_191_lev_tolstoy_v_bolgarii_oldorfo.shtml><b>Л. Н. Толстой в Болгарии при жизни и после смерти</b></A>&nbsp;<small>[1911]</small> <b>&#1122;</b>  <b>35k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Лозанова А.Н. </b> <A HREF=text_1929_lev_tolstoy_i_ustnaya_slovesnost.shtml><b>Лев Толстой и устная словесность</b></A>&nbsp;<small>[1929]</small> <b>32k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Лурье Я.С. </b> <A HREF=text_0360.shtml><b>После Льва Толстого</b></A>&nbsp;<small>[1993]</small> <b>442k</b> &nbsp; <small>Оценка:<b>4.86*12</b> &nbsp;  Публицистика, Критика, Философия  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_0360">Комментарии: 2 (01/10/2019)</A> </small><br><DD><font color="#555555"><i>Исторические воззрения Толстого и проблемы XX века.</i><br>
+<b>I. Исторический "атомизм" в "Войне и мире"</b><br> Историческая концепция в первой завершенной и в окончательной редакции романа<br> Восприятие критикой исторической концепции романа<br> Историческая необходимость: Толстой, Гегель и Бокль<br> "Дифференциал истории"<br> Толстой и исторический материализм<br> Вопрос о необходимости и свободе<br> "Дух армии и народа" -- Толстой и К. Поппер<br> Проблема патриотизма -- Толстой и Достоевский<br> Отношение к государству и власти<br><b>II. Толстой в XX веке</b><br> Толстой и революция 1905 года<br> Толстой и Столыпин<br> Толстой и "Вехи"<br> Толстой и историческое предвидение<br><b>III. Революция и идеи Толстого</b><br> Представители религиозно-философского направления против Льва Толстого<br> Короленко и Горький<br> Толстовцы и большевики<br><b>IV. Русская историческая проза XX века и идеи Толстого</b><br> Спор с Толстым: Алданов и Мережковский<br> В поисках "красного Толстого"<br> Человек и история: Булгаков, Тынянов и Гроссман<br> Единоборство с Толстым: Солженицын<br>Заключение. Толстой на пороге XXI века.</font></DL>
+<DL><DT><li> <b>Скафтымов А. </b> <A HREF=text_1929_dialektika_v_risunke.shtml><b>Диалектика в рисунке Л. Толстого</b></A>&nbsp;<small>[1929]</small> <b>84k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Скафтымов А. </b> <A HREF=text_1930_o_psihologizme.shtml><b>О психологизме в творчестве Стендаля и Л. Толстого</b></A>&nbsp;<small>[1930]</small> <b>39k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li><A HREF=text_1500.shtml><b>Ник. Смирнов-Сокольский. Еще о прижизненных изданиях</b></A>&nbsp;<small>[1983]</small> <b>33k</b> &nbsp; <small>Оценка:<b>4.38*6</b> &nbsp;  Критика </small><br></DL>
+<DL><DT><li><A HREF=text_1530oldorfo.shtml><b>"Ясная поляна" - журнал педагогический. Изд. гр. Л. Н. Толстым</b></A>&nbsp;<small>[1862]</small> <b>39k</b> &nbsp; <small>Оценка:<b>7.00*4</b> &nbsp;  Критика </small><br></DL>
+<DL><DT><li><A HREF=text_1855_zhurnalistika_oldorfo.shtml><b>Журналистика</b></A>&nbsp;<small>[1855]</small> <b>&#1122;</b>  <b>49k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Странное мнение о современной русской литературе.- Степная барышня, повесть г. H. С.- Ночь весною 1855 года в Севастополе.- Рубка лесу, рассказ Л. H. Т.- Дом в деревне, рассказ г. Полонскаго.- Село Заквасино - Панфилово тожь, повесть г. Е.- Боярин, графини Ростопчиной и другие стихотворения "Москвитянина".- Стихи в "Библиотеке для Чтения".- Серьезные статьи в последних книжках "Современника" и "Библиотеки для Чтения".- Ау!, рассказ г. Михайлова.- Вторая часть романа Кандидат в романисты.- Школа гостеприимства, повесть г. Григоровича.- Настя, повесть г. Моллера.</font></DL>
+<DL><DT><li><A HREF=text_1868_voyna_i_mir_oldorfo.shtml><b>Война и мир. Сочинение графа Л. Н. Толстого. Томы I, II, III и IV. Москва. 1868 г</b></A>&nbsp;<small>[1868]</small> <b>&#1122;</b>  <b>16k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li><A HREF=text_1882_novoe_proizvedenie_oldorfo.shtml><b>Х. Новое произведение графа Л. Н. Толстого: "Чем люди живы". Сказка для Детей.</b></A>&nbsp;<small>[1882]</small> <b>&#1122;</b>  <b>10k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li><A HREF=text_1886_filosofsky_trehmesyachnik_oldorfo.shtml><b>Философский Трехмесячник, Киев, 1886 г</b></A>&nbsp;<small>[1886]</small> <b>&#1122;</b>  <b>5k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li><A HREF=text_1886_la_mort_oldrorfo.shtml><b>La mort. Par le comte L&#233;on Tolsto&#239;. Traduit et pr&#233;c&#233;d&#233; d"una pr&#233;facepar M. E. Halp&#233;rine</b></A>&nbsp;<small>[1886]</small> <b>5k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li><A HREF=text_1886_sochineniya_tolstogo_oldorfo.shtml><b>Сочинения графа Л. Н. Толстого</b></A>&nbsp;<small>[1886]</small> <b>&#1122;</b>  <b>40k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li><A HREF=text_1887_detstvo_oldorfo.shtml><b>Детство и отрочество. Графа Л. Н. Толстого. С 26 рисунками Ж. Ру и Беннета</b></A>&nbsp;<small>[1887]</small> <b>&#1122;</b>  <b>3k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li><A HREF=text_1887_deux_generations_oldorfo.shtml><b>Deux g&#233;n&#233;rations. Par le comte Leon Tolsto&#239;. Traduction de E. Halp&#233;rine.- Mes m&#233;moires. Enfance. Adolescence. Jeunesse. Par le comte Leon Tolsto&#239;. Traduit avec l'autorisation de l'auteur par E. Halp&#233;rine. Paris, 1887</b></A>&nbsp;<small>[1887]</small> <b>&#1122;</b>  <b>2k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li><A HREF=text_1887_vlast_tmy_oldorfo.shtml><b>Власть тьмы, или "Коготок увяз - всей птичке пропасть". Драма Льва Толстого. М., 1887 г</b></A>&nbsp;<small>[1887]</small> <b>&#1122;</b>  <b>6k</b> &nbsp; <small> Справочная </small><br></DL>
+<DL><DT><li><A HREF=text_1888_krit_literatura_oldorfo.shtml><b>Русская критическая литература о произведениях Л. Н. Толстого. Составил В. Зелинский. Ч. I и II. М., 1888 г</b></A>&nbsp;<small>[1888]</small> <b>&#1122;</b>  <b>1k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li><A HREF=text_1888_krit_lit_oldorfo.shtml><b>Русская критическая литература о произведениях Л. Н. Толстого. Составил В. Зелинский. Часть III. Москва, 1888 г</b></A>&nbsp;<small>[1888]</small> <b>&#1122;</b>  <b>1k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li><A HREF=text_1889_literatura_i_zhizn_oldorfo.shtml><b>Литература и жизнь</b></A>&nbsp;<small>[1889]</small> <b>&#1122;</b>  <b>26k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li><A HREF=text_1890_nikolaev_oldorfo.shtml><b>Ю. Николаев. Последние произведения графа Л. Н. Толстого. Критический этюд, Спб. 1890 г</b></A>&nbsp;<small>[1890]</small> <b>&#1122;</b>  <b>5k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li><A HREF=text_1891_o_brake_oldorfo.shtml><b>О браке и безбрачии. Против "Крейцеровой сонаты" и "Послесловия" к ней графа Л. Толстого. Профессора А. Гусева. Казань, 1891 г</b></A>&nbsp;<small>[1891]</small> <b>&#1122;</b>  <b>8k</b> &nbsp; <small> Справочная </small><br></DL>
+<DL><DT><li><A HREF=text_1891_sochineniya_oldorfo.shtml><b>Сочинения графа Л. Н. Толстого. Часть тринадцатая</b></A>&nbsp;<small>[1891]</small> <b>&#1122;</b>  <b>24k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li><A HREF=text_1893_sochineniya_oldorfo.shtml><b>Сочинения графа Л. Н. Толстого. Издание девятое</b></A>&nbsp;<small>[1893]</small> <b>&#1122;</b>  <b>12k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li><A HREF=text_1895_levenfeld_oldorfo.shtml><b>Р. Левенфельд. Гр. Л. Н. Толстой. Его жизнь, произведения и миросозерцание. Пер. с немецкого С. Шклявера</b></A>&nbsp;<small>[1895]</small> <b>&#1122;</b>  <b>4k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li><A HREF=text_1895_sochineniya_oldorfo.shtml><b>Сочинения графа Л. Н. Толстого. Часть четырнадцатая</b></A>&nbsp;<small>[1895]</small> <b>&#1122;</b>  <b>7k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li><A HREF=text_1909_vehi.shtml><b>Л. Н. Толстой о сборнике "Вехи"</b></A>&nbsp;<small>[1909]</small> <b>1k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_1911_o_tolstom_oldorfo.shtml><b>В. Лазурский. Воспоминания о Л. Н. Толстом ... У Л. Н. Толстого в последний год его жизни. Дневник В. Ф. Булгакова</b></A>&nbsp;<small>[1911]</small> <b>&#1122;</b>  <b>8k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li><A HREF=text_1912_perepiska_oldorfo.shtml><b>Переписка Л. Н. Толстого с гр. А. А. Толстой (1857-1903)</b></A>&nbsp;<small>[1912]</small> <b>&#1122;</b>  <b>4k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li><A HREF=text_1912_posm_proizv_oldorfo.shtml><b>Посмертные художественные произведения Л. Н. Толстого. Издание А. Л. Толстой. T. I. Москва. 1912</b></A>&nbsp;<small>[1912]</small> <b>&#1122;</b>  <b>6k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li><A HREF=text_1913_pisma_k_zhene_oldorfo.shtml><b>Письма графа Л. Н. Толстого к жене. 1862-1910</b></A>&nbsp;<small>[1913]</small> <b>&#1122;</b>  <b>4k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li><A HREF=text_1916_dnevnik_tolstogo.shtml><b>Дневник Л. H. Толстого. Под ред. В.Г. Черткова. T. 1. 1895-1899</b></A>&nbsp;<small>[1916]</small> <b>5k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Айхенвальд Ю.И.</b> <A HREF=/a/ajhenwalxd_j_i/text_0124.shtml><b>Лев Толстой</b></A>&nbsp;<small>[1913]</small> <b>105k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Аксаков И.С.</b> <A HREF=/a/aksakow_i_s/text_0130.shtml><b>Статьи из газеты "Русь"</b></A>&nbsp;<small>[1883]</small> <b>14k</b> &nbsp; <small> Критика  <A HREF="/comment/t/tolstoj_lew_nikolaewich//a/aksakow_i_s/text_0130">Комментарии:  ()</A> </small><br><DD><font color="#555555"><О рассказе Л. Н. Толстого "Чем люди живы">.<br> <О кончине И. С. Тургенева>.<br><Тургенев и молодые поэты>.</font></DL>
+<DL><DT><li> <b>Аксаков И.С.</b> <A HREF=/a/aksakow_i_s/text_1881_chem_ludi_zhivy.shtml><b>О рассказе Л. Н. Толстого "Чем люди живы"</b></A>&nbsp;<small>[1881]</small> <b>2k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Алданов М.А.</b> <A HREF=/a/aldanow_m_a/text_1921_biryukov_tolstoy_biografia.shtml><b>Бирюков П.И. Л. Н. Толстой. Биография. Томы I-III</b></A>&nbsp;<small>[1921]</small> <b>6k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Издательство Ладыжникова. Берлин, 1921.</font></DL>
+<DL><DT><li> <b>Алексеев М.П.</b> <A HREF=/b/brjusow_w_j/text_0490.shtml><b>Мур и русские писатели XII века</b></A>&nbsp;<small>[1982]</small> <b>28k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Мур и стихотворные опыты символистов. А. Курсинский и В. Брюсов.- Мур в трактате Л. Н. Толстого "Что такое искусство"</font></DL>
+<DL><DT><li> <b>Амфитеатров А.В.</b> <A HREF=/a/amfiteatrow_a_w/text_2970.shtml><b>О китайцах, бурах, Льве Толстом и прочих недоумениях</b></A>&nbsp;<small>[1901]</small> <b>40k</b> &nbsp; <small> Публицистика, Юмор и сатира </small><br></DL>
+<DL><DT><li> <b>Андреевский С.А.</b> <A HREF=/a/andreewskij_s_a/text_1890_mysly_o_tolstom.shtml><b>Из мыслей о Льве Толстом</b></A>&nbsp;<small>[1890]</small> <b>42k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Анзимирова М.Н.</b> <A HREF=/a/anzimirowa_m_n/text_1905_pravda_o_muzhchinah_oldorfo.shtml><b>Правда о Мужчинах</b></A>&nbsp;<small>[1905]</small> <b>&#1122;</b>  <b>73k</b> &nbsp; <small> Публицистика </small><br><DD><font color="#555555">(по поводу брошюры гр. Толстого "Правда о женщинах").</font></DL>
+<DL><DT><li> <b>Анненков П.В.</b> <A HREF=/a/annenkow_p_w/text_0150.shtml><b>О мысли в произведениях изящной словесности</b></A>&nbsp;<small>[1855]</small> <b>65k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555"><i>(Заметки по поводу последних произведений гг. Тургенева и Л. Н. Т[олстого])</i><br>
+Позднейшее авторское название: <b>"Характеристики. И. С. Тургенев и гр. Л. Н. Толстой"</b>.</font></DL>
+<DL><DT><li> <b>Анненков П.В.</b> <A HREF=/a/annenkow_p_w/text_0240.shtml><b>Граф Л. Н. Толстой</b></A>&nbsp;<small>[1863]</small> <b>40k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555"><i>"Санкт-Петербургские ведомости". 1863. No 144-145, 27-28 июня</i></font></DL>
+<DL><DT><li> <b>Бальмонт К.Д.</b> <A HREF=/b/balxmont_k_d/text_1910_izbrannik.shtml><b>Избранник</b></A>&nbsp;<small>[1910]</small> <b>10k</b> &nbsp; <small> Публицистика </small><br><DD><font color="#555555">(<a href="http://az.lib.ru/t/tolstoj_lew_nikolaewich/">Лев Толстой</a>)</font></DL>
+<DL><DT><li> <b>Бахтин М.М.</b> <A HREF=/b/bahtin_m_m/text_1929_predislovie.shtml><b>Предисловие</b></A>&nbsp;<small>[1929]</small> <b>25k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Драматические произведения Л. Толстого.</font></DL>
+<DL><DT><li> <b>Бахтин М.М.</b> <A HREF=/b/bahtin_m_m/text_1930_predislovie.shtml><b>Предисловие</b></A>&nbsp;<small>[1930]</small> <b>51k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">"Воскресение" Л. Толстого.</font></DL>
+<DL><DT><li> <b>Белый А.</b> <A HREF=/b/belyj_a/text_0200.shtml><b>Лев Толстой и культура</b></A>&nbsp;<small>[1912]</small> <b>63k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Белый А.</b> <A HREF=/b/belyj_a/text_0450.shtml><b>Трагедия творчества. Достоевский и Толстой</b></A>&nbsp;<small>[1911]</small> <b>68k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Берви-Флеровский В.В.</b> <A HREF=/b/berwiflerowskij_w_w/text_1868_izyaschny_romanist_oldorfo.shtml><b>Изящный романист и его изящные критики</b></A>&nbsp;<small>[1868]</small> <b>&#1122;</b>  <b>68k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Война и мир, роман графа Толстого. Москва 1868 г. Изд. Бартенева.</font></DL>
+<DL><DT><li> <b>Бердяев Н.А.</b> <A HREF=/b/berdjaew_n_a/text_1912_vethy_zavet.shtml><b>Ветхий и Новый Завет в религиозном сознании Л. Толстого</b></A>&nbsp;<small>[1912]</small> <b>50k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Бицилли П.М.</b> <A HREF=/b/bicilli_p_m/text_1928_problema_zhizni_i_smerti_v_tvorchestve_tolstogo.shtml><b>Проблема жизни и смерти в творчестве Толстого</b></A>&nbsp;<small>[1928]</small> <b>82k</b> &nbsp; <small> Публицистика, Критика, Философия </small><br></DL>
+<DL><DT><li> <b>Бицилли П.М.</b> <A HREF=/b/bicilli_p_m/text_1936_zametki_o_tolstom.shtml><b>Заметки о Толстом</b></A>&nbsp;<small>[1936]</small> <b>27k</b> &nbsp; <small> Публицистика, Критика </small><br><DD><font color="#555555"><a href="http://az.lib.ru/t/tolstoj_lew_nikolaewich/">Толстой</a> и <a href="http://az.lib.ru/s/shopengauer_a/">Шопенгауэр</a>.<br>
+Толстой и <a href="http://az.lib.ru/f/flober_g/">Флобер</a>.<br><a href="http://az.lib.ru/b/bunin_i_a/">Бунин</a> и Толстой.<br>Толстой и <a href="http://az.lib.ru/s/shekspir_w/">Шекспир</a>.</font></DL>
+<DL><DT><li> <b>Богданович А.И.</b> <A HREF=/b/bogdanowich_a_i/text_0080oldorfo.shtml><b>"Ганиеле" Гауптмана и "Притчи" Л. Н. Толстого</b></A>&nbsp;<small>[1895]</small> <b>22k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Богданович А.И.</b> <A HREF=/b/bogdanowich_a_i/text_0220oldorfo.shtml><b>Граф Толстой об искусстве и науке</b></A>&nbsp;<small>[1898]</small> <b>48k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Богданович А.И.</b> <A HREF=/b/bogdanowich_a_i/text_0310oldorfo.shtml><b>"Воскресение", роман Л. Толстого</b></A>&nbsp;<small>[1900]</small> <b>42k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Богданович А.И.</b> <A HREF=/b/bogdanowich_a_i/text_1895_04_krit_zametki_oldorfo.shtml><b>Критические заметки</b></A>&nbsp;<small>[1895]</small> <b>&#1122;</b>  <b>42k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Обилие выставок: четыре художественных  и "первая всероссийская выставка печатного дела".- Обыватель и его отношение к книге.- Оживление издательской деятельности.- "Молодая поэзия".- Из "Литературных очерков" Надсона.- Два рассказа на одну тему: Д. Н. Мамина "Исповедь" и Л. Н. Толстого "Хозяин и работник".- Как умирают люди культуры.</font></DL>
+<DL><DT><li> <b>Богданович А.И.</b> <A HREF=/b/bogdanowich_a_i/text_1895_06_krit_zametki_oldorfo.shtml><b>Критические заметки</b></A>&nbsp;<small>[1895]</small> <b>&#1122;</b>  <b>51k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">"Ганнеле", фантастические сцены в двух частях, Гергарта Гауптмана. В чем заключается причина успеха пьесы? Символический реализм "Ганнеле".- "Почин", сборник Общества любителей российской словесности.- "Притчи" Л. Н. Толстого. Ошибочность его взгляда на отношения общества к его проповеди. Удивительное толкование последнего рассказа графа "Хозяин и работник".- "Этюды о русской читающей публике" Н. А. Рубакина. Упадок читателей из привилегированных классов и рост читателей из народа.</font></DL>
+<DL><DT><li> <b>Богданович А.И.</b> <A HREF=/b/bogdanowich_a_i/text_1898_04_krit_zametki_oldorfo.shtml><b>Критические заметки</b></A>&nbsp;<small>[1898]</small> <b>&#1122;</b>  <b>52k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Сезон выставок.- Выставки иностранных художников - английская и финляндская.- Русские выставки: передвижников, общества петербургских художников и академическая.- Семирадский и Котарбинский.- Упадок передвижников и отживший характер их живописи.- Граф Л. Н. Толстой об искусстве.- Неправильное освещение вопроса с общественной точки зрения.- Искусство без красоты.- "Пустые" слова о науке.</font></DL>
+<DL><DT><li> <b>Богданович А.И.</b> <A HREF=/b/bogdanowich_a_i/text_1898_06_krit_zametki_oldorfo.shtml><b>Критические заметки</b></A>&nbsp;<small>[1898]</small> <b>&#1122;</b>  <b>51k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Критика искусства гр. Толстого.- Искусство богатых классов.- Всенародное искусство.- Основная задача искусства.- Парадокс графа.- Отрицание школы и критики.- Окончание "Тяги" г. Боборыкина.- Конечный вывод автора.- Фабрика, как подсобное средство деревни.- Ошибочность такого заключения.- Седьмое изданіе книги г. Джаншиева "Эпоха великих реформ".- Один из эпизодов этой эпохи.</font></DL>
+<DL><DT><li> <b>Бубликов М.А.</b> <A HREF=/b/bublikow_m_a/text_11_lev_tolstoy.shtml><b>Лев Николаевич Толстой</b></A>&nbsp;<small>[1913]</small> <b>10k</b> &nbsp; <small> Публицистика, Критика </small><br><DD><small><a href=/img/b/bublikow_m_a/text_11_lev_tolstoy/index.shtml>Иллюстрации/приложения: 1 шт.</a></small></DL>
+<DL><DT><li> <b>Булгаков С.Н.</b> <A HREF=/b/bulgakow_s_n/text_0120.shtml><b>Простота и опрощение</b></A>&nbsp;<small>[1912]</small> <b>66k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Булгаков С.Н.</b> <A HREF=/b/bulgakow_s_n/text_0140.shtml><b>Человекобог и человекозверь</b></A>&nbsp;<small>[1912]</small> <b>103k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">По поводу последних произведений Л. Н. Толстого: "Дьявол" и "Отец Сергий"</font></DL>
+<DL><DT><li> <b>Булгаков Ф.И.</b> <A HREF=/b/bulgakow_f_i/text_1886_tolsyoy_i_kritika_oldorfo.shtml><b>Граф Л. Н. Толстой и критика его произведений русская и иностранная</b></A>&nbsp;<small>[1886]</small> <b>&#1122;</b>  <b>425k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">1. Русская критика о Л. Н. Толстом<br>
+2. Иностранная критика о Л. Н. Толстом<br>3. Биографические сведения<br>4. Рассказы, повести и роман "Семейное счастье"<br>5. "Война и Мир"<br>6. "Анна Каренина"<br>7. Нравственно-религиозные сочинения. Народные рассказы<br>ФРАНЦУЗСКАЯ КРИТИКА.<br>1. Адольф Бадэн о романе "Война и Мир"<br>2. Цион о Л. Н. Толстом, как пессимисте<br>3. Де-Вогюэ о Л. Н. Толстом<br>4. Де-Вогюэ о романе "Анна Каренина"<br>5. Поль Бурд о Л. Н. Толстом<br>НЕМЕЦКАЯ КРИТИКА.<br>1. Цабель о Л. Н. Толстом<br>2. Юлиан Шмидт о "Войне и Мире"<br>3. Немецкий перевод "Анны Карениной"<br>АНГЛИЙСКАЯ КРИТИКА.<br>1. Ральстон о произведениях Л. Н. Толстого<br>2. "Athenaeum" и "Academy" о повести "Казаки"<br>Итоги иностранной критики<br></font><DD><small><a href=/img/b/bulgakow_f_i/text_1886_tolsyoy_i_kritika_oldorfo/index.shtml>Иллюстрации/приложения: 8 шт.</a></small></DL>
+<DL><DT><li> <b>Бутович Я.И.</b> <A HREF=/b/butowich_j_i/text_1924_o_holstomere.shtml><b>О "Холстомере"</b></A>&nbsp;<small>[1924]</small> <b>79k</b> &nbsp; <small> Публицистика </small><br><DD><font color="#555555">(Из "Коннозаводских портретов").</font></DL>
+<DL><DT><li> <b>Вогюэ Э.М.</b> <A HREF=/w/wogjue_e_m/text_1888_vlast_tmy-oldorfo.shtml><b>"Власть Тьмы" гр. Л. Толстого</b></A>&nbsp;<small>[1888]</small> <b>&#1122;</b>  <b>69k</b> &nbsp; <small> Переводы, Публицистика, Критика </small><br><DD><font color="#555555">Размышления одного из зрителей.<br><I>
+Текст издания: "Пантеонъ Литературы", 1888.</i></font></DL>
+<DL><DT><li> <b>Волынский А.Л.</b> <A HREF=/w/wolynskij_a_l/text_1895_07_kritika_oldorfo.shtml><b>Критика</b></A>&nbsp;<small>[1895]</small> <b>&#1122;</b>  <b>30k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Л. Н. Толстой. Сочинения, T. XIV. Москва, 1895 г.<br>
+А. Г. Рубинштейн. Биографический очерк (1829-1894) и музыкальные лекции (курс фортепьянной литературы 1888-1889) Спб. 1895. С. Кавос-Дехтеревой.<br></font></DL>
+<DL><DT><li> <b>Гельд Г.Г.</b> <A HREF=/g/gelxd_g_g/text_1929_o_dvuh_imenah.shtml><b>О двух именах прилагательных в романе "Анна Каренина"</b></A>&nbsp;<small>[1929]</small> <b>4k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Гиляров-Платонов Н.П.</b> <A HREF=/g/giljarowplatonow_n_p/text_1889_pismo_k_urievu.shtml><b>Письмо к С.А. Юрьеву</b></A>&nbsp;<small>[1889]</small> <b>9k</b> &nbsp; <small> Публицистика, Эпистолярий </small><br><DD><font color="#555555">(Об "Исповеди" графа Л.Н. Толстого).</font></DL>
+<DL><DT><li> <b>Гиляров-Платонов Н.П.</b> <A HREF=/g/giljarowplatonow_n_p/text_1896_novoe_proizvedenie_oldorfo.shtml><b>Новое произведение графа Л. Н. Толстого</b></A>&nbsp;<small>[1896]</small> <b>&#1122;</b>  <b>27k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">"Гонение на христиан в России в 1895 г.".</font></DL>
+<DL><DT><li> <b>Головачев А.Ф.</b> <A HREF=/g/golowachew_a_f/text_1863_kazaki_oldorfo.shtml><b>Казаки. Кавказская повесть графа Л. Н. Толстого</b></A>&nbsp;<small>[1863]</small> <b>&#1122;</b>  <b>48k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Горький М.</b> <A HREF=/g/gorxkij_m/text_1913_anon.shtml><b>Письмо к неустановленному лицу о Толстом и Достоевском</b></A>&nbsp;<small>[1913]</small> <b>8k</b> &nbsp; <small> Эпистолярий </small><br></DL>
+<DL><DT><li> <b>Григорьев А.А.</b> <A HREF=/g/grigorxew_a_a/text_0440-1oldorfo.shtml><b>Граф Л. Толстой и его сочинения</b></A>&nbsp;<small>[1861]</small> <b>80k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555"><i>Статья первая</i></font></DL>
+<DL><DT><li> <b>Григорьев А.А.</b> <A HREF=/g/grigorxew_a_a/text_0440-2.shtml><b>Граф Л. Толстой и его сочинения</b></A>&nbsp;<small>[1862]</small> <b>67k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555"><i>Статья вторая</i>. Литературная деятельность графа Л. Толстого</font></DL>
+<DL><DT><li> <b>Громека М.С.</b> <A HREF=/g/gromeka_m_s/text_1883_02_posl_proizv_tolstogo_oldorfo.shtml><b>Последние произведения гр. Л. Н. Толстого</b></A>&nbsp;<small>[1883]</small> <b>&#1122;</b>  <b>128k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Статья первая.</font></DL>
+<DL><DT><li> <b>Громека М.С.</b> <A HREF=/g/gromeka_m_s/text_1883_03_posl_proizv_tolstogo_oldorfo.shtml><b>Последние произведения гр. Л. Н. Толстого</b></A>&nbsp;<small>[1883]</small> <b>&#1122;</b>  <b>105k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Статья вторая.</font></DL>
+<DL><DT><li> <b>Громека М.С.</b> <A HREF=/g/gromeka_m_s/text_1883_04_posl_proizv_tolstogo_oldorfo.shtml><b>Последние произведения гр. Л. Н. Толстого</b></A>&nbsp;<small>[1883]</small> <b>&#1122;</b>  <b>68k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Статья третья.</font></DL>
+<DL><DT><li> <b>Громека М.С.</b> <A HREF=/g/gromeka_m_s/text_1884_11_posl_proizv_tolstogo_oldorfo.shtml><b>Последние произведения гр. Л. Н. Толстого</b></A>&nbsp;<small>[1884]</small> <b>&#1122;</b>  <b>182k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Статья четвертая.</font></DL>
+<DL><DT><li> <b>Гроссман Л.П.</b> <A HREF=/g/grossman_l_p/text_1914_stendal_i_tolstoy.shtml><b>Стендаль и Толстой</b></A>&nbsp;<small>[1914]</small> <b>44k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Грот Н.Я.</b> <A HREF=/g/grot_n_j/text_0030.shtml><b>Нравственные идеалы нашего времени</b></A>&nbsp;<small>[1893]</small> <b>62k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">(<a href="http://az.lib.ru/n/nicshe_f/">Фридрих Ницше</a> и <a href="http://az.lib.ru/t/tolstoj_lew_nikolaewich/">Лев Толстой</a>)</font></DL>
+<DL><DT><li> <b>Гуревич П.Н.</b> <A HREF=/g/gurewich_p_n/text_1911_pisma_tolstogo_oldorfo.shtml><b>Письма Л. Н. Толстого, собранные и редактированные П. А. Сергеенко. Т. I и II. К-во "Книга" 1911 г</b></A>&nbsp;<small>[1911]</small> <b>&#1122;</b>  <b>30k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Гусев Н.Н.</b> <A HREF=/g/gusew_n_n/text_1929_tolstoy_v_ego_pedagogicheskih_vyskazyvaniyah.shtml><b>Л. Н. Толстой в его педагогических высказываниях</b></A>&nbsp;<small>[1929]</small> <b>170k</b> &nbsp; <small> Публицистика, Критика </small><br><DD><font color="#555555">1.Вступление.Педагогическая деятельность Л. Н. Толстого.
+<br>2. Педагогические высказывания Л. Н. Толстого.<br>Отдел I.  Педагогические взгляды Л. Н. Толстого в первый период его творческой деятельности.<br>Отдел II. Практика яснополянской школы.<br>Отдел III. Педагогические взгляды Л. И. Толстого в последний период его жизни и творчества. <br>3. Источники</font></DL>
+<DL><DT><li> <b>Дистерло Р.А.</b> <A HREF=/d/disterlo_r_a/text_1887_tolstoy_kak_hudojnik.shtml><b>Граф Л. Н. Толстой как художник и моралист</b></A>&nbsp;<small>[1887]</small> <b>256k</b> &nbsp; <small> Публицистика, Критика, Философия </small><br><DD><font color="#555555">Предисловие<br>
+    I. Общая характеристика графа Толстого, как мыслителя<br>    II. Общая характеристика художественного творчества графа Толстого<br>    III. "Детство, отрочество, юность"<br>    IV. Повести и рассказы<br>    V. Рассказы из севастопольской и кавказской жизни<br>    VI. "Семейное счастье"<br>    VII. "Война и Мир"<br>    VIII. "Анна Каренина"<br>    IX. "Смерть Ивана Ильича"<br>    X. Этическое учение графа Толстого<br>    XI. Значение этического учения графа Толстого.</font></DL>
+<DL><DT><li> <b>Драгомиров М.И.</b> <A HREF=/d/dragomirow_m_i/text_1895_pazbor_romana_voina_i_mir.shtml><b>Разбор романа "Война и мир"</b></A>&nbsp;<small>[1895]</small> <b>210k</b> &nbsp; <small> История, Критика </small><br></DL>
+<DL><DT><li> <b>Дружинин А.В.</b> <A HREF=/d/druzhinin_a_w/text_0100.shtml><b>"Военные рассказы графа Л. Н. Толстого", "Губернские очерки" Н. Щедрина</b></A>&nbsp;<small>[1865]</small> <b>37k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Дружинин А.В.</b> <A HREF=/d/druzhinin_a_w/text_0140.shtml><b>"Метель". - "Два гусара" повести графа Л. Н. Толстого</b></A>&nbsp;<small>[1856]</small> <b>53k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Дудышкин С.С.</b> <A HREF=/d/dudyshkin_s_s/text_1854_zhurnalistika_.shtml><b>Журналистика</b></A>&nbsp;<small>[1854]</small> <b>81k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Муза Нового Поэта. - Затишье, повесть г. Тургенева. - Отрочество, повесть Л. Н. Т.- XV стихотворений Баратынского.- Географический словарь или "Библиотека для Чтения" и мнение г. Сенковскаго о сочинении г. Тенгоборского. - Георг-Фридрих Мюллер, монография С. М. Соловьева. - Персидские доктора и пациенты. - Письмо Н. С. Тихонравова о "Двух Словах" г. Погодина.</font></DL>
+<DL><DT><li> <b>Дудышкин С.С.</b> <A HREF=/d/dudyshkin_s_s/text_1855_zhurnalistika1_oldorfo.shtml><b>Журналистика</b></A>&nbsp;<small>[1855]</small> <b>&#1122;</b>  <b>60k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Еще слово о современной журнальной критике. - Рассказы г. Л. Н. Т. из военного быта, и рассказы, записанные со слов очевидцев, гг. Таторским и Кузнецовым и собранные г. Сокольским</font></DL>
+<DL><DT><li> <b>Дудышкин С.С.</b> <A HREF=/d/dudyshkin_s_s/text_1855_zhurnalistika_oldorfo.shtml><b>Журналистика</b></A>&nbsp;<small>[1855]</small> <b>&#1122;</b>  <b>54k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">"Комедия в комедии", комедия в трех действиях г. Дриянского. - Стихотворения г. Стаховича - Отзывы рецензентов "Москвитянина" о "Горбуне", повести г. Данковского. - "Сибирячка", повесть г. Черепанова. - "Встреча", рассказ г. Максимова. - Журналистика "Библиотеки для Чтения". - "Севастополь в декабре месяце", г. Л. Н. Т.- Статьи "Пантеона" и воспоминания о Кокореве.</font></DL>
+<DL><DT><li> <b>Зноско-Боровский Е.А.</b> <A HREF=/z/znoskoborowskij_e_a/text_1911_zhivoy_trup_oldorfo.shtml><b>"Живой Труп", некоторые черты драмы и ее постановок в Москве и Петербурге</b></A>&nbsp;<small>[1911]</small> <b>&#1122;</b>  <b>50k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Зотов В.Р.</b> <A HREF=/z/zotow_w_r/text_0010.shtml><b>(О рассказе Л. Толстого "Севастополь в августе 1855 года")</b></A>&nbsp;<small>[1856]</small> <b>5k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Иоанн К.</b> <A HREF=/i/ioann_k/text_1901_otvet_na_obraschenie.shtml><b>Ответ на обращение гр. Л.Н. Толстого к духовенству</b></A>&nbsp;<small>[1901]</small> <b>19k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Клепацкий Г.О.</b> <A HREF=/k/klepackij_g_o/text_1907_novaya_statia_tolstogo.shtml><b>Новая статья графа Л. Н. Толстого</b></A>&nbsp;<small>[1907]</small> <b>4k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Клюев Н.А.</b> <A HREF=/k/kljuew_n_a/text_1911_tolstoy.shtml><b>Рецензия на книги: Толстой Л. Бог. М., 1911; Толстой Л. Любовь. М., 1911</b></A>&nbsp;<small>[1911]</small> <b>3k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Княжнин В.Н.</b> <A HREF=/k/knjazhnin_w_n/text_1913_voyna_i_mir_oldorfo.shtml><b>"Война и мир". Памяти Л. Н. Толстого. Сборник под редакцией В. П. Обнинского и Т. П. Полнера</b></A>&nbsp;<small>[1913]</small> <b>&#1122;</b>  <b>3k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Кони А.Ф.</b> <A HREF=/k/koni_a_f/text_0440.shtml><b>По поводу драматических произведений Толстого</b></A>&nbsp;<small>[1911]</small> <b>38k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Короленко В.Г.</b> <A HREF=/k/korolenko_w_g/text_1010-1.shtml><b>Старец Федор Кузьмич</b></A>&nbsp;<small>[1912]</small> <b>18k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Герой повести Л. Н. Толстого</font></DL>
+<DL><DT><li> <b>Кранихфельд В.П.</b> <A HREF=/k/kranihfelxd_w_p/text_1907_tolstoy_oldorfo.shtml><b>Л. Н. Толстой. О Шекспире и о драме. Критический очерк. Изд. т-ва И. Сытина. М. 1907 г</b></A>&nbsp;<small>[1907]</small> <b>&#1122;</b>  <b>7k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Кросби Э.</b> <A HREF=/k/krosbi_e/text_1906_tolstoy_kak_shkolnyj_uchitel.shtml><b>Л. Н. Толстой как школьный учитель</b></A>&nbsp;<small>[1906]</small> <b>137k</b> &nbsp; <small> Переводы, Публицистика, Педагогика  <A HREF="/comment/t/tolstoj_lew_nikolaewich//k/krosbi_e/text_1906_tolstoy_kak_shkolnyj_uchitel">Комментарии:  ()</A> </small><br><DD><font color="#555555"><i>Текст издания: <a href="http://az.lib.ru/t/tolstoj_lew_nikolaewich/">Л. Н. Толстой</a> как школьный учитель. Пер. с англ. С доп. из писем Л.Н. Толстого о воспитании / Соч. Эрнеста Кросби. - 2-е изд. - Москва: типо-лит. т-ва И.Н. Кушнерев и Ко, 1908. </i></font><DD><small><a href=/img/k/krosbi_e/text_1906_tolstoy_kak_shkolnyj_uchitel/index.shtml>Иллюстрации/приложения: 1 шт.</a></small></DL>
+<DL><DT><li> <b>Кросби Э.</b> <A HREF=/k/krosbi_e/text_1907_tolstoy_and_his_message.shtml><b>Толстой и его жизнепонимание</b></A>&nbsp;<small>[1907]</small> <b>116k</b> &nbsp; <small> Философия, Религия  <A HREF="/comment/t/tolstoj_lew_nikolaewich//k/krosbi_e/text_1907_tolstoy_and_his_message">Комментарии:  ()</A> </small><br><DD><small><a href=/img/k/krosbi_e/text_1907_tolstoy_and_his_message/index.shtml>Иллюстрации/приложения: 1 шт.</a></small></DL>
+<DL><DT><li> <b>Ленин В.И.</b> <A HREF=/l/lenin_w_i/text_1908_lev_tolstoy_kak_zerkalo_russkoy_revolyutzii.shtml><b>Лев Толстой, как зеркало русской революции</b></A>&nbsp;<small>[1908]</small> <b>15k</b> &nbsp; <small> Публицистика, Критика </small><br><DD><small><a href=/img/l/lenin_w_i/text_1908_lev_tolstoy_kak_zerkalo_russkoy_revolyutzii/index.shtml>Иллюстрации/приложения: 1 шт.</a></small></DL>
+<DL><DT><li> <b>Леонтьев К.Н.</b> <A HREF=/l/leontxew_k_n/text_0080.shtml><b>Два графа: Алексей Вронский и Лев Толстой</b></A>&nbsp;<small>[1888]</small> <b>36k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Леонтьев К.Н.</b> <A HREF=/l/leontxew_k_n/text_0130oldorfo.shtml><b>О романах гр. Л. Н. Толстого</b></A>&nbsp;<small>[1890]</small> <b>269k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Анализ, стиль и веяние.  (Критический этюд.)</font></DL>
+<DL><DT><li> <b>Леонтьев К.Н.</b> <A HREF=/l/leontxew_k_n/text_0320.shtml><b>Страх Божий и любовь к человечеству</b></A>&nbsp;<small>[1882]</small> <b>40k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">По поводу рассказа гр. Л.Н. Толстого "Чем люди живы?"</font></DL>
+<DL><DT><li> <b>Леонтьев К.Н.</b> <A HREF=/l/leontxew_k_n/text_1888_anna_karenina.shtml><b>"Анна Каренина" и "Война и мир"</b></A>&nbsp;<small>[1888]</small> <b>40k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Другая редакция.</font></DL>
+<DL><DT><li> <b>Лесков Н.С.</b> <A HREF=/l/leskow_n_s/text_01153.shtml><b>Герои  Отечественной  войны  по  гр. Л. Н. Толстому</b></A>&nbsp;<small>[1869]</small> <b>138k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">('Война и мир' соч. гр. Л. Н. Толстого, Т. V. 1869 г.).</font></DL>
+<DL><DT><li> <b>Луначарский А.В.</b> <A HREF=/l/lunacharskij_a_w/text_1924_tolstoy_i_marks.shtml><b>Толстой и Маркс</b></A>&nbsp;<small>[1924]</small> <b>65k</b> &nbsp; <small> Публицистика, Критика, Философия </small><br></DL>
+<DL><DT><li> <b>Меньшиков М.О.</b> <A HREF=/m/menxshikow_m_o/text_1899_rabota_sovesti_oldorfo.shtml><b>Работа совести</b></A>&nbsp;<small>[1899]</small> <b>&#1122;</b>  <b>98k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">(По поводу статьи "Неделание" гр. Л. Н. Толстого).</font></DL>
+<DL><DT><li> <b>Меньшиков М.О.</b> <A HREF=/m/menxshikow_m_o/text_1899_sbilis_s_dorogi_oldorfo.shtml><b>Сбились с дороги</b></A>&nbsp;<small>[1899]</small> <b>&#1122;</b>  <b>70k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">(По поводу рассказа "Хозяин и работник" гр. Л. Н. Толстого).</font></DL>
+<DL><DT><li> <b>Мережковский Д.С.</b> <A HREF=/m/merezhkowskij_d_s/text_13_1903_v_tihom_omute.shtml><b>Лев Толстой и церковь</b></A>&nbsp;<small>[1903]</small> <b>12k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Мережковский Д.С.</b> <A HREF=/m/merezhkowskij_d_s/text_14_1908_v_tihom_omute.shtml><b>Лев Толстой и революция</b></A>&nbsp;<small>[1908]</small> <b>11k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Михайловский Н.К.</b> <A HREF=/m/mihajlowskij_n_k/text_0070.shtml><b>Десница и шуйца Льва Толстого</b></A>&nbsp;<small>[1878]</small> <b>273k</b> &nbsp; <small> Публицистика, Философия </small><br><DD><font color="#555555">Десница - правая рука, шуйца - левая рука (ред.)</font></DL>
+<DL><DT><li> <b>Михайловский Н.К.</b> <A HREF=/m/mihajlowskij_n_k/text_0370.shtml><b>(О Л. Н. Толстом и художественных выставках)</b></A>&nbsp;<small>[1898]</small> <b>93k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Михайловский Н.К.</b> <A HREF=/m/mihajlowskij_n_k/text_0380.shtml><b>Еще об искусстве и гр. Толстом</b></A>&nbsp;<small>[1898]</small> <b>41k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Некрасов Н.А.</b> <A HREF=/n/nekrasow_n_a/text_1854_09_primechanie.shtml><b>Примечание к повести Л. Н. Толстого "Отрочество"</b></A>&nbsp;<small>[1854]</small> <b>1k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Осоргин М.А.</b> <A HREF=/o/osorgin_m_a/text_1898_14_novy_roman.shtml><b>Новый роман гр. Л. Н. Толстого</b></A>&nbsp;<small>[1898]</small> <b>7k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Писарев Д.И.</b> <A HREF=/p/pisarew_d/text_0050.shtml><b>Три смерти</b></A>&nbsp;<small>[1859]</small> <b>29k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Рассказ графа Л. Н. Толстого<br>
+("Библиотека для чтения" 1859 года).</font></DL>
+<DL><DT><li> <b>Писарев Д.И.</b> <A HREF=/p/pisarew_d/text_0270.shtml><b>Старое барство</b></A>&nbsp;<small>[1868]</small> <b>76k</b> &nbsp; <small> Критика  <A HREF="/comment/t/tolstoj_lew_nikolaewich//p/pisarew_d/text_0270">Комментарии:  ()</A> </small><br><DD><font color="#555555">("Война и мир". сочинение графа Л. Н. Толстого. Томы I, II и III. Москва. 1868)</font></DL>
+<DL><DT><li> <b>Писарев Д.И.</b> <A HREF=/p/pisarew_d/text_0370.shtml><b>Промахи незрелой мысли</b></A>&nbsp;<small>[1864]</small> <b>132k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Плеханов Г.В.</b> <A HREF=/p/plehanow_g_w/text_1910_otsuda.shtml><b>"Отсюда и досюда"</b></A>&nbsp;<small>[1910]</small> <b>22k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Плеханов Г.В.</b> <A HREF=/p/plehanow_g_w/text_1910_smeshenie_predstavleny.shtml><b>Смешение представлений</b></A>&nbsp;<small>[1910]</small> <b>47k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">(Учение Л. Н. Толстого).</font></DL>
+<DL><DT><li> <b>Плеханов Г.В.</b> <A HREF=/p/plehanow_g_w/text_1911_esche_o_tolstom.shtml><b>Еще о Толстом</b></A>&nbsp;<small>[1911]</small> <b>37k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Плеханов Г.В.</b> <A HREF=/p/plehanow_g_w/text_1911_marks_i_tolstoy.shtml><b>Карл Маркс и Лев Толстой</b></A>&nbsp;<small>[1911]</small> <b>47k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Позняков Н.И.</b> <A HREF=/p/poznjakow_n_i/text_1886_06_01_kritika_oldorfo.shtml><b>Критика и библиография</b></A>&nbsp;<small>[1886]</small> <b>&#1122;</b>  <b>16k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Свечка, или как добрый мужик пересилил приказчика. Рассказ Льва Толстого.<br>
+Три сказки. Льва Толстого.<br>Первый винокур, или как чертенок краюшку заслужил. Комедия Льва Толстого.<br>Осада Севастополя. Сокращено по "Рассказам о Севастопольской обороне", Льва Толстого.<br>Четыре дня на поле сражения. Рассказ солдата с отрезанной ногой. В. М. Гаршина.<br>Махмудкины дети. Рассказ В. И. Немировича-Данченко.<br>Повесть о жадном мужике Ермиле. А. И. Эртеля.<br>Марья-кружевница. Повесть О. Н. Хмелевой.<br>Кривая доля. Рассказ В. И. Савихина.<br>Вор. Повесть Я. Е. Гололобова.<br></font></DL>
+<DL><DT><li> <b>Полонский Я.П.</b> <A HREF=/p/polonskij_j_p/text_0190oldorfo.shtml><b>По поводу последней повести графа Л. Н. Толстого "Казаки". (Письмо к редактору "Времени")</b></A>&nbsp;<small>[1863]</small> <b>20k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Прокудин-Горский С.М.</b> <A HREF=/p/prokudingorskij_s_m/text_1936_nedelya_u_tolstogo.shtml><b>Неделя в Ясной Поляне у Л. Н. Толстого</b></A>&nbsp;<small>[1936]</small> <b>24k</b> &nbsp; <small> Мемуары </small><br></DL>
+<DL><DT><li> <b>Протопопов М.А.</b> <A HREF=/p/protopopow_m_a/text_1891_vopros_oldorfo.shtml><b>Психологический вопрос</b></A>&nbsp;<small>[1891]</small> <b>&#1122;</b>  <b>69k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">(По поводу последней повести Льва Толстого "Крейцерова соната").</font></DL>
+<DL><DT><li> <b>Ремезов М.Н.</b> <A HREF=/r/remezow_m_n/text_1892_01_sovr_iskusstvo_oldorfo.shtml><b>Современное искусство</b></A>&nbsp;<small>[1892]</small> <b>&#1122;</b>  <b>30k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">(Малый театр: "Имогена" (Цымбелин), драма в 5-ти действиях В. Шекспира.- "Плоды просвещения", комедия в 4-х действиях тр. Л. Н. Толстого.- Театр Корша: "Уголок Москвы", комедия в 4-х действиях Влад. Александрова.- Братья Одоевы, комедия в 5-ти действиях А. Ф. Федотова).</font></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1300.shtml><b>Еще о графе Л. Н. Толстом и его учении о несопротивлении злу</b></A>&nbsp;<small>[1896]</small> <b>23k</b> &nbsp; <small> Критика  <A HREF="/comment/t/tolstoj_lew_nikolaewich//r/rozanow_w_w/text_1300">Комментарии:  ()</A> </small><br></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1889_poputnye_zametki-3.shtml><b>Попутные заметки</b></A>&nbsp;<small>[1899]</small> <b>7k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555"><Л. Н. Толстой. Воскресение></font></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1895_po_povodu_trevogi_tolstogo.shtml><b>По поводу одной тревоги гр. Л.Н. Толстого</b></A>&nbsp;<small>[1895]</small> <b>76k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1899_poputnye_zametki-1.shtml><b>Попутные заметки</b></A>&nbsp;<small>[1899]</small> <b>4k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555"><Л. Н. Толстой. Сорок лет>.</font></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1901_semya_kak_religia.shtml><b>Семья как религия</b></A>&nbsp;<small>[1901]</small> <b>44k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Гр. Л. Н. Толстой. "Крейцерова соната", 1890.<br>
+Гр. Л. Л. Толстой. "Прелюдия к Шопену", 1898</font></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1906_tolstoy_i_dostoevsky_ob_iskusstve.shtml><b>Толстой и Достоевский об искусстве</b></A>&nbsp;<small>[1906]</small> <b>47k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1909_tolstoy_o_gogole.shtml><b>Л.Н. Толстой о юбилее Гоголя</b></A>&nbsp;<small>[1909]</small> <b>6k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1910_tolstoy_v_literature.shtml><b>Толстой в литературе</b></A>&nbsp;<small>[1910]</small> <b>8k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1910_zabytoe_vozle_tolstogo.shtml><b>Забытое возле Толстого</b></A>&nbsp;<small>[1910]</small> <b>10k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1913_ideynye_spory_tolstogo_i_strahova.shtml><b>Идейные споры Л. Н. Толстого и Н. Н. Страхова</b></A>&nbsp;<small>[1913]</small> <b>26k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1914_nabroski.shtml><b>Наброски</b></A>&nbsp;<small>[1914]</small> <b>7k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Свенцицкий В.П.</b> <A HREF=/s/swencickij_w_p/text_0068.shtml><b>Лев Толстой и Вл. Соловьёв</b></A>&nbsp;<small>[1907]</small> <b>30k</b> &nbsp; <small> Публицистика, Критика, Религия </small><br></DL>
+<DL><DT><li> <b>Свенцицкий В.П.</b> <A HREF=/s/swencickij_w_p/text_0070_religia_zdravogo_smysla.shtml><b>Религия "здравого смысла"</b></A>&nbsp;<small>[1907]</small> <b>24k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Продолжение лекций о <a href="http://az.lib.ru/t/tolstoj_lew_nikolaewich/">Льве Толстом</a> и <a href="http://az.lib.ru/s/solowxew_wladimir_sergeewich/">Вл. Соловьёве</a>.</font></DL>
+<DL><DT><li> <b>Свенцицкий В.П.</b> <A HREF=/s/swencickij_w_p/text_0080.shtml><b>Положительное значение Льва Толстого</b></A>&nbsp;<small>[1908]</small> <b>17k</b> &nbsp; <small> Публицистика, Критика </small><br></DL>
+<DL><DT><li> <b>Срезневская О.И.</b> <A HREF=/s/sreznewskaja_o_i/text_1923_doktor_bedeker.shtml><b>Доктор Бедекер, прототип Кизеветера и англичанина в "Воскресении" Толстого</b></A>&nbsp;<small>[1923]</small> <b>21k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Срезневский В.И.</b> <A HREF=/s/sreznewskij_w_i/text_1923_zametka_tolstogo_oldorfo.shtml><b>Заметка Л. Н. Толстого "Об уходе за малыми детьми"</b></A>&nbsp;<small>[1923]</small> <b>&#1122;</b>  <b>12k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Страхов Н.Н.</b> <A HREF=/s/strahow_n_n/text_0110.shtml><b>Сочинения гр. Л. Н. Толстого</b></A>&nbsp;<small>[1870]</small> <b>329k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Сочинения гр. Л. Н. Толстого<br>
+Война и мир. Сочинение графа Л. Н. Толстого. Томы I, II, III и IV. Статья  первая<br>Война и мир. Сочинение графа Л. Н. Толстого. Томы I, II, III и IV. Статья вторая и последняя<br>Литературная новость<br>Война и мир. Сочинение гр. Л. Н. Толстого. Томы V и VI<br>Несколько слов к предыдущим статьям</font></DL>
+<DL><DT><li> <b>Страхов Н.Н.</b> <A HREF=/s/strahow_n_n/text_0590oldorfo.shtml><b>Обучение народа</b></A>&nbsp;<small>[1874]</small> <b>38k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">О народном образовании (статья гр. Л. Н. Толстого в "Отечественных Записках" 1874, сентябрь)</font></DL>
+<DL><DT><li> <b>Страхов Н.Н.</b> <A HREF=/s/strahow_n_n/text_0600oldorfo.shtml><b>Чем люди живы</b></A>&nbsp;<small>[1822]</small> <b>6k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">(В журнале "Детский Отдых". Москва, 1881, т. III, стр. 407-434)</font></DL>
+<DL><DT><li> <b>Страхов Н.Н.</b> <A HREF=/s/strahow_n_n/text_0650oldorfo.shtml><b>Французская статья об Л. Н. Толстом</b></A>&nbsp;<small>[1885]</small> <b>46k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Страхов Н.Н.</b> <A HREF=/s/strahow_n_n/text_1866_tolstoy_oldorfo.shtml><b>Ч. I и II. Соч. гр. Л. Н. Толстого. Москва. 1866</b></A>&nbsp;<small>[1866]</small> <b>&#1122;</b>  <b>81k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Наша изящная словесность.</font></DL>
+<DL><DT><li> <b>Струве П.Б.</b> <A HREF=/s/struwe_p_b/text_1910_lev_tolstoy-smysl_zhizni.shtml><b>Лев Толстой. Смысл жизни</b></A>&nbsp;<small>[1908]</small> <b>37k</b> &nbsp; <small> Публицистика, Философия </small><br></DL>
+<DL><DT><li> <b>Струве П.Б.</b> <A HREF=/s/struwe_p_b/text_1910_smysl_smerti_tolstogo.shtml><b>Смысл смерти Толстого</b></A>&nbsp;<small>[1910]</small> <b>4k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Тарле Е.В.</b> <A HREF=/t/tarle_e_w/text_1943_o_sev_rasskazah.shtml><b>О "Севастопольских рассказах"</b></A>&nbsp;<small>[1943]</small> <b>9k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Троцкий Л.Д.</b> <A HREF=/t/trockij_l_d/text_1910_lev_tolstoy.shtml><b>Лев Толстой</b></A>&nbsp;<small>[1910]</small> <b>39k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">"Толстой прожил свои восемьдесят лет и стоит теперь перед нами как огромный, покрытый мхом скалистый обломок другого исторического мира... "</font></DL>
+<DL><DT><li> <b>Троцкий Л.Д.</b> <A HREF=/t/trockij_l_d/text_1910_tolstoy.shtml><b>Толстой</b></A>&nbsp;<small>[1910]</small> <b>8k</b> &nbsp; <small> Публицистика </small><br><DD><font color="#555555">"Оттого, что жизнью своей Толстой служил делу освобождения человечества, смерть его отдалась в стране, как напоминание о заветах революции, - напоминание и призыв".</font></DL>
+<DL><DT><li> <b>Трубецкой Е.Н.</b> <A HREF=/t/trubeckoj_e_n/text_0020.shtml><b>Спор Толстого и Соловьева о государстве</b></A>&nbsp;<small>[1910]</small> <b>39k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Тур Е.</b> <A HREF=/t/tur_e/text_1863_kazaki_oldorfo.shtml><b>Казаки</b></A>&nbsp;<small>[1863]</small> <b>&#1122;</b>  <b>102k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Кавказская повесть 1852 г. Графа Л. Н. Толстого ("Рус. Вестн." No 1).</font></DL>
+<DL><DT><li> <b>Успенский Н.В.</b> <A HREF=/u/uspenskij_n_w/text_0160.shtml><b>"Власть земли" и "Власть тьмы" (соч. Гл. Успенского и гр. Л.Н. Толстого)</b></A>&nbsp;<small>[1889]</small> <b>17k</b> &nbsp; <small> Мемуары, Критика </small><br><DD><font color="#555555"><i>"Власть земли" (1882) - цикл очерков Г.И. Успенского. "Власть тьмы" (1886) - пьеса Л.Н. Толстого. </i></font></DL>
+<DL><DT><li> <b>Федоров Н.Ф.</b> <A HREF=/f/fedorow_n_f/text_0010.shtml><b>Что такое добро?</b></A>&nbsp;<small>[1933]</small> <b>23k</b> &nbsp; <small> Публицистика, Философия </small><br></DL>
+<DL><DT><li> <b>Федоров Н.Ф.</b> <A HREF=/f/fedorow_n_f/text_0020.shtml><b>Письма В. А. Кожевникову</b></A>&nbsp;<small>[1903]</small> <b>34k</b> &nbsp; <small> Эпистолярий </small><br></DL>
+<DL><DT><li> <b>Федоров Н.Ф.</b> <A HREF=/f/fedorow_n_f/text_0150.shtml><b>Возможно ли братство? При каких условиях оно возможно и что для этого нужно?</b></A>&nbsp;<small>[1903]</small> <b>3k</b> &nbsp; <small> Критика, Философия </small><br><DD><font color="#555555">(По поводу Л. Н. Толстого)</font></DL>
+<DL><DT><li> <b>Фет А.А.</b> <A HREF=/f/fet_a_a/text_1877_anna_karenina.shtml><b>Что случилось по смерти Анны Карениной в "Русском Вестнике"</b></A>&nbsp;<small>[1877]</small> <b>53k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Философов Д.В.</b> <A HREF=/f/filosofow_d_w/text_1907_pravda_istorii.shtml><b>Правда истории</b></A>&nbsp;<small>[1907]</small> <b>12k</b> &nbsp; <small> Публицистика </small><br><DD><font color="#555555">"В заграничной печати за последнее время появляется довольно много политических статей <a href="http://az.lib.ru/t/tolstoj_lew_nikolaewich/">Льва Толстого</a>..."</font></DL>
+<DL><DT><li> <b>Философов Д.В.</b> <A HREF=/f/filosofow_d_w/text_1908_sovest_chelovechestva.shtml><b>Совесть человечества</b></A>&nbsp;<small>[1908]</small> <b>12k</b> &nbsp; <small> Публицистика, Критика </small><br><DD><font color="#555555">(28 августа 1908 г. -- 80-летие со дня рождения <a href="http://az.lib.ru/t/tolstoj_lew_nikolaewich/">Л. Н. Толстого</a>).</font></DL>
+<DL><DT><li> <b>Философов Д.В.</b> <A HREF=/f/filosofow_d_w/text_1910_tolstoy_o_pushkine.shtml><b>Толстой о Пушкине</b></A>&nbsp;<small>[1910]</small> <b>6k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Философов Д.В.</b> <A HREF=/f/filosofow_d_w/text_1911_povsednevniy_geroizm_tolstogoo.shtml><b>Повседневный героизм Толстого</b></A>&nbsp;<small>[1911]</small> <b>11k</b> &nbsp; <small> Публицистика, Критика </small><br></DL>
+<DL><DT><li> <b>Фудель И.И.</b> <A HREF=/f/fudelx_i_i/text_1911_o_romanah.shtml><b>К. Леонтьев. О романах гр. Л. Н. Толстого</b></A>&nbsp;<small>[1911]</small> <b>3k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Ходасевич В.Ф.</b> <A HREF=/h/hodasewich_w_f/text_0940.shtml><b>"Казаки"</b></A>&nbsp;<small>[1939]</small> <b>14k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Храповицкий А.П.</b> <A HREF=/h/hrapowickij_a_p/text_1896_nravstvennoe_soderzhanie.shtml><b>Нравственное содержание догмата о Святом Духе</b></A>&nbsp;<small>[1896]</small> <b>21k</b> &nbsp; <small> Публицистика, Религия </small><br></DL>
+<DL><DT><li> <b>Храповицкий А.П.</b> <A HREF=/h/hrapowickij_a_p/text_1901_po_povodu_otveta.shtml><b>По поводу ответа Св. Синоду графа Л. Н. Толстого</b></A>&nbsp;<small>[1901]</small> <b>8k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Цвейг С.</b> <A HREF=/c/cwejg_s/text_1928_tolstoy.shtml><b>Лев Толстой</b></A>&nbsp;<small>[1928]</small> <b>243k</b> &nbsp; <small> Проза, Переводы, Биографическая проза </small><br><DD><font color="#555555"><i>Перевод П. С. Бернштейн.</i></font></DL>
+<DL><DT><li> <b>Цебрикова М.К.</b> <A HREF=/c/cebrikowa_m_k/text_1868_nashi_babushki.shtml><b>Наши бабушки</b></A>&nbsp;<small>[1868]</small> <b>67k</b> &nbsp; <small> Публицистика, Критика </small><br><DD><font color="#555555">(По поводу женских характеров в романе <a href="http://az.lib.ru/t/tolstoj_lew_nikolaewich/text_0040.shtml">"Война и мир"</a>)</font></DL>
+<DL><DT><li> <b>Чернов В.М.</b> <A HREF=/c/chernow_w_m/text_0050.shtml><b>Два полюса духовного скитальчества</b></A>&nbsp;<small>[1943]</small> <b>29k</b> &nbsp; <small> Публицистика </small><br><DD><font color="#555555"><b>(<a href="http://az.lib.ru/t/tolstoj_lew_nikolaewich/">Лев Толстой</a> и <a href="http://az.lib.ru/u/uspenskij_g_i/">Глеб Успенский</a>)</b></font></DL>
+<DL><DT><li> <b>Чернышевский Н.Г.</b> <A HREF=/c/chernyshewskij_n_g/text_0240.shtml><b>Детство и отрочество. Военные рассказы графа Л. Н. Толстого</b></A>&nbsp;<small>[1856]</small> <b>36k</b> &nbsp; <small> Критика  <A HREF="/comment/t/tolstoj_lew_nikolaewich//c/chernyshewskij_n_g/text_0240">Комментарии:  ()</A> </small><br></DL>
+<DL><DT><li> <b>Чернышевский Н.Г.</b> <A HREF=/c/chernyshewskij_n_g/text_1862_yasnaya_polyana.shtml><b>Ясная Поляна. Школа. Журнал педагогический, издаваемый гр. Л. Н. Толстым. Москва. 1862 г. Ясная Поляна. Книжки для детей. Книжка 1 и 2-я</b></A>&nbsp;<small>[1862]</small> <b>48k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Чуковский К.И.</b> <A HREF=/c/chukowskij_k_i/text_1904_plody_prosveshenia_v_londone.shtml><b>"Плоды просвещения" в Лондоне</b></A>&nbsp;<small>[1904]</small> <b>6k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Чуковский К.И.</b> <A HREF=/c/chukowskij_k_i/text_1910_poslednyaya_statia_lva_tolstogo.shtml><b>Последняя статья Льва Николаевича Толстого</b></A>&nbsp;<small>[1910]</small> <b>9k</b> &nbsp; <small> Публицистика </small><br><DD><font color="#555555">"Действительное средство".</font></DL>
+<DL><DT><li> <b>Чуковский К.И.</b> <A HREF=/c/chukowskij_k_i/text_1912_novoe_izdanie_sochineniy_tolstogo.shtml><b>Новое издание сочинений Льва Толстого</b></A>&nbsp;<small>[1912]</small> <b>10k</b> &nbsp; <small> Публицистика, Критика </small><br></DL>
+<DL><DT><li> <b>Шелгунов Н.В.</b> <A HREF=/s/shelgunow_n_w/text_1870_filisofia_zastoya.shtml><b>Философия застоя</b></A>&nbsp;<small>[1870]</small> <b>67k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">"Война и мир", сочинение графа Л.Н. Толстого. Москва, 1869 г.</font></DL>
+<DL><DT><li> <b>Шестов Л.И.</b> <A HREF=/s/shestow_l_i/text_1899_nitzshe1.shtml><b>Добро в учении гр. Толстого и Ницше</b></A>&nbsp;<small>[1889]</small> <b>258k</b> &nbsp; <small> Философия </small><br><DD><font color="#555555">(философия и проповедь)</font></DL>
+<DL><DT><li> <b>Щебальский П.К.</b> <A HREF=/s/shebalxskij_p_k/text_1868_nigilizm_v_istorii.shtml><b>Нигилизм в истории</b></A>&nbsp;<small>[1858]</small> <b>16k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Эрн В.Ф.</b> <A HREF=/e/ern_w_f/text_0010.shtml><b>Толстой против Толстого</b></A>&nbsp;<small>[1912]</small> <b>78k</b> &nbsp; <small> Критика </small><br></DL>
+
+</small><p><font size=+1><b><a name=gr14>Дополнительные материалы:<gr0></b></font><br>
+
+<font color=#393939 size=-1><i></i></font></p>
+<DL><DT><li> <b>Брейтбург С. </b> <A HREF=text_1935_marks.shtml><b>Лев Толстой за чтением "Капитала" Маркса</b></A>&nbsp;<small>[1935]</small> <b>22k</b> &nbsp; <small> Публицистика </small><br><DD><font color="#555555">(По неизданным материалам).</font><DD><small><a href=/img/t/tolstoj_lew_nikolaewich/text_1935_marks/index.shtml>Иллюстрации/приложения: 2 шт.</a></small></DL>
+<DL><DT><li><A HREF=text_1520.shtml><b>Воспоминания крестьян-толстовцев. 1910-1930-е годы</b></A>&nbsp;<small>[1931]</small> <b>1067k</b> &nbsp; <small>Оценка:<b>4.75*7</b> &nbsp;  Мемуары, Публицистика  <A HREF="/comment/t/tolstoj_lew_nikolaewich/text_1520">Комментарии: 5 (24/02/2014)</A> </small><br><DD><font color="#555555">Составитель А. Б. Рогинский</font></DL>
+<DL><DT><li><A HREF=text_1580.shtml><b>Записка: [аннотация на принесенную средневековую арабскую монету]</b></A>&nbsp;<small>[1896]</small> <b>3k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_1898_v_kolonii_oldorfo.shtml><b>В колонии "толстовцев"</b></A>&nbsp;<small>[1898]</small> <b>&#1122;</b>  <b>3k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_1905_otzyv.shtml><b>Отзыв Л. Н. Толстого о Кровавом Воскресенье</b></A>&nbsp;<small>[1905]</small> <b>5k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_1911_izvestiya_oldorfo.shtml><b>Известия общества Толстовского музея. No 1. 1911</b></A>&nbsp;<small>[1911]</small> <b>&#1122;</b>  <b>7k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li><A HREF=text_1912_ezhegodnik_oldorfo.shtml><b>"Толстовский Ежегодник". 1912 г. ... В. И. Срезневский и В. Н. Тукалезский. Описание (Толстовского) Музея (в С.-Петербурге)</b></A>&nbsp;<small>[1912]</small> <b>&#1122;</b>  <b>8k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Бицилли П.М.</b> <A HREF=/b/bicilli_p_m/text_1937_ivan_bunin_osvobozhdenie_tolstogo.shtml><b>Иван Бунин. Освобождение Толстого</b></A>&nbsp;<small>[1937]</small> <b>9k</b> &nbsp; <small> Критика </small><br></DL>
+<DL><DT><li> <b>Булгаков В.Ф.</b> <A HREF=/b/bulgakow_w_f/text_0090.shtml><b>Толстой, Ленин, Ганди</b></A>&nbsp;<small>[1930]</small> <b>84k</b> &nbsp; <small> Публицистика </small><br><DD><font color="#555555">Издание: Прага, 1930.</font><DD><small><a href=/img/b/bulgakow_w_f/text_0090/index.shtml>Иллюстрации/приложения: 1 шт.</a></small></DL>
+<DL><DT><li> <b>Булгаков В.Ф.</b> <A HREF=/b/bulgakow_w_f/text_0180.shtml><b>Л. Толстой и наша современность</b></A>&nbsp;<small>[1919]</small> <b>40k</b> &nbsp; <small> Публицистика, Философия </small><br><DD><font color="#555555"><b>О путях к истинному возрождению</b></font></DL>
+<DL><DT><li> <b>Вовенарг Л.Д.</b> <A HREF=/w/wowenarg_l_d/text_1908_izbrannye_aforizmy_vovenarga.shtml><b>Избранные афоризмы и максимы</b></A>&nbsp;<small>[1908]</small> <b>40k</b> &nbsp; <small> Переводы, Публицистика, Философия </small><br><DD><font color="#555555"><i>Перевод с французского Г. А. Русанова и <a href="http://az.lib.ru/t/tolstoj_lew_nikolaewich/indexvote.shtml">Л. Н. Толстого</a>; С предисловием <a href="http://az.lib.ru/t/tolstoj_lew_nikolaewich/indexvote.shtml">Л. Н. Толстого</a>.</i></font></DL>
+<DL><DT><li> <b>Лабрюйер Ж.</b> <A HREF=/l/labrjujer_zhan/text_1908_izbrannye_mysli_ladryuera.shtml><b>Избранные мысли Лабрюйера,</b></A>&nbsp;<small>[1908]</small> <b>182k</b> &nbsp; <small> Переводы, Публицистика, Философия </small><br><DD><font color="#555555">с прибавлением избранных афоризмов и максим Ларошфуко, Вовенарга и Монтескье.<br>
+I. О произведениях ума<br>II. О личных достоинствах<br>III. О женщинах<br>IV. О сердце<br>V. Об обществе и разговоре<br>VI. О материальных благах<br>VII. О столице<br>VIII. О королевском дворе<br>IX. О вельможах<br>X. О короле<br>XI. О человеке<br>XII. О суждениях<br>XIII. О моде<br>XIV. О некоторых обычаях<br>XV. О вольнодумцах<br><i>Перевод с французского Г. А. Русанова и <a href="http://az.lib.ru/t/tolstoj_lew_nikolaewich/indexvote.shtml">Л. Н. Толстого</a>; С предисловием <a href="http://az.lib.ru/t/tolstoj_lew_nikolaewich/indexvote.shtml">Л. Н. Толстого</a>.</i></font></DL>
+<DL><DT><li> <b>Ларошфуко Ф.</b> <A HREF=/l/laroshfuko_f/text_1908_izbrannye_aforizmy_i_maksimy.shtml><b>Избранные афоризмы и максимы</b></A>&nbsp;<small>[1908]</small> <b>55k</b> &nbsp; <small> Переводы, Публицистика, Философия </small><br><DD><font color="#555555"><i>Перевод с французского Г. А. Русанова и <a href="http://az.lib.ru/t/tolstoj_lew_nikolaewich/indexvote.shtml">Л. Н. Толстого</a>; С предисловием <a href="http://az.lib.ru/t/tolstoj_lew_nikolaewich/indexvote.shtml">Л. Н. Толстого</a>.</i></font></DL>
+<DL><DT><li> <b>Монтескье Ш.</b> <A HREF=/m/monteskxe_s/text_1908_izbrannye_mysli_monteskie.shtml><b>Избранные мысли Монтескье</b></A>&nbsp;<small>[1908]</small> <b>9k</b> &nbsp; <small> Переводы, Публицистика, Философия </small><br><DD><font color="#555555"><i>Перевод с французского и предисловие <a href="http://az.lib.ru/t/tolstoj_lew_nikolaewich/indexvote.shtml">Л. Н. Толстого</a>.</i></font></DL>
+<DL><DT><li> <b>Розанов В.В.</b> <A HREF=/r/rozanow_w_w/text_1902_ob_otluchenii_tolstogo.shtml><b>Об отлучении гр. Л. Н. Толстого от Церкви</b></A>&nbsp;<small>[1902]</small> <b>6k</b> &nbsp; <small> Публицистика </small><br></DL>
+<DL><DT><li> <b>Страхов Н.Н.</b> <A HREF=/s/strahow_n_n/text_1863_novaya_shkola_oldorfo.shtml><b>Новая школа</b></A>&nbsp;<small>[1863]</small> <b>&#1122;</b>  <b>50k</b> &nbsp; <small> Критика </small><br><DD><font color="#555555">Ясная Поляна, школа, журнал педагогический, издаваемый гр. Л. Н. Толcтым. 1862. Январь-сентябрь. Девять нумеров</font></DL>
+<DL><DT><li> <b>Чертков В.Г.</b> <A HREF=/c/chertkow_w_g/text_0150.shtml><b>В. К. Лебедев. Книгоиздательство "Посредник" и цензура</b></A>&nbsp;<small>[1968]</small> <b>35k</b> &nbsp; <small> История, Публицистика </small><br></DL>
+<DL><DT><li> <b>Ярков И.П.</b> <A HREF=/j/jarkow_i_p/text_0010.shtml><b>Моя жизнь</b></A>&nbsp;<small>[1978]</small> <b>533k</b> &nbsp; <small> Мемуары  <A HREF="/comment/t/tolstoj_lew_nikolaewich//j/jarkow_i_p/text_0010">Комментарии:  ()</A> </small><br><DD><font color="#555555">Главы из воспоминаний Ильи Петровича Яркова, самарского толстовца, журналиста.  <br>
+Самиздат. <br>Воспоминания нигде не опубликованы, но были использованы в книгах М.Поповского и А.Эткинда.</font></DL>
+<h3>Смотрите также:</h3><DL><DT><li TYPE=square><b><a href="http://www.tolstoymuseum.ru/"><font color="#555555">Государственный музей Льва Толстого</font></a> <i></i></b></DL>
+<DL><DT><li TYPE=square><b><a href="http://www.readingtolstoy.ru/"><font color="#555555">Весь Толстой в один клик.</font></a> <i>Совместный проект Государственного музея Льва Толстого компании <a href="http://www.abbyy.ru/">ABBYY</a>.</i></b></DL>
+<DL><DT><li TYPE=square><b><a href="http://az.lib.ru/w/weresaew_w_w/text_0110.shtml"><font color="#555555">В. Вересаев. Да здравствует весь мир! (О Толстом).</font></a> <i>Из книги "Живая жизнь",1910.</i></b></DL>
+<DL><DT><li TYPE=square><b><a href="http://az.lib.ru/t/tolstoj_i_l/"><font color="#555555">И. Л. Толстой - сын писателя</font></a> <i></i></b></DL>
+<DL><DT><li TYPE=square><b><a href="http://az.lib.ru/s/suhotinatolstaja_t_l/"><font color="#555555">Воспоминания дочери Т. Л. Сухотиной-Толстой</font></a> <i></i></b></DL>
+<DL><DT><li TYPE=square><b><a href="http://az.lib.ru/t/tolstaja_s_a/"><font color="#555555">С. А. Толстая - жена писателя</font></a> <i></i></b></DL>
+<DL><DT><li TYPE=square><b><a href="http://az.lib.ru/t/tolstoj_s_l/"><font color="#555555">С. Л. Толстой - сын писателя</font></a> <i></i></b></DL>
+<div align=right><a href="linklist.shtml"><font color="#555555">Полный список ссылок с аннотациями>></font></a>
+</div>
+
+
+</DIR>
+
+
+<!--------- Подножие ------------------------------->
+
+<div align=right><a href=stat.shtml>Статистика раздела</a></div>
+
+<center>
+<hr size=2 noshade>
+
+<table width=100% border=0><tr>
+<td valign="top" align=left width=50%><small><a href=http://lib.ru>Lib.ru: Библиотека Мошкова</a>, свидетельство о регистрации СМИ Эл No ФС 77-20625</small></td>
+</td><td width=9%> </td>
+ <td valign=top align=right width=40%><i><small><a href=/p/petrienko_p_w/>Связаться с программистом сайта</a></small></i>
+      </td>
+       <td><noindex><!--Rating@Mail.ru COUNTER--><a target=_tophref="http://top.mail.ru/jump?from=786618"><imgsrc="http://top.list.ru/counter?id=786618;t=210"border=0 height=1 width=1alt="Рейтинг@Mail.ru"/></a><!--/COUNTER--><!--LiveInternet counter--><script type="text/javascript"><!--document.write("<a href='http://www.liveinternet.ru/click' "+"target=_blank><img src='http://counter.yadro.ru/hit?t22.10;r"+escape(document.referrer)+((typeof(screen)=="undefined")?"":";s"+screen.width+"*"+screen.height+"*"+(screen.colorDepth?screen.colorDepth:screen.pixelDepth))+";u"+escape(document.URL)+";"+Math.random()+"' alt='' title='LiveInternet: показано число просмотров за 24"+" часа, посетителей за 24 часа и за сегодня' "+"border='0' width='88' height='31'><\/a>")//--></script><!--/LiveInternet--></noindex>
+<br>
+
+<!-- sape.ru request: /t/tolstoj_lew_nikolaewich/ 153.52.117.88 /home/lib/az/tmp-e//t/tolstoj_lew_nikolaewich/index.shtml-->
+<table align=center width=90% border=0 cellspacing=10><td align=center><font size=-1>
+<script>
+<!--
+var _acic={dataProvider:10};(function(){var e=document.createElement("script");e.async=true;e.src="https://www.acint.net/aci.js";var t=document.getElementsByTagName("script")[0];t.parentNode.insertBefore(e,t)})()
+//-->
+</script><!--27663898326--><div id='lx44_27663898326'></div></font></table>
+
+
+
+</td></tr>
+        <tr><td colspan=4></td></tr></table>
+</center>
+
+</body>
+</html>

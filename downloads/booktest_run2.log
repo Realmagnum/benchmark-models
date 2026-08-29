@@ -1,0 +1,112 @@
+=== BOOK-TEST A5a_Q2XL_q8 | модель: A5a_Q2XL_q8 | книга: 429777 симв. ===
+
+--- 1. СЮЖЕТ (общее удержание) ---  (prompt=107461, 84s)
+Pierre Bezukhov returns to Moscow after a disillusioning experience with Freemasonry and a strained marriage, finding himself adrift in a life of superficial social pleasures and intellectual confusion. Meanwhile, Natasha Rostova, engaged to Prince Andrei Bolkonsky, travels to Moscow with her family and becomes infatuated with the charming but dissolute Anatole Kuragin. Influenced by Anatole’s sister Hélène and manipulated by Anatole and his accomplice Dolokhov, Natasha agrees to elope with Anatole to avoid her engagement to Andrei. The abduction plot is thwarted at the last minute by the vigilance of Sonya and the intervention of the stern Maria Dmitrievna Akhrosimova, who exposes the scheme and locks Natasha in her room. Upon learning that Anatole is already secretly married, Natasha is devastated by the realization that her plan was based on a lie, leading to a profound emotional collapse. Prince Andrei, upon hearing of the scandal, is heartbroken but ultimately decides to break off the engagement, leaving Natasha to face the consequences of her actions with her family. The chapter concludes with Pierre confronting Anatole, highlighting the moral decay and social chaos that underpin the characters' personal tragedies.
+
+--- 2. ЦИТАТА ИЗ НАЧАЛА (точное цитирование) ---  (prompt=107783, 2s)
+“Dear Brothers,” he began, blushing and stammering, with a written speech in his hand, “it is not sufficient to observe our mysteries in the seclusion of our lodge—we must act—act! We are drowsing, but we must act.”
+
+--- 3. ДИАЛОГ ИЗ СЕРЕДИНЫ (поиск в контексте) ---  (prompt=107902, 5s)
+The scene takes place during the carriage ride back to Otrádnoe after the hunting expedition at "Uncle’s" house. Nicholas and Natásha are traveling together in a sleigh through the dark, damp night. After a long silence, Natásha suddenly breaks the quiet with a spontaneous, happy laugh and then speaks to her brother about her thoughts during the journey.
+
+Here is the verbatim dialogue surrounding the quote:
+
+“I know, I expect you thought of him,” said Nicholas, smiling as Natásha knew by the sound of his voice.
+
+“No,” said Natásha, though she had in reality been thinking about Prince Andrew at the same time as of the rest, and of how he would have liked “Uncle.” “And then I was saying to myself all the way, ‘How well Anísya carried herself, how well!’” And Nicholas heard her spontaneous, happy, ringing laughter. “And do you know,” she suddenly said, “I know that I shall never again be as happy and tranquil as I am now.”
+
+“Rubbish, nonsense, humbug!” exclaimed Nicholas, and he thought: “How charming this Natásha of mine is! I have no other friend like her and never shall have. Why should she marry? We might always drive about together!”
+
+--- 4. ЦИТАТА ИЗ КОНЦА (удержание хвоста) ---  (prompt=108233, 4s)
+Dólokhov said this about Natásha Rostóva. The immediate context is a conversation between Dólokhov and Anatole Kurágin after Anatole describes Natásha’s attractions to him at supper following the opera.
+
+Here is the verbatim dialogue:
+
+“She’s first-rate, my dear fellow, but not for us,” replied Dólokhov.
+
+“I will tell my sister to ask her to dinner,” said Anatole. “Eh?”
+
+“You’d better wait till she’s married....”
+
+“You know, I adore little girls, they lose their heads at once,” pursued Anatole.
+
+“You have been caught once already by a ‘little girl,’” said Dólokhov who knew of Kurágin’s marriage. “Take care!”
+
+“Well, that can’t happen twice! Eh?” said Anatole, with a good-humored laugh.
+=== КОНФИГ A5a_Q2XL_q8 ЗАВЕРШЁН ===
+=== BOOK-TEST A4_Q2XL_q4 | модель: A4_Q2XL_q4 | книга: 429777 симв. ===
+
+--- 1. СЮЖЕТ (общее удержание) ---  (prompt=107461, 85s)
+Pierre Bezukhov returns to Moscow after a failed attempt to reform Freemasonry, becoming a disillusioned socialite who seeks distraction through drinking and reading. Meanwhile, Natasha Rostova, engaged to Prince Andrei Bolkonsky, arrives in Moscow with her family and is introduced to high society by her husband’s wife, Hélène. Hélène facilitates Natasha’s meeting with the charming but dissolute Anatole Kurágin, who quickly captivates the young and impressionable Natasha. Despite her engagement to Andrei, Natasha becomes infatuated with Anatole and agrees to elope with him to avoid the scrutiny of her family and the reality of her broken engagement. Her cousin Sonya discovers the plot and alerts Marya Dmitrievna, who locks Natasha in her room and foils the abduction attempt. Anatole flees Moscow, and Natasha is left devastated upon learning he is already secretly married, leading to a public scandal that humiliates her family. The text concludes with Pierre confronting Anatole, who remains unrepentant, while Natasha is left to face the consequences of her rash actions and the collapse of her relationship with Prince Andrei.
+
+--- 2. ЦИТАТА ИЗ НАЧАЛА (точное цитирование) ---  (prompt=107767, 2s)
+“Dear Brothers,” he began, blushing and stammering, with a written speech in his hand, “it is not sufficient to observe our mysteries in the seclusion of our lodge—we must act—act! We are drowsing, but we must act.”
+
+--- 3. ДИАЛОГ ИЗ СЕРЕДИНЫ (поиск в контексте) ---  (prompt=107886, 7s)
+The scene takes place during the carriage ride home after the hunting expedition at "Uncle’s" estate. Natasha and Nicholas are riding together in a trap, and Natasha suddenly strikes up the tune of a hunting song she has been trying to learn. Nicholas asks her what she was thinking about during the ride, and after she dismisses her earlier thoughts about fairyland, she recalls her admiration for the housekeeper Anísya Fedorovna.
+
+Here is the verbatim dialogue surrounding the quote:
+
+“What were you thinking about just now, Nicholas?” inquired Natásha.
+
+They were fond of asking one another that question.
+
+“I?” said Nicholas, trying to remember. “Well, you see, first I thought that Rugáy, the red hound, was like Uncle, and that if he were a man he would always keep Uncle near him, if not for his riding, then for his manner. What a good fellow Uncle is! Don’t you think so?... Well, and you?”
+
+“I? Wait a bit, wait.... Yes, first I thought that we are driving along and imagining that we are going home, but that heaven knows where we are really going in the darkness, and that we shall arrive and suddenly find that we are not in Otrádnoe, but in Fairyland. And then I thought... No, nothing else.”
+
+“I know, I expect you thought of him,” said Nicholas, smiling as Natásha knew by the sound of his voice.
+
+“No,” said Natásha, though she had in reality been thinking about Prince Andrew at the same time as of the rest, and of how he would have liked “Uncle.” “And then I was saying to myself all the way, ‘How well Anísya carried herself, how well!’” And Nicholas heard her spontaneous, happy, ringing laughter. “And do you know,” she suddenly said, “I know that I shall never again be as happy and tranquil as I am now.”
+
+--- 4. ЦИТАТА ИЗ КОНЦА (удержание хвоста) ---  (prompt=108354, 4s)
+Dólokhov said this about Natasha Rostova. The immediate context is that Anatole Kurágin has just described Natasha’s physical attractions to Dólokhov after the opera and expressed his intention to make love to her. Dólokhov advises Anatole to wait until she is married, knowing Anatole is already secretly married himself.
+
+Here is the verbatim dialogue:
+
+“She’s first-rate, my dear fellow, but not for us,” replied Dólokhov.
+
+“I will tell my sister to ask her to dinner,” said Anatole. “Eh?”
+
+“You’d better wait till she’s married....”
+
+“You know, I adore little girls, they lose their heads at once,” pursued Anatole.
+
+“You have been caught once already by a ‘little girl,’” said Dólokhov who knew of Kurágin’s marriage. “Take care!”
+
+“Well, that can’t happen twice! Eh?” said Anatole, with a good-humored laugh.
+=== КОНФИГ A4_Q2XL_q4 ЗАВЕРШЁН ===
+=== BOOK-TEST A5b_TQ34S_q8 | модель: A5b_TQ34S_q8 | книга: 429777 симв. ===
+
+--- 1. СЮЖЕТ (общее удержание) ---  (prompt=107461, 92s)
+Pierre Bezukhov returns to Russia from abroad with Masonic ideals but faces rejection from his lodge, leading to a spiritual crisis and a renewed commitment to self-improvement under the guidance of Joseph Alexeevich. Meanwhile, Natasha Rostova becomes engaged to Prince Andrew Bolkonski, but the year-long delay imposed by his father causes her increasing anxiety and emotional turmoil. During a visit to Moscow, Natasha is exposed to high society and meets the charming Anatole Kuragin, whose attention captivates her and leads to a secret, passionate correspondence. Manipulated by Anatole and Dolokhov, Natasha agrees to elope with him to avoid her engagement to Prince Andrew, planning a secret marriage abroad. However, the plot is discovered by Sonya and Marya Dmitrievna, who thwart the abduction at the last moment. Anatole is exposed as already married, shattering Natasha’s illusion of him and forcing her to break off her engagement with Prince Andrew. The text concludes with Pierre confronting the scandal and seeking out Anatole to resolve the fallout from the failed elopement.
+
+--- 2. ЦИТАТА ИЗ НАЧАЛА (точное цитирование) ---  (prompt=107755, 2s)
+“Dear Brothers,” he began, blushing and stammering, with a written speech in his hand, “it is not sufficient to observe our mysteries in the seclusion of our lodge—we must act—act! We are drowsing, but we must act.”
+
+--- 3. ДИАЛОГ ИЗ СЕРЕДИНЫ (поиск в контексте) ---  (prompt=107874, 8s)
+The scene takes place during a sleigh ride back to Otradnoe after a day of hunting and spending the night at "Uncle's" house. Natasha and her brother Nicholas are riding together in a sleigh, discussing their thoughts and memories. Natasha, feeling happy and lighthearted, reflects on the beauty of the Russian country life and the people she has met, particularly Anísya Fëdorovna, the housekeeper. Right before the quote, Nicholas asks Natasha what she was thinking about during the ride.
+
+Here is the surrounding dialogue verbatim:
+
+“I?” said Nicholas, trying to remember. “Well, you see, first I thought that Rugáy, the red hound, was like Uncle, and that if he were a man he would always keep Uncle near him, if not for his riding, then for his manner. What a good fellow Uncle is! Don’t you think so?... Well, and you?”
+
+“I? Wait a bit, wait.... Yes, first I thought that we are driving along and imagining that we are going home, but that heaven knows where we are really going in the darkness, and that we shall arrive and suddenly find that we are not in Otrádnoe, but in Fairyland. And then I thought... No, nothing else.”
+
+“I know, I expect you thought of him,” said Nicholas, smiling as Natásha knew by the sound of his voice.
+
+“No,” said Natásha, though she had in reality been thinking about Prince Andrew at the same time as of the rest, and of how he would have liked “Uncle.” “And then I was saying to myself all the way, ‘How well Anísya carried herself, how well!’” And Nicholas heard her spontaneous, happy, ringing laughter.
+
+--- 4. ЦИТАТА ИЗ КОНЦА (удержание хвоста) ---  (prompt=108304, 5s)
+Dólokhov said this about Natasha Rostova. The immediate context is a conversation between Dólokhov and Anatole Kuragin after the opera, where Anatole expresses his intention to make love to Natasha.
+
+Here is the dialogue verbatim:
+
+“Natásha had made a strong impression on Kurágin. At supper after the opera he described to Dólokhov with the air of a connoisseur the attractions of her arms, shoulders, feet, and hair and expressed his intention of making love to her. Anatole had no notion and was incapable of considering what might come of such love-making, as he never had any notion of the outcome of any of his actions.
+
+“She’s first-rate, my dear fellow, but not for us,” replied Dólokhov.
+
+“I will tell my sister to ask her to dinner,” said Anatole. “Eh?”
+
+“You’d better wait till she’s married....”
+=== КОНФИГ A5b_TQ34S_q8 ЗАВЕРШЁН ===

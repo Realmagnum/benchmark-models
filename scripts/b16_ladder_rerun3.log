@@ -1,0 +1,10 @@
+=== KV=Q3XL-locked2800-rerun3 лесенка 100k..250k ===
+[100k] prompt_n=100038 PP=38.0 TG=0.0 wall=2617.4s
+CSV:Q3XL-locked2800-rerun3,100038,38.0,0.0,2617.4,1
+[150k] prompt_n=150038 PP=28.0 TG=0.0 wall=5358.5s
+CSV:Q3XL-locked2800-rerun3,150038,28.0,0.0,5358.5,1
+[200k] prompt_n=200038 PP=22.0 TG=0.0 wall=9055.1s
+CSV:Q3XL-locked2800-rerun3,200038,22.0,0.0,9055.1,1
+[250k] prompt_n=250038 PP=18.0 TG=0.0 wall=13710.4s
+CSV:Q3XL-locked2800-rerun3,250038,18.0,0.0,13710.4,1
+DONE

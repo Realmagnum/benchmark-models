@@ -1,0 +1,109 @@
+-- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.26200.
+-- The C compiler identification is MSVC 19.44.35226.0
+-- The CXX compiler identification is MSVC 19.44.35226.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- llama.cpp version: 0.3.0-dev
+CMAKE_BUILD_TYPE=Release
+-- Found Git: C:/Program Files/Git/mingw64/bin/git.exe (found version "2.39.2.windows.1")
+-- The ASM compiler identification is MSVC
+CMake Warning (dev) at C:/Program Files/CMake/share/cmake-4.3/Modules/CMakeDetermineASMCompiler.cmake:234 (message):
+  Policy CMP194 is not set: MSVC is not an assembler for language ASM.  Run
+  "cmake --help-policy CMP194" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  ggml/CMakeLists.txt:3 (project)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Found assembler: C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+-- Looking for pthread_create in pthreads
+-- Looking for pthread_create in pthreads - not found
+-- Looking for pthread_create in pthread
+-- Looking for pthread_create in pthread - not found
+-- Found Threads: TRUE
+-- Warning: ccache not found - consider installing it for faster compilation or disable this warning with GGML_CCACHE=OFF
+-- CMAKE_SYSTEM_PROCESSOR: AMD64
+-- CMAKE_GENERATOR_PLATFORM: x64
+-- GGML_SYSTEM_ARCH: x86
+-- Found OpenMP_C: -openmp (found version "2.0")
+-- Found OpenMP_CXX: -openmp (found version "2.0")
+-- Found OpenMP: TRUE (found version "2.0")
+-- Including CPU backend
+-- x86 detected
+-- Adding CPU backend variant ggml-cpu: /arch:AVX2 GGML_AVX2;GGML_FMA;GGML_F16C;__BMI2__;GGML_BMI2
+-- Found CUDAToolkit: C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.8/include (found version "12.8.93")
+-- CUDA Toolkit found
+-- The CUDA compiler identification is NVIDIA 13.2.78 with host compiler MSVC 19.44.35226.0
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - failed
+-- Check for working CUDA compiler: C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.2/bin/nvcc.exe
+-- Check for working CUDA compiler: C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.2/bin/nvcc.exe - broken
+CMake Error at C:/Program Files/CMake/share/cmake-4.3/Modules/CMakeTestCUDACompiler.cmake:59 (message):
+  The CUDA compiler
+
+    "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.2/bin/nvcc.exe"
+
+  is not able to compile a simple test program.
+
+  It fails with the following output:
+
+    Change Dir: 'D:/!Projects/benchmark-models/src-llama/llama.cpp/build-cu12/CMakeFiles/CMakeScratch/TryCompile-hoifne'
+    
+    Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_33c96.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+    ╨Т╨╡╤А╤Б╨╕╤П MSBuild 17.14.40+3e7442088 ╨┤╨╗╤П .NET Framework
+    ╨б╨▒╨╛╤А╨║╨░ ╨╜╨░╤З╨░╤В╨░ 28.08.2026 23:52:37.
+    
+    ╨Я╤А╨╛╨╡╨║╤В "D:\!Projects\benchmark-models\src-llama\llama.cpp\build-cu12\CMakeFiles\CMakeScratch\TryCompile-hoifne\cmTC_33c96.vcxproj" ╨▓ ╤Г╨╖╨╗╨╡ 1 (╤Ж╨╡╨╗╨╡╨▓╤Л╨╡ ╨╛╨▒╤К╨╡╨║╤В╤Л ╨┐╨╛ ╤Г╨╝╨╛╨╗╤З╨░╨╜╨╕╤О).
+    PrepareForBuild:
+      Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+      ╨б╨╛╨╖╨┤╨░╨╜╨╕╨╡ ╨║╨░╤В╨░╨╗╨╛╨│╨░ "D:\!Projects\benchmark-models\src-llama\llama.cpp\build-cu12\CMakeFiles\CMakeScratch\TryCompile-hoifne\Debug\".
+      ╨б╨╛╨╖╨┤╨░╨╜╨╕╨╡ ╨║╨░╤В╨░╨╗╨╛╨│╨░ "cmTC_33c96.dir\Debug\cmTC_33c96.tlog\".
+    InitializeBuildStatus:
+      ╨б╨╛╨╖╨┤╨░╨╜╨╕╨╡ "cmTC_33c96.dir\Debug\cmTC_33c96.tlog\unsuccessfulbuild", ╤В╨░╨║ ╨║╨░╨║ ╨▒╤Л╨╗╨╛ ╨╖╨░╨┤╨░╨╜╨╛ "AlwaysCreate".
+      ╨Ю╨▒╤А╨░╤Й╨╡╨╜╨╕╨╡ ╨║ "cmTC_33c96.dir\Debug\cmTC_33c96.tlog\unsuccessfulbuild".
+    AddCudaCompileDeps:
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64\cl.exe /E /nologo /showIncludes /TP /D__CUDACC__ /D__CUDACC_VER_MAJOR__=13 /D__CUDACC_VER_MINOR__=2 /D_WINDOWS /D_MBCS /DCMAKE_INTDIR="Debug" /D_MBCS /DCMAKE_INTDIR="Debug" /I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\bin\x64" /I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\include" /I. /FIcuda_runtime.h /c D:\!Projects\benchmark-models\src-llama\llama.cpp\build-cu12\CMakeFiles\CMakeScratch\TryCompile-hoifne\main.cu 
+    ╨Я╤А╨╛╨╡╨║╤В "D:\!Projects\benchmark-models\src-llama\llama.cpp\build-cu12\CMakeFiles\CMakeScratch\TryCompile-hoifne\cmTC_33c96.vcxproj" (1) ╨▓╤Л╨┐╨╛╨╗╨╜╤П╨╡╤В ╤Б╨▒╨╛╤А╨║╤Г "D:\!Projects\benchmark-models\src-llama\llama.cpp\build-cu12\CMakeFiles\CMakeScratch\TryCompile-hoifne\cmTC_33c96.vcxproj" (1:2) ╨▓ ╤Г╨╖╨╗╨╡ 1 (╤Ж╨╡╨╗╨╡╨▓╤Л╨╡ ╨╛╨▒╤К╨╡╨║╤В╤Л CudaBuildCore).
+    CudaBuildCore:
+      Compiling CUDA source file main.cu...
+      cmd.exe /C "C:\Users\realmagnum\AppData\Local\Temp\tmpfaaf4a43ea64454f86161dd3175ce090.cmd"
+      "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\bin\nvcc.exe"  --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64" -x cu    -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\include"     --keep-dir cmTC_33c96\x64\Debug  -maxrregcount=0    --machine 64 --compile -cudart static -forward-unknown-to-host-compiler --generate-code=arch=compute_50,code=[compute_50] --generate-code=arch=compute_61,code=[compute_61] --generate-code=arch=compute_70,code=[compute_70] --generate-code=arch=compute_75,code=[compute_75] --generate-code=arch=compute_80,code=[compute_80] --generate-code=arch=compute_86,code=[sm_86] --generate-code=arch=compute_89,code=[sm_89] --generate-code=arch=compute_90,code=[compute_90] --generate-code=arch=compute_120a,code=[sm_120a] -Xcompiler="/EHsc -Ob0 -Zi" -g  -D_WINDOWS -D_MBCS -D"CMAKE_INTDIR=\"Debug\"" -D_MBCS -D"CMAKE_INTDIR=\"Debug\"" -Xcompiler "/EHsc /W1 /nologo /Od /FS /Zi /RTC1 /MDd " -Xcompiler "/FdcmTC_33c96.dir\Debug\vc143.pdb" -o cmTC_33c96.dir\Debug\main.obj "D:\!Projects\benchmark-models\src-llama\llama.cpp\build-cu12\CMakeFiles\CMakeScratch\TryCompile-hoifne\main.cu"
+      
+      D:\!Projects\benchmark-models\src-llama\llama.cpp\build-cu12\CMakeFiles\CMakeScratch\TryCompile-hoifne>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\bin\nvcc.exe"  --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64" -x cu    -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\include"     --keep-dir cmTC_33c96\x64\Debug  -maxrregcount=0    --machine 64 --compile -cudart static -forward-unknown-to-host-compiler --generate-code=arch=compute_50,code=[compute_50] --generate-code=arch=compute_61,code=[compute_61] --generate-code=arch=compute_70,code=[compute_70] --generate-code=arch=compute_75,code=[compute_75] --generate-code=arch=compute_80,code=[compute_80] --generate-code=arch=compute_86,code=[sm_86] --generate-code=arch=compute_89,code=[sm_89] --generate-code=arch=compute_90,code=[compute_90] --generate-code=arch=compute_120a,code=[sm_120a] -Xcompiler="/EHsc -Ob0 -Zi" -g  -D_WINDOWS -D_MBCS -D"CMAKE_INTDIR=\"Debug\"" -D_MBCS -D"CMAKE_INTDIR=\"Debug\"" -Xcompiler "/EHsc /W1 /nologo /Od /FS /Zi /RTC1 /MDd " -Xcompiler "/FdcmTC_33c96.dir\Debug\vc143.pdb" -o cmTC_33c96.dir\Debug\main.obj "D:\!Projects\benchmark-models\src-llama\llama.cpp\build-cu12\CMakeFiles\CMakeScratch\TryCompile-hoifne\main.cu" 
+      nvcc fatal   : Unsupported gpu architecture 'compute_50'
+    C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\BuildCustomizations\CUDA 13.2.targets(803,9): error MSB3721: ╨▓╤Л╤Е╨╛╨┤ ╨╕╨╖ ╨║╨╛╨╝╨░╨╜╨┤╤Л ""C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\bin\nvcc.exe"  --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64" -x cu    -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\include"     --keep-dir cmTC_33c96\x64\Debug  -maxrregcount=0    --machine 64 --compile -cudart static -forward-unknown-to-host-compiler --generate-code=arch=compute_50,code=[compute_50] --generate-code=arch=compute_61,code=[compute_61] --generate-code=arch=compute_70,code=[compute_70] --generate-code=arch=compute_75,code=[compute_75] --generate-code=arch=compute_80,code=[compute_80] --generate-code=arch=compute_86,code=[sm_86] --generate-code=arch=compute_89,code=[sm_89] --generate-code=arch=compute_90,code=[compute_90] --generate-code=arch=compute_120a,code=[sm_120a] -Xcompiler="/EHsc -Ob0 -Zi" -g  -D_WINDOWS -D_MBCS -D"CMAKE_INTDIR=\"Debug\"" -D_MBCS -D"CMAKE_INTDIR=\"Debug\"" -Xcompiler "/EHsc /W1 /nologo /Od /FS /Zi /RTC1 /MDd " -Xcompiler "/FdcmTC_33c96.dir\Debug\vc143.pdb" -o cmTC_33c96.dir\Debug\main.obj "D:\!Projects\benchmark-models\src-llama\llama.cpp\build-cu12\CMakeFiles\CMakeScratch\TryCompile-hoifne\main.cu"" ╤Б ╨║╨╛╨┤╨╛╨╝ "1". [D:\!Projects\benchmark-models\src-llama\llama.cpp\build-cu12\CMakeFiles\CMakeScratch\TryCompile-hoifne\cmTC_33c96.vcxproj]
+    ╨б╨▒╨╛╤А╨║╨░ ╨┐╤А╨╛╨╡╨║╤В╨░ "D:\!Projects\benchmark-models\src-llama\llama.cpp\build-cu12\CMakeFiles\CMakeScratch\TryCompile-hoifne\cmTC_33c96.vcxproj" ╨╖╨░╨▓╨╡╤А╤И╨╡╨╜╨░ (╤Ж╨╡╨╗╨╡╨▓╤Л╨╡ ╨╛╨▒╤К╨╡╨║╤В╤Л CudaBuildCore) ╤Б ╨╛╤И╨╕╨▒╨║╨╛╨╣.
+    ╨б╨▒╨╛╤А╨║╨░ ╨┐╤А╨╛╨╡╨║╤В╨░ "D:\!Projects\benchmark-models\src-llama\llama.cpp\build-cu12\CMakeFiles\CMakeScratch\TryCompile-hoifne\cmTC_33c96.vcxproj" ╨╖╨░╨▓╨╡╤А╤И╨╡╨╜╨░ (╤Ж╨╡╨╗╨╡╨▓╤Л╨╡ ╨╛╨▒╤К╨╡╨║╤В╤Л ╨┐╨╛ ╤Г╨╝╨╛╨╗╤З╨░╨╜╨╕╤О) ╤Б ╨╛╤И╨╕╨▒╨║╨╛╨╣.
+    
+    ╨Ю╤И╨╕╨▒╨║╨░ ╤Б╨▒╨╛╤А╨║╨╕.
+    
+    "D:\!Projects\benchmark-models\src-llama\llama.cpp\build-cu12\CMakeFiles\CMakeScratch\TryCompile-hoifne\cmTC_33c96.vcxproj" (╤Ж╨╡╨╗╨╡╨▓╨╛╨╣ ╨╛╨▒╤К╨╡╨║╤В ╨┐╨╛ ╤Г╨╝╨╛╨╗╤З╨░╨╜╨╕╤О) (1) ->
+    "D:\!Projects\benchmark-models\src-llama\llama.cpp\build-cu12\CMakeFiles\CMakeScratch\TryCompile-hoifne\cmTC_33c96.vcxproj" (╤Ж╨╡╨╗╨╡╨▓╨╛╨╣ ╨╛╨▒╤К╨╡╨║╤В CudaBuildCore ) (1:2) ->
+    (╨ж╨╡╨╗╨╡╨▓╨╛╨╣ ╨╛╨▒╤К╨╡╨║╤В CudaBuildCore) -> 
+      C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\BuildCustomizations\CUDA 13.2.targets(803,9): error MSB3721: ╨▓╤Л╤Е╨╛╨┤ ╨╕╨╖ ╨║╨╛╨╝╨░╨╜╨┤╤Л ""C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\bin\nvcc.exe"  --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64" -x cu    -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\include"     --keep-dir cmTC_33c96\x64\Debug  -maxrregcount=0    --machine 64 --compile -cudart static -forward-unknown-to-host-compiler --generate-code=arch=compute_50,code=[compute_50] --generate-code=arch=compute_61,code=[compute_61] --generate-code=arch=compute_70,code=[compute_70] --generate-code=arch=compute_75,code=[compute_75] --generate-code=arch=compute_80,code=[compute_80] --generate-code=arch=compute_86,code=[sm_86] --generate-code=arch=compute_89,code=[sm_89] --generate-code=arch=compute_90,code=[compute_90] --generate-code=arch=compute_120a,code=[sm_120a] -Xcompiler="/EHsc -Ob0 -Zi" -g  -D_WINDOWS -D_MBCS -D"CMAKE_INTDIR=\"Debug\"" -D_MBCS -D"CMAKE_INTDIR=\"Debug\"" -Xcompiler "/EHsc /W1 /nologo /Od /FS /Zi /RTC1 /MDd " -Xcompiler "/FdcmTC_33c96.dir\Debug\vc143.pdb" -o cmTC_33c96.dir\Debug\main.obj "D:\!Projects\benchmark-models\src-llama\llama.cpp\build-cu12\CMakeFiles\CMakeScratch\TryCompile-hoifne\main.cu"" ╤Б ╨║╨╛╨┤╨╛╨╝ "1". [D:\!Projects\benchmark-models\src-llama\llama.cpp\build-cu12\CMakeFiles\CMakeScratch\TryCompile-hoifne\cmTC_33c96.vcxproj]
+    
+        ╨Я╤А╨╡╨┤╤Г╨┐╤А╨╡╨╢╨┤╨╡╨╜╨╕╨╣: 0
+        ╨Ю╤И╨╕╨▒╨╛╨║: 1
+    
+    ╨Я╤А╨╛╤И╨╗╨╛ ╨▓╤А╨╡╨╝╨╡╨╜╨╕ 00:00:00.67
+    
+    
+
+
+
+  CMake will not be able to correctly generate this project.
+Call Stack (most recent call first):
+  ggml/src/ggml-cuda/CMakeLists.txt:59 (enable_language)
+
+
+-- Configuring incomplete, errors occurred!

@@ -1,0 +1,16 @@
+# Рантаймы llama.cpp — гигантские git-клоны, не в репу
+runtime-*/
+src-llama/
+
+# Тяжёлые артефакты downloads/
+downloads/kld/
+downloads/*.exe
+downloads/build_ninja.log
+
+# Мусор Hermes/временное
+.hermes-tmp.*
+__pycache__/
+*.pyc
+
+# Логи сборок (гигантские), оставляем только логи тестов
+downloads/*ninja*.log

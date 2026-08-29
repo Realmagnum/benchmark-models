@@ -1,0 +1,26 @@
+0.00.022.706 W Setting 'enable_thinking' via --chat-template-kwargs is deprecated. Use --reasoning on / --reasoning off instead.
+0.00.022.840 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.118.814 W srv  llama_server: -----------------
+0.00.118.820 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.00.118.820 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.00.118.820 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.00.118.821 W srv  llama_server: -----------------
+0.00.124.770 I srv    load_model: loading model 'D:/LMStudio/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-MTP-UD-Q3_K_XL.gguf'
+0.06.147.593 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.10.047.401 W llama_context: n_ctx_seq (327680) > n_ctx_train (262144) -- possible training context overflow
+0.10.203.797 I cmn          init: llama threadpool init, n_threads = 12
+0.10.357.726 I common_speculative_init_result: creating MTP draft context against the target model 'D:/LMStudio/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-MTP-UD-Q3_K_XL.gguf'
+0.10.357.816 W llama_context: n_ctx_seq (327680) > n_ctx_train (262144) -- possible training context overflow
+0.10.433.750 W srv    load_model: the slot context (327680) exceeds the training context of the model (262144) - capping
+0.10.579.959 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 262144, kv_unified = 'false'
+0.10.842.319 I srv          init: chat template supports preserving reasoning, consider enabling it via --reasoning-preserve
+0.10.842.351 I srv  llama_server: model loaded
+0.10.842.354 I srv  llama_server: listening on http://127.0.0.1:8111
+0.11.110.923 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+0.11.110.956 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.11.691.347 I slot print_timing: id  0 | task 0 | prompt eval time =     170.25 ms /     4 tokens (   42.56 ms per token,    23.49 tokens per second)
+0.11.691.355 I slot print_timing: id  0 | task 0 |        eval time =     410.12 ms /     8 tokens (   58.59 ms per token,    17.07 tokens per second)
+0.11.691.356 I slot print_timing: id  0 | task 0 |       total time =     580.37 ms /    12 tokens
+0.11.691.357 I slot print_timing: id  0 | task 0 |    graphs reused =          3
+0.11.691.361 I slot print_timing: id  0 | task 0 | draft acceptance = 0.33333 (    3 accepted /     9 generated), mean len =  2.00
+0.11.691.407 I slot      release: id  0 | task 0 | stop processing: n_tokens = 11, truncated = 0

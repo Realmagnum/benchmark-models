@@ -1,0 +1,8 @@
+clocks locked
+{"tag": "nmax3-run0", "prompt_n": 50032, "pred_n": 95, "tg": 34.02, "pp": 1213.89, "stop_type": "eos", "content_len": 402, "nmax": 3}
+{"tag": "nmax3-run1", "prompt_n": 50032, "pred_n": 159, "tg": 37.32, "pp": 1237.43, "stop_type": "eos", "content_len": 581, "nmax": 3}
+{"tag": "nmax3-run2", "prompt_n": 50032, "pred_n": 256, "tg": 50.91, "pp": 1245.73, "stop_type": "limit", "content_len": 1081, "nmax": 3}
+{"tag": "nmax2-run0", "prompt_n": 50032, "pred_n": 142, "tg": 49.31, "pp": 1271.99, "stop_type": "eos", "content_len": 611, "nmax": 2}
+{"tag": "nmax2-run1", "prompt_n": 50032, "pred_n": 239, "tg": 42.8, "pp": 1285.38, "stop_type": "eos", "content_len": 827, "nmax": 2}
+{"tag": "nmax2-run2", "prompt_n": 50032, "pred_n": 223, "tg": 43.87, "pp": 1288.78, "stop_type": "eos", "content_len": 962, "nmax": 2}
+B11 SWEEP DONE

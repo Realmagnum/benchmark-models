@@ -1,0 +1,38 @@
+0.00.028.048 W Setting 'enable_thinking' via --chat-template-kwargs is deprecated. Use --reasoning on / --reasoning off instead.
+0.00.028.231 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.127.231 W srv  llama_server: -----------------
+0.00.127.240 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.00.127.240 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.00.127.241 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.00.127.241 W srv  llama_server: -----------------
+0.00.133.647 I srv    load_model: loading model 'D:/LMStudio/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-MTP-UD-Q4_K_XL.gguf'
+0.01.018.664 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 999, abort
+0.01.366.855 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.09.031.437 I cmn          init: llama threadpool init, n_threads = 12
+0.09.392.277 I common_speculative_init_result: creating MTP draft context against the target model 'D:/LMStudio/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-MTP-UD-Q4_K_XL.gguf'
+0.09.806.984 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+0.10.031.935 I srv          init: chat template supports preserving reasoning, consider enabling it via --reasoning-preserve
+0.10.031.960 I srv  llama_server: model loaded
+0.10.031.962 I srv  llama_server: listening on http://127.0.0.1:8110
+0.24.947.274 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
+0.24.947.319 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
+0.30.978.480 I slot print_timing: id  3 | task 0 | n_gen =    100, tg =  22.65 t/s, tg_3s =  22.87 t/s
+0.34.046.057 I slot print_timing: id  3 | task 0 | n_gen =    175, tg =  23.39 t/s, tg_3s =  24.45 t/s
+0.37.157.035 I slot print_timing: id  3 | task 0 | n_gen =    219, tg =  20.66 t/s, tg_3s =  14.14 t/s
+0.39.260.096 I slot print_timing: id  3 | task 0 | prompt eval time =    1659.21 ms /    53 tokens (   31.31 ms per token,    31.94 tokens per second)
+0.39.260.105 I slot print_timing: id  3 | task 0 |        eval time =   12653.29 ms /   256 tokens (   49.62 ms per token,    20.15 tokens per second)
+0.39.260.107 I slot print_timing: id  3 | task 0 |       total time =   14312.50 ms /   309 tokens
+0.39.260.108 I slot print_timing: id  3 | task 0 |    graphs reused =         83
+0.39.260.112 I slot print_timing: id  3 | task 0 | draft acceptance = 0.66929 (  170 accepted /   254 generated), mean len =  3.00
+0.39.260.163 I slot      release: id  3 | task 0 | stop processing: n_tokens = 308, truncated = 0
+0.39.277.630 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.434 (> 0.100 thold), f_keep = 0.075
+0.39.367.828 I slot launch_slot_: id  3 | task 88 | processing task, is_child = 0
+0.44.760.608 I slot print_timing: id  3 | task 88 | n_gen =    100, tg =  22.66 t/s, tg_3s =  22.89 t/s
+0.47.824.119 I slot print_timing: id  3 | task 88 | n_gen =    149, tg =  19.91 t/s, tg_3s =  15.99 t/s
+0.50.911.748 I slot print_timing: id  3 | task 88 | n_gen =    210, tg =  19.87 t/s, tg_3s =  19.76 t/s
+0.53.678.018 I slot print_timing: id  3 | task 88 | prompt eval time =    1024.31 ms /    53 tokens (   19.33 ms per token,    51.74 tokens per second)
+0.53.678.025 I slot print_timing: id  3 | task 88 |        eval time =   13285.73 ms /   256 tokens (   52.10 ms per token,    19.19 tokens per second)
+0.53.678.026 I slot print_timing: id  3 | task 88 |       total time =   14310.04 ms /   309 tokens
+0.53.678.027 I slot print_timing: id  3 | task 88 |    graphs reused =        172
+0.53.678.034 I slot print_timing: id  3 | task 88 | draft acceptance = 0.59707 (  163 accepted /   273 generated), mean len =  2.79
+0.53.678.077 I slot      release: id  3 | task 88 | stop processing: n_tokens = 308, truncated = 0

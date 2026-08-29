@@ -1,0 +1,3 @@
+{"tag": "nommproj-run0", "prompt_n": 50032, "pred_n": 1, "tg": 0.0, "pp": 1290.43, "stop_type": "eos", "content_len": 0}
+{"tag": "nommproj-run1", "prompt_n": 50032, "pred_n": 170, "tg": 38.52, "pp": 1312.17, "stop_type": "eos", "content_len": 675}
+{"tag": "nommproj-run2", "prompt_n": 50032, "pred_n": 210, "tg": 47.72, "pp": 1307.05, "stop_type": "eos", "content_len": 781}

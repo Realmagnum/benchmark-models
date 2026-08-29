@@ -1,0 +1,39 @@
+0.00.101.664 W Setting 'enable_thinking' via --chat-template-kwargs is deprecated. Use --reasoning on / --reasoning off instead.
+0.00.101.792 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.238.905 W srv  llama_server: -----------------
+0.00.238.910 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.00.238.910 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.00.238.911 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.00.238.911 W srv  llama_server: -----------------
+0.00.244.736 I srv    load_model: loading model 'D:/LMStudio/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-MTP-UD-Q4_K_XL.gguf'
+0.01.418.054 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 999, abort
+0.01.907.031 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.40.053.595 I cmn          init: llama threadpool init, n_threads = 12
+0.42.208.712 I common_speculative_init_result: creating MTP draft context against the target model 'D:/LMStudio/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-MTP-UD-Q4_K_XL.gguf'
+0.43.598.544 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+0.44.559.774 I srv          init: chat template supports preserving reasoning, consider enabling it via --reasoning-preserve
+0.44.559.876 I srv  llama_server: model loaded
+0.44.559.880 I srv  llama_server: listening on http://127.0.0.1:8110
+0.58.443.404 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
+0.58.443.578 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
+1.05.603.846 I slot print_timing: id  3 | task 0 | prompt processing, n_tokens =     50, progress = 0.93, t =   7.11 s / 7.04 tokens per second
+1.13.981.249 I slot print_timing: id  3 | task 0 | n_gen =    102, tg =  12.56 t/s, tg_3s =  12.69 t/s
+1.17.087.781 I slot print_timing: id  3 | task 0 | n_gen =    164, tg =  14.62 t/s, tg_3s =  19.96 t/s
+1.20.218.468 I slot print_timing: id  3 | task 0 | n_gen =    216, tg =  15.06 t/s, tg_3s =  16.61 t/s
+1.22.165.826 I slot print_timing: id  3 | task 0 | prompt eval time =    7497.69 ms /    54 tokens (  138.85 ms per token,     7.20 tokens per second)
+1.22.165.834 I slot print_timing: id  3 | task 0 |        eval time =   16224.32 ms /   256 tokens (   63.62 ms per token,    15.72 tokens per second)
+1.22.165.835 I slot print_timing: id  3 | task 0 |       total time =   23722.01 ms /   310 tokens
+1.22.165.835 I slot print_timing: id  3 | task 0 |    graphs reused =         88
+1.22.165.841 I slot print_timing: id  3 | task 0 | draft acceptance = 0.61798 (  165 accepted /   267 generated), mean len =  2.85
+1.22.166.039 I slot      release: id  3 | task 0 | stop processing: n_tokens = 309, truncated = 0
+1.22.170.255 I slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, f_sim_best = 0.444 (> 0.100 thold), f_keep = 0.078
+1.22.213.633 I slot launch_slot_: id  3 | task 93 | processing task, is_child = 0
+1.27.847.333 I slot print_timing: id  3 | task 93 | n_gen =    102, tg =  23.19 t/s, tg_3s =  23.42 t/s
+1.30.868.571 I slot print_timing: id  3 | task 93 | n_gen =    175, tg =  23.59 t/s, tg_3s =  24.16 t/s
+1.33.953.968 I slot print_timing: id  3 | task 93 | n_gen =    229, tg =  21.79 t/s, tg_3s =  17.50 t/s
+1.35.095.506 I slot print_timing: id  3 | task 93 | prompt eval time =    1278.58 ms /    54 tokens (   23.68 ms per token,    42.23 tokens per second)
+1.35.095.515 I slot print_timing: id  3 | task 93 |        eval time =   11603.04 ms /   256 tokens (   45.50 ms per token,    21.98 tokens per second)
+1.35.095.516 I slot print_timing: id  3 | task 93 |       total time =   12881.62 ms /   310 tokens
+1.35.095.517 I slot print_timing: id  3 | task 93 |    graphs reused =        174
+1.35.095.523 I slot print_timing: id  3 | task 93 | draft acceptance = 0.62642 (  166 accepted /   265 generated), mean len =  2.87
+1.35.095.564 I slot      release: id  3 | task 93 | stop processing: n_tokens = 309, truncated = 0
