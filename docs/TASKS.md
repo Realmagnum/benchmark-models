@@ -21,7 +21,7 @@
 | A5 | **UD-Q2_K_XL vs TQ3_4S**: ✅ ЗАКРЫТО. Качество: book-тест — обе дословно (равны). Скорость: mainline+Q2_K_XL+MTP n3+q4_0 KV выигрывает. **Рекомендованный стек обновлён.** | habr 1025132 | ✅ |
 | A6 | ~~Проверить качество на CUDA 13.2 (gibberish?)~~ — **НЕ ПРОВЕРЯЕМ**: остаёмся на 12.х. | unsloth docs | ❌ |
 | A7 | **mradermacher i1 vs unsloth UD на русском**: imatrix авторов разные; habr: «у Bartowski мало русского в imatrix», «mradermacher i1 заточен под мультиязычность»; комменты: «unsloth UD в non-thinking неюзабильны, проблемы с русским». Проверить на нашей RU-батарее. | habr 1025132 + комм. | 🔲 |
-| A8 | **presence_penalty: unsloth 1.5 (non-thinking) vs карточка ≤0.5** — тест на повторениях/tool-циклах в чат-режиме. | unsloth vs YTan2000 | 🔲 |
+| A8 | **presence_penalty: unsloth 1.5 (non-thinking) vs карточка ≤0.5** — тест на повторениях/tool-циклах в чат-режиме. ✅ **ЗАКРЫТО (2026-08-29, RESULTS/2026-08-29_a8-presence-penalty-q2xl.md + longgen): гипотеза unsloth ПОДТВЕРЖДЕНА.** Чат/tool-режим: pp не влияет (JSON-tool 8/8, 0 повторов при всех 0.0/0.5/1.5). Длинная генерация «40 городов» t=0.9: pp=0.0 зацикливается 2/3 прогонов (dup2=14-56, упирается в max_tokens), pp=1.5 — 3/3 чисто (dup2=0, естественный конец ~180 ток), TG без потерь (45-48 t/s). **Рекомендация: presence_penalty=1.5 для non-thinking Qwen3.6 UD на длинных генерациях (t≥0.9).** | unsloth vs YTan2000 | ✅ |
 
 ## B. Расширение арсенала
 
