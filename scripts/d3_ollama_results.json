@@ -1,0 +1,38 @@
+{
+  "d0_r0": {
+    "pp_tps": 4207.4,
+    "tg_tps": 46.6,
+    "pe": 708,
+    "ec": 128,
+    "wall_s": 3.0,
+    "done": true,
+    "err": null
+  },
+  "d0_r1": {
+    "pp_tps": 30662.5,
+    "tg_tps": 46.8,
+    "pe": 708,
+    "ec": 128,
+    "wall_s": 2.9,
+    "done": true,
+    "err": null
+  },
+  "32k_r0": {
+    "pp_tps": 1365.4,
+    "tg_tps": 25.4,
+    "pe": 32631,
+    "ec": 21,
+    "wall_s": 32.2,
+    "done": true,
+    "err": null
+  },
+  "32k_r1": {
+    "pp_tps": 799610.9,
+    "tg_tps": 25.0,
+    "pe": 32631,
+    "ec": 37,
+    "wall_s": 1.7,
+    "done": true,
+    "err": null
+  }
+}

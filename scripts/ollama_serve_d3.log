@@ -1,0 +1,565 @@
+time=2026-08-31T21:07:34.627+03:00 level=INFO source=routes.go:1802 msg="server config" env="map[CUDA_VISIBLE_DEVICES:0 GGML_VK_VISIBLE_DEVICES: GPU_DEVICE_ORDINAL: HIP_VISIBLE_DEVICES: HSA_OVERRIDE_GFX_VERSION: HTTPS_PROXY: HTTP_PROXY: NO_PROXY: OLLAMA_CONTEXT_LENGTH:0 OLLAMA_DEBUG:INFO OLLAMA_DEBUG_LOG_REQUESTS:false OLLAMA_EDITOR: OLLAMA_FLASH_ATTENTION:false OLLAMA_GPU_OVERHEAD:0 OLLAMA_HOST:http://127.0.0.1:11434 OLLAMA_KEEP_ALIVE:5m0s OLLAMA_KV_CACHE_TYPE: OLLAMA_LLM_LIBRARY: OLLAMA_LOAD_TIMEOUT:5m0s OLLAMA_MAX_LOADED_MODELS:0 OLLAMA_MAX_QUEUE:512 OLLAMA_MAX_TRANSFER_STREAMS:4 OLLAMA_MODELS:D:\\!Projects\\benchmark-models\\downloads\\ollama-models OLLAMA_MULTIUSER_CACHE:false OLLAMA_NEW_ENGINE:false OLLAMA_NOHISTORY:false OLLAMA_NOPRUNE:false OLLAMA_NO_CLOUD:false OLLAMA_NUM_PARALLEL:1 OLLAMA_ORIGINS:[http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 https://127.0.0.1 http://127.0.0.1:* https://127.0.0.1:* http://0.0.0.0 https://0.0.0.0 http://0.0.0.0:* https://0.0.0.0:* app://* file://* tauri://* vscode-webview://* vscode-file://*] OLLAMA_REMOTES:[ollama.com] OLLAMA_SCHED_SPREAD:false OLLAMA_VULKAN:false ROCR_VISIBLE_DEVICES:]"
+time=2026-08-31T21:07:34.638+03:00 level=INFO source=routes.go:1804 msg="Ollama cloud disabled: false"
+time=2026-08-31T21:07:34.639+03:00 level=INFO source=images.go:517 msg="total blobs: 0"
+time=2026-08-31T21:07:34.640+03:00 level=INFO source=images.go:524 msg="total unused blobs removed: 0"
+time=2026-08-31T21:07:34.640+03:00 level=INFO source=routes.go:1864 msg="Listening on 127.0.0.1:11434 (version 0.24.0)"
+time=2026-08-31T21:07:34.641+03:00 level=INFO source=runner.go:67 msg="discovering available GPUs..."
+time=2026-08-31T21:07:34.647+03:00 level=WARN source=runner.go:536 msg="user overrode visible devices" CUDA_VISIBLE_DEVICES=0
+time=2026-08-31T21:07:34.647+03:00 level=WARN source=runner.go:540 msg="if GPUs are not correctly discovered, unset and try again"
+time=2026-08-31T21:07:34.649+03:00 level=INFO source=server.go:433 msg="starting runner" cmd="C:\\Users\\realmagnum\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 64420"
+time=2026-08-31T21:07:34.828+03:00 level=INFO source=runner.go:106 msg="experimental Vulkan support disabled.  To enable, set OLLAMA_VULKAN=1"
+time=2026-08-31T21:07:34.830+03:00 level=INFO source=server.go:433 msg="starting runner" cmd="C:\\Users\\realmagnum\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 64437"
+time=2026-08-31T21:07:34.933+03:00 level=INFO source=model_recommendations.go:177 msg="model recommendations cache sleep scheduled" wait=3h19m9.565788388s consecutive_failures=0
+time=2026-08-31T21:07:35.076+03:00 level=INFO source=server.go:433 msg="starting runner" cmd="C:\\Users\\realmagnum\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 64452"
+time=2026-08-31T21:07:35.303+03:00 level=INFO source=server.go:433 msg="starting runner" cmd="C:\\Users\\realmagnum\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 64467"
+time=2026-08-31T21:07:35.303+03:00 level=INFO source=server.go:433 msg="starting runner" cmd="C:\\Users\\realmagnum\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 64468"
+time=2026-08-31T21:07:35.576+03:00 level=INFO source=types.go:42 msg="inference compute" id=GPU-c6bc6a93-16e0-4717-80c2-c78598424b2e filter_id="" library=CUDA compute=8.9 name=CUDA0 description="NVIDIA GeForce RTX 4060 Ti" libdirs=ollama,cuda_v13 driver=13.3 pci_id=0000:01:00.0 type=discrete total="16.0 GiB" available="14.9 GiB"
+time=2026-08-31T21:07:35.576+03:00 level=INFO source=routes.go:1914 msg="vram-based default context" total_vram="16.0 GiB" default_num_ctx=4096
+[GIN] 2026/08/31 - 21:07:37 | 200 |            0s |       127.0.0.1 | HEAD     "/"
+[GIN] 2026/08/31 - 21:07:48 | 201 |    7.0219437s |       127.0.0.1 | POST     "/api/blobs/sha256:bcb35d3628cbd06114f9b4a544720c7574d55ad6ad98cd877b34a45e9668f8c3"
+[GIN] 2026/08/31 - 21:07:48 | 200 |    265.2966ms |       127.0.0.1 | POST     "/api/create"
+time=2026-08-31T21:07:48.477+03:00 level=INFO source=server.go:433 msg="starting runner" cmd="C:\\Users\\realmagnum\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 64518"
+time=2026-08-31T21:07:48.718+03:00 level=INFO source=cpu_windows.go:148 msg=packages count=1
+time=2026-08-31T21:07:48.718+03:00 level=INFO source=cpu_windows.go:195 msg="" package=0 cores=6 efficiency=0 threads=12
+llama_model_loader: loaded meta data with 45 key-value pairs and 363 tensors from D:\!Projects\benchmark-models\downloads\ollama-models\blobs\sha256-bcb35d3628cbd06114f9b4a544720c7574d55ad6ad98cd877b34a45e9668f8c3 (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = granite
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                     general.sampling.top_p f32              = 0.950000
+llama_model_loader: - kv   3:                      general.sampling.temp f32              = 1.000000
+llama_model_loader: - kv   4:                               general.name str              = Granite 4.2 8b
+llama_model_loader: - kv   5:                           general.basename str              = granite-4.2
+llama_model_loader: - kv   6:                         general.size_label str              = 8B
+llama_model_loader: - kv   7:                            general.license str              = apache-2.0
+llama_model_loader: - kv   8:                   general.base_model.count u32              = 1
+llama_model_loader: - kv   9:                  general.base_model.0.name str              = Granite 4.1 8b Base
+llama_model_loader: - kv  10:          general.base_model.0.organization str              = Ibm Granite
+llama_model_loader: - kv  11:              general.base_model.0.repo_url str              = https://huggingface.co/ibm-granite/gr...
+llama_model_loader: - kv  12:                               general.tags arr[str,7]       = ["granite", "granite-4.2", "reasoning...
+llama_model_loader: - kv  13:                          general.languages arr[str,12]      = ["en", "de", "es", "fr", "ja", "pt", ...
+llama_model_loader: - kv  14:                        granite.block_count u32              = 40
+llama_model_loader: - kv  15:                     granite.context_length u32              = 131072
+llama_model_loader: - kv  16:                   granite.embedding_length u32              = 4096
+llama_model_loader: - kv  17:                granite.feed_forward_length u32              = 12800
+llama_model_loader: - kv  18:               granite.attention.head_count u32              = 32
+llama_model_loader: - kv  19:            granite.attention.head_count_kv u32              = 8
+llama_model_loader: - kv  20:                     granite.rope.freq_base f32              = 10000000.000000
+llama_model_loader: - kv  21:   granite.attention.layer_norm_rms_epsilon f32              = 0.000010
+llama_model_loader: - kv  22:                         granite.vocab_size u32              = 100352
+llama_model_loader: - kv  23:               granite.rope.dimension_count u32              = 128
+llama_model_loader: - kv  24:                    granite.attention.scale f32              = 0.007813
+llama_model_loader: - kv  25:                    granite.embedding_scale f32              = 1.000000
+llama_model_loader: - kv  26:                     granite.residual_scale f32              = 1.000000
+llama_model_loader: - kv  27:                        granite.logit_scale f32              = 1.000000
+llama_model_loader: - kv  28:            tokenizer.ggml.add_space_prefix bool             = false
+llama_model_loader: - kv  29:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  30:                         tokenizer.ggml.pre str              = granite-docling
+llama_model_loader: - kv  31:                      tokenizer.ggml.tokens arr[str,100352]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  32:                  tokenizer.ggml.token_type arr[i32,100352]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  33:                      tokenizer.ggml.merges arr[str,100000]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+llama_model_loader: - kv  34:                tokenizer.ggml.bos_token_id u32              = 100283
+llama_model_loader: - kv  35:                tokenizer.ggml.eos_token_id u32              = 100257
+llama_model_loader: - kv  36:            tokenizer.ggml.unknown_token_id u32              = 100269
+llama_model_loader: - kv  37:            tokenizer.ggml.padding_token_id u32              = 100257
+llama_model_loader: - kv  38:                    tokenizer.chat_template str              = {%- macro tool_to_json(tool) -%}\n    ...
+llama_model_loader: - kv  39:               general.quantization_version u32              = 2
+llama_model_loader: - kv  40:                          general.file_type u32              = 14
+llama_model_loader: - kv  41:                      quantize.imatrix.file str              = imatrix-granite42-mixed.gguf
+llama_model_loader: - kv  42:                   quantize.imatrix.dataset str              = /home/dario/models/granite-4.2-8b/cal...
+llama_model_loader: - kv  43:             quantize.imatrix.entries_count u32              = 280
+llama_model_loader: - kv  44:              quantize.imatrix.chunks_count u32              = 910
+llama_model_loader: - type  f32:   81 tensors
+llama_model_loader: - type q4_K:   80 tensors
+llama_model_loader: - type q5_K:  161 tensors
+llama_model_loader: - type q6_K:   41 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q4_K - Small
+print_info: file size   = 5.21 GiB (5.09 BPW) 
+load: printing all EOG tokens:
+load:   - 100257 ('<|im_end|>')
+load:   - 100261 ('<|fim_pad|>')
+load: special tokens cache size = 96
+load: token to piece cache size = 0.6152 MB
+print_info: arch             = granite
+print_info: vocab_only       = 1
+print_info: no_alloc         = 0
+print_info: model type       = ?B
+print_info: model params     = 8.79 B
+print_info: general.name     = Granite 4.2 8b
+print_info: f_embedding_scale = 0.000000
+print_info: f_residual_scale  = 0.000000
+print_info: f_attention_scale = 0.000000
+print_info: n_ff_shexp        = 0
+print_info: vocab type       = BPE
+print_info: n_vocab          = 100352
+print_info: n_merges         = 100000
+print_info: BOS token        = 100283 '<s>'
+print_info: EOS token        = 100257 '<|im_end|>'
+print_info: EOT token        = 100257 '<|im_end|>'
+print_info: UNK token        = 100269 '<unk>'
+print_info: PAD token        = 100257 '<|im_end|>'
+print_info: LF token         = 198 'Ċ'
+print_info: FIM PRE token    = 100258 '<|fim_prefix|>'
+print_info: FIM SUF token    = 100260 '<|fim_suffix|>'
+print_info: FIM MID token    = 100259 '<|fim_middle|>'
+print_info: FIM PAD token    = 100261 '<|fim_pad|>'
+print_info: EOG token        = 100257 '<|im_end|>'
+print_info: EOG token        = 100261 '<|fim_pad|>'
+print_info: max token length = 256
+llama_model_load: vocab only - skipping tensors
+time=2026-08-31T21:07:48.834+03:00 level=INFO source=server.go:433 msg="starting runner" cmd="C:\\Users\\realmagnum\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --model D:\\!Projects\\benchmark-models\\downloads\\ollama-models\\blobs\\sha256-bcb35d3628cbd06114f9b4a544720c7574d55ad6ad98cd877b34a45e9668f8c3 --port 64535"
+time=2026-08-31T21:07:48.838+03:00 level=INFO source=sched.go:484 msg="system memory" total="63.8 GiB" free="46.6 GiB" free_swap="45.6 GiB"
+time=2026-08-31T21:07:48.838+03:00 level=INFO source=sched.go:491 msg="gpu memory" id=GPU-c6bc6a93-16e0-4717-80c2-c78598424b2e library=CUDA available="14.4 GiB" free="14.9 GiB" minimum="457.0 MiB" overhead="0 B"
+time=2026-08-31T21:07:48.838+03:00 level=INFO source=server.go:532 msg="loading model" "model layers"=41 requested=-1
+time=2026-08-31T21:07:48.838+03:00 level=INFO source=device.go:240 msg="model weights" device=CUDA0 size="5.0 GiB"
+time=2026-08-31T21:07:48.838+03:00 level=INFO source=device.go:251 msg="kv cache" device=CUDA0 size="640.0 MiB"
+time=2026-08-31T21:07:48.838+03:00 level=INFO source=device.go:262 msg="compute graph" device=CUDA0 size="426.7 MiB"
+time=2026-08-31T21:07:48.838+03:00 level=INFO source=device.go:272 msg="total memory" size="6.0 GiB"
+time=2026-08-31T21:07:48.947+03:00 level=INFO source=runner.go:965 msg="starting go runner"
+load_backend: loaded CPU backend from C:\Users\realmagnum\AppData\Local\Programs\Ollama\lib\ollama\ggml-cpu-alderlake.dll
+ggml_cuda_init: GGML_CUDA_FORCE_MMQ:    no
+ggml_cuda_init: GGML_CUDA_FORCE_CUBLAS: no
+ggml_cuda_init: found 1 CUDA devices:
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, ID: GPU-c6bc6a93-16e0-4717-80c2-c78598424b2e
+load_backend: loaded CUDA backend from C:\Users\realmagnum\AppData\Local\Programs\Ollama\lib\ollama\cuda_v13\ggml-cuda.dll
+time=2026-08-31T21:07:49.019+03:00 level=INFO source=ggml.go:104 msg=system CPU.0.SSE3=1 CPU.0.SSSE3=1 CPU.0.AVX=1 CPU.0.AVX_VNNI=1 CPU.0.AVX2=1 CPU.0.F16C=1 CPU.0.FMA=1 CPU.0.BMI2=1 CPU.0.LLAMAFILE=1 CPU.1.LLAMAFILE=1 CUDA.0.ARCHS=750,800,860,870,890,900,1000,1030,1100,1200,1210 CUDA.0.USE_GRAPHS=1 CUDA.0.PEER_MAX_BATCH_SIZE=128 compiler=cgo(clang)
+time=2026-08-31T21:07:49.019+03:00 level=INFO source=runner.go:1001 msg="Server listening on 127.0.0.1:64535"
+time=2026-08-31T21:07:49.029+03:00 level=INFO source=runner.go:895 msg=load request="{Operation:commit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Auto KvSize:4096 KvCacheType: NumThreads:6 GPULayers:41[ID:GPU-c6bc6a93-16e0-4717-80c2-c78598424b2e Layers:41(0..40)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+time=2026-08-31T21:07:49.030+03:00 level=INFO source=server.go:1385 msg="waiting for llama runner to start responding"
+llama_model_load_from_file_impl: using device CUDA0 (NVIDIA GeForce RTX 4060 Ti) (0000:01:00.0) - 15235 MiB free
+time=2026-08-31T21:07:49.030+03:00 level=INFO source=server.go:1428 msg="waiting for server to become available" status="llm server loading model"
+llama_model_loader: loaded meta data with 45 key-value pairs and 363 tensors from D:\!Projects\benchmark-models\downloads\ollama-models\blobs\sha256-bcb35d3628cbd06114f9b4a544720c7574d55ad6ad98cd877b34a45e9668f8c3 (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = granite
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                     general.sampling.top_p f32              = 0.950000
+llama_model_loader: - kv   3:                      general.sampling.temp f32              = 1.000000
+llama_model_loader: - kv   4:                               general.name str              = Granite 4.2 8b
+llama_model_loader: - kv   5:                           general.basename str              = granite-4.2
+llama_model_loader: - kv   6:                         general.size_label str              = 8B
+llama_model_loader: - kv   7:                            general.license str              = apache-2.0
+llama_model_loader: - kv   8:                   general.base_model.count u32              = 1
+llama_model_loader: - kv   9:                  general.base_model.0.name str              = Granite 4.1 8b Base
+llama_model_loader: - kv  10:          general.base_model.0.organization str              = Ibm Granite
+llama_model_loader: - kv  11:              general.base_model.0.repo_url str              = https://huggingface.co/ibm-granite/gr...
+llama_model_loader: - kv  12:                               general.tags arr[str,7]       = ["granite", "granite-4.2", "reasoning...
+llama_model_loader: - kv  13:                          general.languages arr[str,12]      = ["en", "de", "es", "fr", "ja", "pt", ...
+llama_model_loader: - kv  14:                        granite.block_count u32              = 40
+llama_model_loader: - kv  15:                     granite.context_length u32              = 131072
+llama_model_loader: - kv  16:                   granite.embedding_length u32              = 4096
+llama_model_loader: - kv  17:                granite.feed_forward_length u32              = 12800
+llama_model_loader: - kv  18:               granite.attention.head_count u32              = 32
+llama_model_loader: - kv  19:            granite.attention.head_count_kv u32              = 8
+llama_model_loader: - kv  20:                     granite.rope.freq_base f32              = 10000000.000000
+llama_model_loader: - kv  21:   granite.attention.layer_norm_rms_epsilon f32              = 0.000010
+llama_model_loader: - kv  22:                         granite.vocab_size u32              = 100352
+llama_model_loader: - kv  23:               granite.rope.dimension_count u32              = 128
+llama_model_loader: - kv  24:                    granite.attention.scale f32              = 0.007813
+llama_model_loader: - kv  25:                    granite.embedding_scale f32              = 1.000000
+llama_model_loader: - kv  26:                     granite.residual_scale f32              = 1.000000
+llama_model_loader: - kv  27:                        granite.logit_scale f32              = 1.000000
+llama_model_loader: - kv  28:            tokenizer.ggml.add_space_prefix bool             = false
+llama_model_loader: - kv  29:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  30:                         tokenizer.ggml.pre str              = granite-docling
+llama_model_loader: - kv  31:                      tokenizer.ggml.tokens arr[str,100352]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  32:                  tokenizer.ggml.token_type arr[i32,100352]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  33:                      tokenizer.ggml.merges arr[str,100000]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+llama_model_loader: - kv  34:                tokenizer.ggml.bos_token_id u32              = 100283
+llama_model_loader: - kv  35:                tokenizer.ggml.eos_token_id u32              = 100257
+llama_model_loader: - kv  36:            tokenizer.ggml.unknown_token_id u32              = 100269
+llama_model_loader: - kv  37:            tokenizer.ggml.padding_token_id u32              = 100257
+llama_model_loader: - kv  38:                    tokenizer.chat_template str              = {%- macro tool_to_json(tool) -%}\n    ...
+llama_model_loader: - kv  39:               general.quantization_version u32              = 2
+llama_model_loader: - kv  40:                          general.file_type u32              = 14
+llama_model_loader: - kv  41:                      quantize.imatrix.file str              = imatrix-granite42-mixed.gguf
+llama_model_loader: - kv  42:                   quantize.imatrix.dataset str              = /home/dario/models/granite-4.2-8b/cal...
+llama_model_loader: - kv  43:             quantize.imatrix.entries_count u32              = 280
+llama_model_loader: - kv  44:              quantize.imatrix.chunks_count u32              = 910
+llama_model_loader: - type  f32:   81 tensors
+llama_model_loader: - type q4_K:   80 tensors
+llama_model_loader: - type q5_K:  161 tensors
+llama_model_loader: - type q6_K:   41 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q4_K - Small
+print_info: file size   = 5.21 GiB (5.09 BPW) 
+load: printing all EOG tokens:
+load:   - 100257 ('<|im_end|>')
+load:   - 100261 ('<|fim_pad|>')
+load: special tokens cache size = 96
+load: token to piece cache size = 0.6152 MB
+print_info: arch             = granite
+print_info: vocab_only       = 0
+print_info: no_alloc         = 0
+print_info: n_ctx_train      = 131072
+print_info: n_embd           = 4096
+print_info: n_embd_inp       = 4096
+print_info: n_layer          = 40
+print_info: n_head           = 32
+print_info: n_head_kv        = 8
+print_info: n_rot            = 128
+print_info: n_swa            = 0
+print_info: is_swa_any       = 0
+print_info: n_embd_head_k    = 128
+print_info: n_embd_head_v    = 128
+print_info: n_gqa            = 4
+print_info: n_embd_k_gqa     = 1024
+print_info: n_embd_v_gqa     = 1024
+print_info: f_norm_eps       = 0.0e+00
+print_info: f_norm_rms_eps   = 1.0e-05
+print_info: f_clamp_kqv      = 0.0e+00
+print_info: f_max_alibi_bias = 0.0e+00
+print_info: f_logit_scale    = 1.0e+00
+print_info: f_attn_scale     = 7.8e-03
+print_info: n_ff             = 12800
+print_info: n_expert         = 0
+print_info: n_expert_used    = 0
+print_info: n_expert_groups  = 0
+print_info: n_group_used     = 0
+print_info: causal attn      = 1
+print_info: pooling type     = 0
+print_info: rope type        = 0
+print_info: rope scaling     = linear
+print_info: freq_base_train  = 10000000.0
+print_info: freq_scale_train = 1
+print_info: n_ctx_orig_yarn  = 131072
+print_info: rope_yarn_log_mul= 0.0000
+print_info: rope_finetuned   = yes
+print_info: model type       = 3B
+print_info: model params     = 8.79 B
+print_info: general.name     = Granite 4.2 8b
+print_info: f_embedding_scale = 1.000000
+print_info: f_residual_scale  = 1.000000
+print_info: f_attention_scale = 0.007813
+print_info: n_ff_shexp        = 0
+print_info: vocab type       = BPE
+print_info: n_vocab          = 100352
+print_info: n_merges         = 100000
+print_info: BOS token        = 100283 '<s>'
+print_info: EOS token        = 100257 '<|im_end|>'
+print_info: EOT token        = 100257 '<|im_end|>'
+print_info: UNK token        = 100269 '<unk>'
+print_info: PAD token        = 100257 '<|im_end|>'
+print_info: LF token         = 198 'Ċ'
+print_info: FIM PRE token    = 100258 '<|fim_prefix|>'
+print_info: FIM SUF token    = 100260 '<|fim_suffix|>'
+print_info: FIM MID token    = 100259 '<|fim_middle|>'
+print_info: FIM PAD token    = 100261 '<|fim_pad|>'
+print_info: EOG token        = 100257 '<|im_end|>'
+print_info: EOG token        = 100261 '<|fim_pad|>'
+print_info: max token length = 256
+load_tensors: loading model tensors, this can take a while... (mmap = false)
+load_tensors: offloading 40 repeating layers to GPU
+load_tensors: offloading output layer to GPU
+load_tensors: offloaded 41/41 layers to GPU
+load_tensors:          CPU model buffer size =   269.50 MiB
+load_tensors:        CUDA0 model buffer size =  5069.08 MiB
+llama_context: constructing llama_context
+llama_context: n_seq_max     = 1
+llama_context: n_ctx         = 4096
+llama_context: n_ctx_seq     = 4096
+llama_context: n_batch       = 512
+llama_context: n_ubatch      = 512
+llama_context: causal_attn   = 1
+llama_context: flash_attn    = auto
+llama_context: kv_unified    = false
+llama_context: freq_base     = 10000000.0
+llama_context: freq_scale    = 1
+llama_context: n_ctx_seq (4096) < n_ctx_train (131072) -- the full capacity of the model will not be utilized
+llama_context:  CUDA_Host  output buffer size =     0.40 MiB
+llama_kv_cache:      CUDA0 KV buffer size =   640.00 MiB
+llama_kv_cache: size =  640.00 MiB (  4096 cells,  40 layers,  1/1 seqs), K (f16):  320.00 MiB, V (f16):  320.00 MiB
+llama_context: Flash Attention was auto, set to enabled
+llama_context:      CUDA0 compute buffer size =   204.00 MiB
+llama_context:  CUDA_Host compute buffer size =    16.01 MiB
+llama_context: graph nodes  = 1329
+llama_context: graph splits = 2
+time=2026-08-31T21:08:28.080+03:00 level=INFO source=server.go:1432 msg="llama runner started in 39.24 seconds"
+time=2026-08-31T21:08:28.080+03:00 level=INFO source=sched.go:561 msg="loaded runners" count=1
+time=2026-08-31T21:08:28.080+03:00 level=INFO source=server.go:1385 msg="waiting for llama runner to start responding"
+time=2026-08-31T21:08:28.080+03:00 level=INFO source=server.go:1432 msg="llama runner started in 39.24 seconds"
+[GIN] 2026/08/31 - 21:08:28 | 200 |   40.2050022s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/08/31 - 21:08:31 | 200 |    3.0196586s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/08/31 - 21:08:34 | 200 |    2.8727395s |       127.0.0.1 | POST     "/api/generate"
+time=2026-08-31T21:08:34.608+03:00 level=INFO source=server.go:433 msg="starting runner" cmd="C:\\Users\\realmagnum\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 59939"
+time=2026-08-31T21:08:35.050+03:00 level=INFO source=server.go:433 msg="starting runner" cmd="C:\\Users\\realmagnum\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 59953"
+time=2026-08-31T21:08:35.299+03:00 level=INFO source=server.go:433 msg="starting runner" cmd="C:\\Users\\realmagnum\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 59967"
+time=2026-08-31T21:08:35.548+03:00 level=INFO source=server.go:433 msg="starting runner" cmd="C:\\Users\\realmagnum\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 59981"
+time=2026-08-31T21:08:35.800+03:00 level=INFO source=server.go:433 msg="starting runner" cmd="C:\\Users\\realmagnum\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 59995"
+time=2026-08-31T21:08:36.050+03:00 level=INFO source=server.go:433 msg="starting runner" cmd="C:\\Users\\realmagnum\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 60008"
+time=2026-08-31T21:08:36.298+03:00 level=INFO source=server.go:433 msg="starting runner" cmd="C:\\Users\\realmagnum\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 60021"
+time=2026-08-31T21:08:36.549+03:00 level=INFO source=server.go:433 msg="starting runner" cmd="C:\\Users\\realmagnum\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 60036"
+time=2026-08-31T21:08:36.799+03:00 level=INFO source=server.go:433 msg="starting runner" cmd="C:\\Users\\realmagnum\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 60054"
+time=2026-08-31T21:08:37.048+03:00 level=INFO source=server.go:433 msg="starting runner" cmd="C:\\Users\\realmagnum\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 60069"
+time=2026-08-31T21:08:37.299+03:00 level=INFO source=server.go:433 msg="starting runner" cmd="C:\\Users\\realmagnum\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 60083"
+time=2026-08-31T21:08:37.549+03:00 level=INFO source=server.go:433 msg="starting runner" cmd="C:\\Users\\realmagnum\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 60098"
+time=2026-08-31T21:08:37.798+03:00 level=INFO source=server.go:433 msg="starting runner" cmd="C:\\Users\\realmagnum\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 60113"
+time=2026-08-31T21:08:38.048+03:00 level=INFO source=server.go:433 msg="starting runner" cmd="C:\\Users\\realmagnum\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 60128"
+time=2026-08-31T21:08:38.298+03:00 level=INFO source=server.go:433 msg="starting runner" cmd="C:\\Users\\realmagnum\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 60142"
+time=2026-08-31T21:08:38.548+03:00 level=INFO source=server.go:433 msg="starting runner" cmd="C:\\Users\\realmagnum\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 60156"
+time=2026-08-31T21:08:38.798+03:00 level=INFO source=server.go:433 msg="starting runner" cmd="C:\\Users\\realmagnum\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 60170"
+time=2026-08-31T21:08:39.050+03:00 level=INFO source=server.go:433 msg="starting runner" cmd="C:\\Users\\realmagnum\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 60184"
+time=2026-08-31T21:08:39.299+03:00 level=INFO source=server.go:433 msg="starting runner" cmd="C:\\Users\\realmagnum\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 60198"
+time=2026-08-31T21:08:39.549+03:00 level=INFO source=server.go:433 msg="starting runner" cmd="C:\\Users\\realmagnum\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 60213"
+time=2026-08-31T21:08:39.800+03:00 level=INFO source=server.go:433 msg="starting runner" cmd="C:\\Users\\realmagnum\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 60227"
+time=2026-08-31T21:08:39.804+03:00 level=WARN source=runner.go:355 msg="unable to refresh free memory, using old values"
+time=2026-08-31T21:08:39.806+03:00 level=INFO source=server.go:433 msg="starting runner" cmd="C:\\Users\\realmagnum\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --ollama-engine --port 60228"
+time=2026-08-31T21:08:40.007+03:00 level=INFO source=cpu_windows.go:148 msg=packages count=1
+time=2026-08-31T21:08:40.007+03:00 level=INFO source=cpu_windows.go:195 msg="" package=0 cores=6 efficiency=0 threads=12
+llama_model_loader: loaded meta data with 45 key-value pairs and 363 tensors from D:\!Projects\benchmark-models\downloads\ollama-models\blobs\sha256-bcb35d3628cbd06114f9b4a544720c7574d55ad6ad98cd877b34a45e9668f8c3 (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = granite
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                     general.sampling.top_p f32              = 0.950000
+llama_model_loader: - kv   3:                      general.sampling.temp f32              = 1.000000
+llama_model_loader: - kv   4:                               general.name str              = Granite 4.2 8b
+llama_model_loader: - kv   5:                           general.basename str              = granite-4.2
+llama_model_loader: - kv   6:                         general.size_label str              = 8B
+llama_model_loader: - kv   7:                            general.license str              = apache-2.0
+llama_model_loader: - kv   8:                   general.base_model.count u32              = 1
+llama_model_loader: - kv   9:                  general.base_model.0.name str              = Granite 4.1 8b Base
+llama_model_loader: - kv  10:          general.base_model.0.organization str              = Ibm Granite
+llama_model_loader: - kv  11:              general.base_model.0.repo_url str              = https://huggingface.co/ibm-granite/gr...
+llama_model_loader: - kv  12:                               general.tags arr[str,7]       = ["granite", "granite-4.2", "reasoning...
+llama_model_loader: - kv  13:                          general.languages arr[str,12]      = ["en", "de", "es", "fr", "ja", "pt", ...
+llama_model_loader: - kv  14:                        granite.block_count u32              = 40
+llama_model_loader: - kv  15:                     granite.context_length u32              = 131072
+llama_model_loader: - kv  16:                   granite.embedding_length u32              = 4096
+llama_model_loader: - kv  17:                granite.feed_forward_length u32              = 12800
+llama_model_loader: - kv  18:               granite.attention.head_count u32              = 32
+llama_model_loader: - kv  19:            granite.attention.head_count_kv u32              = 8
+llama_model_loader: - kv  20:                     granite.rope.freq_base f32              = 10000000.000000
+llama_model_loader: - kv  21:   granite.attention.layer_norm_rms_epsilon f32              = 0.000010
+llama_model_loader: - kv  22:                         granite.vocab_size u32              = 100352
+llama_model_loader: - kv  23:               granite.rope.dimension_count u32              = 128
+llama_model_loader: - kv  24:                    granite.attention.scale f32              = 0.007813
+llama_model_loader: - kv  25:                    granite.embedding_scale f32              = 1.000000
+llama_model_loader: - kv  26:                     granite.residual_scale f32              = 1.000000
+llama_model_loader: - kv  27:                        granite.logit_scale f32              = 1.000000
+llama_model_loader: - kv  28:            tokenizer.ggml.add_space_prefix bool             = false
+llama_model_loader: - kv  29:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  30:                         tokenizer.ggml.pre str              = granite-docling
+llama_model_loader: - kv  31:                      tokenizer.ggml.tokens arr[str,100352]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  32:                  tokenizer.ggml.token_type arr[i32,100352]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  33:                      tokenizer.ggml.merges arr[str,100000]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+llama_model_loader: - kv  34:                tokenizer.ggml.bos_token_id u32              = 100283
+llama_model_loader: - kv  35:                tokenizer.ggml.eos_token_id u32              = 100257
+llama_model_loader: - kv  36:            tokenizer.ggml.unknown_token_id u32              = 100269
+llama_model_loader: - kv  37:            tokenizer.ggml.padding_token_id u32              = 100257
+llama_model_loader: - kv  38:                    tokenizer.chat_template str              = {%- macro tool_to_json(tool) -%}\n    ...
+llama_model_loader: - kv  39:               general.quantization_version u32              = 2
+llama_model_loader: - kv  40:                          general.file_type u32              = 14
+llama_model_loader: - kv  41:                      quantize.imatrix.file str              = imatrix-granite42-mixed.gguf
+llama_model_loader: - kv  42:                   quantize.imatrix.dataset str              = /home/dario/models/granite-4.2-8b/cal...
+llama_model_loader: - kv  43:             quantize.imatrix.entries_count u32              = 280
+llama_model_loader: - kv  44:              quantize.imatrix.chunks_count u32              = 910
+llama_model_loader: - type  f32:   81 tensors
+llama_model_loader: - type q4_K:   80 tensors
+llama_model_loader: - type q5_K:  161 tensors
+llama_model_loader: - type q6_K:   41 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q4_K - Small
+print_info: file size   = 5.21 GiB (5.09 BPW) 
+load: printing all EOG tokens:
+load:   - 100257 ('<|im_end|>')
+load:   - 100261 ('<|fim_pad|>')
+load: special tokens cache size = 96
+load: token to piece cache size = 0.6152 MB
+print_info: arch             = granite
+print_info: vocab_only       = 1
+print_info: no_alloc         = 0
+print_info: model type       = ?B
+print_info: model params     = 8.79 B
+print_info: general.name     = Granite 4.2 8b
+print_info: f_embedding_scale = 0.000000
+print_info: f_residual_scale  = 0.000000
+print_info: f_attention_scale = 0.000000
+print_info: n_ff_shexp        = 0
+print_info: vocab type       = BPE
+print_info: n_vocab          = 100352
+print_info: n_merges         = 100000
+print_info: BOS token        = 100283 '<s>'
+print_info: EOS token        = 100257 '<|im_end|>'
+print_info: EOT token        = 100257 '<|im_end|>'
+print_info: UNK token        = 100269 '<unk>'
+print_info: PAD token        = 100257 '<|im_end|>'
+print_info: LF token         = 198 'Ċ'
+print_info: FIM PRE token    = 100258 '<|fim_prefix|>'
+print_info: FIM SUF token    = 100260 '<|fim_suffix|>'
+print_info: FIM MID token    = 100259 '<|fim_middle|>'
+print_info: FIM PAD token    = 100261 '<|fim_pad|>'
+print_info: EOG token        = 100257 '<|im_end|>'
+print_info: EOG token        = 100261 '<|fim_pad|>'
+print_info: max token length = 256
+llama_model_load: vocab only - skipping tensors
+time=2026-08-31T21:08:40.123+03:00 level=INFO source=server.go:433 msg="starting runner" cmd="C:\\Users\\realmagnum\\AppData\\Local\\Programs\\Ollama\\ollama.exe runner --model D:\\!Projects\\benchmark-models\\downloads\\ollama-models\\blobs\\sha256-bcb35d3628cbd06114f9b4a544720c7574d55ad6ad98cd877b34a45e9668f8c3 --port 60242"
+time=2026-08-31T21:08:40.128+03:00 level=INFO source=sched.go:484 msg="system memory" total="63.8 GiB" free="49.4 GiB" free_swap="45.6 GiB"
+time=2026-08-31T21:08:40.128+03:00 level=INFO source=sched.go:491 msg="gpu memory" id=GPU-c6bc6a93-16e0-4717-80c2-c78598424b2e library=CUDA available="14.4 GiB" free="14.9 GiB" minimum="457.0 MiB" overhead="0 B"
+time=2026-08-31T21:08:40.128+03:00 level=INFO source=server.go:532 msg="loading model" "model layers"=41 requested=-1
+time=2026-08-31T21:08:40.129+03:00 level=INFO source=device.go:240 msg="model weights" device=CUDA0 size="5.0 GiB"
+time=2026-08-31T21:08:40.129+03:00 level=INFO source=device.go:251 msg="kv cache" device=CUDA0 size="5.0 GiB"
+time=2026-08-31T21:08:40.129+03:00 level=INFO source=device.go:262 msg="compute graph" device=CUDA0 size="3.3 GiB"
+time=2026-08-31T21:08:40.129+03:00 level=INFO source=device.go:272 msg="total memory" size="13.3 GiB"
+time=2026-08-31T21:08:40.244+03:00 level=INFO source=runner.go:965 msg="starting go runner"
+load_backend: loaded CPU backend from C:\Users\realmagnum\AppData\Local\Programs\Ollama\lib\ollama\ggml-cpu-alderlake.dll
+ggml_cuda_init: GGML_CUDA_FORCE_MMQ:    no
+ggml_cuda_init: GGML_CUDA_FORCE_CUBLAS: no
+ggml_cuda_init: found 1 CUDA devices:
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, ID: GPU-c6bc6a93-16e0-4717-80c2-c78598424b2e
+load_backend: loaded CUDA backend from C:\Users\realmagnum\AppData\Local\Programs\Ollama\lib\ollama\cuda_v13\ggml-cuda.dll
+time=2026-08-31T21:08:40.321+03:00 level=INFO source=ggml.go:104 msg=system CPU.0.SSE3=1 CPU.0.SSSE3=1 CPU.0.AVX=1 CPU.0.AVX_VNNI=1 CPU.0.AVX2=1 CPU.0.F16C=1 CPU.0.FMA=1 CPU.0.BMI2=1 CPU.0.LLAMAFILE=1 CPU.1.LLAMAFILE=1 CUDA.0.ARCHS=750,800,860,870,890,900,1000,1030,1100,1200,1210 CUDA.0.USE_GRAPHS=1 CUDA.0.PEER_MAX_BATCH_SIZE=128 compiler=cgo(clang)
+time=2026-08-31T21:08:40.322+03:00 level=INFO source=runner.go:1001 msg="Server listening on 127.0.0.1:60242"
+time=2026-08-31T21:08:40.327+03:00 level=INFO source=runner.go:895 msg=load request="{Operation:commit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Auto KvSize:32768 KvCacheType: NumThreads:6 GPULayers:41[ID:GPU-c6bc6a93-16e0-4717-80c2-c78598424b2e Layers:41(0..40)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+llama_model_load_from_file_impl: using device CUDA0 (NVIDIA GeForce RTX 4060 Ti) (0000:01:00.0) - 15235 MiB free
+time=2026-08-31T21:08:40.327+03:00 level=INFO source=server.go:1385 msg="waiting for llama runner to start responding"
+time=2026-08-31T21:08:40.329+03:00 level=INFO source=server.go:1428 msg="waiting for server to become available" status="llm server loading model"
+llama_model_loader: loaded meta data with 45 key-value pairs and 363 tensors from D:\!Projects\benchmark-models\downloads\ollama-models\blobs\sha256-bcb35d3628cbd06114f9b4a544720c7574d55ad6ad98cd877b34a45e9668f8c3 (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = granite
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                     general.sampling.top_p f32              = 0.950000
+llama_model_loader: - kv   3:                      general.sampling.temp f32              = 1.000000
+llama_model_loader: - kv   4:                               general.name str              = Granite 4.2 8b
+llama_model_loader: - kv   5:                           general.basename str              = granite-4.2
+llama_model_loader: - kv   6:                         general.size_label str              = 8B
+llama_model_loader: - kv   7:                            general.license str              = apache-2.0
+llama_model_loader: - kv   8:                   general.base_model.count u32              = 1
+llama_model_loader: - kv   9:                  general.base_model.0.name str              = Granite 4.1 8b Base
+llama_model_loader: - kv  10:          general.base_model.0.organization str              = Ibm Granite
+llama_model_loader: - kv  11:              general.base_model.0.repo_url str              = https://huggingface.co/ibm-granite/gr...
+llama_model_loader: - kv  12:                               general.tags arr[str,7]       = ["granite", "granite-4.2", "reasoning...
+llama_model_loader: - kv  13:                          general.languages arr[str,12]      = ["en", "de", "es", "fr", "ja", "pt", ...
+llama_model_loader: - kv  14:                        granite.block_count u32              = 40
+llama_model_loader: - kv  15:                     granite.context_length u32              = 131072
+llama_model_loader: - kv  16:                   granite.embedding_length u32              = 4096
+llama_model_loader: - kv  17:                granite.feed_forward_length u32              = 12800
+llama_model_loader: - kv  18:               granite.attention.head_count u32              = 32
+llama_model_loader: - kv  19:            granite.attention.head_count_kv u32              = 8
+llama_model_loader: - kv  20:                     granite.rope.freq_base f32              = 10000000.000000
+llama_model_loader: - kv  21:   granite.attention.layer_norm_rms_epsilon f32              = 0.000010
+llama_model_loader: - kv  22:                         granite.vocab_size u32              = 100352
+llama_model_loader: - kv  23:               granite.rope.dimension_count u32              = 128
+llama_model_loader: - kv  24:                    granite.attention.scale f32              = 0.007813
+llama_model_loader: - kv  25:                    granite.embedding_scale f32              = 1.000000
+llama_model_loader: - kv  26:                     granite.residual_scale f32              = 1.000000
+llama_model_loader: - kv  27:                        granite.logit_scale f32              = 1.000000
+llama_model_loader: - kv  28:            tokenizer.ggml.add_space_prefix bool             = false
+llama_model_loader: - kv  29:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  30:                         tokenizer.ggml.pre str              = granite-docling
+llama_model_loader: - kv  31:                      tokenizer.ggml.tokens arr[str,100352]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  32:                  tokenizer.ggml.token_type arr[i32,100352]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  33:                      tokenizer.ggml.merges arr[str,100000]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+llama_model_loader: - kv  34:                tokenizer.ggml.bos_token_id u32              = 100283
+llama_model_loader: - kv  35:                tokenizer.ggml.eos_token_id u32              = 100257
+llama_model_loader: - kv  36:            tokenizer.ggml.unknown_token_id u32              = 100269
+llama_model_loader: - kv  37:            tokenizer.ggml.padding_token_id u32              = 100257
+llama_model_loader: - kv  38:                    tokenizer.chat_template str              = {%- macro tool_to_json(tool) -%}\n    ...
+llama_model_loader: - kv  39:               general.quantization_version u32              = 2
+llama_model_loader: - kv  40:                          general.file_type u32              = 14
+llama_model_loader: - kv  41:                      quantize.imatrix.file str              = imatrix-granite42-mixed.gguf
+llama_model_loader: - kv  42:                   quantize.imatrix.dataset str              = /home/dario/models/granite-4.2-8b/cal...
+llama_model_loader: - kv  43:             quantize.imatrix.entries_count u32              = 280
+llama_model_loader: - kv  44:              quantize.imatrix.chunks_count u32              = 910
+llama_model_loader: - type  f32:   81 tensors
+llama_model_loader: - type q4_K:   80 tensors
+llama_model_loader: - type q5_K:  161 tensors
+llama_model_loader: - type q6_K:   41 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q4_K - Small
+print_info: file size   = 5.21 GiB (5.09 BPW) 
+load: printing all EOG tokens:
+load:   - 100257 ('<|im_end|>')
+load:   - 100261 ('<|fim_pad|>')
+load: special tokens cache size = 96
+load: token to piece cache size = 0.6152 MB
+print_info: arch             = granite
+print_info: vocab_only       = 0
+print_info: no_alloc         = 0
+print_info: n_ctx_train      = 131072
+print_info: n_embd           = 4096
+print_info: n_embd_inp       = 4096
+print_info: n_layer          = 40
+print_info: n_head           = 32
+print_info: n_head_kv        = 8
+print_info: n_rot            = 128
+print_info: n_swa            = 0
+print_info: is_swa_any       = 0
+print_info: n_embd_head_k    = 128
+print_info: n_embd_head_v    = 128
+print_info: n_gqa            = 4
+print_info: n_embd_k_gqa     = 1024
+print_info: n_embd_v_gqa     = 1024
+print_info: f_norm_eps       = 0.0e+00
+print_info: f_norm_rms_eps   = 1.0e-05
+print_info: f_clamp_kqv      = 0.0e+00
+print_info: f_max_alibi_bias = 0.0e+00
+print_info: f_logit_scale    = 1.0e+00
+print_info: f_attn_scale     = 7.8e-03
+print_info: n_ff             = 12800
+print_info: n_expert         = 0
+print_info: n_expert_used    = 0
+print_info: n_expert_groups  = 0
+print_info: n_group_used     = 0
+print_info: causal attn      = 1
+print_info: pooling type     = 0
+print_info: rope type        = 0
+print_info: rope scaling     = linear
+print_info: freq_base_train  = 10000000.0
+print_info: freq_scale_train = 1
+print_info: n_ctx_orig_yarn  = 131072
+print_info: rope_yarn_log_mul= 0.0000
+print_info: rope_finetuned   = yes
+print_info: model type       = 3B
+print_info: model params     = 8.79 B
+print_info: general.name     = Granite 4.2 8b
+print_info: f_embedding_scale = 1.000000
+print_info: f_residual_scale  = 1.000000
+print_info: f_attention_scale = 0.007813
+print_info: n_ff_shexp        = 0
+print_info: vocab type       = BPE
+print_info: n_vocab          = 100352
+print_info: n_merges         = 100000
+print_info: BOS token        = 100283 '<s>'
+print_info: EOS token        = 100257 '<|im_end|>'
+print_info: EOT token        = 100257 '<|im_end|>'
+print_info: UNK token        = 100269 '<unk>'
+print_info: PAD token        = 100257 '<|im_end|>'
+print_info: LF token         = 198 'Ċ'
+print_info: FIM PRE token    = 100258 '<|fim_prefix|>'
+print_info: FIM SUF token    = 100260 '<|fim_suffix|>'
+print_info: FIM MID token    = 100259 '<|fim_middle|>'
+print_info: FIM PAD token    = 100261 '<|fim_pad|>'
+print_info: EOG token        = 100257 '<|im_end|>'
+print_info: EOG token        = 100261 '<|fim_pad|>'
+print_info: max token length = 256
+load_tensors: loading model tensors, this can take a while... (mmap = false)
+load_tensors: offloading 40 repeating layers to GPU
+load_tensors: offloading output layer to GPU
+load_tensors: offloaded 41/41 layers to GPU
+load_tensors:          CPU model buffer size =   269.50 MiB
+load_tensors:        CUDA0 model buffer size =  5069.08 MiB
+llama_context: constructing llama_context
+llama_context: n_seq_max     = 1
+llama_context: n_ctx         = 32768
+llama_context: n_ctx_seq     = 32768
+llama_context: n_batch       = 512
+llama_context: n_ubatch      = 512
+llama_context: causal_attn   = 1
+llama_context: flash_attn    = auto
+llama_context: kv_unified    = false
+llama_context: freq_base     = 10000000.0
+llama_context: freq_scale    = 1
+llama_context: n_ctx_seq (32768) < n_ctx_train (131072) -- the full capacity of the model will not be utilized
+llama_context:  CUDA_Host  output buffer size =     0.40 MiB
+llama_kv_cache:      CUDA0 KV buffer size =  5120.00 MiB
+llama_kv_cache: size = 5120.00 MiB ( 32768 cells,  40 layers,  1/1 seqs), K (f16): 2560.00 MiB, V (f16): 2560.00 MiB
+llama_context: Flash Attention was auto, set to enabled
+llama_context:      CUDA0 compute buffer size =   204.00 MiB
+llama_context:  CUDA_Host compute buffer size =    72.01 MiB
+llama_context: graph nodes  = 1329
+llama_context: graph splits = 2
+time=2026-08-31T21:08:41.832+03:00 level=INFO source=server.go:1432 msg="llama runner started in 1.70 seconds"
+time=2026-08-31T21:08:41.832+03:00 level=INFO source=sched.go:561 msg="loaded runners" count=1
+time=2026-08-31T21:08:41.832+03:00 level=INFO source=server.go:1385 msg="waiting for llama runner to start responding"
+time=2026-08-31T21:08:41.833+03:00 level=INFO source=server.go:1432 msg="llama runner started in 1.70 seconds"
+[GIN] 2026/08/31 - 21:09:06 | 200 |   32.1738407s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/08/31 - 21:09:08 | 200 |    1.7453092s |       127.0.0.1 | POST     "/api/generate"

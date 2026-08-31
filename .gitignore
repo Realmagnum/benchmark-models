@@ -4,6 +4,7 @@ src-llama/
 
 # Тяжёлые артефакты downloads/
 downloads/kld/
+downloads/ollama-models/
 downloads/*.exe
 downloads/build_ninja.log
 
