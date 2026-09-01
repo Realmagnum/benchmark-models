@@ -1,0 +1,29 @@
+0.00.019.704 W Setting 'enable_thinking' via --chat-template-kwargs is deprecated. Use --reasoning on / --reasoning off instead.
+0.00.019.824 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.020.081 W srv  llama_server: -----------------
+0.00.020.083 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.00.020.083 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.00.020.083 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.00.020.083 W srv  llama_server: -----------------
+0.00.022.113 I srv    load_model: loading model 'D:/LMStudio/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf'
+0.01.065.375 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 999, abort
+0.06.430.421 I cmn          init: llama threadpool init, n_threads = 12
+0.06.842.829 I common_speculative_init_result: creating MTP draft context against the target model 'D:/LMStudio/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf'
+0.06.961.602 W load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+0.06.961.607 W load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+0.06.961.607 W load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+
+0.08.191.140 I srv    load_model: loaded multimodal model, 'D:/LMStudio/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/mmproj-F32.gguf'
+0.08.845.183 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 262144, kv_unified = 'true'
+0.09.090.194 I srv          init: chat template supports preserving reasoning, consider enabling it via --reasoning-preserve
+0.09.090.212 I srv  llama_server: model loaded
+0.09.090.214 I srv  llama_server: listening on http://127.0.0.1:8110
+1.19.905.392 W srv   operator (): got exception: {"error":{"code":400,"message":"'messages' is required","type":"invalid_request_error"}}
+1.40.742.895 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
+1.40.742.920 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
+1.41.509.049 I slot print_timing: id  3 | task 0 | prompt eval time =     270.95 ms /     4 tokens (   67.74 ms per token,    14.76 tokens per second)
+1.41.509.057 I slot print_timing: id  3 | task 0 |        eval time =     494.21 ms /    20 tokens (   26.01 ms per token,    38.45 tokens per second)
+1.41.509.058 I slot print_timing: id  3 | task 0 |       total time =     765.16 ms /    24 tokens
+1.41.509.058 I slot print_timing: id  3 | task 0 |    graphs reused =          6
+1.41.509.063 I slot print_timing: id  3 | task 0 | draft acceptance = 0.72222 (   13 accepted /    18 generated), mean len =  3.17
+1.41.509.108 I slot      release: id  3 | task 0 | stop processing: n_tokens = 23, truncated = 0
