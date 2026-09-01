@@ -1,0 +1,30 @@
+0.00.019.732 W Setting 'enable_thinking' via --chat-template-kwargs is deprecated. Use --reasoning on / --reasoning off instead.
+0.00.019.838 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.020.094 W srv  llama_server: -----------------
+0.00.020.096 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.00.020.096 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.00.020.097 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.00.020.097 W srv  llama_server: -----------------
+0.00.026.176 I srv    load_model: loading model 'D:/LMStudio/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf'
+0.01.013.791 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 999, abort
+0.06.323.820 I cmn          init: llama threadpool init, n_threads = 12
+0.06.742.623 I common_speculative_init_result: creating MTP draft context against the target model 'D:/LMStudio/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf'
+0.06.877.961 W load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+0.06.877.967 W load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+0.06.877.968 W load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+
+0.08.416.495 I srv    load_model: loaded multimodal model, 'D:/LMStudio/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/mmproj-F32.gguf'
+0.09.097.529 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 262144, kv_unified = 'true'
+0.09.482.610 I srv          init: chat template supports preserving reasoning, consider enabling it via --reasoning-preserve
+0.09.482.632 I srv  llama_server: model loaded
+0.09.482.634 I srv  llama_server: listening on http://127.0.0.1:8110
+0.54.868.191 W srv   operator (): got exception: {"error":{"code":500,"message":"[json.exception.parse_error.101] parse error at line 1, column 57: syntax error while parsing value - invalid string: ill-formed UTF-8 byte; last read: '\"��'","type":"server_error"}}
+1.10.937.068 W srv   operator (): got exception: {"error":{"code":500,"message":"[json.exception.parse_error.101] parse error at line 1, column 57: syntax error while parsing value - invalid string: ill-formed UTF-8 byte; last read: '\"��'","type":"server_error"}}
+1.33.921.266 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
+1.33.921.322 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
+1.34.710.629 I slot print_timing: id  3 | task 0 | prompt eval time =     525.45 ms /    16 tokens (   32.84 ms per token,    30.45 tokens per second)
+1.34.710.635 I slot print_timing: id  3 | task 0 |        eval time =     262.70 ms /     9 tokens (   32.84 ms per token,    30.45 tokens per second)
+1.34.710.636 I slot print_timing: id  3 | task 0 |       total time =     788.15 ms /    25 tokens
+1.34.710.637 I slot print_timing: id  3 | task 0 |    graphs reused =          3
+1.34.710.641 I slot print_timing: id  3 | task 0 | draft acceptance = 0.55556 (    5 accepted /     9 generated), mean len =  2.67
+1.34.710.681 I slot      release: id  3 | task 0 | stop processing: n_tokens = 24, truncated = 0
