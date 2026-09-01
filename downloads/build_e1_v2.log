@@ -1,0 +1,4 @@
+=== cmake Ninja + nvcc 12.8 (vcvars) ===
+cmake exit: 0
+=== ninja build (llama-server) ===
+ninja exit: 0

@@ -1,0 +1,24 @@
+clocks locked
+=== old build ===
+{"tag": "old-run0-pp", "prompt_n": 721, "pred_n": 32, "tg": 38.67, "pp": 135.73, "stop_type": "limit", "label": "old", "run": 0, "phase": "pp"}
+{"tag": "old-run0-tg", "prompt_n": 13, "pred_n": 200, "tg": 37.2, "pp": 62.98, "stop_type": "limit", "label": "old", "run": 0, "phase": "tg"}
+{"tag": "old-run1-pp", "prompt_n": 721, "pred_n": 32, "tg": 39.17, "pp": 139.66, "stop_type": "limit", "label": "old", "run": 1, "phase": "pp"}
+{"tag": "old-run1-tg", "prompt_n": 13, "pred_n": 200, "tg": 37.19, "pp": 66.76, "stop_type": "limit", "label": "old", "run": 1, "phase": "tg"}
+{"tag": "old-run2-pp", "prompt_n": 721, "pred_n": 32, "tg": 39.35, "pp": 139.45, "stop_type": "limit", "label": "old", "run": 2, "phase": "pp"}
+{"tag": "old-run2-tg", "prompt_n": 13, "pred_n": 200, "tg": 37.19, "pp": 66.2, "stop_type": "limit", "label": "old", "run": 2, "phase": "tg"}
+{"tag": "old-run3-pp", "prompt_n": 721, "pred_n": 32, "tg": 39.27, "pp": 139.53, "stop_type": "limit", "label": "old", "run": 3, "phase": "pp"}
+{"tag": "old-run3-tg", "prompt_n": 13, "pred_n": 200, "tg": 37.16, "pp": 65.8, "stop_type": "limit", "label": "old", "run": 3, "phase": "tg"}
+{"tag": "old-run4-pp", "prompt_n": 721, "pred_n": 32, "tg": 39.23, "pp": 139.41, "stop_type": "limit", "label": "old", "run": 4, "phase": "pp"}
+{"tag": "old-run4-tg", "prompt_n": 13, "pred_n": 200, "tg": 37.15, "pp": 66.38, "stop_type": "limit", "label": "old", "run": 4, "phase": "tg"}
+=== new build ===
+{"tag": "new-run0-pp", "prompt_n": 721, "pred_n": 32, "tg": 38.96, "pp": 132.99, "stop_type": "limit", "label": "new", "run": 0, "phase": "pp"}
+{"tag": "new-run0-tg", "prompt_n": 13, "pred_n": 200, "tg": 37.46, "pp": 65.36, "stop_type": "limit", "label": "new", "run": 0, "phase": "tg"}
+{"tag": "new-run1-pp", "prompt_n": 721, "pred_n": 32, "tg": 39.39, "pp": 139.07, "stop_type": "limit", "label": "new", "run": 1, "phase": "pp"}
+{"tag": "new-run1-tg", "prompt_n": 13, "pred_n": 200, "tg": 37.53, "pp": 66.17, "stop_type": "limit", "label": "new", "run": 1, "phase": "tg"}
+{"tag": "new-run2-pp", "prompt_n": 721, "pred_n": 32, "tg": 39.56, "pp": 138.96, "stop_type": "limit", "label": "new", "run": 2, "phase": "pp"}
+{"tag": "new-run2-tg", "prompt_n": 13, "pred_n": 200, "tg": 37.54, "pp": 66.64, "stop_type": "limit", "label": "new", "run": 2, "phase": "tg"}
+{"tag": "new-run3-pp", "prompt_n": 721, "pred_n": 32, "tg": 39.58, "pp": 139.04, "stop_type": "limit", "label": "new", "run": 3, "phase": "pp"}
+{"tag": "new-run3-tg", "prompt_n": 13, "pred_n": 200, "tg": 37.57, "pp": 66.54, "stop_type": "limit", "label": "new", "run": 3, "phase": "tg"}
+{"tag": "new-run4-pp", "prompt_n": 721, "pred_n": 32, "tg": 39.46, "pp": 137.92, "stop_type": "limit", "label": "new", "run": 4, "phase": "pp"}
+{"tag": "new-run4-tg", "prompt_n": 13, "pred_n": 200, "tg": 37.58, "pp": 66.31, "stop_type": "limit", "label": "new", "run": 4, "phase": "tg"}
+E1 FAIR A/B DONE
