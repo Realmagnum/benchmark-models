@@ -1,28 +1,20 @@
-0.00.019.699 W Setting 'enable_thinking' via --chat-template-kwargs is deprecated. Use --reasoning on / --reasoning off instead.
-0.00.019.810 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
-0.00.020.068 W srv  llama_server: -----------------
-0.00.020.070 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
-0.00.020.071 W srv  llama_server: this can be a security risk (cross-origin attacks)
-0.00.020.071 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
-0.00.020.071 W srv  llama_server: -----------------
-0.00.036.434 I srv    load_model: loading model 'D:/LMStudio/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf'
-0.01.054.016 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 999, abort
-0.06.328.352 I cmn          init: llama threadpool init, n_threads = 12
-0.06.740.040 I common_speculative_init_result: creating MTP draft context against the target model 'D:/LMStudio/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf'
-0.06.855.657 W load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
-0.06.855.663 W load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
-0.06.855.664 W load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+0.00.025.943 W Setting 'enable_thinking' via --chat-template-kwargs is deprecated. Use --reasoning on / --reasoning off instead.
+0.00.026.063 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.026.315 W srv  llama_server: -----------------
+0.00.026.318 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.00.026.318 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.00.026.318 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.00.026.318 W srv  llama_server: -----------------
+0.00.033.470 I srv    load_model: loading model 'D:/LMStudio/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf'
+0.01.060.854 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 999, abort
+0.06.291.716 I cmn          init: llama threadpool init, n_threads = 12
+0.06.707.024 I common_speculative_init_result: creating MTP draft context against the target model 'D:/LMStudio/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf'
+0.06.828.193 W load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+0.06.828.199 W load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+0.06.828.199 W load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
 
-0.08.073.035 I srv    load_model: loaded multimodal model, 'D:/LMStudio/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/mmproj-F32.gguf'
-0.08.732.521 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 262144, kv_unified = 'true'
-0.09.060.781 I srv          init: chat template supports preserving reasoning, consider enabling it via --reasoning-preserve
-0.09.060.800 I srv  llama_server: model loaded
-0.09.060.801 I srv  llama_server: listening on http://127.0.0.1:8110
-2.29.500.453 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
-2.29.500.484 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
-2.30.256.020 I slot print_timing: id  3 | task 0 | prompt eval time =     250.57 ms /     4 tokens (   62.64 ms per token,    15.96 tokens per second)
-2.30.256.026 I slot print_timing: id  3 | task 0 |        eval time =     503.92 ms /    20 tokens (   26.52 ms per token,    37.70 tokens per second)
-2.30.256.027 I slot print_timing: id  3 | task 0 |       total time =     754.50 ms /    24 tokens
-2.30.256.028 I slot print_timing: id  3 | task 0 |    graphs reused =          6
-2.30.256.033 I slot print_timing: id  3 | task 0 | draft acceptance = 0.72222 (   13 accepted /    18 generated), mean len =  3.17
-2.30.256.080 I slot      release: id  3 | task 0 | stop processing: n_tokens = 23, truncated = 0
+0.08.089.000 I srv    load_model: loaded multimodal model, 'D:/LMStudio/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/mmproj-F32.gguf'
+0.08.766.429 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 262144, kv_unified = 'true'
+0.09.021.941 I srv          init: chat template supports preserving reasoning, consider enabling it via --reasoning-preserve
+0.09.021.960 I srv  llama_server: model loaded
+0.09.021.961 I srv  llama_server: listening on http://127.0.0.1:8110
