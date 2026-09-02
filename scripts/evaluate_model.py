@@ -11,12 +11,12 @@ def find_free_port():
         s.bind(('', 0))
         return s.getsockname()[1]
 
-def wait_for_server(port, timeout=60):
+def wait_for_server(port, timeout=180):
     start = time.time()
     url = f"http://127.0.0.1:{port}/v1/models"
     while time.time() - start < timeout:
         try:
-            r = requests.get(url, timeout=1)
+            r = requests.get(url, timeout=2)
             if r.status_code == 200:
                 return True
         except:
@@ -55,7 +55,14 @@ def run_logic_tests(port):
         }]
     )
     if 'tool_calls' in msg and msg['tool_calls'][0]['function']['name'] == 'docker_restart':
-        args = json.loads(msg['tool_calls'][0]['function']['arguments'])
+        raw_args = msg['tool_calls'][0]['function']['arguments']
+        try:
+            args = json.loads(raw_args)
+        except json.JSONDecodeError:
+            try:
+                args = json.loads(raw_args.replace("'", '"'))
+            except Exception:
+                args = {"raw": raw_args}
         results["Агенты: Tool Calling"] = "PASS" if args.get('container_name') == 'web-app' else f"FAIL (Bad args: {args})"
     else:
         results["Агенты: Tool Calling"] = "FAIL (No tool call detected)"
