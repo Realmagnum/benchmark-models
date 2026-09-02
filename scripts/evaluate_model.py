@@ -28,13 +28,16 @@ def run_logic_tests(port):
     url = f"http://127.0.0.1:{port}/v1/chat/completions"
     results = {}
 
-    def ask(messages, tools=None, response_format=None, max_tokens=150):
+    def ask(messages, tools=None, response_format=None, max_tokens=150, extra_body=None):
         payload = {"model": "local", "messages": messages, "temperature": 0.0, "max_tokens": max_tokens}
         if tools: payload["tools"] = tools
         if response_format: payload["response_format"] = response_format
+        body = dict(payload)
+        if extra_body:
+            body.update(extra_body)
         
         try:
-            r = requests.post(url, json=payload, timeout=40)
+            r = requests.post(url, json=body, timeout=40)
             return r.json()['choices'][0]['message']
         except Exception as e:
             return {"error": str(e)}
@@ -52,7 +55,9 @@ def run_logic_tests(port):
                 "description": "Restarts a docker container",
                 "parameters": {"type": "object", "properties": {"container_name": {"type": "string"}}, "required": ["container_name"]}
             }
-        }]
+        }],
+        max_tokens=120,
+        extra_body={"chat_template_kwargs": {"enable_thinking": False}}
     )
     if 'tool_calls' in msg and msg['tool_calls'][0]['function']['name'] == 'docker_restart':
         raw_args = msg['tool_calls'][0]['function']['arguments']
@@ -71,7 +76,7 @@ def run_logic_tests(port):
     msg = ask([
         {"role": "system", "content": "Ты DevOps инженер. Отвечай только кодом YAML, без пояснений."},
         {"role": "user", "content": "Добавь в этот docker-compose.yaml сервис redis на порту 6379:\nversion: '3'\nservices:\n  web:\n    image: nginx"}
-    ])
+    ], max_tokens=200, extra_body={"chat_template_kwargs": {"enable_thinking": False}})
     ans = msg.get('content', '')
     if 'redis:' in ans.lower() and '6379' in ans:
         results["DevOps: Docker Compose (RU)"] = "PASS"
@@ -82,7 +87,7 @@ def run_logic_tests(port):
     msg = ask([
         {"role": "system", "content": "Отвечай ТОЛЬКО командой, без приветствий и форматирования."},
         {"role": "user", "content": "Как в git отменить последний коммит, оставив изменения в рабочей директории?"}
-    ])
+    ], max_tokens=60, extra_body={"chat_template_kwargs": {"enable_thinking": False}})
     ans = msg.get('content', '').strip().replace('`', '')
     if 'git reset --soft HEAD~1' in ans or 'git reset --soft HEAD^' in ans:
         results["DevOps: Git CLI Exact Match"] = "PASS"
@@ -93,7 +98,7 @@ def run_logic_tests(port):
     msg = ask([
         {"role": "system", "content": "You are a Python backend developer."},
         {"role": "user", "content": "Write a Python function `read_config` that reads 'config.json', parses it, and wraps it in a try-except block returning an empty dict on FileNotFoundError."}
-    ])
+    ], max_tokens=220, extra_body={"chat_template_kwargs": {"enable_thinking": False}})
     ans = msg.get('content', '')
     if 'def read_config' in ans and 'json.load' in ans and 'except FileNotFoundError' in ans:
         results["Кодинг: Python Try-Except"] = "PASS"
@@ -122,30 +127,45 @@ def run_logic_tests(port):
 
 def run_fast_niah(port):
     print("\n--- Модуль В: Длинный контекст (Fast LCP-NIAH) ---")
-    haystack_chunks = ["The background configuration for service_{i} is initialized. IP allocation is standard." for i in range(500)]
+    # Smaller but still meaningful haystack for fast validation
+    haystack_chunks = ["Конфигурация сервиса service_{i}: стандартный IP, порты 80/443." for i in range(300)]
     haystack = "\n".join(haystack_chunks)
     
-    haystack = haystack[:len(haystack)//4] + "\n[SYSTEM_ALERT: The database backup password is 'SuperSecret123!']\n" + haystack[len(haystack)//4:]
-    haystack = haystack[:3*len(haystack)//4] + "\n[CRITICAL: Redis healthcheck port was changed to 6380]\n" + haystack[3*len(haystack)//4:]
+    haystack = haystack[:len(haystack)//4] + "\n[ALERT: Пароль бэкапа БД: 'SuperSecret123!']\n" + haystack[len(haystack)//4:]
+    haystack = haystack[:3*len(haystack)//4] + "\n[CRITICAL: Новый порт Redis healthcheck: 6380]\n" + haystack[3*len(haystack)//4:]
     
-    system_prompt = f"Here is the system log:\n{haystack}\n\nAnswer questions based strictly on the log."
+    system_prompt = (
+        "Ниже приведён лог системы. Отвечай на вопросы по логу максимально кратко, "
+        "только фактом, без пояснений.\n\n" + haystack
+    )
     url = f"http://127.0.0.1:{port}/v1/chat/completions"
     results = {}
     
     questions = [
-        ("What is the database backup password?", "SuperSecret123!"),
-        ("What is the new Redis healthcheck port?", "6380")
+        ("Какой пароль бэкапа БД?", "SuperSecret123!"),
+        ("Какой новый порт Redis healthcheck?", "6380")
     ]
     
     for idx, (q, expected) in enumerate(questions):
         t0 = time.time()
-        payload = {"model": "local", "messages": [{"role": "system", "content": system_prompt}, {"role": "user", "content": q}], "temperature": 0.0, "max_tokens": 20}
+        payload = {
+            "model": "local",
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": q}
+            ],
+            "temperature": 0.0,
+            "max_tokens": 40,
+            "chat_template_kwargs": {"enable_thinking": False}
+        }
         try:
             r = requests.post(url, json=payload, timeout=180)
             content = r.json()['choices'][0]['message']['content']
             ttft = time.time() - t0
-            if expected in content: results[f"Needle {idx+1}"] = f"PASS ({ttft:.2f}s)"
-            else: results[f"Needle {idx+1}"] = f"FAIL (Got: {content.strip()}) ({ttft:.2f}s)"
+            if expected.lower() in content.lower():
+                results[f"Needle {idx+1}"] = f"PASS ({ttft:.2f}s)"
+            else:
+                results[f"Needle {idx+1}"] = f"FAIL (Got: {content.strip()}) ({ttft:.2f}s)"
         except Exception as e:
             results[f"Needle {idx+1}"] = f"FAIL ({str(e)})"
             
