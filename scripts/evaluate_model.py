@@ -162,6 +162,10 @@ if __name__ == "__main__":
     parser.add_argument("--model", required=True)
     parser.add_argument("--server-exe", default="D:/!Projects/benchmark-models/runtime-tq3/build-cu12/bin/Release/llama-server.exe")
     parser.add_argument("--bench-exe", default="D:/!Projects/benchmark-models/runtime-tq3/build-cu12/bin/Release/llama-bench.exe")
+    parser.add_argument("--ctx", default="16384", help="Context size")
+    parser.add_argument("--np", default="1", help="Number of parallel slots")
+    parser.add_argument("--fit", action="store_true", help="Enable --fit on (no -ngl)")
+    parser.add_argument("--extra-args", default="", help="Extra server arguments like --spec-type draft-mtp")
     args = parser.parse_args()
     
     if not os.path.exists(args.server_exe):
@@ -170,7 +174,25 @@ if __name__ == "__main__":
 
     port = find_free_port()
     print(f"Starting server on port {port}...")
-    server_cmd = [args.server_exe, "-m", args.model, "-c", "8192", "--port", str(port), "-ngl", "99", "-fa", "on", "-np", "1", "--alias", "local"]
+    
+    server_cmd = [
+        args.server_exe, 
+        "-m", args.model, 
+        "-c", args.ctx, 
+        "--port", str(port), 
+        "-fa", "on", 
+        "-np", args.np, 
+        "--alias", "local"
+    ]
+    
+    if args.fit:
+        server_cmd.extend(["--fit", "on"])
+    else:
+        server_cmd.extend(["-ngl", "99"])
+        
+    if args.extra_args:
+        import shlex
+        server_cmd.extend(shlex.split(args.extra_args))
     process = subprocess.Popen(server_cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     
     try:
