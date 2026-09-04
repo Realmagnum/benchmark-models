@@ -59,3 +59,11 @@
 2158.50.333.006 I slot print_timing: id  2 | task 20 |    graphs reused =          5
 2158.50.333.009 I slot print_timing: id  2 | task 20 | draft acceptance = 1.00000 (    3 accepted /     3 generated), mean len =  4.00
 2158.50.333.039 I slot      release: id  2 | task 20 | stop processing: n_tokens = 25, truncated = 0
+3838.42.505.725 I slot get_availabl: id  2 | task -1 | selected slot by LCP similarity, f_sim_best = 0.438 (> 0.100 thold), f_keep = 0.280
+3838.45.522.301 I slot launch_slot_: id  2 | task 23 | processing task, is_child = 0
+3838.45.720.842 I slot print_timing: id  2 | task 23 | prompt eval time =      71.64 ms /     4 tokens (   17.91 ms per token,    55.83 tokens per second)
+3838.45.720.850 I slot print_timing: id  2 | task 23 |        eval time =     125.88 ms /     9 tokens (   15.73 ms per token,    63.55 tokens per second)
+3838.45.720.851 I slot print_timing: id  2 | task 23 |       total time =     197.52 ms /    13 tokens
+3838.45.720.851 I slot print_timing: id  2 | task 23 |    graphs reused =          7
+3838.45.720.855 I slot print_timing: id  2 | task 23 | draft acceptance = 0.55556 (    5 accepted /     9 generated), mean len =  2.67
+3838.45.720.892 I slot      release: id  2 | task 23 | stop processing: n_tokens = 24, truncated = 0

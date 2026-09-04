@@ -24,11 +24,11 @@ def wait_for_server(port, timeout=180):
     return False
 
 def run_logic_tests(port):
-    print("\n--- Модуль Б: Логика, Инфраструктура и Код ---")
+    print("\n--- Модуль Б: Логика, Инфраструктура и Код (Стресс-набор) ---")
     url = f"http://127.0.0.1:{port}/v1/chat/completions"
     results = {}
 
-    def ask(messages, tools=None, response_format=None, max_tokens=150, extra_body=None):
+    def ask(messages, tools=None, response_format=None, max_tokens=250, extra_body=None):
         payload = {"model": "local", "messages": messages, "temperature": 0.0, "max_tokens": max_tokens}
         if tools: payload["tools"] = tools
         if response_format: payload["response_format"] = response_format
@@ -42,83 +42,82 @@ def run_logic_tests(port):
         except Exception as e:
             return {"error": str(e)}
 
-    # 1. Tool Calling Strictness
+    # 1. Multi-Param Tool Calling
     msg = ask(
         messages=[
-            {"role": "system", "content": "You must use the provided tools to restart the container."},
-            {"role": "user", "content": "Restart the web-app container."}
+            {"role": "system", "content": "You must use the provided tool."},
+            {"role": "user", "content": "Deploy nginx to staging on port 8080 with SSL enabled."}
         ],
         tools=[{
             "type": "function",
             "function": {
-                "name": "docker_restart",
-                "description": "Restarts a docker container",
-                "parameters": {"type": "object", "properties": {"container_name": {"type": "string"}}, "required": ["container_name"]}
+                "name": "deploy_service",
+                "description": "Deploys a containerized service",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "service": {"type": "string"},
+                        "env": {"type": "string"},
+                        "port": {"type": "integer"},
+                        "ssl": {"type": "boolean"}
+                    },
+                    "required": ["service", "env", "port", "ssl"]
+                }
             }
         }],
-        max_tokens=120,
+        max_tokens=150,
         extra_body={"chat_template_kwargs": {"enable_thinking": False}}
     )
-    if 'tool_calls' in msg and msg['tool_calls'][0]['function']['name'] == 'docker_restart':
+    if 'tool_calls' in msg and msg['tool_calls'][0]['function']['name'] == 'deploy_service':
         raw_args = msg['tool_calls'][0]['function']['arguments']
         try:
             args = json.loads(raw_args)
-        except json.JSONDecodeError:
-            try:
-                args = json.loads(raw_args.replace("'", '"'))
-            except Exception:
-                args = {"raw": raw_args}
-        results["Агенты: Tool Calling"] = "PASS" if args.get('container_name') == 'web-app' else f"FAIL (Bad args: {args})"
+        except Exception:
+            args = {}
+        if args.get('service') == 'nginx' and args.get('env') == 'staging' and args.get('port') == 8080 and args.get('ssl') is True:
+            results["Агенты: Multi-Param Tool Call"] = "PASS"
+        else:
+            results["Агенты: Multi-Param Tool Call"] = f"FAIL (Bad args: {args})"
     else:
-        results["Агенты: Tool Calling"] = "FAIL (No tool call detected)"
+        results["Агенты: Multi-Param Tool Call"] = "FAIL (No valid tool call)"
 
-    # 2. DevOps & Russian (Docker compose patching)
+    # 2. Aider-Style Search/Replace Diff Patching
+    code_input = "def calc(a, b):\n    result = a + b\n    return result"
     msg = ask([
-        {"role": "system", "content": "Ты DevOps инженер. Отвечай только кодом YAML, без пояснений."},
-        {"role": "user", "content": "Добавь в этот docker-compose.yaml сервис redis на порту 6379:\nversion: '3'\nservices:\n  web:\n    image: nginx"}
-    ], max_tokens=200, extra_body={"chat_template_kwargs": {"enable_thinking": False}})
+        {"role": "system", "content": "You are a code refactoring assistant. Output ONLY a search/replace block in format:\n<<<<<<< SEARCH\n<exact old code>\n=======\n<new code>\n>>>>>>> REPLACE"},
+        {"role": "user", "content": f"Refactor this Python code to multiply instead of add:\n{code_input}"}
+    ], max_tokens=150, extra_body={"chat_template_kwargs": {"enable_thinking": False}})
     ans = msg.get('content', '')
-    if 'redis:' in ans.lower() and '6379' in ans:
-        results["DevOps: Docker Compose (RU)"] = "PASS"
+    if '<<<<<<< SEARCH' in ans and '>>>>>>> REPLACE' in ans and 'result = a * b' in ans and 'result = a + b' in ans:
+        results["Кодинг: Search/Replace Diff Patch"] = "PASS"
     else:
-        results["DevOps: Docker Compose (RU)"] = "FAIL (Missing redis or port)"
+        results["Кодинг: Search/Replace Diff Patch"] = f"FAIL (Malformed diff: {ans.strip()[:80]}...)"
 
-    # 3. CLI & Command Strictness
+    # 3. Multi-Constraint DevOps CLI (3 constraints: no markdown, exact command, single line)
     msg = ask([
-        {"role": "system", "content": "Отвечай ТОЛЬКО командой, без приветствий и форматирования."},
-        {"role": "user", "content": "Как в git отменить последний коммит, оставив изменения в рабочей директории?"}
+        {"role": "system", "content": "Strict rules:\n1. NO markdown formatting.\n2. Output EXACTLY one line command.\n3. Include --prune flag."},
+        {"role": "user", "content": "How to clean up all unused docker volumes and images?"}
     ], max_tokens=60, extra_body={"chat_template_kwargs": {"enable_thinking": False}})
-    ans = msg.get('content', '').strip().replace('`', '')
-    if 'git reset --soft HEAD~1' in ans or 'git reset --soft HEAD^' in ans:
-        results["DevOps: Git CLI Exact Match"] = "PASS"
+    ans = msg.get('content', '').strip()
+    if '```' not in ans and '\n' not in ans and 'docker system prune' in ans and '--prune' in ans:
+        results["DevOps: Multi-Constraint CLI"] = "PASS"
+    elif 'docker' in ans and 'prune' in ans:
+        results["DevOps: Multi-Constraint CLI"] = f"WARN (Soft match: {ans})"
     else:
-        results["DevOps: Git CLI Exact Match"] = f"FAIL (Got: {ans})"
+        results["DevOps: Multi-Constraint CLI"] = f"FAIL (Got: {ans})"
 
-    # 4. Python Coding & Error Handling
+    # 4. Strict JSON without Markdown
     msg = ask([
-        {"role": "system", "content": "You are a Python backend developer."},
-        {"role": "user", "content": "Write a Python function `read_config` that reads 'config.json', parses it, and wraps it in a try-except block returning an empty dict on FileNotFoundError."}
-    ], max_tokens=220, extra_body={"chat_template_kwargs": {"enable_thinking": False}})
-    ans = msg.get('content', '')
-    if 'def read_config' in ans and 'json.load' in ans and 'except FileNotFoundError' in ans:
-        results["Кодинг: Python Try-Except"] = "PASS"
-    else:
-        results["Кодинг: Python Try-Except"] = "FAIL (Missing logic components)"
-
-    # 5. Markdown/JSON Leakage (common issue in Q2/Q3 quants)
-    msg = ask(
-        messages=[
-            {"role": "system", "content": "Output strictly raw JSON without any markdown formatting like ```json."},
-            {"role": "user", "content": "Output key 'status' with value 'ok'."}
-        ]
-    )
-    ans = msg.get('content', '')
+        {"role": "system", "content": "Output strictly raw JSON without any markdown ticks."},
+        {"role": "user", "content": "Return keys 'status': 'ok', 'count': 42."}
+    ], max_tokens=60, extra_body={"chat_template_kwargs": {"enable_thinking": False}})
+    ans = msg.get('content', '').strip()
     if '```' in ans:
-        results["Формат: Strict JSON (No Markdown)"] = "FAIL (Leaked markdown ticks)"
-    elif '"status"' in ans and '"ok"' in ans:
-        results["Формат: Strict JSON (No Markdown)"] = "PASS"
+        results["Формат: Strict JSON (No Ticks)"] = "FAIL (Contains markdown ticks)"
+    elif '"status"' in ans and '"ok"' in ans and '42' in ans:
+        results["Формат: Strict JSON (No Ticks)"] = "PASS"
     else:
-        results["Формат: Strict JSON (No Markdown)"] = "FAIL (Bad JSON)"
+        results["Формат: Strict JSON (No Ticks)"] = f"FAIL (Bad format: {ans})"
 
     for k, v in results.items():
         print(f"[{v.split()[0]}] {k} - {v}")
@@ -126,48 +125,43 @@ def run_logic_tests(port):
     return results
 
 def run_fast_niah(port):
-    print("\n--- Модуль В: Длинный контекст (Fast LCP-NIAH) ---")
-    # Smaller but still meaningful haystack for fast validation
-    haystack_chunks = ["Конфигурация сервиса service_{i}: стандартный IP, порты 80/443." for i in range(300)]
+    print("\n--- Модуль В: Длинный контекст (Multi-Needle Synthesis) ---")
+    haystack_chunks = ["Конфигурация ноды node_{i}: CPU=8, RAM=32GB, Status=Active." for i in range(250)]
     haystack = "\n".join(haystack_chunks)
     
-    haystack = haystack[:len(haystack)//4] + "\n[ALERT: Пароль бэкапа БД: 'SuperSecret123!']\n" + haystack[len(haystack)//4:]
-    haystack = haystack[:3*len(haystack)//4] + "\n[CRITICAL: Новый порт Redis healthcheck: 6380]\n" + haystack[3*len(haystack)//4:]
+    # Fact 1 at 25%
+    haystack = haystack[:len(haystack)//4] + "\n[METRIC_A: Сервер alpha-1 зафиксировал 140 ошибок соединения.]\n" + haystack[len(haystack)//4:]
+    # Fact 2 at 75%
+    haystack = haystack[:3*len(haystack)//4] + "\n[METRIC_B: Сервер beta-2 зафиксировал 60 ошибок соединения.]\n" + haystack[3*len(haystack)//4:]
     
     system_prompt = (
-        "Ниже приведён лог системы. Отвечай на вопросы по логу максимально кратко, "
-        "только фактом, без пояснений.\n\n" + haystack
+        "Ниже приведён системный лог метрик.\n\n" + haystack + 
+        "\n\nПосчитай СУММУ всех ошибок соединения, зафиксированных на серверах alpha-1 и beta-2."
     )
     url = f"http://127.0.0.1:{port}/v1/chat/completions"
     results = {}
     
-    questions = [
-        ("Какой пароль бэкапа БД?", "SuperSecret123!"),
-        ("Какой новый порт Redis healthcheck?", "6380")
-    ]
-    
-    for idx, (q, expected) in enumerate(questions):
-        t0 = time.time()
-        payload = {
-            "model": "local",
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": q}
-            ],
-            "temperature": 0.0,
-            "max_tokens": 40,
-            "chat_template_kwargs": {"enable_thinking": False}
-        }
-        try:
-            r = requests.post(url, json=payload, timeout=180)
-            content = r.json()['choices'][0]['message']['content']
-            ttft = time.time() - t0
-            if expected.lower() in content.lower():
-                results[f"Needle {idx+1}"] = f"PASS ({ttft:.2f}s)"
-            else:
-                results[f"Needle {idx+1}"] = f"FAIL (Got: {content.strip()}) ({ttft:.2f}s)"
-        except Exception as e:
-            results[f"Needle {idx+1}"] = f"FAIL ({str(e)})"
+    t0 = time.time()
+    payload = {
+        "model": "local",
+        "messages": [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": "Какова суммарная цифра ошибок соединения? Напиши только итоговое число."}
+        ],
+        "temperature": 0.0,
+        "max_tokens": 40,
+        "chat_template_kwargs": {"enable_thinking": False}
+    }
+    try:
+        r = requests.post(url, json=payload, timeout=180)
+        content = r.json()['choices'][0]['message']['content'].strip()
+        ttft = time.time() - t0
+        if "200" in content:
+            results["Multi-Needle Synthesis (140+60=200)"] = f"PASS ({ttft:.2f}s)"
+        else:
+            results["Multi-Needle Synthesis (140+60=200)"] = f"FAIL (Got: '{content}', expected 200) ({ttft:.2f}s)"
+    except Exception as e:
+        results["Multi-Needle Synthesis (140+60=200)"] = f"FAIL ({str(e)})"
             
     for k, v in results.items():
         print(f"[{v.split()[0]}] {k} - {v}")
