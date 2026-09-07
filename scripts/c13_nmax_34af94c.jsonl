@@ -1,0 +1,5 @@
+{"nmax": 0, "name": "off", "vram_mib": "12237", "pps_list": [25.02, 25.13, 25.12], "pps_mean": 25.09}
+{"nmax": 2, "name": "n2", "vram_mib": "13399", "pps_list": [49.8, 42.49, 50.0], "pps_mean": 47.43}
+{"nmax": 3, "name": "n3", "vram_mib": "12162", "pps_list": [24.95, 25.03, 25.1], "pps_mean": 25.03}
+{"nmax": 4, "name": "n4", "vram_mib": "13435", "pps_list": [59.19, 46.84, 56.34], "pps_mean": 54.12}
+{"nmax": 5, "name": "n5", "vram_mib": "16018", "pps_list": [21.25, 16.75, 20.57], "pps_mean": 19.52}

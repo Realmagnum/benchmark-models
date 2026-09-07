@@ -1,0 +1,2 @@
+llama-server PID: 12376 (ctx=262144 kv=q4_0 nmax=3)
+llama-server exited rc=1
