@@ -816,3 +816,14 @@
 
 ## Журнал (сторож, проход 2026-09-05 02:31)
 - [02:31] СТОРОЖ: health ok (:8110, {"status":"ok"}), llama-server жив (PID 16724 — тот же, что в 01:05, единственный слушатель 127.0.0.1:8110 — фикс ГРАБЛИ №17 работает), VRAM 16055 MiB (из 16380 — модель загружена), клок locked 2745 МГц (макс 3105, темп 36°C, util 0% — простаивает). Модель baseline Q2_K_XL @256k (Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf, -ngl 999 / -c 262144 / q8_0 KV / MTP n3 / mmproj, build-cu12 50f068f — подтверждено wmic CommandLine PID 16724), активных benchmark-процессов нет (замечен второй llama-server PID 28008 runtime-mainline на :49804, 512k-fit — не наш порт, не трогаем). Лог обновлялся 01:05 (86 мин, <90 мин). Сессия активна — вмешательство не требуется. Очередь: исполнимых задач нет (A7 i1 не докачан; B3/C2/C4 без изменений), следующий проход — мониторинг. Прод-gemma :8089 не тронута (не запущена, порт свободен — netstat: :8089 не слушается).
+
+## ИТЕРАЦИЯ C13 — Gemma-4-12B-v2 Q6_K + MTP-драфт (старт 2026-09-08 ~01:40)
+> Задача: docs/TASKS.md C13. Оркестратор: Hermes desktop-сессия. Крон-сторож c05d88a1cb8b (перевооружён на C13, ежечасно).
+> Конфиг: dense full-GPU, mainline 34af94c (CUDA 12.8), KV q4_0, ctx 262144, --spec-type draft-mtp.
+> Файлы: main D:/LMStudio/models/yuxinlu1/gemma-4-12B-agentic-fable5-composer2.5-v2-3.5x-tau2-GGUF/gemma4-v2-Q6_K.gguf
+> draft  .../gemma-4-12B-it-MTP-Q8_0.gguf (та же папка). Launch: python scripts/c13_server_gemma.py.
+> HF-рекомендации (eadx, канон): MTP mainline PR#23398, build b9553 (build-sensitive), nmax 4, строка
+> 'Gemma4Assistant requires ctx_other' безвредна; драфт generic (acceptance чуть ниже, lossless);
+> на малой VRAM Q6_K/Q4_K_M + меньше ctx. Наш билд 34af94c — НЕ b9553, нужен эмпирический контроль MTP.
+- [~01:45] Клоки locked 2800 (idle 2730). Сервер mainline 34af94c поднят: 64k=11.4ГБ → 262k=13.4ГБ (запас ~3ГБ) — max ctx практический ≈ 262144 (512k не влезет без запаса на префилл). Генерация OK (thought-канал), pps~54.
+- [~01:50] Запущен свип nmax {off,2,3,4,5} @262k q4_0 (locked): scripts/c13_sweep_nmax.py. Цель: подтвердить, что MTP активен (off vs on), найти оптимум n-max.
