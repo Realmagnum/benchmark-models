@@ -1,5 +1,5 @@
-{"nmax": 0, "name": "off", "vram_mib": "12237", "pps_list": [25.02, 25.13, 25.12], "pps_mean": 25.09}
-{"nmax": 2, "name": "n2", "vram_mib": "13399", "pps_list": [49.8, 42.49, 50.0], "pps_mean": 47.43}
-{"nmax": 3, "name": "n3", "vram_mib": "12162", "pps_list": [24.95, 25.03, 25.1], "pps_mean": 25.03}
-{"nmax": 4, "name": "n4", "vram_mib": "13435", "pps_list": [59.19, 46.84, 56.34], "pps_mean": 54.12}
-{"nmax": 5, "name": "n5", "vram_mib": "16018", "pps_list": [21.25, 16.75, 20.57], "pps_mean": 19.52}
+{"nmax": null, "name": "off", "ctx": 65536, "vram_mib": "10634", "pps_list": [24.85, 24.96, 25.11, 25.11], "pps_mean": 25.01, "errors": [null, null, null, null]}
+{"nmax": 2, "name": "n2", "ctx": 65536, "vram_mib": "11270", "pps_list": [50.44, 42.25, 49.41, 50.67], "pps_mean": 48.19, "errors": [null, null, null, null]}
+{"nmax": 3, "name": "n3", "ctx": 65536, "vram_mib": "11283", "pps_list": [56.41, 45.36, 55.9, 56.64], "pps_mean": 53.58, "errors": [null, null, null, null]}
+{"nmax": 4, "name": "n4", "ctx": 65536, "vram_mib": "11278", "pps_list": [57.88, 46.75, 57.24, 58.18], "pps_mean": 55.01, "errors": [null, null, null, null]}
+{"nmax": 5, "name": "n5", "ctx": 65536, "vram_mib": "11295", "pps_list": [59.33, 47.63, 59.73, 59.67], "pps_mean": 56.59, "errors": [null, null, null, null]}
