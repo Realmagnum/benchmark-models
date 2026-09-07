@@ -49,4 +49,4 @@ benchmark-models/
 | **Qwen3.6-35B-A3B-MTP UD-Q2_K_XL** ⭐ | mainline (CUDA 12.8) | `-c 131072 -ctk q4_0 -ctv q4_0 -fa on --spec-type draft-mtp --spec-draft-n-max 3 --alias local` | **115 t/s** | **74.0 t/s** |
 | Qwen3.6-35B-A3B-MTP-TQ3_4S (резерв) | turbo-tan форк (CUDA 12.8) | `-c 131072 -ctk q8_0 -ctv q8_0 -fa on --spec-type draft-mtp --spec-draft-n-max 2 --alias local` | 109 t/s | 52.7 t/s |
 
-Сервер: `http://127.0.0.1:8095/v1`, alias `local`. Обоснование смены стека: A1–A5 (документация RESULTS/).
+Сервер: `http://127.0.0.1:8095/v1`, alias `local`. Обоснование смены стека: A1–A5 (документация `docs/RESULTS/`).
