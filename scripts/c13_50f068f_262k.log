@@ -1,0 +1,24 @@
+0.00.027.084 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.027.352 W srv  llama_server: -----------------
+0.00.027.355 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.00.027.355 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.00.027.355 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.00.027.355 W srv  llama_server: -----------------
+0.00.034.167 I srv    load_model: loading model 'D:/LMStudio/models/yuxinlu1/gemma-4-12B-agentic-fable5-composer2.5-v2-3.5x-tau2-GGUF/gemma4-v2-Q6_K.gguf'
+0.01.589.815 E llama_init_from_model: failed to initialize the context: Gemma4Assistant requires ctx_other to be set (this warning is normal during memory fitting)
+0.01.646.543 W operator (): failed to measure the memory of the extra model, fitting without it: failed to create llama_context from model
+0.02.257.866 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.02.258.239 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.02.296.795 W load: special_eog_ids contains '<|tool_response>', removing '</s>' token from EOG list
+0.05.734.717 I cmn          init: llama threadpool init, n_threads = 12
+0.05.820.498 I common_speculative_init_result: loading draft model 'D:/LMStudio/models/yuxinlu1/gemma-4-12B-agentic-fable5-composer2.5-v2-3.5x-tau2-GGUF/gemma-4-12B-it-MTP-Q8_0.gguf'
+0.06.381.046 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.06.381.447 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.06.415.877 W load: special_eog_ids contains '<|tool_response>', removing '</s>' token from EOG list
+0.06.600.606 W llama_kv_cache: layer   3: sharing with layer 47. k = 000000158BC00000, v = 0000001590400000
+0.06.601.005 W llama_kv_cache: layer   0: sharing with layer 46. k = 000000159CFA0000, v = 000000159D150000
+0.06.601.010 W llama_kv_cache: layer   1: sharing with layer 46. k = 000000159CFA0000, v = 000000159D150000
+0.06.601.011 W llama_kv_cache: layer   2: sharing with layer 46. k = 000000159CFA0000, v = 000000159D150000
+0.06.702.830 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 262144, kv_unified = 'false'
+0.06.791.301 I srv  llama_server: model loaded
+0.06.791.308 I srv  llama_server: listening on http://127.0.0.1:8110
