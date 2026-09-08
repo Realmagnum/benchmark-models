@@ -1,0 +1,344 @@
+{
+  "config": {
+    "server": "D:\\!Projects\\benchmark-models\\src-llama\\llama.cpp\\build-cu12-e1\\bin\\llama-server.exe",
+    "commit": "458681e",
+    "ctx_allocated": 262144,
+    "np": 1,
+    "kv": "q4_0",
+    "dflash_nmax": 4,
+    "clock": "2800"
+  },
+  "startup_vram": "15828 MiB, 16380 MiB, 2730 MHz",
+  "niah": [
+    {
+      "target_context": 65536,
+      "error": "<HTTPError 400: 'Bad Request'>",
+      "vram_after": "15832 MiB, 16380 MiB, 2730 MHz"
+    },
+    {
+      "target_context": 131072,
+      "error": "<HTTPError 400: 'Bad Request'>",
+      "vram_after": "15822 MiB, 16380 MiB, 2730 MHz"
+    },
+    {
+      "target_context": 196608,
+      "error": "<HTTPError 400: 'Bad Request'>",
+      "vram_after": "15823 MiB, 16380 MiB, 2730 MHz"
+    },
+    {
+      "target_context": 245000,
+      "error": "<HTTPError 400: 'Bad Request'>",
+      "vram_after": "15838 MiB, 16380 MiB, 2730 MHz"
+    }
+  ],
+  "humaneval_subset": [
+    {
+      "task_id": "HumanEval/0",
+      "pass": false,
+      "error": "NameError(\"name 'List' is not defined\")",
+      "usage": {
+        "prompt_tokens": 161,
+        "completion_tokens": 197,
+        "wall_s": 1.82,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 161,
+          "prompt_ms": 571.681,
+          "prompt_per_token_ms": 3.5508136645962733,
+          "prompt_per_second": 281.6255918947805,
+          "predicted_n": 197,
+          "predicted_ms": 1245.965,
+          "predicted_per_token_ms": 6.356964285714286,
+          "predicted_per_second": 157.30778954465015,
+          "draft_n": 172,
+          "draft_n_accepted": 155
+        }
+      },
+      "answer": "def has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    # Sort the list to make it easier to find close elements\n    sorted_numbers = sorted(numbers)\n    \n    # Check adjacent elements in the sorted list\n    for i in range(len(sorted_numbers) - 1):\n        if abs(sorted_numbers[i] - sorted_numbers[i + 1]) < threshold:\n            return True\n    \n    return False"
+    },
+    {
+      "task_id": "HumanEval/1",
+      "pass": true,
+      "usage": {
+        "prompt_tokens": 153,
+        "completion_tokens": 252,
+        "wall_s": 1.79,
+        "timings": {
+          "cache_n": 27,
+          "prompt_n": 126,
+          "prompt_ms": 196.014,
+          "prompt_per_token_ms": 1.5556666666666668,
+          "prompt_per_second": 642.811227769445,
+          "predicted_n": 252,
+          "predicted_ms": 1525.491,
+          "predicted_per_token_ms": 6.077653386454183,
+          "predicted_per_second": 164.53718835443803,
+          "draft_n": 228,
+          "draft_n_accepted": 196
+        }
+      },
+      "code": "from typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    separate those group into separate strings and return the list of those.\n    Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    Ignore any spaces in the input string.\n    >>> separate_paren_groups('( ) (( )) (( )( ))')\n    ['()', '(())', '(()())']\n    \"\"\"\n    # Remove spaces\n    paren_string = paren_string.replace(' ', '')\n    \n    result = []\n    current_group = []\n    depth = 0\n    \n    for char in paren_string:\n        if char == '(':\n            depth += 1\n            current_group.append(char)\n        elif char == ')':\n            depth -= 1\n            current_group.append(char)\n            # If we've closed a group that started at depth 1, we have a complete group\n            if depth == 0:\n                result.append(''.join(curre"
+    },
+    {
+      "task_id": "HumanEval/2",
+      "pass": true,
+      "usage": {
+        "prompt_tokens": 122,
+        "completion_tokens": 97,
+        "wall_s": 0.78,
+        "timings": {
+          "cache_n": 27,
+          "prompt_n": 95,
+          "prompt_ms": 175.654,
+          "prompt_per_token_ms": 1.8489894736842105,
+          "prompt_per_second": 540.8359616063398,
+          "predicted_n": 97,
+          "predicted_ms": 532.715,
+          "predicted_per_token_ms": 5.549114583333334,
+          "predicted_per_second": 180.2089297279033,
+          "draft_n": 80,
+          "draft_n_accepted": 78
+        }
+      },
+      "code": "def truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the decimal part of the number.\n    >>> truncate_number(3.5)\n    0.5\n    \"\"\"\n    return number - int(number)"
+    },
+    {
+      "task_id": "HumanEval/5",
+      "pass": false,
+      "error": "NameError(\"name 'List' is not defined\")",
+      "usage": {
+        "prompt_tokens": 131,
+        "completion_tokens": 149,
+        "wall_s": 1.09,
+        "timings": {
+          "cache_n": 27,
+          "prompt_n": 104,
+          "prompt_ms": 184.605,
+          "prompt_per_token_ms": 1.7750480769230768,
+          "prompt_per_second": 563.3650226158555,
+          "predicted_n": 149,
+          "predicted_ms": 829.698,
+          "predicted_per_token_ms": 5.6060675675675675,
+          "predicted_per_second": 178.3781568715364,
+          "draft_n": 124,
+          "draft_n_accepted": 119
+        }
+      },
+      "answer": "def intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"\n    if not numbers:\n        return []\n    \n    result = []\n    for i, num in enumerate(numbers):\n        result.append(num)\n        if i < len(numbers) - 1:\n            result.append(delimeter)\n    \n    return result"
+    },
+    {
+      "task_id": "HumanEval/10",
+      "pass": true,
+      "usage": {
+        "prompt_tokens": 187,
+        "completion_tokens": 258,
+        "wall_s": 1.88,
+        "timings": {
+          "cache_n": 27,
+          "prompt_n": 160,
+          "prompt_ms": 190.601,
+          "prompt_per_token_ms": 1.19125625,
+          "prompt_per_second": 839.4499504199873,
+          "predicted_n": 258,
+          "predicted_ms": 1633.123,
+          "predicted_per_token_ms": 6.354564202334631,
+          "predicted_per_second": 157.3672038174712,
+          "draft_n": 244,
+          "draft_n_accepted": 196
+        }
+      },
+      "code": "def make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    >>> make_palindrome('')\n    ''\n    >>> make_palindrome('cat')\n    'catac'\n    >>> make_palindrome('cata')\n    'catac'\n    \"\"\"\n    if not string:\n        return string\n    \n    # Find the longest palindromic suffix\n    # We check from the longest possible suffix to the shortest\n    for i in range(len(string)):\n        # suffix starting at index i\n        suffix = string[i:]\n        if suffix == suffix[::-1]:\n            # Found the longest palindromic suffix\n            # The prefix before this suffix is string[:i]\n            prefix = string[:i]\n            # Append the reverse of the prefix to the end\n            return string + prefix[::-1]\n    \n    # This should"
+    },
+    {
+      "task_id": "HumanEval/20",
+      "pass": false,
+      "error": "NameError(\"name 'List' is not defined\")",
+      "usage": {
+        "prompt_tokens": 205,
+        "completion_tokens": 282,
+        "wall_s": 1.88,
+        "timings": {
+          "cache_n": 27,
+          "prompt_n": 178,
+          "prompt_ms": 206.53,
+          "prompt_per_token_ms": 1.1602808988764044,
+          "prompt_per_second": 861.860262431608,
+          "predicted_n": 282,
+          "predicted_ms": 1605.814,
+          "predicted_per_token_ms": 5.714640569395018,
+          "predicted_per_second": 174.98913323709968,
+          "draft_n": 236,
+          "draft_n_accepted": 224
+        }
+      },
+      "answer": "def find_closest_elements(numbers: List[float]) -> Tuple[float, float]:\n    \"\"\" From a supplied list of numbers (of length at least two) select and return two that are the closest to each\n    other and return them in order (smaller number, larger number).\n    >>> find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.2])\n    (2.0, 2.2)\n    >>> find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.0])\n    (2.0, 2.0)\n    \"\"\"\n    # Sort the numbers to make it easier to find the closest pair\n    sorted_numbers = sorted(numbers)\n    \n    min_diff = float('inf')\n    closest_pair = (sorted_numbers[0], sorted_numbers[1])\n    \n    for i in range(len(sorted_numbers) - 1):\n        diff = sorted_numbers[i + 1] - sorted_numbers[i]\n        if diff < min_diff:\n            min_diff = diff\n            closest_pair = (sorted_numbers[i], sorted_numbers[i + 1])\n    \n    return closest_pair"
+    },
+    {
+      "task_id": "HumanEval/30",
+      "pass": true,
+      "usage": {
+        "prompt_tokens": 157,
+        "completion_tokens": 139,
+        "wall_s": 1.04,
+        "timings": {
+          "cache_n": 27,
+          "prompt_n": 130,
+          "prompt_ms": 201.007,
+          "prompt_per_token_ms": 1.5462076923076924,
+          "prompt_per_second": 646.7436457436805,
+          "predicted_n": 139,
+          "predicted_ms": 768.943,
+          "predicted_per_token_ms": 5.572050724637681,
+          "predicted_per_second": 179.46713865657142,
+          "draft_n": 112,
+          "draft_n_accepted": 112
+        }
+      },
+      "code": "def get_positive(l: list):\n    \"\"\"Return only positive numbers in the list.\n    >>> get_positive([-1, 2, -4, 5, 6])\n    [2, 5, 6]\n    >>> get_positive([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10])\n    [5, 3, 2, 3, 9, 123, 1]\n    \"\"\"\n    return [x for x in l if x > 0]"
+    },
+    {
+      "task_id": "HumanEval/40",
+      "pass": false,
+      "error": "SyntaxError(\"expected ':'\", ('<model>', 36, 27, '            if current_sum\\n', 36, 27))",
+      "usage": {
+        "prompt_tokens": 201,
+        "completion_tokens": 300,
+        "wall_s": 1.96,
+        "timings": {
+          "cache_n": 27,
+          "prompt_n": 174,
+          "prompt_ms": 204.233,
+          "prompt_per_token_ms": 1.1737528735632183,
+          "prompt_per_second": 851.9680952637428,
+          "predicted_n": 300,
+          "predicted_ms": 1678.478,
+          "predicted_per_token_ms": 5.613638795986622,
+          "predicted_per_second": 178.1375746360691,
+          "draft_n": 245,
+          "draft_n_accepted": 237
+        }
+      },
+      "answer": "def triples_sum_to_zero(l: list):\n    \"\"\"\n    triples_sum_to_zero takes a list of integers as an input.\n    it returns True if there are three distinct elements in the list that\n    sum to zero, and False otherwise.\n\n    >>> triples_sum_to_zero([1, 3, 5, 0])\n    False\n    >>> triples_sum_to_zero([1, 3, -2, 1])\n    True\n    >>> triples_sum_to_zero([1, 2, 3, 7])\n    False\n    >>> triples_sum_to_zero([2, 4, -5, 3, 9, 7])\n    True\n    >>> triples_sum_to_zero([1])\n    False\n    \"\"\"\n    n = len(l)\n    if n < 3:\n        return False\n    \n    # Sort the list to use two-pointer technique\n    l_sorted = sorted(l)\n    \n    for i in range(n - 2):\n        # Skip duplicate values for the first element\n        if i > 0 and l_sorted[i] == l_sorted[i - 1]:\n            continue\n        \n        left = i + 1\n        right = n - 1\n        target = -l_sorted[i]\n        \n        while left < right:\n            current_sum = l_sorted[left] + l_sorted[right]\n            if current_sum"
+    },
+    {
+      "task_id": "HumanEval/50",
+      "pass": false,
+      "error": "SyntaxError(\"'return' outside function\", ('<model>', 1, 1, None, 1, 78))",
+      "usage": {
+        "prompt_tokens": 132,
+        "completion_tokens": 33,
+        "wall_s": 0.45,
+        "timings": {
+          "cache_n": 27,
+          "prompt_n": 105,
+          "prompt_ms": 178.651,
+          "prompt_per_token_ms": 1.7014380952380954,
+          "prompt_per_second": 587.7381039009017,
+          "predicted_n": 33,
+          "predicted_ms": 191.472,
+          "predicted_per_token_ms": 5.9835,
+          "predicted_per_second": 167.12626389237067,
+          "draft_n": 28,
+          "draft_n_accepted": 27
+        }
+      },
+      "answer": "return \"\".join([chr(((ord(ch) - 5 - ord(\"a\")) % 26) + ord(\"a\")) for ch in s])"
+    },
+    {
+      "task_id": "HumanEval/100",
+      "pass": true,
+      "usage": {
+        "prompt_tokens": 176,
+        "completion_tokens": 214,
+        "wall_s": 1.58,
+        "timings": {
+          "cache_n": 27,
+          "prompt_n": 149,
+          "prompt_ms": 199.473,
+          "prompt_per_token_ms": 1.3387449664429532,
+          "prompt_per_second": 746.9682613687064,
+          "predicted_n": 214,
+          "predicted_ms": 1224.039,
+          "predicted_per_token_ms": 5.746661971830986,
+          "predicted_per_second": 174.0140632773956,
+          "draft_n": 180,
+          "draft_n_accepted": 169
+        }
+      },
+      "code": "def make_a_pile(n):\n    \"\"\"\n    Given a positive integer n, you have to make a pile of n levels of stones.\n    The first level has n stones.\n    The number of stones in the next level is:\n        - the next odd number if n is odd.\n        - the next even number if n is even.\n    Return the number of stones in each level in a list, where element at index\n    i represents the number of stones in the level (i+1).\n\n    Examples:\n    >>> make_a_pile(3)\n    [3, 5, 7]\n    \"\"\"\n    pile = []\n    current = n\n    for i in range(n):\n        pile.append(current)\n        if n % 2 == 1:\n            # next odd number\n            current = current + 2\n        else:\n            # next even number\n            current = current + 2\n    return pile"
+    }
+  ],
+  "agentic": [
+    {
+      "name": "multi_param_tool",
+      "pass": false,
+      "result": {},
+      "usage": {
+        "prompt_tokens": 44,
+        "completion_tokens": 140,
+        "wall_s": 1.29,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 44,
+          "prompt_ms": 145.256,
+          "prompt_per_token_ms": 3.3012727272727274,
+          "prompt_per_second": 302.91347689596296,
+          "predicted_n": 140,
+          "predicted_ms": 1056.691,
+          "predicted_per_token_ms": 7.602093525179856,
+          "predicted_per_second": 131.5427121078915,
+          "draft_n": 164,
+          "draft_n_accepted": 99
+        }
+      }
+    },
+    {
+      "name": "diff_patch",
+      "pass": true,
+      "result": "<<<<<<< SEARCH\ndef calc(a, b):\n    result = a + b\n    return result\n=======\ndef calc(a, b):\n    result = a * b\n    return result\n>>>>>>> REPLACE",
+      "usage": {
+        "prompt_tokens": 69,
+        "completion_tokens": 44,
+        "wall_s": 0.53,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 69,
+          "prompt_ms": 167.152,
+          "prompt_per_token_ms": 2.4224927536231884,
+          "prompt_per_second": 412.7979324207907,
+          "predicted_n": 44,
+          "predicted_ms": 294.907,
+          "predicted_per_token_ms": 6.858302325581395,
+          "predicted_per_second": 145.80867866819034,
+          "draft_n": 44,
+          "draft_n_accepted": 32
+        }
+      }
+    },
+    {
+      "name": "strict_json",
+      "pass": true,
+      "result": "{\"status\": \"ok\", \"count\": 42}",
+      "usage": {
+        "prompt_tokens": 37,
+        "completion_tokens": 14,
+        "wall_s": 0.29,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 37,
+          "prompt_ms": 148.734,
+          "prompt_per_token_ms": 4.019837837837838,
+          "prompt_per_second": 248.76625384915351,
+          "predicted_n": 14,
+          "predicted_ms": 89.086,
+          "predicted_per_token_ms": 6.852769230769231,
+          "predicted_per_second": 145.92640818983904,
+          "draft_n": 12,
+          "draft_n_accepted": 12
+        }
+      }
+    }
+  ],
+  "final_vram": "15817 MiB, 16380 MiB, 2715 MHz",
+  "server_log": "D:\\!Projects\\benchmark-models\\scripts\\a11_dflash_server.log"
+}

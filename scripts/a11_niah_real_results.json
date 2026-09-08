@@ -1,0 +1,38 @@
+[
+  {
+    "target": 65536,
+    "actual_prompt_tokens": 66716,
+    "completion_tokens": 22,
+    "wall_s": 46.43,
+    "pass": true,
+    "answer": "code=CODE-65536 owner=Ksenia checksum=65850",
+    "vram": "15768 MiB, 16380 MiB, 2730 MHz"
+  },
+  {
+    "target": 131072,
+    "actual_prompt_tokens": 133533,
+    "completion_tokens": 26,
+    "wall_s": 116.0,
+    "pass": true,
+    "answer": "code=CODE-131072\nowner=Ksenia\nchecksum=131386",
+    "vram": "15791 MiB, 16380 MiB, 2715 MHz"
+  },
+  {
+    "target": 196608,
+    "actual_prompt_tokens": 200342,
+    "completion_tokens": 19,
+    "wall_s": 208.29,
+    "pass": true,
+    "answer": "CODE-196608 Ksenia 196922",
+    "vram": "15806 MiB, 16380 MiB, 2715 MHz"
+  },
+  {
+    "target": 245000,
+    "actual_prompt_tokens": 249638,
+    "completion_tokens": 19,
+    "wall_s": 331.78,
+    "pass": true,
+    "answer": "CODE-245000 Ksenia 245314",
+    "vram": "15828 MiB, 16380 MiB, 2730 MHz"
+  }
+]

@@ -1,0 +1,275 @@
+{
+  "config": {
+    "ctx": 262144,
+    "nmax": 4,
+    "runtime": "458681e",
+    "kv": "q4_0"
+  },
+  "startup_vram": "15828 MiB, 16380 MiB, 2730 MHz",
+  "niah": [
+    {
+      "target": 65536,
+      "actual_prompt_tokens": 4715,
+      "wall_s": 3.6,
+      "answer": "Based on the provided archive, the details for `target=65536` are found in the line:\n`NEEDLE target=65536 code=CODE-65536 owner=Ksenia checksum=65850.`\n\n*   **code**: CODE-65536\n*   **owner**: Ksenia",
+      "pass": true,
+      "vram": "15824 MiB, 16380 MiB, 2730 MHz"
+    },
+    {
+      "target": 131072,
+      "actual_prompt_tokens": 9505,
+      "wall_s": 5.76,
+      "answer": "Based on the provided archive, for `target=131072`:\n\n*   **code**: CODE-131072\n*   **owner**: Ksenia\n*   **checksum**: 131386",
+      "pass": true,
+      "vram": "15825 MiB, 16380 MiB, 2715 MHz"
+    },
+    {
+      "target": 196608,
+      "actual_prompt_tokens": 14261,
+      "wall_s": 8.64,
+      "answer": "Based on the provided archive, the details for `target=196608` are found in the line containing `NEEDLE target=196608`:\n\n*   **code**: CODE-196608\n*   **owner**: Ksenia\n*   **checksum**: 196922",
+      "pass": true,
+      "vram": "15810 MiB, 16380 MiB, 2715 MHz"
+    },
+    {
+      "target": 245000,
+      "actual_prompt_tokens": 17827,
+      "wall_s": 10.48,
+      "answer": "Based on the provided archive, the facts for `target=245000` are:\n\n*   **code**: CODE-245000\n*   **owner**: Ksenia\n*   **checksum**: 245314",
+      "pass": true,
+      "vram": "15810 MiB, 16380 MiB, 2715 MHz"
+    }
+  ],
+  "humaneval": [
+    {
+      "task_id": "HumanEval/0",
+      "pass": true,
+      "error": "",
+      "usage": {
+        "prompt_tokens": 155,
+        "completion_tokens": 198,
+        "wall_s": 1.72,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 155,
+          "prompt_ms": 239.324,
+          "prompt_per_token_ms": 1.544025806451613,
+          "prompt_per_second": 647.6575688188396,
+          "predicted_n": 198,
+          "predicted_ms": 1159.785,
+          "predicted_per_token_ms": 5.887233502538072,
+          "predicted_per_second": 169.85906870669993,
+          "draft_n": 172,
+          "draft_n_accepted": 156
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/1",
+      "pass": true,
+      "error": "",
+      "usage": {
+        "prompt_tokens": 147,
+        "completion_tokens": 231,
+        "wall_s": 1.52,
+        "timings": {
+          "cache_n": 21,
+          "prompt_n": 126,
+          "prompt_ms": 191.364,
+          "prompt_per_token_ms": 1.5187619047619048,
+          "prompt_per_second": 658.4310528626073,
+          "predicted_n": 231,
+          "predicted_ms": 1287.183,
+          "predicted_per_token_ms": 5.596447826086957,
+          "predicted_per_second": 178.6847713184528,
+          "draft_n": 192,
+          "draft_n_accepted": 184
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/2",
+      "pass": true,
+      "error": "",
+      "usage": {
+        "prompt_tokens": 116,
+        "completion_tokens": 97,
+        "wall_s": 0.78,
+        "timings": {
+          "cache_n": 21,
+          "prompt_n": 95,
+          "prompt_ms": 172.34,
+          "prompt_per_token_ms": 1.8141052631578947,
+          "prompt_per_second": 551.2359289776024,
+          "predicted_n": 97,
+          "predicted_ms": 539.557,
+          "predicted_per_token_ms": 5.620385416666667,
+          "predicted_per_second": 177.9237411431971,
+          "draft_n": 80,
+          "draft_n_accepted": 78
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/5",
+      "pass": true,
+      "error": "",
+      "usage": {
+        "prompt_tokens": 125,
+        "completion_tokens": 153,
+        "wall_s": 1.09,
+        "timings": {
+          "cache_n": 21,
+          "prompt_n": 104,
+          "prompt_ms": 186.723,
+          "prompt_per_token_ms": 1.7954134615384616,
+          "prompt_per_second": 556.9747701140192,
+          "predicted_n": 153,
+          "predicted_ms": 835.75,
+          "predicted_per_token_ms": 5.498355263157895,
+          "predicted_per_second": 181.8725695483099,
+          "draft_n": 124,
+          "draft_n_accepted": 123
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/10",
+      "pass": true,
+      "error": "",
+      "usage": {
+        "prompt_tokens": 181,
+        "completion_tokens": 291,
+        "wall_s": 2.09,
+        "timings": {
+          "cache_n": 21,
+          "prompt_n": 160,
+          "prompt_ms": 194.927,
+          "prompt_per_token_ms": 1.21829375,
+          "prompt_per_second": 820.8201018842952,
+          "predicted_n": 291,
+          "predicted_ms": 1812.333,
+          "predicted_per_token_ms": 6.249424137931035,
+          "predicted_per_second": 160.01474342739442,
+          "draft_n": 272,
+          "draft_n_accepted": 224
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/20",
+      "pass": true,
+      "error": "",
+      "usage": {
+        "prompt_tokens": 199,
+        "completion_tokens": 289,
+        "wall_s": 1.92,
+        "timings": {
+          "cache_n": 21,
+          "prompt_n": 178,
+          "prompt_ms": 205.156,
+          "prompt_per_token_ms": 1.152561797752809,
+          "prompt_per_second": 867.6324358049484,
+          "predicted_n": 289,
+          "predicted_ms": 1648.106,
+          "predicted_per_token_ms": 5.722590277777778,
+          "predicted_per_second": 174.74604182012564,
+          "draft_n": 244,
+          "draft_n_accepted": 228
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/30",
+      "pass": true,
+      "error": "",
+      "usage": {
+        "prompt_tokens": 151,
+        "completion_tokens": 139,
+        "wall_s": 1.05,
+        "timings": {
+          "cache_n": 21,
+          "prompt_n": 130,
+          "prompt_ms": 201.957,
+          "prompt_per_token_ms": 1.5535153846153846,
+          "prompt_per_second": 643.7013819773516,
+          "predicted_n": 139,
+          "predicted_ms": 761.041,
+          "predicted_per_token_ms": 5.514789855072464,
+          "predicted_per_second": 181.33057220307447,
+          "draft_n": 112,
+          "draft_n_accepted": 112
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/40",
+      "pass": false,
+      "error": "IndentationError(\"expected an indented block after 'if' statement on line 36\", ('<string>', 36, 33, '            if current_sum == 0:\\n', 36, -1))",
+      "usage": {
+        "prompt_tokens": 195,
+        "completion_tokens": 300,
+        "wall_s": 1.97,
+        "timings": {
+          "cache_n": 21,
+          "prompt_n": 174,
+          "prompt_ms": 206.596,
+          "prompt_per_token_ms": 1.1873333333333334,
+          "prompt_per_second": 842.2234699606962,
+          "predicted_n": 300,
+          "predicted_ms": 1683.317,
+          "predicted_per_token_ms": 5.629822742474916,
+          "predicted_per_second": 177.62548587105104,
+          "draft_n": 245,
+          "draft_n_accepted": 237
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/50",
+      "pass": true,
+      "error": "",
+      "usage": {
+        "prompt_tokens": 126,
+        "completion_tokens": 133,
+        "wall_s": 1.01,
+        "timings": {
+          "cache_n": 21,
+          "prompt_n": 105,
+          "prompt_ms": 185.567,
+          "prompt_per_token_ms": 1.767304761904762,
+          "prompt_per_second": 565.8333647685203,
+          "predicted_n": 133,
+          "predicted_ms": 733.889,
+          "predicted_per_token_ms": 5.559765151515151,
+          "predicted_per_second": 179.86371235977103,
+          "draft_n": 108,
+          "draft_n_accepted": 107
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/100",
+      "pass": true,
+      "error": "",
+      "usage": {
+        "prompt_tokens": 170,
+        "completion_tokens": 210,
+        "wall_s": 1.45,
+        "timings": {
+          "cache_n": 21,
+          "prompt_n": 149,
+          "prompt_ms": 189.113,
+          "prompt_per_token_ms": 1.269214765100671,
+          "prompt_per_second": 787.888722615579,
+          "predicted_n": 210,
+          "predicted_ms": 1167.081,
+          "predicted_per_token_ms": 5.5841196172248795,
+          "predicted_per_second": 179.07925842336564,
+          "draft_n": 172,
+          "draft_n_accepted": 167
+        }
+      }
+    }
+  ]
+}
