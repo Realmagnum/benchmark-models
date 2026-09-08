@@ -247,3 +247,10 @@ Fit-модели (Q3XL/Q4XL/AgentWorld): KV для CPU-слоёв в RAM → VRA
 - A/B на Qwen3.6 UD-Q2_K_XL + MTP n3, CUDA 12.8, locked 2800: `458681e` против `50f068f` дал **+6.7% TG @64k** (74.41 vs 69.76) и **+0.5% @262k** (75.14 vs 74.79). Acceptance MTP 0.58–0.84, ошибок нет.
 - Оба билда стабильны на 262k; старый `34af94c` в C13 падал с `GGML_ASSERT n_outputs_max`. Для рабочего mainline выбирать `458681e` (build 51), CUDA 12.8; `50f068f` хранить для rollback.
 - На 262k прирост почти исчезает: декодирование упирается в bandwidth/attention, а не в runtime overhead.
+
+## A10 (2026-09-08) — DFlash n4 быстрее MTP почти вдвое
+- На Qwen3.6-35B-A3B UD-Q2_K_XL, mainline `458681e`, CUDA 12.8, locked 2800, q4_0 KV, `-np 1`: baseline **85.90 t/s**, MTP n3 **73.40**, DFlash n4 **145.15 t/s** @64k. DFlash n4 = **1.98x MTP** и 1.69x baseline.
+- На 262k DFlash n4 стабилен (6/6): **122.03 t/s**, VRAM 15.94 ГБ. Long context reduces speed but no crash.
+- DFlash block sweep: n4=145.15, n8=126.25, n15=103.12 t/s @64k. Acceptance falls as block grows (n4 0.43-0.80, n8 0.26-0.62, n15 0.12-0.36); use n4, not n8/n15.
+- `abhinand` DFlash GGUF was rejected by current loader (missing flat `target_layers` metadata). `williamliao` GGUF (421060896 bytes) loads correctly; keep source provenance in reports.
+- DFlash2 is now the preferred Qwen3.6 speculative method. It is not a Gemma4 draft: the drafter is target-specific.
