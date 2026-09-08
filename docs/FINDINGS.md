@@ -254,3 +254,8 @@ Fit-модели (Q3XL/Q4XL/AgentWorld): KV для CPU-слоёв в RAM → VRA
 - DFlash block sweep: n4=145.15, n8=126.25, n15=103.12 t/s @64k. Acceptance falls as block grows (n4 0.43-0.80, n8 0.26-0.62, n15 0.12-0.36); use n4, not n8/n15.
 - `abhinand` DFlash GGUF was rejected by current loader (missing flat `target_layers` metadata). `williamliao` GGUF (421060896 bytes) loads correctly; keep source provenance in reports.
 - DFlash2 is now the preferred Qwen3.6 speculative method. It is not a Gemma4 draft: the drafter is target-specific.
+
+## B18 (2026-09-08) — ik_llama defer-ple не даёт пользы на Windows
+- Свежий ik_llama `fe215a8` (version 374) против старого `8337e4c` на native Qwen3.8 IQ4_KS: **18.39 vs 18.35 t/s** (+0.2%, погрешность), CUDA 12.8, locked 2800, ctx 64k, q4_0 KV.
+- `--defer-ple` отсутствует в старом билде; новый принимает его, но помечает `(Linux)` и на Windows не дал эффекта: **18.39 t/s**, VRAM 15312 vs 15309 MiB.
+- Для Windows нет причин обновлять ik_llama ради этой функции. Свежий билд оставить экспериментальным для native IQ-квантов; основной стек не меняется.
