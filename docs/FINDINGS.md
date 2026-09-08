@@ -242,3 +242,8 @@ Fit-модели (Q3XL/Q4XL/AgentWorld): KV для CPU-слоёв в RAM → VRA
 - **n-max растёт монотонно до n5 на коротком ctx** (плато не достигнуто: 53.6→55.0→56.6 для n3/n4/n5); на 262k n4 стабилен. Рекомендация автора eadx — n4. В отличие от Qwen (где n3 оптимум и n4+ деградирует), у dense+generic-драфта длинные драфты ещё окупаются.
 - **Assert `GGML_ASSERT n_outputs_max <= cparams.n_outputs_max` (llama-context.cpp:2189) при ctx 262k на mainline 34af94c** — баг СТАРОГО билда, крашит после 1–3 запросов и dense, и MTP (не MTP-специфично). На новом mainline **50f068f** (0.3.0-dev) 262k стабилен (6/6). Правило: для ctx >64k на этой архитектуре нужен mainline ≥50f068f; `runtime-mainline` 34af94c ограничен ~64k.
 - Полный отчёт: `RESULTS/2026-09-08_c13-gemma4-v2-mtp.md`.
+
+## A9 (2026-09-08) — свежий mainline 458681e оправдан
+- A/B на Qwen3.6 UD-Q2_K_XL + MTP n3, CUDA 12.8, locked 2800: `458681e` против `50f068f` дал **+6.7% TG @64k** (74.41 vs 69.76) и **+0.5% @262k** (75.14 vs 74.79). Acceptance MTP 0.58–0.84, ошибок нет.
+- Оба билда стабильны на 262k; старый `34af94c` в C13 падал с `GGML_ASSERT n_outputs_max`. Для рабочего mainline выбирать `458681e` (build 51), CUDA 12.8; `50f068f` хранить для rollback.
+- На 262k прирост почти исчезает: декодирование упирается в bandwidth/attention, а не в runtime overhead.
