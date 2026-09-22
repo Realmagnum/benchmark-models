@@ -2,6 +2,9 @@
 runtime-*/
 src-llama/
 
+# Тяжёлые бенчмарки и датасеты
+third_party/
+
 # Тяжёлые артефакты downloads/
 downloads/kld/
 downloads/ollama-models/
