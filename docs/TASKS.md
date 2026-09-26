@@ -1,6 +1,6 @@
 # TASKS — очередь проверок, гипотез и моделей
 
-> Статус трекера на 2026-09-21: **C13, A9, A10, B18, A11, A12 выполнены** (см. ниже). Остались только внешние зависимости (A7, B3, C2, C4) + мониторинг E.
+> Статус трекера на 2026-09-26: **C13, C14, A9, A10, A11, A12, B18 выполнены** (см. ниже). Новые задачи: **C15, C16, C17** (Qwen3.6-35B-A3B тяжёлые кванты). Внешние зависимости: A7, B3, C2, C4. Мониторинг: E.
 > Полные результаты — в `RESULTS/`, выводы — в `FINDINGS.md`, журнал — в `LOG-autonomous.md`.
 
 ## Глобальные ограничения (пользователь, 2026-08-28)
@@ -36,6 +36,78 @@
 
 **B18 ✅ — Полезен ли новый ik_llama? (Windows: эффекта нет)**
 **Вердикт:** свежий `fe215a8` (version 374) против `8337e4c` дал 18.39 против 18.35 t/s (+0.2%, погрешность) на native IQ4_KS. `--defer-ple` отсутствует в старом билде и на новом (Linux-only по help) не изменил результат: 18.39 t/s и ~15.3 ГБ VRAM. CUDA graphs уже включены; отдельного выигрыша не выявлено. Отчёт: `RESULTS/2026-09-08_b18-ik-defer-ple.md`.
+
+---
+
+### Новые кандидаты — очередь C (добавлено 2026-09-26)
+
+Три варианта Qwen3.6-35B-A3B в «тяжёлых» квантах для оценки компромисса качество/контекст/скорость.
+**Приоритет:** максимальный реальный контекст → скорость → качество ≥ UD-Q3_K_M/Q3_K_XL.  
+**Протокол:** A12-методология (DFlash n4 как основной спекулятивный режим) + C14-лесенка реального контекста (labirint.txt) + LiveCodeBench Lite 50 задач.  
+**Baseline-планка:** A12 (Q3_K_XL DFlash n4): 74.28 t/s @64k; NIAH 4/4 до 245k.  
+
+---
+
+**C15 — `SC117/Qwen3.6-35B-A3B-uncensored-heretic-Native-MTP-Preserved-APEX-GGUF` (вариант APEX-I-Compact или APEX-I-Balanced, ~21.9 GB)**
+
+Цель: проверить, не деградирует ли качество heretic-abliteration + APEX-квантования относительно стандартного unsloth UD-Q3_K_M.
+
+**Что делать:**
+1. Скачать APEX-I-Compact (~17–18 GB) или APEX-I-Balanced (~21.9 GB) из HF.  
+2. Выяснить рабочий вариант DFlash под эти веса: проверить `williamliao` Q8_0 DFlash-голову (она обучена на vanilla Qwen3.6-35B-A3B, совместимость — главный вопрос).  
+3. Запустить: `--fit on --fit-ctx <CTX> -c <CTX> -ctk q4_0 -ctv q4_0 -fa on -np 1 -t 12`, locked 2800 MHz.  
+4. **Лесенка реального контекста** (A12/C14-стиль): labirint.txt, 64k / 131k / 196k / 245k / 260k.  
+5. **DFlash n4 sweep @64k и @131k**: средний TG, VRAM, acceptance.  
+6. **LiveCodeBench Lite 50 задач** (скрипт `bonsai_livecodebench_n1.py` — адаптировать).  
+7. Сравнить с A11 (UD-Q2_K_XL DFlash 4/4 NIAH) и A12 (Q3_K_XL DFlash 74.3 t/s).  
+
+**Критерий «прошёл»:** NIAH PASS до ≥196k; LiveCodeBench ≥50% (ориг. Q3_K_XL/MTP не тестировался на LCB — Bonsai C14 даёт ориентир 70%); TG ≥40 t/s @64k с DFlash.  
+**Артефакты:** `scripts/c15_apex_mtp_bench.py`, `docs/RESULTS/2026-xx-xx_c15-sc117-apex-mtp.md`.
+
+---
+
+**C16 — `localweights/Qwen3.6-35B-A3B-MTP-IQ4_XS-Q8nextn-GGUF` (~19.4 GB)**
+
+Цель: проверить, даёт ли изолированная Q8_0 MTP-голова (nextn) заметно более высокий acceptance rate и/или качество vs DFlash Q8_0. Размер меньше SC117 → больше VRAM под KV-кэш.
+
+**Что делать:**
+1. Скачать GGUF-файл из HF (`localweights/Qwen3.6-35B-A3B-MTP-IQ4_XS-Q8nextn-GGUF`).  
+2. **A: Нативный MTP** (`--spec-type draft-mtp`, nextn-слои встроены): sweep n-max 2..5 @64k.  
+3. **B: DFlash** (`williamliao` Q8_0 драфт): DFlash n4 @64k, сравнить с нативным MTP.  
+4. **Лесенка контекста** (C14-стиль, labirint.txt): 64k / 131k / 196k / 245k с обоими режимами.  
+5. **LiveCodeBench Lite 50 задач** в лучшем по TG режиме.  
+6. VRAM-профиль: IQ4_XS меньше — проверить, освободившийся VRAM реально уходит под KV (ожидание: +1–2 ГБ под KV на 262k).  
+
+**Критерий «прошёл»:** NIAH PASS до ≥196k; нативный MTP TG ≥50 t/s @64k (иначе DFlash обязателен); LiveCodeBench ≥50%.  
+**Артефакты:** `scripts/c16_iq4xs_q8nextn_bench.py`, `docs/RESULTS/2026-xx-xx_c16-localweights-iq4xs.md`.
+
+---
+
+**C17 — `varjosoft/Qwen3.6-35B-A3B-TQ-apex3` + конвертация MTP-головы в Q8_0 GGUF (~18.6 GB)**
+
+Цель: верифицировать, запускается ли TurboQuant в llama.cpp mainline на Windows без кастомного рантайма, и если да — сравнить quality (GSM8K-proxy: HumanEval) против UD-Q3_K_XL.
+
+**Что делать:**
+1. Проверить наличие готового GGUF-конвертированного варианта TQ-apex3 на HF (поиск по `Qwen3.6-35B-A3B-TQ-apex3 GGUF`).  
+2. Если готового нет: конвертировать через `convert_hf_to_gguf.py` из mainline с правилом `blk.40.*.nextn.*=q8_0` для MTP-головы. **Это главная зависимость — без GGUF тест невозможен.** Размер модели на HF ~18.6 ГБ (bf16?) — уточнить формат источника.  
+3. При успешной загрузке: лесенка 64k / 131k / 196k / 245k + DFlash n4 sweep.  
+4. **HumanEval полный сет** (адаптированный harness с `from typing import *`) — из A11 известно, что Q2_K_XL даёт 9/10; TQ-apex3 должен быть ≥Q3_K_XL.  
+5. LiveCodeBench Lite 50 задач.  
+
+**Риски / условия провала:**
+- TQ-apex3 — нативный TurboQuant (PyTorch), не GGUF. Требует либо готовой конвертации, либо конвертора. На Windows без WSL2 это может быть трудоёмко.  
+- DFlash-голова `williamliao` обучена на vanilla весах — совместимость с TQ-apex3 под вопросом.  
+- **Если GGUF-конвертация недоступна → задача переходит в статус «ждёт»** (аналог A7/B3).  
+
+**Критерий «прошёл»:** успешный старт llama-server + NIAH ≥196k; HumanEval ≥7/10; LiveCodeBench ≥60%.  
+**Артефакты:** `scripts/c17_tqapex3_bench.py`, `docs/RESULTS/2026-xx-xx_c17-tqapex3.md`.
+
+---
+
+**Порядок выполнения C15–C17:**  
+`C16 → C15 → C17` — от наиболее готового к наиболее рискованному (C17 зависит от конвертации).  
+Все три используют общий DFlash-драфт `Qwen3.6-35B-A3B-DFlash-williamliao-Q8_0.gguf` как ускоритель.  
+Скрипты базируются на `a11_dflash_quant_stress.py` + `bonsai_livecodebench_n1.py`.
 
 ---
 
