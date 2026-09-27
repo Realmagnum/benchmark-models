@@ -3,13 +3,12 @@
 > Статус: **planned**  
 > Приоритет: **высокий**  
 > Контур: `srv-test`, RTX 4060 Ti 16 GB  
-> Запрещённый контур: production Gemma на `:8089`  
-> Связанные результаты: `docs/RESULTS/2026-09-21_bonsai2-pq2-benchmarks.md`, Bonsai C14  
-> Основание: сравнить две low-bit реализации одной базы `Qwen3.8-27B` на одном evaluation harness.
+> Production: endpoint `:8089` не трогать  
+> Связанный внешний материал: Mirai Labs AppWorld run, опубликованный в посте `t.me/fuckup_files/1054` и на графиках автора Mirai-порта.
 
 ## Цель
 
-Получить воспроизводимое сравнение **Mirai S Qwen3.8-27B** и **Ternary-Bonsai-2-27B PQ2_0** на одной RTX 4060 Ti 16 GB, используя одинаковые datasets, prompts, API-клиент, parsing/evaluation и правила завершения.
+Получить воспроизводимое сравнение `Mirai S Qwen3.8-27B` и `Ternary-Bonsai-2-27B PQ2_0` на одной RTX 4060 Ti 16 GB, используя одинаковые datasets, task manifests, prompts, API-клиент, parsing/evaluation и правила завершения.
 
 Быстрый A/B-профиль:
 
@@ -19,112 +18,141 @@
 4. `IFEval`;
 5. `AppWorld` — 50 задач.
 
-Результат должен отвечать на практический вопрос для Hermes: какая модель лучше для coding, reasoning, instruction following и реального tool/agent loop при одинаковом локальном железе.
+Практический вопрос: какая модель лучше для coding, reasoning, instruction following и реального tool/agent loop в Hermes при одинаковом локальном железе.
 
-## Модели и рантаймы
+## Новые внешние данные Mirai, которые нужно учитывать отдельно
+
+Внешний материал Mirai Labs сообщает о запуске `Mirai S` в специализированном fork `llama.cpp`:
+
+- RTX 3090, 300 W;
+- `128K`, `q4_0 KV`: пик около `11.3 GB`, около `39.7–40 tok/s` в новом чате;
+- `74K`, `q8_0 KV`: пик около `11.1 GB`, около `40 tok/s`;
+- decode на глубине `62K`: около `34.6–34.9 tok/s`;
+- decode на `117K`: около `30.4 tok/s`;
+- prefill prompt `6.9K`: около `1008–1009 tok/s`;
+- `128K`, `q8 KV` + MTP на 16 GB: пик около `14.6 GB`, около `85 tok/s` на code и `57 tok/s` на prose;
+- опубликованное ускорение fork-а на длинном контексте: `27.9 -> 35.2 tok/s` на 64K и около `+11%` prefill;
+- vision encoder запускается на CPU, что почти не расходует VRAM, но увеличивает latency image encoding;
+- GGUF содержит Mirai compressed codes без обычной переквантизации; для запуска нужен fork `alesha-pro/llama.cpp-mirai-s`.
+
+Эти цифры — внешний runtime/performance reference на RTX 3090. Они не являются результатом нашего A/B на RTX 4060 Ti и не должны попадать в итоговую quality-таблицу как измерения Bonsai/Mirai на одном harness.
+
+### Внешний AppWorld reference
+
+В том же материале приведён redraw данных Mirai Labs:
+
+- AppWorld: `80` задач;
+- `3` попытки на задачу;
+- Mirai S, `2.4 bpw`: `57.9%` задач;
+- bf16 teacher: `55.8%`;
+- на hardest subset из `34` задач: Mirai S `52.9%`, teacher `41.2%`;
+- также показаны другие low-bit baselines, включая Bonsai 2 около `33.3%` и ещё один baseline около `10.8%`.
+
+Это только **reported external result**: график перерисован из данных Mirai Labs. До получения exact task IDs, AppWorld revision, agent scaffold, prompt, tool schema, sampling, retry policy и raw traces нельзя считать его независимым или напрямую сопоставимым с нашим Bonsai run.
+
+В собственной серии обязательно считать отдельно:
+
+- `pass@1` — успех первой попытки;
+- `pass@3` — успех хотя бы одной из трёх попыток;
+- среднюю долю успешных попыток;
+- `all-3 success` — задача успешна во всех трёх попытках;
+- `state-check success`;
+- paired task-level outcomes и discordant pairs.
+
+## Модели и runtime
 
 ### Bonsai 2
 
 - HF: `prism-ml/Ternary-Bonsai-2-27B-gguf`;
-- основной файл: `Ternary-Bonsai-2-27B-PQ2_0.gguf`;
-- runtime: pinned PrismML `llama.cpp` build, не stock `llama.cpp`;
-- baseline из C14: полностью GPU, около 13.2 GB VRAM на 260K real context, `LiveCodeBench Lite` 70% (35/50);
-- для A/B использовать `-np 1`, Flash Attention, одинаковый KV-cache с Mirai;
-- vision не входит в эту задачу.
+- основной artifact: `Ternary-Bonsai-2-27B-PQ2_0.gguf`;
+- runtime: pinned PrismML build/commit, не stock `llama.cpp`;
+- предпочтительный режим: `-np 1`, Flash Attention, одинаковый KV-cache с Mirai;
+- vision в быстрый A/B не включать;
+- внешний Bonsai AppWorld score не считать подтверждённым A/B, пока не проверены exact protocol и artifact.
 
 ### Mirai S
 
 - GGUF: `alesha-pro/Qwen3.8-27B-S-mirai-GGUF`;
 - runtime: `alesha-pro/llama.cpp-mirai-s`;
-- требуется custom CUDA build с поддержкой Mirai tensor types;
-- на RTX 3090 подтверждены 12 GB/128K с q4 KV; на RTX 4060 Ti перед quality run обязательно провести fit/smoke check;
-- token embedding и возможные CPU-resident tensors должны быть явно зафиксированы в отчёте;
-- MTP в первом A/B не использовать: сравниваем базовый decode/quality path, не разные speculative implementations.
+- custom CUDA build с поддержкой Mirai tensor types;
+- в model card указано, что token embedding около `2.5 GB` остаётся в system RAM, а около `7.8 GB` весов идут на GPU;
+- на RTX 3090 подтверждены `128K q4 KV` и `74K q8 KV`; на RTX 4060 Ti перед quality run нужен отдельный fit/smoke check;
+- MTP в основном сопоставимом A/B не использовать; сделать его отдельным practical-performance режимом;
+- vision не включать в текстовый quality profile; CPU `mmproj` проверять отдельным smoke test.
 
 ## Жёсткие правила воспроизводимости
 
-- Один и тот же хост, GPU, Windows/WSL2-контур и CUDA 12.x.
-- Перед performance measurements: `nvidia-smi --lock-gpu-clocks=2800`.
-- Одна модель загружается за раз; после каждого тестового семейства перезапускать server.
+- Один хост и одна GPU для обеих моделей: RTX 4060 Ti 16 GB.
+- Одна модель загружается за раз; между benchmark families перезапускать server.
 - Production endpoint `:8089` не трогать.
-- Тестовый endpoint использовать на свободном порту, предпочтительно `:8110` для server harness или временный `:8095`; перед стартом проверить `health` и отсутствие чужого процесса.
-- Не сравнивать результаты, если runtime, model revision, prompt template, sampling, token budget или evaluator отличаются.
-- Сохранять exact model SHA256, runtime git commit, CUDA/driver version, CLI command, environment, start log и raw per-example outputs.
-- Сохранять ошибки и timeout как данные, не удалять неудачные cases.
-- Не публиковать ответы benchmark datasets в репозитории, если лицензия/правила набора это запрещают; в git хранить IDs, hashes, scores, metadata и агрегированные результаты.
+- Тестовый endpoint — свободный порт, предпочтительно `:8110` или временный `:8095`; перед стартом проверить health и отсутствие чужого процесса.
+- Для quality-серии одинаковые: model API, chat template, system prompt, thinking mode, reasoning budget, temperature, top-p, top-k, min-p, max output tokens, seed policy, stop conditions, tool schema, timeout, retry policy и evaluator.
+- Отдельно запускать два профиля, не смешивать их в одну таблицу:
+  1. `strict-comparable`: одинаковый seed/минимальный reasoning budget, предпочтительно pass@1;
+  2. `practical-agentic`: одинаковый большой budget и до 3 попыток, с pass@1/pass@3/all-3.
+- Сохранять exact model SHA256, runtime git commit, CUDA/driver, CLI command, environment, server log и raw per-example outputs.
+- Ошибки, malformed output, timeout и retries сохранять как данные; ничего не удалять молча.
+- В git не класть тексты benchmark-задач и ответы, если это запрещено лицензией. Хранить IDs, manifests, hashes, scores и metadata.
 
 ## Единый harness
 
-Создать адаптеры для двух OpenAI-compatible endpoints и общий runner:
+Создать:
 
 ```text
-benchmark/
-  cross_model_ab/
-    README.md
-    config.yaml
-    client.py
-    manifest.py
-    run_suite.py
-    normalize.py
-    score.py
-    report.py
-    adapters/
-      openai_chat.py
-      appworld.py
-    schemas/
-      run-manifest.schema.json
-      result.schema.json
+benchmark/cross_model_ab/
+  README.md
+  config.yaml
+  client.py
+  manifest.py
+  run_suite.py
+  normalize.py
+  score.py
+  report.py
+  adapters/
+    openai_chat.py
+    appworld.py
+  schemas/
+    run-manifest.schema.json
+    result.schema.json
 ```
 
-Требования к manifest:
+Manifest каждого run должен содержать:
 
 - `run_id`, UTC timestamp;
-- model name, HF repo/file, SHA256;
-- runtime repo/commit;
+- model ID, HF repo/file, SHA256;
+- runtime repo/commit и build flags;
 - server URL/alias;
-- GPU name, VRAM, driver, CUDA;
-- sampling и reasoning parameters;
-- dataset revision и subset;
+- GPU, VRAM, driver, CUDA, clocks;
+- context, KV type, batch/ubatch, `-np`;
+- sampling/reasoning/tool parameters;
+- dataset revision, subset и exact task IDs;
 - prompt/template version;
 - timeout/retry policy;
-- `seed` или `seed: null`, если backend не гарантирует deterministic sampling.
+- seed или `null`, если backend не гарантирует determinism.
 
-Runner должен:
+Runner обязан:
 
 1. проверить `/health` и `/v1/models`;
-2. выполнить один фиксированный smoke prompt;
-3. сохранить request/response/error для каждого case;
-4. поддерживать resume по `case_id`;
-5. не ретраить молча: retry count и причина должны попасть в результат;
-6. считать score только отдельным pinned scorer;
-7. строить comparison report только из raw result files;
-8. завершаться non-zero при потере cases, нарушении schema или mismatched manifest.
+2. выполнить фиксированный smoke prompt;
+3. сохранять request/response/error для каждого case;
+4. поддерживать resume по `case_id` и `(case_id, attempt)`;
+5. явно записывать retry count и причину retry;
+6. считать scores отдельным pinned scorer;
+7. строить comparison report только из raw results;
+8. завершаться non-zero при потере cases, schema violation или mismatched manifest.
 
-## Фаза 0 — подготовка и калибровка
+## Фаза 0 — инвентаризация и калибровка
 
-### 0.1 Зафиксировать исходное состояние
+1. Проверить `git status`, ветку и HEAD.
+2. Проверить, что production `:8089` жив и не будет изменён.
+3. Зафиксировать GPU, свободную VRAM, RAM, driver, CUDA и clocks.
+4. Проверить/скачать оба model artifacts.
+5. Вычислить SHA256 файлов и сохранить GGUF metadata.
+6. Собрать Bonsai и Mirai из pinned commits.
+7. Записать `--version`, compiler, CUDA toolkit и build flags.
+8. Выполнить короткий throughput run: `pp512`, `tg128`, steady-state latency.
 
-- проверить `git status`, ветку и текущий HEAD;
-- проверить, что production `:8089` жив и не будет изменён;
-- проверить RTX 4060 Ti, свободную VRAM, locked clocks и RAM;
-- проверить локальные файлы моделей до скачивания;
-- вычислить и сохранить SHA256 обоих GGUF;
-- сохранить размеры файлов и GGUF metadata.
-
-**Acceptance:** есть immutable run manifest и подтверждение изоляции production.
-
-### 0.2 Собрать/проверить оба runtime
-
-- Bonsai: использовать pinned PrismML binary/commit из C14;
-- Mirai: собрать `llama.cpp-mirai-s` для `sm_89`, CUDA 12.x;
-- записать `--version`/commit и compiler/toolkit;
-- не смешивать бинарники и модели между runtime.
-
-**Acceptance:** оба server запускаются и отвечают одинаковому smoke API.
-
-### 0.3 Подобрать безопасный общий режим
-
-Стартовый профиль:
+Стартовый безопасный профиль:
 
 ```text
 -np 1
@@ -133,253 +161,212 @@ Runner должен:
 -ctv q4_0
 -c 32768
 -b 1024
--ub 512 или runtime-specific безопасное значение
+-ub 512 или runtime-specific safe value
 ```
 
-- для Bonsai проверить `PQ2_0` full-GPU;
-- для Mirai проверить `-ngl 99` и фактический VRAM;
-- если Mirai не помещается, подобрать документированный fit/offload, но сравнение пометить как hybrid и отдельно не смешивать с full-GPU Bonsai;
-- MTP отключить.
+Для Mirai отдельно проверить 64K/128K fit; если используется CPU offload, явно пометить run как hybrid. MTP отключить в strict-comparable.
 
-**Acceptance:** оба режима держат 16 GB limit с запасом минимум 0.5 GB под runtime buffers и проходят 3 одинаковых smoke prompts.
+**Acceptance:** оба runtime запускаются, отвечают одинаковым smoke API, удерживают 16 GB limit с запасом и имеют immutable manifests.
 
-## Фаза 1 — минимальные sanity checks
+## Фаза 1 — sanity checks
 
-До benchmark suite на каждой модели выполнить:
+На каждой модели:
 
-- 10 коротких general prompts;
+- 10 general prompts;
 - 10 coding prompts;
 - 5 strict JSON prompts;
 - 5 tool-call prompts;
-- thinking on и off;
+- thinking on/off;
 - 2 follow-up запроса с prompt cache;
-- один длинный prompt на 16K/32K.
+- длинные prompts на 16K и 32K.
 
-Проверить:
-
-- отсутствие gibberish/repetition;
-- stop tokens;
-- валидность JSON;
-- OpenAI response schema;
-- tool-call parsing;
-- стабильность после перезапуска.
-
-**Acceptance:** нет блокирующего runtime дефекта; все расхождения зафиксированы до quality run.
+Проверить gibberish/repetition, stop tokens, JSON schema, tool-call parsing, OpenAI response shape и стабильность после перезапуска.
 
 ## Фаза 2 — LiveCodeBench Lite, 50 задач
 
-### Dataset
+- Использовать exact 50 task IDs из pinned manifest.
+- Одинаковые user prompts, template, reasoning mode, max output, sampling и seed policy.
+- Одинаковый code execution sandbox.
+- Считать pass@1, compile error, timeout, invalid output и per-case output.
+- При stochastic profile — минимум 3 seeds; основной smoke pass может быть одним seed.
+- В отчёте отдельно указывать языки и runtime constraints.
 
-- использовать тот же набор из C14: 50 задач;
-- зафиксировать exact IDs и dataset revision;
-- не менять тесты между моделями;
-- сохранить адаптированный evaluator и language/runtime constraints.
-
-### Protocol
-
-- одинаковый user prompt;
-- одинаковый chat template;
-- одинаковый reasoning mode и `max_completion_tokens`;
-- одинаковые temperature/top-p/top-k/min-p;
-- temperature sampling — минимум 3 seeds, если время позволяет; основной smoke pass — seed из manifest;
-- code execution sandbox одинаковый для обеих моделей;
-- timeout и retry policy одинаковые;
-- pass@1, compile error, timeout и per-case output сохранять отдельно.
-
-### Артефакты
-
-```text
-benchmark/cross_model_ab/results/<run_id>/livecodebench/
-  manifest.json
-  cases.jsonl
-  raw/
-  scores.json
-  report.md
-```
-
-**Acceptance:** score и per-case diff для всех 50 cases; сравнение с C14 `35/50` только как внешний ориентир, не как смешанный run.
+Acceptance: score и per-case diff для всех 50 cases; внешний Bonsai `35/50` использовать только как external reference.
 
 ## Фаза 3 — BFCL v3 subset
 
-### Subset selection
-
-Выбрать небольшой, но покрывающий основные режимы subset:
+Зафиксировать manifest до запуска. Subset должен покрывать:
 
 - single function call;
 - multiple functions;
 - parallel calls;
 - nested/complex arguments;
 - irrelevant tool selection;
-- multi-turn/tool-round-trip;
-- strict JSON/function argument cases.
+- multi-turn round-trip;
+- strict JSON/function arguments.
 
-Зафиксировать список IDs и размер subset до первого запуска. Рекомендуемый старт — 100–200 cases; полный v3 не нужен в первой итерации.
+Рекомендуемый размер: 100–200 cases.
 
-### Protocol
+Считать отдельно:
 
-- использовать один OpenAI-compatible tool schema;
-- один parser/scorer для обеих моделей;
-- отдельные режимы `thinking_off` и одинаково ограниченный `thinking_on` только если оба runtime корректно возвращают tool calls;
-- не считать текстовое описание tool call успешным без валидного structured call;
-- сохранять malformed JSON, unknown function, invalid args и timeout как отдельные failure classes.
+- valid structured tool call;
+- correct function selection;
+- valid arguments;
+- malformed JSON;
+- unknown function;
+- invalid arguments;
+- timeout;
+- retry count.
 
-### Артефакты
-
-```text
-.../bfcl_v3_subset/
-  subset.json
-  manifest.json
-  cases.jsonl
-  raw/
-  scores.json
-  failure-taxonomy.json
-  report.md
-```
-
-**Acceptance:** score по общей методике и breakdown по failure classes; опубликованный Bonsai `74.92` использовать только как external reference.
+Не считать текстовое описание вызова успешным structured tool call.
 
 ## Фаза 4 — MATH-500
 
-- взять exact MATH-500 dataset revision;
-- использовать одинаковый prompt wrapper и answer extraction;
-- reasoning budget зафиксировать явно;
-- нормализовать `\\boxed{}`, LaTeX, единицы и финальный answer по одному scorer;
-- сохранять raw reasoning/answer, но в git отправлять только metadata и aggregate, если dataset policy запрещает outputs.
-
-Рекомендуемый первый проход: полный 500 cases, один seed. При сильной разнице — повторить только disputed/failed cases с вторым seed.
-
-**Acceptance:** accuracy, invalid extraction count, timeout count, per-category score и confidence interval.
+- Exact dataset revision.
+- Один prompt wrapper и один answer extractor.
+- Явно зафиксированный reasoning budget.
+- Единая нормализация `\\boxed{}`, LaTeX и финального ответа.
+- Accuracy, invalid extraction, timeout, per-category score и confidence interval.
 
 ## Фаза 5 — IFEval
 
-- использовать pinned IFEval version;
-- запускать одинаковым API client;
-- не менять system prompt между моделями;
-- применить официальный instruction-following scorer;
-- сохранять strict/loose metrics, если scorer их предоставляет;
-- отдельно фиксировать случаи, где thinking trace попадает в answer.
-
-**Acceptance:** aggregate score, strict/loose breakdown, failure examples by instruction type.
+- Pinned IFEval version.
+- Одинаковый system prompt и API client.
+- Official scorer.
+- Strict/loose metrics, если доступны.
+- Отдельно фиксировать leakage of thinking trace в answer.
 
 ## Фаза 6 — AppWorld, 50 задач
 
-### Принцип
+AppWorld — основной practical-agent benchmark: stateful tool loop, API calls, interactive coding и state evaluation. Его нельзя заменять BFCL smoke test.
 
-AppWorld — главный тест для Hermes: stateful tool loop, API calls, interactive coding и проверка состояния мира. Нельзя заменять его простым function-call smoke test.
+### Dataset and pilot
 
-### Подготовка
+- Использовать pinned `appworld`/`appworld-agents` revisions.
+- Выбрать и зафиксировать 50 task IDs, stratified по difficulty, числу API/apps и task type.
+- Агенту не показывать ground truth.
+- Для обеих моделей использовать один adapter, agent policy, tool schema, max rounds, timeout, retry и completion rule.
+- Сначала pilot на 5 задачах для каждой модели.
+- После успешного pilot выполнить оставшиеся 45.
 
-- использовать официальный AppWorld release и pinned `appworld`/`appworld-agents` revision;
-- проверить local engine/data installation;
-- выбрать и зафиксировать 50 task IDs: stratified sample по difficulty, number of APIs/apps и task type;
-- не показывать агенту ground truth;
-- подключить общий OpenAI-compatible model adapter;
-- использовать одинаковый agent policy, tool schema, max rounds, timeout, retry и completion rule.
+### Обязательные режимы
 
-### Pilot before full 50
+#### Strict comparable
 
-Сначала прогнать 5 задач на каждой модели:
+- одна попытка (`pass@1`);
+- одинаковые seed/sampling/reasoning settings;
+- одинаковый tool budget;
+- без MTP, если MTP не используется одинаково обеими моделями.
 
-- проверить API/tool round-trip;
-- проверить кодирование arguments;
-- проверить completion call;
-- проверить state evaluation;
-- оценить среднее число output tokens и wall time;
-- убедиться, что ошибки модели не маскируются harness retry.
+#### Practical agentic
 
-Только после успешного pilot запускать оставшиеся 45.
+- 3 попытки на задачу;
+- одинаковый max wall-clock budget;
+- одинаковый retry policy;
+- считать `pass@1`, `pass@3`, mean attempt success, `all-3 success` и state-check success.
 
 ### Metrics
 
 - task success;
 - exact evaluator score;
-- partial/state score, если доступен;
-- number of turns/tool calls;
+- state/partial score;
+- turns/tool calls;
 - generated tokens;
 - wall time;
 - timeout/crash;
 - invalid tool call;
 - retries;
-- failure category.
+- failure category;
+- per-task paired outcome.
 
-**Acceptance:** score по одинаковым 50 task IDs, per-task comparison, confidence interval/paired bootstrap, failure taxonomy и raw trace index. Mirai published AppWorld `57.9%` не считать прямым baseline без совпадения task split/protocol.
+Обязательно построить contingency table:
+
+```text
+Mirai win / Bonsai loss
+Bonsai win / Mirai loss
+both win
+both loss
+```
+
+Reported Mirai Labs `57.9%` на 80 задачах × 3 попытки и `52.9%` на hardest 34 сохранять только в разделе `External references`; не смешивать с нашим 50-task run.
 
 ## Единый timing protocol
 
-Для каждого benchmark:
+Для каждой модели:
 
-1. зафиксировать GPU clocks;
+1. зафиксировать clocks;
 2. остановить предыдущий server;
-3. запустить одну модель;
-4. дождаться health и прогреть одним неучитываемым запросом;
-5. проверить VRAM idle/peak;
-6. прогнать dataset с одним worker, если benchmark не требует параллельности;
-7. сохранить wall time и generated tokens;
-8. остановить server и очистить GPU;
-9. повторить для второй модели;
-10. только после этого считать paired comparison.
+3. запустить только одну модель;
+4. дождаться health;
+5. выполнить warm-up;
+6. измерить idle/peak VRAM;
+7. прогнать suite;
+8. сохранить wall time, generated tokens, retries и timeouts;
+9. остановить server и очистить GPU;
+10. повторить для второй модели.
 
-Не использовать throughput разных benchmark runs как quality proxy. Для каждой модели отдельно замерить `pp512`, `tg128`, steady-state latency и wall time suite.
+Throughput не использовать как quality proxy. Performance report должен отдельно показывать `pp512`, `tg128`, latency at context depth и wall time suite.
 
-## Оценка времени
+## Время и ресурс
 
-Предварительная оценка для RTX 4060 Ti 16 GB, без MTP:
+Предварительно для RTX 4060 Ti 16 GB:
 
-| Этап | Одна модель | Обе модели |
-|---|---:|---:|
-| Фаза 0–1 | 1–3 ч | 2–6 ч |
-| LiveCodeBench Lite 50 | 2–8 ч | 4–16 ч |
-| BFCL subset 100–200 | 2–8 ч | 4–16 ч |
-| MATH-500 | 2–8 ч | 4–16 ч |
-| IFEval | 1–4 ч | 2–8 ч |
-| AppWorld 50 | 4–16 ч | 8–32 ч |
-| **Итого с повторами/перезапусками** | **12–47 ч** | **24–94 ч** |
+| Этап | Обе модели |
+|---|---:|
+| runtime/smoke | 2–6 ч |
+| LiveCodeBench Lite 50 | 4–16 ч |
+| BFCL 100–200 | 4–16 ч |
+| MATH-500 | 4–16 ч |
+| IFEval | 2–8 ч |
+| AppWorld 50, strict | 8–24 ч |
+| AppWorld 50, 3 attempts | 16–48 ч |
+| **Итого с повторами** | **36–134 ч** |
 
-Фактическое время считать из manifest: `wall_seconds`, `generated_tokens`, `cases_completed`, `retries`, `timeouts`. Не обещать срок по одному `tok/s`.
+Это wall-clock budget, а не обещание срока. Фактическое время считать по `wall_seconds`, `generated_tokens`, `cases_completed`, `attempts`, `retries` и `timeouts`.
 
-## Отчётность
+## Артефакты и отчёт
 
 Создать:
 
 ```text
+benchmark/cross_model_ab/results/<run_id>/
+  config.json
+  manifest/
+  raw/<model>/<benchmark>/
+  scores/<model>/<benchmark>.json
+  metrics.json
+  comparison.json
+  comparison.md
+
 docs/RESULTS/YYYY-MM-DD_mirai-vs-bonsai2-ab.md
-benchmark/cross_model_ab/results/<run_id>/comparison.json
-benchmark/cross_model_ab/results/<run_id>/comparison.md
 ```
 
 Отчёт обязан содержать:
 
-- exact models/files/SHA256;
-- exact runtime commits;
+- exact model files/SHA256;
+- runtime commits/build flags;
 - hardware/CUDA/driver/clocks;
 - command lines;
-- sampling/template/reasoning settings;
-- dataset revisions and selected IDs;
-- per-benchmark score and uncertainty;
+- template/sampling/reasoning/tool settings;
+- dataset revisions и exact IDs;
+- per-benchmark scores и uncertainty;
 - paired per-case differences;
-- wall time and token counts;
-- failures and exclusions with reasons;
-- comparison with published Bonsai/Mirai figures, clearly labelled as external/non-identical;
-- final recommendation limited to evidence from this run.
-
-Дополнить:
-
-- `docs/FINDINGS.md` — только после завершения и review результатов;
-- `docs/SUMMARY.md` — краткая строка по decision;
-- `docs/LOG-autonomous.md` — старт, промежуточные checkpoints, failures и completion.
+- wall time, tokens и VRAM/RAM;
+- failures/exclusions с причинами;
+- external Mirai/Bonsai figures в отдельном разделе;
+- итоговую рекомендацию только по evidence собственного run.
 
 ## Критерии завершения
 
-Задача считается выполненной только когда:
-
 - обе модели прошли Фазы 0–1;
 - минимум 4 из 5 quality suites завершены на обеих моделях;
-- AppWorld завершён на одинаковых 50 task IDs или явно объявлен blocked с конкретной причиной;
-- raw outputs/manifest/results сохранены без dataset leakage;
-- все scores пересчитаны из raw outputs pinned scorer-ом;
-- отчёт содержит uncertainty и limitations;
-- `docs/FINDINGS.md` не смешивает external figures с новым A/B;
-- изменения закоммичены и pushed в `origin/main` с префиксом `watchdog:` после каждого значимого шага.
+- AppWorld завершён на одинаковых 50 task IDs либо объявлен blocked с конкретной причиной;
+- AppWorld содержит как минимум strict `pass@1`, а при practical run — `pass@3` и `all-3`;
+- raw outputs, manifests и results сохранены без dataset leakage;
+- scores пересчитаны pinned scorer-ом;
+- report содержит uncertainty, paired outcomes и limitations;
+- external published scores не смешаны с новым A/B;
+- изменения закоммичены и pushed в `origin/main` с префиксом `watchdog:`.
 
 ## План коммитов
 
@@ -391,12 +378,14 @@ benchmark/cross_model_ab/results/<run_id>/comparison.md
 6. `watchdog: record AppWorld pilot and 50-task results`
 7. `watchdog: publish cross-model comparison and findings`
 
-## Внешние ссылки
+## Источники
 
-- Mirai S: <https://huggingface.co/trymirai/Qwen3.8-27B-S-experimental>
-- Mirai GGUF port: <https://huggingface.co/alesha-pro/Qwen3.8-27B-S-mirai-GGUF>
+- Mirai S model card: <https://huggingface.co/alesha-pro/Qwen3.8-27B-S-mirai-GGUF>
+- Mirai runtime fork: <https://github.com/alesha-pro/llama.cpp-mirai-s>
+- Mirai original model: <https://huggingface.co/trymirai/Qwen3.8-27B-S-experimental>
 - Bonsai 2 GGUF: <https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf>
-- Bonsai demo/runtime: <https://github.com/PrismML-Eng/Bonsai-demo>
+- Bonsai runtime/demo: <https://github.com/PrismML-Eng/Bonsai-demo>
 - AppWorld: <https://github.com/StonyBrookNLP/appworld>
 - LiveCodeBench: <https://github.com/LiveCodeBench/LiveCodeBench>
 - BFCL: <https://gorilla.cs.berkeley.edu/leaderboard.html>
+- External Mirai material: <https://t.me/fuckup_files/1054>
