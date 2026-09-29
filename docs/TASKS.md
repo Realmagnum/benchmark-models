@@ -66,7 +66,7 @@
 
 ---
 
-**C16 — `localweights/Qwen3.6-35B-A3B-MTP-IQ4_XS-Q8nextn-GGUF` (~19.4 GB)**
+**C16 ✅ — `localweights/Qwen3.6-35B-A3B-MTP-IQ4_XS-Q8nextn-GGUF` (~19.4 GB)**
 
 Цель: проверить, даёт ли изолированная Q8_0 MTP-голова (nextn) заметно более высокий acceptance rate и/или качество vs DFlash Q8_0. Размер меньше SC117 → больше VRAM под KV-кэш.
 
@@ -80,6 +80,8 @@
 
 **Критерий «прошёл»:** NIAH PASS до ≥196k; нативный MTP TG ≥50 t/s @64k (иначе DFlash обязателен); LiveCodeBench ≥50%.  
 **Артефакты:** `scripts/c16_iq4xs_q8nextn_bench.py`, `docs/RESULTS/2026-xx-xx_c16-localweights-iq4xs.md`.
+
+**Вердикт (2026-09-29):** native MTP n3 — лучший режим: 73.28 t/s @64k; DFlash n4 совместим, но медленнее (50.29 t/s). Оба режима проходят retrieval до 246,622 реальных токенов; DFlash набрал 43/50 (86%) в LiveCodeBench Lite. Отчёт: `docs/RESULTS/2026-09-29_c16-localweights-iq4xs.md`.
 
 ---
 

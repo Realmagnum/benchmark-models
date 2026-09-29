@@ -1,0 +1,223 @@
+{
+  "runtime": "50f068f",
+  "context": 65536,
+  "kv": "q4_0",
+  "results": [
+    {
+      "name": "baseline",
+      "startup_vram": "14729 MiB",
+      "runs": [
+        {
+          "tg_tps": 56.50991365625957,
+          "tokens": 200,
+          "draft_n": null,
+          "accepted_n": null,
+          "wall_s": 3.91
+        },
+        {
+          "tg_tps": 61.67310773579116,
+          "tokens": 200,
+          "draft_n": null,
+          "accepted_n": null,
+          "wall_s": 3.39
+        },
+        {
+          "tg_tps": 62.28967453175537,
+          "tokens": 200,
+          "draft_n": null,
+          "accepted_n": null,
+          "wall_s": 3.34
+        },
+        {
+          "tg_tps": 62.84412289026121,
+          "tokens": 200,
+          "draft_n": null,
+          "accepted_n": null,
+          "wall_s": 3.33
+        }
+      ],
+      "mean_tg_tps": 60.83,
+      "server_log": "D:\\!Projects\\benchmark-models-c16\\scripts\\c16_baseline_50f068f.log"
+    },
+    {
+      "name": "mtp_n2",
+      "startup_vram": "14725 MiB",
+      "runs": [
+        {
+          "tg_tps": 67.95533661112542,
+          "tokens": 200,
+          "draft_n": 144,
+          "accepted_n": 126,
+          "wall_s": 3.25
+        },
+        {
+          "tg_tps": 67.49826336126426,
+          "tokens": 200,
+          "draft_n": 166,
+          "accepted_n": 115,
+          "wall_s": 3.12
+        },
+        {
+          "tg_tps": 74.82944339303019,
+          "tokens": 200,
+          "draft_n": 152,
+          "accepted_n": 123,
+          "wall_s": 2.81
+        },
+        {
+          "tg_tps": 71.02663106055253,
+          "tokens": 200,
+          "draft_n": 161,
+          "accepted_n": 118,
+          "wall_s": 2.97
+        }
+      ],
+      "mean_tg_tps": 70.33,
+      "server_log": "D:\\!Projects\\benchmark-models-c16\\scripts\\c16_mtp_n2_50f068f.log"
+    },
+    {
+      "name": "mtp_n3",
+      "startup_vram": "14667 MiB",
+      "runs": [
+        {
+          "tg_tps": 67.59340967652308,
+          "tokens": 200,
+          "draft_n": 180,
+          "accepted_n": 139,
+          "wall_s": 3.25
+        },
+        {
+          "tg_tps": 71.23792177145442,
+          "tokens": 200,
+          "draft_n": 192,
+          "accepted_n": 134,
+          "wall_s": 2.97
+        },
+        {
+          "tg_tps": 84.8292842625053,
+          "tokens": 200,
+          "draft_n": 162,
+          "accepted_n": 144,
+          "wall_s": 2.5
+        },
+        {
+          "tg_tps": 69.47644783331238,
+          "tokens": 200,
+          "draft_n": 203,
+          "accepted_n": 131,
+          "wall_s": 3.03
+        }
+      ],
+      "mean_tg_tps": 73.28,
+      "server_log": "D:\\!Projects\\benchmark-models-c16\\scripts\\c16_mtp_n3_50f068f.log"
+    },
+    {
+      "name": "mtp_n4",
+      "startup_vram": "14583 MiB",
+      "runs": [
+        {
+          "tg_tps": 63.71523197467271,
+          "tokens": 200,
+          "draft_n": 220,
+          "accepted_n": 144,
+          "wall_s": 3.53
+        },
+        {
+          "tg_tps": 61.76583238304997,
+          "tokens": 200,
+          "draft_n": 256,
+          "accepted_n": 135,
+          "wall_s": 3.39
+        },
+        {
+          "tg_tps": 80.70429298172758,
+          "tokens": 200,
+          "draft_n": 196,
+          "accepted_n": 150,
+          "wall_s": 2.62
+        },
+        {
+          "tg_tps": 65.88945801781995,
+          "tokens": 200,
+          "draft_n": 244,
+          "accepted_n": 137,
+          "wall_s": 3.19
+        }
+      ],
+      "mean_tg_tps": 68.02,
+      "server_log": "D:\\!Projects\\benchmark-models-c16\\scripts\\c16_mtp_n4_50f068f.log"
+    },
+    {
+      "name": "mtp_n5",
+      "startup_vram": "14505 MiB",
+      "runs": [
+        {
+          "tg_tps": 57.62917623291686,
+          "tokens": 200,
+          "draft_n": 265,
+          "accepted_n": 145,
+          "wall_s": 3.81
+        },
+        {
+          "tg_tps": 53.18881655685002,
+          "tokens": 200,
+          "draft_n": 320,
+          "accepted_n": 134,
+          "wall_s": 3.91
+        },
+        {
+          "tg_tps": 80.24371508239093,
+          "tokens": 200,
+          "draft_n": 199,
+          "accepted_n": 158,
+          "wall_s": 2.66
+        },
+        {
+          "tg_tps": 59.23962517690025,
+          "tokens": 200,
+          "draft_n": 295,
+          "accepted_n": 139,
+          "wall_s": 3.53
+        }
+      ],
+      "mean_tg_tps": 62.58,
+      "server_log": "D:\\!Projects\\benchmark-models-c16\\scripts\\c16_mtp_n5_50f068f.log"
+    },
+    {
+      "name": "dflash_n4",
+      "startup_vram": "15963 MiB",
+      "runs": [
+        {
+          "tg_tps": 78.05014270625338,
+          "tokens": 200,
+          "draft_n": 200,
+          "accepted_n": 149,
+          "wall_s": 2.95
+        },
+        {
+          "tg_tps": 40.368255864148445,
+          "tokens": 200,
+          "draft_n": 246,
+          "accepted_n": 137,
+          "wall_s": 5.11
+        },
+        {
+          "tg_tps": 46.31288894681232,
+          "tokens": 200,
+          "draft_n": 208,
+          "accepted_n": 147,
+          "wall_s": 4.55
+        },
+        {
+          "tg_tps": 36.413947163911615,
+          "tokens": 200,
+          "draft_n": 267,
+          "accepted_n": 132,
+          "wall_s": 5.72
+        }
+      ],
+      "mean_tg_tps": 50.29,
+      "server_log": "D:\\!Projects\\benchmark-models-c16\\scripts\\c16_dflash_n4_50f068f.log"
+    }
+  ]
+}

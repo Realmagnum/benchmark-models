@@ -1,0 +1,102 @@
+{
+  "runtime": "50f068f",
+  "context_allocated": 262144,
+  "kv": "q4_0",
+  "corpus": "corpus/books/Лабиринт отражений.txt (user supplied; cp1251)",
+  "modes": [
+    {
+      "mode": "mtp_n3",
+      "startup_vram": "15028 MiB",
+      "rows": [
+        {
+          "target_tokens": 65536,
+          "actual_prompt_tokens": 65526,
+          "passed": true,
+          "wall_s": 108.92,
+          "prompt_tps": 604.7034365964627,
+          "tg_tps": 50.60915013434429,
+          "vram": "14868 MiB",
+          "answer": "C16-NEEDLE-65536-Ksenia-65850"
+        },
+        {
+          "target_tokens": 131072,
+          "actual_prompt_tokens": 131827,
+          "passed": true,
+          "wall_s": 244.73,
+          "prompt_tps": 540.6340153520324,
+          "tg_tps": 38.760002907000214,
+          "vram": "14993 MiB",
+          "answer": "C16-NEEDLE-131072-Ksenia-131386"
+        },
+        {
+          "target_tokens": 196608,
+          "actual_prompt_tokens": 197903,
+          "passed": true,
+          "wall_s": 403.0,
+          "prompt_tps": 493.12779129520317,
+          "tg_tps": 36.411744001165175,
+          "vram": "15013 MiB",
+          "answer": "C16-NEEDLE-196608-Ksenia-196922"
+        },
+        {
+          "target_tokens": 245000,
+          "actual_prompt_tokens": 246622,
+          "passed": true,
+          "wall_s": 534.19,
+          "prompt_tps": 463.5494132785445,
+          "tg_tps": 28.599721867704837,
+          "vram": "15028 MiB",
+          "answer": "C16-NEEDLE-245000-Ksenia-245314"
+        }
+      ],
+      "server_log": "D:\\!Projects\\benchmark-models-c16\\scripts\\c16_mtp_n3_labirint_context_server.log"
+    },
+    {
+      "mode": "dflash_n4",
+      "startup_vram": "15894 MiB",
+      "rows": [
+        {
+          "target_tokens": 65536,
+          "actual_prompt_tokens": 65526,
+          "passed": true,
+          "wall_s": 103.28,
+          "prompt_tps": 640.1095229484284,
+          "tg_tps": 29.580189877927932,
+          "vram": "16018 MiB",
+          "answer": "C16-NEEDLE-65536-Ksenia-65850"
+        },
+        {
+          "target_tokens": 131072,
+          "actual_prompt_tokens": 131827,
+          "passed": true,
+          "wall_s": 231.91,
+          "prompt_tps": 571.4476690032973,
+          "tg_tps": 26.213035524124184,
+          "vram": "16015 MiB",
+          "answer": "C16-NEEDLE-131072-Ksenia-131386"
+        },
+        {
+          "target_tokens": 196608,
+          "actual_prompt_tokens": 197903,
+          "passed": true,
+          "wall_s": 379.84,
+          "prompt_tps": 523.588061681012,
+          "tg_tps": 27.93091288697407,
+          "vram": "15728 MiB",
+          "answer": "C16-NEEDLE-196608-Ksenia-196922"
+        },
+        {
+          "target_tokens": 245000,
+          "actual_prompt_tokens": 246622,
+          "passed": true,
+          "wall_s": 526.53,
+          "prompt_tps": 470.56833562026384,
+          "tg_tps": 22.609940837321474,
+          "vram": "15894 MiB",
+          "answer": "C16-NEEDLE-245000-Ksenia-245314"
+        }
+      ],
+      "server_log": "D:\\!Projects\\benchmark-models-c16\\scripts\\c16_dflash_n4_labirint_context_server.log"
+    }
+  ]
+}
