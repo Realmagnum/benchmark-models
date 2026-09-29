@@ -1,0 +1,537 @@
+{
+  "methodology": "Q3 target, runtime 458681e CUDA 12.8, q4_0 KV, fit context, np=1, 2800MHz, seed=7, temperature=0; four identical prompts per configuration.",
+  "dflash2_sweep": [
+    {
+      "name": "dflash2_n2",
+      "ctx": 65536,
+      "nmax": 2,
+      "startup_vram": "15808 MiB, 2730 MHz",
+      "runs": [
+        {
+          "tg_tps": 66.50489379101622,
+          "prompt_tps": 35.64971607547554,
+          "generated": 200,
+          "wall_s": 3.39,
+          "acceptance": null,
+          "content": "\n\n```python\ndef fibonacci(n):\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        a, b = 0, 1\n        for _ in range(2, n + 1):\n            a, b = b, a + b\n        return b\n```\nThe function `fibonacci(n)` computes the nth Fibonacci number. It starts with the base case"
+        },
+        {
+          "tg_tps": 66.77762714594435,
+          "prompt_tps": 90.01826084720044,
+          "generated": 200,
+          "wall_s": 3.19,
+          "acceptance": null,
+          "content": "\n\n<think>\nHere's a thinking process:\n\n1.  **Understand User Request:**\n   - **Topic:** TCP three-way handshake\n   - **Requirements:** Concise explanation, include failure cases\n   - **Key Elements Needed:** Steps of the handshake, purpose, state transitions, failure scenarios, brief but complete\n\n2."
+        },
+        {
+          "tg_tps": 68.12080042967452,
+          "prompt_tps": 83.8287378884938,
+          "generated": 200,
+          "wall_s": 3.11,
+          "acceptance": null,
+          "content": "\n\n<think>\nHere's a thinking process:\n\n1.  **Understand User Request:**\n   - **Task:** Write Python code to validate IPv4 addresses.\n   - **Constraint:** No external packages (use only standard library).\n   - **Output:** Python code.\n\n2.  **Define IPv4 Address Format:**\n   - An IPv4 address consists "
+        },
+        {
+          "tg_tps": 67.3766837399409,
+          "prompt_tps": 93.67388996440393,
+          "generated": 200,
+          "wall_s": 3.17,
+          "acceptance": null,
+          "content": "\n\n<think>\n\n</think>\n\n# Comparing List, Tuple, Set, and Dictionary in Python\n\n## Overview Table\n\n| Feature          | List          | Tuple         | Set           | Dictionary    |\n|------------------|---------------|---------------|---------------|---------------|\n| **Ordered**      | ✅ Yes        "
+        }
+      ],
+      "log": "D:\\!Projects\\benchmark-models\\scripts\\c18_dflash2_n2_64k.log",
+      "mean_tg_tps": 67.2,
+      "mean_acceptance": null,
+      "final_vram": "15797 MiB, 2730 MHz"
+    },
+    {
+      "name": "dflash2_n3",
+      "ctx": 65536,
+      "nmax": 3,
+      "startup_vram": "15670 MiB, 2730 MHz",
+      "runs": [
+        {
+          "tg_tps": 70.77775145841292,
+          "prompt_tps": 38.21617800003822,
+          "generated": 200,
+          "wall_s": 3.18,
+          "acceptance": null,
+          "content": "\n\n```python\ndef fibonacci(n):\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        a, b = 0, 1\n        for _ in range(2, n + 1):\n            a, b = b, a + b\n        return b\n```\nThe function `fibonacci(n)` computes the nth Fibonacci number. It starts with the base case"
+        },
+        {
+          "tg_tps": 70.40845750637304,
+          "prompt_tps": 88.31804590015014,
+          "generated": 200,
+          "wall_s": 3.02,
+          "acceptance": null,
+          "content": "\n\n<think>\nHere's a thinking process:\n\n1.  **Understand User Request:**\n   - **Topic:** TCP three-way handshake\n   - **Requirements:** Concise explanation, include failure cases\n   - **Tone/Style:** Clear, technical but accessible, structured\n\n2.  **Deconstruct TCP Three-Way Handshake:**\n   - Purpose"
+        },
+        {
+          "tg_tps": 69.2541502028555,
+          "prompt_tps": 86.66137069401314,
+          "generated": 200,
+          "wall_s": 3.05,
+          "acceptance": null,
+          "content": "\n\n<think>\nHere's a thinking process:\n\n1.  **Understand User Request:**\n   - **Task:** Write Python code to validate IPv4 addresses.\n   - **Constraint:** Do not use external packages (only standard library).\n   - **Output:** Python code.\n\n2.  **Define IPv4 Address Format:**\n   - An IPv4 address consi"
+        },
+        {
+          "tg_tps": 69.7064273529422,
+          "prompt_tps": 98.84222803560955,
+          "generated": 200,
+          "wall_s": 3.04,
+          "acceptance": null,
+          "content": "\n\n<think>\n\n</think>\n\n# Comparing List, Tuple, Set, and Dictionary in Python\n\n## Overview Table\n\n| Feature          | List          | Tuple         | Set           | Dictionary    |\n|------------------|---------------|---------------|---------------|---------------|\n| **Syntax**       | `[1, 2, 3]`  "
+        }
+      ],
+      "log": "D:\\!Projects\\benchmark-models\\scripts\\c18_dflash2_n3_64k.log",
+      "mean_tg_tps": 70.04,
+      "mean_acceptance": null,
+      "final_vram": "15752 MiB, 2730 MHz"
+    },
+    {
+      "name": "dflash2_n4",
+      "ctx": 65536,
+      "nmax": 4,
+      "startup_vram": "15624 MiB, 2730 MHz",
+      "runs": [
+        {
+          "tg_tps": 72.10220687101422,
+          "prompt_tps": 37.29921698286634,
+          "generated": 200,
+          "wall_s": 3.14,
+          "acceptance": null,
+          "content": "\n\n```python\ndef fibonacci(n):\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return fibonacci(n-1) + fibonacci(n-2)\n```\nThis function uses recursion to compute the nth Fibonacci number. The base cases are when `n` is 0 or 1, where the function returns 0 or 1 resp"
+        },
+        {
+          "tg_tps": 70.40663902763832,
+          "prompt_tps": 90.10864528088153,
+          "generated": 200,
+          "wall_s": 3.04,
+          "acceptance": null,
+          "content": "\n\n<think>\nHere's a thinking process:\n\n1.  **Understand User Request:**\n   - **Topic:** TCP three-way handshake\n   - **Requirements:** Concise explanation, include failure cases\n   - **Goal:** Provide a clear, accurate, and succinct overview of how the handshake works and what can go wrong during the"
+        },
+        {
+          "tg_tps": 68.48348653215454,
+          "prompt_tps": 86.72588117108849,
+          "generated": 200,
+          "wall_s": 3.08,
+          "acceptance": null,
+          "content": "\n\n<think>\nHere's a thinking process:\n\n1.  **Understand User Request:**\n   - **Task:** Write Python code to validate IPv4 addresses.\n   - **Constraint:** Do not use external packages (only standard library).\n   - **Output:** Python code that performs validation.\n\n2.  **Define IPv4 Address Format:**\n "
+        },
+        {
+          "tg_tps": 64.16355709863358,
+          "prompt_tps": 92.5531717971975,
+          "generated": 200,
+          "wall_s": 3.32,
+          "acceptance": null,
+          "content": "\n\n<think>\n\n</think>\n\n# Comparing List, Tuple, Set, and Dictionary in Python\n\n## Overview Table\n\n| Feature          | List          | Tuple         | Set           | Dictionary    |\n|------------------|---------------|---------------|---------------|---------------|\n| **Syntax**       | `[1, 2, 3]`  "
+        }
+      ],
+      "log": "D:\\!Projects\\benchmark-models\\scripts\\c18_dflash2_n4_64k.log",
+      "mean_tg_tps": 68.79,
+      "mean_acceptance": null,
+      "final_vram": "15714 MiB, 2730 MHz"
+    },
+    {
+      "name": "dflash2_n5",
+      "ctx": 65536,
+      "nmax": 5,
+      "startup_vram": "15565 MiB, 2730 MHz",
+      "runs": [
+        {
+          "tg_tps": 75.40815135590675,
+          "prompt_tps": 36.41357498075283,
+          "generated": 200,
+          "wall_s": 3.03,
+          "acceptance": null,
+          "content": "\n\n```python\ndef fibonacci(n):\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return fibonacci(n-1) + fibonacci(n-2)\n```\nThis function uses recursion to compute the nth Fibonacci number. It checks if `n` is less than or equal to 0 and returns 0, or if `n` is 1 and"
+        },
+        {
+          "tg_tps": 67.15454386541555,
+          "prompt_tps": 88.17620124328444,
+          "generated": 200,
+          "wall_s": 3.16,
+          "acceptance": null,
+          "content": "\n\n<think>\nHere's a thinking process:\n\n1.  **Understand User Request:**\n   - **Topic:** TCP three-way handshake\n   - **Requirements:** Concise explanation, include failure cases\n   - **Goal:** Provide a clear, accurate, and brief overview of how the handshake works, plus what can go wrong and how TCP"
+        },
+        {
+          "tg_tps": 66.07776655820837,
+          "prompt_tps": 86.75911332186185,
+          "generated": 200,
+          "wall_s": 3.2,
+          "acceptance": null,
+          "content": "\n\n<think>\nHere's a thinking process:\n\n1.  **Understand User Request:**\n   - **Task:** Write Python code to validate IPv4 addresses.\n   - **Constraint:** No external packages (use only standard library).\n   - **Output:** Python code.\n\n2.  **Define IPv4 Address Format:**\n   - An IPv4 address consists "
+        },
+        {
+          "tg_tps": 63.581667136872795,
+          "prompt_tps": 95.70843382718886,
+          "generated": 200,
+          "wall_s": 3.34,
+          "acceptance": null,
+          "content": "\n\n<think>\n\n</think>\n\n# Comparison of List, Tuple, Set, and Dictionary in Python\n\n## Overview Table\n\n| Feature          | List          | Tuple         | Set           | Dictionary    |\n|------------------|---------------|---------------|---------------|---------------|\n| **Syntax**       | `[1, 2, 3"
+        }
+      ],
+      "log": "D:\\!Projects\\benchmark-models\\scripts\\c18_dflash2_n5_64k.log",
+      "mean_tg_tps": 68.06,
+      "mean_acceptance": null,
+      "final_vram": "15661 MiB, 2715 MHz"
+    },
+    {
+      "name": "dflash2_n6",
+      "ctx": 65536,
+      "nmax": 6,
+      "startup_vram": "15527 MiB, 2730 MHz",
+      "runs": [
+        {
+          "tg_tps": 73.80298238222676,
+          "prompt_tps": 36.417932189810266,
+          "generated": 200,
+          "wall_s": 3.1,
+          "acceptance": null,
+          "content": "\n\n```python\ndef fibonacci(n):\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return fibonacci(n-1) + fibonacci(n-2)\n```\nThis function uses recursion to compute the nth Fibonacci number. The base cases are when `n` is 0 or 1, where the function returns 0 or 1, res"
+        },
+        {
+          "tg_tps": 61.27015179911026,
+          "prompt_tps": 78.8852388814073,
+          "generated": 200,
+          "wall_s": 3.47,
+          "acceptance": null,
+          "content": "\n\n<think>\nHere's a thinking process:\n\n1.  **Understand User Request:**\n   - **Topic:** TCP three-way handshake\n   - **Requirements:** Concise explanation, include failure cases\n   - **Goal:** Provide a clear, accurate, and brief overview of how the handshake works, plus what can go wrong and how TCP"
+        },
+        {
+          "tg_tps": 60.633334988816344,
+          "prompt_tps": 78.0284803953443,
+          "generated": 200,
+          "wall_s": 3.48,
+          "acceptance": null,
+          "content": "\n\n<think>\nHere's a thinking process:\n\n1.  **Understand User Request:**\n   - **Task:** Write Python code to validate IPv4 addresses.\n   - **Constraint:** No external packages (use only standard library).\n   - **Output:** Python code.\n\n2.  **Define IPv4 Address Format:**\n   - An IPv4 address consists "
+        },
+        {
+          "tg_tps": 60.310724489396975,
+          "prompt_tps": 91.1793132374127,
+          "generated": 200,
+          "wall_s": 3.5,
+          "acceptance": null,
+          "content": "\n\n<think>\n\n</think>\n\n# Comparing List, Tuple, Set, and Dictionary in Python\n\n## Overview Table\n\n| Feature          | List          | Tuple         | Set           | Dictionary    |\n|------------------|---------------|---------------|---------------|---------------|\n| **Syntax**       | `[1, 2, 3]`  "
+        }
+      ],
+      "log": "D:\\!Projects\\benchmark-models\\scripts\\c18_dflash2_n6_64k.log",
+      "mean_tg_tps": 64.0,
+      "mean_acceptance": null,
+      "final_vram": "15598 MiB, 2715 MHz"
+    },
+    {
+      "name": "dflash2_n7",
+      "ctx": 65536,
+      "nmax": 7,
+      "startup_vram": "15466 MiB, 2730 MHz",
+      "runs": [
+        {
+          "tg_tps": 73.51830143907456,
+          "prompt_tps": 35.71966188788619,
+          "generated": 200,
+          "wall_s": 3.1,
+          "acceptance": null,
+          "content": "\n\n```python\ndef fibonacci(n):\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return fibonacci(n-1) + fibonacci(n-2)\n```\nThis function uses recursion to compute the nth Fibonacci number. It checks if `n` is less than or equal to 0 and returns 0, or if `n` is 1 and"
+        },
+        {
+          "tg_tps": 55.79000753305277,
+          "prompt_tps": 85.04692767973756,
+          "generated": 200,
+          "wall_s": 3.77,
+          "acceptance": null,
+          "content": "\n\n<think>\nHere's a thinking process:\n\n1.  **Understand User Request:**\n   - **Topic:** TCP three-way handshake\n   - **Requirements:** Concise explanation, include failure cases\n   - **Goal:** Clear, accurate, brief, covering the handshake steps and what happens when things go wrong\n\n2.  **Deconstruc"
+        },
+        {
+          "tg_tps": 53.46201470124809,
+          "prompt_tps": 83.68609346341871,
+          "generated": 200,
+          "wall_s": 3.9,
+          "acceptance": null,
+          "content": "\n\n<think>\nHere's a thinking process:\n\n1.  **Understand User Request:**\n   - **Task:** Write Python code to validate IPv4 addresses.\n   - **Constraint:** No external packages (use only standard library).\n   - **Output:** Python code.\n\n2.  **Define IPv4 Address Format:**\n   - An IPv4 address consists "
+        },
+        {
+          "tg_tps": 58.035343232393636,
+          "prompt_tps": 90.21525359507785,
+          "generated": 200,
+          "wall_s": 3.63,
+          "acceptance": null,
+          "content": "\n\n<think>\nHere's a thinking process:\n\n1.  **Understand User Request:**\n   - **Topic:** Python data structures\n   - **Specifics:** Compare list, tuple, set, and dictionary\n   - **Requirement:** Include examples\n   - **Goal:** Provide a clear, structured comparison highlighting key differences, use ca"
+        }
+      ],
+      "log": "D:\\!Projects\\benchmark-models\\scripts\\c18_dflash2_n7_64k.log",
+      "mean_tg_tps": 60.2,
+      "mean_acceptance": null,
+      "final_vram": "15565 MiB, 2730 MHz"
+    },
+    {
+      "name": "dflash2_n8",
+      "ctx": 65536,
+      "nmax": 8,
+      "startup_vram": "15390 MiB, 2730 MHz",
+      "runs": [
+        {
+          "tg_tps": 73.18697654302235,
+          "prompt_tps": 34.39980932677116,
+          "generated": 200,
+          "wall_s": 3.13,
+          "acceptance": null,
+          "content": "\n\n```python\ndef fibonacci(n):\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return fibonacci(n-1) + fibonacci(n-2)\n```\nThis function uses recursion to compute the nth Fibonacci number. It checks if `n` is less than or equal to 0 and returns 0, or if `n` is 1 and"
+        },
+        {
+          "tg_tps": 57.46708204682152,
+          "prompt_tps": 84.93960187595178,
+          "generated": 200,
+          "wall_s": 3.66,
+          "acceptance": null,
+          "content": "\n\n<think>\nHere's a thinking process:\n\n1.  **Understand User Request:**\n   - **Topic:** TCP three-way handshake\n   - **Requirements:** Concise explanation, include failure cases\n   - **Goal:** Provide a clear, accurate, and succinct overview of how the handshake works and what can go wrong during the"
+        },
+        {
+          "tg_tps": 55.730026946448206,
+          "prompt_tps": 82.5741102639619,
+          "generated": 200,
+          "wall_s": 3.75,
+          "acceptance": null,
+          "content": "\n\n<think>\nHere's a thinking process:\n\n1.  **Understand User Request:**\n   - **Task:** Write Python code to validate IPv4 addresses.\n   - **Constraint:** No external packages (use only standard library).\n   - **Output:** Python code.\n\n2.  **Define IPv4 Address Format:**\n   - An IPv4 address consists "
+        },
+        {
+          "tg_tps": 54.42545995667295,
+          "prompt_tps": 86.80404854082394,
+          "generated": 200,
+          "wall_s": 3.87,
+          "acceptance": null,
+          "content": "\n\n<think>\n\n</think>\n\n# Comparing List, Tuple, Set, and Dictionary in Python\n\n## Overview Table\n\n| Feature          | List          | Tuple         | Set           | Dictionary    |\n|------------------|---------------|---------------|---------------|---------------|\n| **Syntax**       | `[1, 2, 3]`  "
+        }
+      ],
+      "log": "D:\\!Projects\\benchmark-models\\scripts\\c18_dflash2_n8_64k.log",
+      "mean_tg_tps": 60.2,
+      "mean_acceptance": null,
+      "final_vram": "15492 MiB, 2730 MHz"
+    }
+  ],
+  "best_dflash2": {
+    "name": "dflash2_n3",
+    "ctx": 65536,
+    "nmax": 3,
+    "startup_vram": "15670 MiB, 2730 MHz",
+    "runs": [
+      {
+        "tg_tps": 70.77775145841292,
+        "prompt_tps": 38.21617800003822,
+        "generated": 200,
+        "wall_s": 3.18,
+        "acceptance": null,
+        "content": "\n\n```python\ndef fibonacci(n):\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        a, b = 0, 1\n        for _ in range(2, n + 1):\n            a, b = b, a + b\n        return b\n```\nThe function `fibonacci(n)` computes the nth Fibonacci number. It starts with the base case"
+      },
+      {
+        "tg_tps": 70.40845750637304,
+        "prompt_tps": 88.31804590015014,
+        "generated": 200,
+        "wall_s": 3.02,
+        "acceptance": null,
+        "content": "\n\n<think>\nHere's a thinking process:\n\n1.  **Understand User Request:**\n   - **Topic:** TCP three-way handshake\n   - **Requirements:** Concise explanation, include failure cases\n   - **Tone/Style:** Clear, technical but accessible, structured\n\n2.  **Deconstruct TCP Three-Way Handshake:**\n   - Purpose"
+      },
+      {
+        "tg_tps": 69.2541502028555,
+        "prompt_tps": 86.66137069401314,
+        "generated": 200,
+        "wall_s": 3.05,
+        "acceptance": null,
+        "content": "\n\n<think>\nHere's a thinking process:\n\n1.  **Understand User Request:**\n   - **Task:** Write Python code to validate IPv4 addresses.\n   - **Constraint:** Do not use external packages (only standard library).\n   - **Output:** Python code.\n\n2.  **Define IPv4 Address Format:**\n   - An IPv4 address consi"
+      },
+      {
+        "tg_tps": 69.7064273529422,
+        "prompt_tps": 98.84222803560955,
+        "generated": 200,
+        "wall_s": 3.04,
+        "acceptance": null,
+        "content": "\n\n<think>\n\n</think>\n\n# Comparing List, Tuple, Set, and Dictionary in Python\n\n## Overview Table\n\n| Feature          | List          | Tuple         | Set           | Dictionary    |\n|------------------|---------------|---------------|---------------|---------------|\n| **Syntax**       | `[1, 2, 3]`  "
+      }
+    ],
+    "log": "D:\\!Projects\\benchmark-models\\scripts\\c18_dflash2_n3_64k.log",
+    "mean_tg_tps": 70.04,
+    "mean_acceptance": null,
+    "final_vram": "15752 MiB, 2730 MHz"
+  },
+  "ab_64k": [
+    {
+      "name": "dflash_n4",
+      "ctx": 65536,
+      "nmax": 4,
+      "startup_vram": "15930 MiB, 2730 MHz",
+      "runs": [
+        {
+          "tg_tps": 70.14103282142128,
+          "prompt_tps": 24.321981338091177,
+          "generated": 200,
+          "wall_s": 3.41,
+          "acceptance": null,
+          "content": "\n\n```python\ndef fibonacci(n):\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return fibonacci(n-1) + fibonacci(n-2)\n```\nThis function uses recursion to compute the nth Fibonacci number. The base cases are when `n` is 0 or 1, where the function returns 0 or 1 resp"
+        },
+        {
+          "tg_tps": 60.55388854859023,
+          "prompt_tps": 84.53493708185397,
+          "generated": 200,
+          "wall_s": 3.5,
+          "acceptance": null,
+          "content": "\n\n<think>\nHere's a thinking process:\n\n1.  **Understand User Request:**\n   - **Topic:** TCP three-way handshake\n   - **Requirements:** Concise explanation, include failure cases\n   - **Goal:** Provide a clear, accurate, and succinct overview of how the handshake works and what can go wrong during the"
+        },
+        {
+          "tg_tps": 66.78683822717527,
+          "prompt_tps": 81.84645604845309,
+          "generated": 200,
+          "wall_s": 3.18,
+          "acceptance": null,
+          "content": "\n\n<think>\nHere's a thinking process:\n\n1.  **Understand User Request:**\n   - **Task:** Write Python code to validate IPv4 addresses.\n   - **Constraint:** Do not use external packages (only standard library).\n   - **Output:** Python code that performs validation.\n\n2.  **Define IPv4 Address Format:**\n "
+        },
+        {
+          "tg_tps": 63.96091634458542,
+          "prompt_tps": 88.56925229837209,
+          "generated": 200,
+          "wall_s": 3.33,
+          "acceptance": null,
+          "content": "\n\n<think>\n\n</think>\n\n# Comparing List, Tuple, Set, and Dictionary in Python\n\n## Overview Table\n\n| Feature          | List          | Tuple         | Set           | Dictionary    |\n|------------------|---------------|---------------|---------------|---------------|\n| **Syntax**       | `[1, 2, 3]`  "
+        }
+      ],
+      "log": "D:\\!Projects\\benchmark-models\\scripts\\c18_dflash_n4_64k.log",
+      "mean_tg_tps": 65.36,
+      "mean_acceptance": null,
+      "final_vram": "15959 MiB, 2730 MHz"
+    },
+    {
+      "name": "dflash2_n3",
+      "ctx": 65536,
+      "nmax": 3,
+      "startup_vram": "15465 MiB, 2730 MHz",
+      "runs": [
+        {
+          "tg_tps": 70.74242576133426,
+          "prompt_tps": 35.481393810524295,
+          "generated": 200,
+          "wall_s": 3.21,
+          "acceptance": null,
+          "content": "\n\n```python\ndef fibonacci(n):\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        a, b = 0, 1\n        for _ in range(2, n + 1):\n            a, b = b, a + b\n        return b\n```\nThe function `fibonacci(n)` computes the nth Fibonacci number. It starts with the base case"
+        },
+        {
+          "tg_tps": 70.88194594094001,
+          "prompt_tps": 86.97326814479807,
+          "generated": 200,
+          "wall_s": 3.02,
+          "acceptance": null,
+          "content": "\n\n<think>\nHere's a thinking process:\n\n1.  **Understand User Request:**\n   - **Topic:** TCP three-way handshake\n   - **Requirements:** Concise explanation, include failure cases\n   - **Tone/Style:** Clear, technical but accessible, structured\n\n2.  **Deconstruct TCP Three-Way Handshake:**\n   - Purpose"
+        },
+        {
+          "tg_tps": 69.8458337486645,
+          "prompt_tps": 84.4434123582934,
+          "generated": 200,
+          "wall_s": 3.04,
+          "acceptance": null,
+          "content": "\n\n<think>\nHere's a thinking process:\n\n1.  **Understand User Request:**\n   - **Task:** Write Python code to validate IPv4 addresses.\n   - **Constraint:** Do not use external packages (only standard library).\n   - **Output:** Python code.\n\n2.  **Define IPv4 Address Format:**\n   - An IPv4 address consi"
+        },
+        {
+          "tg_tps": 70.5791641086153,
+          "prompt_tps": 95.41135013421197,
+          "generated": 200,
+          "wall_s": 3.02,
+          "acceptance": null,
+          "content": "\n\n<think>\n\n</think>\n\n# Comparing List, Tuple, Set, and Dictionary in Python\n\n## Overview Table\n\n| Feature          | List          | Tuple         | Set           | Dictionary    |\n|------------------|---------------|---------------|---------------|---------------|\n| **Syntax**       | `[1, 2, 3]`  "
+        }
+      ],
+      "log": "D:\\!Projects\\benchmark-models\\scripts\\c18_dflash2_n3_64k.log",
+      "mean_tg_tps": 70.51,
+      "mean_acceptance": null,
+      "final_vram": "15547 MiB, 2730 MHz"
+    }
+  ],
+  "ab_131k": [
+    {
+      "name": "dflash_n4",
+      "ctx": 131072,
+      "nmax": 4,
+      "startup_vram": "15897 MiB, 2730 MHz",
+      "runs": [
+        {
+          "tg_tps": 66.94390638887076,
+          "prompt_tps": 33.246891415652634,
+          "generated": 200,
+          "wall_s": 3.4,
+          "acceptance": null,
+          "content": "\n\n```python\ndef fibonacci(n):\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return fibonacci(n-1) + fibonacci(n-2)\n```\nThis function uses recursion to compute the nth Fibonacci number. The base cases are when `n` is 0 or 1, where the function returns 0 or 1 resp"
+        },
+        {
+          "tg_tps": 58.535368599275095,
+          "prompt_tps": 78.25425926754014,
+          "generated": 200,
+          "wall_s": 3.62,
+          "acceptance": null,
+          "content": "\n\n<think>\nHere's a thinking process:\n\n1.  **Understand User Request:**\n   - **Topic:** TCP three-way handshake\n   - **Requirements:** Concise explanation, include failure cases\n   - **Goal:** Provide a clear, accurate, and brief overview of how the handshake works, plus what can go wrong and how TCP"
+        },
+        {
+          "tg_tps": 67.45673531773647,
+          "prompt_tps": 78.12754321429733,
+          "generated": 200,
+          "wall_s": 3.15,
+          "acceptance": null,
+          "content": "\n\n<think>\nHere's a thinking process:\n\n1.  **Understand User Request:**\n   - **Task:** Write Python code to validate IPv4 addresses.\n   - **Constraint:** No external packages (use only standard library).\n   - **Output:** Python code.\n\n2.  **Define IPv4 Address Format:**\n   - An IPv4 address consists "
+        },
+        {
+          "tg_tps": 62.661120160412466,
+          "prompt_tps": 87.81841493615602,
+          "generated": 200,
+          "wall_s": 3.39,
+          "acceptance": null,
+          "content": "\n\n<think>\n\n</think>\n\n# Comparing List, Tuple, Set, and Dictionary in Python\n\n## Overview Table\n\n| Feature          | List          | Tuple         | Set           | Dictionary    |\n|------------------|---------------|---------------|---------------|---------------|\n| **Syntax**       | `[1, 2, 3]`  "
+        }
+      ],
+      "log": "D:\\!Projects\\benchmark-models\\scripts\\c18_dflash_n4_128k.log",
+      "mean_tg_tps": 63.9,
+      "mean_acceptance": null,
+      "final_vram": "15895 MiB, 2730 MHz"
+    },
+    {
+      "name": "dflash2_n3",
+      "ctx": 131072,
+      "nmax": 3,
+      "startup_vram": "15493 MiB, 2730 MHz",
+      "runs": [
+        {
+          "tg_tps": 65.08261895075044,
+          "prompt_tps": 35.54526435520891,
+          "generated": 200,
+          "wall_s": 3.45,
+          "acceptance": null,
+          "content": "\n\n```python\ndef fibonacci(n):\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        a, b = 0, 1\n        for _ in range(2, n + 1):\n            a, b = b, a + b\n        return b\n```\nThe function `fibonacci(n)` computes the nth Fibonacci number. It starts with the base case"
+        },
+        {
+          "tg_tps": 22.164199293797378,
+          "prompt_tps": 86.69482184214112,
+          "generated": 200,
+          "wall_s": 9.18,
+          "acceptance": null,
+          "content": "\n\n<think>\nHere's a thinking process:\n\n1.  **Understand User Request:**\n   - **Topic:** TCP three-way handshake\n   - **Requirements:** Concise explanation, include failure cases\n   - **Tone/Style:** Clear, technical but accessible, structured\n\n2.  **Deconstruct TCP Three-Way Handshake:**\n   - Purpose"
+        },
+        {
+          "tg_tps": 16.265973349306137,
+          "prompt_tps": 84.45113797908428,
+          "generated": 200,
+          "wall_s": 12.42,
+          "acceptance": null,
+          "content": "\n\n<think>\nHere's a thinking process:\n\n1.  **Understand User Request:**\n   - **Task:** Write Python code to validate IPv4 addresses.\n   - **Constraint:** Do not use external packages (only standard library).\n   - **Output:** Python code.\n\n2.  **Define IPv4 Address Format:**\n   - An IPv4 address consi"
+        },
+        {
+          "tg_tps": 61.11223030773539,
+          "prompt_tps": 72.28009984291126,
+          "generated": 200,
+          "wall_s": 3.5,
+          "acceptance": null,
+          "content": "\n\n<think>\n\n</think>\n\n# Comparing List, Tuple, Set, and Dictionary in Python\n\n## Overview Table\n\n| Feature          | List          | Tuple         | Set           | Dictionary    |\n|------------------|---------------|---------------|---------------|---------------|\n| **Syntax**       | `[1, 2, 3]`  "
+        }
+      ],
+      "log": "D:\\!Projects\\benchmark-models\\scripts\\c18_dflash2_n3_128k.log",
+      "mean_tg_tps": 41.16,
+      "mean_acceptance": null,
+      "final_vram": "15403 MiB, 2730 MHz"
+    }
+  ]
+}
