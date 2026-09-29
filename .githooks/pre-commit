@@ -1,0 +1,19 @@
+#!/bin/sh
+# Do not put large binaries in the repository.  Model weights and known artifact
+# formats are ignored by .gitignore; this catches every other accidental large file.
+
+max_bytes=$((25 * 1024 * 1024))
+violations=$(git diff --cached --name-only --diff-filter=ACMR -z | \
+  while IFS= read -r -d '' path; do
+    size=$(git cat-file -s ":$path" 2>/dev/null) || continue
+    if [ "$size" -gt "$max_bytes" ]; then
+      printf '%s (%s bytes)\n' "$path" "$size"
+    fi
+  done)
+
+if [ -n "$violations" ]; then
+  echo "Commit blocked: files larger than 25 MiB must remain local." >&2
+  echo "$violations" >&2
+  echo "Store models, runtimes, caches, datasets, and archives outside Git." >&2
+  exit 1
+fi

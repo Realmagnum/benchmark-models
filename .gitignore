@@ -12,6 +12,27 @@ downloads/*.exe
 downloads/build_ninja.log
 downloads/dflash2-convert-venv/
 
+# Веса моделей, кеши и крупные бинарные артефакты — только локально.
+# В Git хранятся скрипты, конфиги и отчёты, но не сами модели/сборки.
+models/
+models-*/
+weights/
+checkpoints/
+*.gguf
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.kld
+*.bin
+*.7z
+*.zip
+*.tar
+*.gz
+*.iso
+*.msi
+
 # Мусор Hermes/временное
 .hermes-tmp.*
 __pycache__/
