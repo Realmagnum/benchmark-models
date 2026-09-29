@@ -23,6 +23,7 @@ Draft весит около 1.05 GB. Для конвертации нужен ta
 - Исходный `model.safetensors` скачан полностью и имеет SHA-256 `d1f16c0ff85afbe6166fabfae998af3ec16fa11da87da4391b5e0e0a7c796a4d`.
 - Конвертация в `Qwen3.6-35B-A3B-DFlash2-Q8_0.gguf` завершилась успешно: 96 tensors, 559.5 MB; SHA-256 `ad3dcf05110fc722f9b4904bc280772078192de14f4f98d479c4b28d8ddadd26`.
 - Конвертер распознал `DFlash2DraftModel`, импортировал target tokenizer и записал conv/selector tensors. Это доказывает совместимость на уровне формата; загрузка и inference всё ещё требуют smoke test свежим CUDA 12.8 runtime.
+- Smoke test пройден локально свежим `llama-server` (commit `458681e`, CUDA 12.8, `sm_89`): Q3 target и DFlash2 Q8_0 загрузились с `draft-dflash`, block size 8, `n-max=4`. Один запрос на 8 generated tokens завершился без fallback; log показал draft acceptance `1.00000` (5/5). Этот короткий запуск подтверждает загрузку и верификацию draft, но не является производственным замером скорости.
 
 ## Подготовка runtime и GGUF
 
