@@ -18,6 +18,12 @@ DFlash и DFlash2 — target-specific block-parallel draft-модели для l
 
 Draft весит около 1.05 GB. Для конвертации нужен target-HF каталог с `config.json` и tokenizer-файлами, но **не нужны** target-веса в safetensors: target уже представлен локальным GGUF.
 
+## Подготовленные локальные артефакты (2026-09-29)
+
+- Исходный `model.safetensors` скачан полностью и имеет SHA-256 `d1f16c0ff85afbe6166fabfae998af3ec16fa11da87da4391b5e0e0a7c796a4d`.
+- Конвертация в `Qwen3.6-35B-A3B-DFlash2-Q8_0.gguf` завершилась успешно: 96 tensors, 559.5 MB; SHA-256 `ad3dcf05110fc722f9b4904bc280772078192de14f4f98d479c4b28d8ddadd26`.
+- Конвертер распознал `DFlash2DraftModel`, импортировал target tokenizer и записал conv/selector tensors. Это доказывает совместимость на уровне формата; загрузка и inference всё ещё требуют smoke test свежим CUDA 12.8 runtime.
+
 ## Подготовка runtime и GGUF
 
 1. Использовать исходник `src-llama\llama.cpp` с DFlash2 loader/graph. Зафиксировать commit до сборки. Бинарник `34af94c` старее поддержки DFlash2 и для C18 непригоден.
