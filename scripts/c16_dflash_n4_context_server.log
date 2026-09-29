@@ -1,0 +1,45 @@
+0.00.023.098 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.023.502 W srv  llama_server: -----------------
+0.00.023.507 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.00.023.508 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.00.023.508 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.00.023.508 W srv  llama_server: -----------------
+0.00.036.290 I srv    load_model: loading model 'D:\LMStudio\models\localweights\Qwen3.6-35B-A3B-MTP-IQ4_XS-Q8nextn-GGUF\Qwen3.6-35B-A3B-MTP-IQ4_XS-Q8nextn.gguf'
+0.01.031.215 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)
+0.01.073.702 W operator (): failed to measure the memory of the extra model, fitting without it: failed to create llama_context from model
+0.05.371.125 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.05.381.675 W model has unused tensor blk.40.attn_norm.weight (size = 8192 bytes) -- ignoring
+0.05.381.693 W model has unused tensor blk.40.post_attention_norm.weight (size = 8192 bytes) -- ignoring
+0.05.381.720 W model has unused tensor blk.40.attn_q.weight (size = 8912896 bytes) -- ignoring
+0.05.381.732 W model has unused tensor blk.40.attn_k.weight (size = 557056 bytes) -- ignoring
+0.05.381.741 W model has unused tensor blk.40.attn_v.weight (size = 720896 bytes) -- ignoring
+0.05.381.778 W model has unused tensor blk.40.attn_output.weight (size = 4456448 bytes) -- ignoring
+0.05.381.790 W model has unused tensor blk.40.attn_q_norm.weight (size = 1024 bytes) -- ignoring
+0.05.381.800 W model has unused tensor blk.40.attn_k_norm.weight (size = 1024 bytes) -- ignoring
+0.05.381.813 W model has unused tensor blk.40.ffn_gate_inp.weight (size = 1048576 bytes) -- ignoring
+0.05.381.826 W model has unused tensor blk.40.ffn_down_exps.weight (size = 142606336 bytes) -- ignoring
+0.05.381.846 W model has unused tensor blk.40.ffn_gate_exps.weight (size = 142606336 bytes) -- ignoring
+0.05.381.858 W model has unused tensor blk.40.ffn_up_exps.weight (size = 142606336 bytes) -- ignoring
+0.05.381.871 W model has unused tensor blk.40.ffn_gate_inp_shexp.weight (size = 4096 bytes) -- ignoring
+0.05.381.882 W model has unused tensor blk.40.ffn_gate_shexp.weight (size = 557056 bytes) -- ignoring
+0.05.381.894 W model has unused tensor blk.40.ffn_up_shexp.weight (size = 557056 bytes) -- ignoring
+0.05.381.903 W model has unused tensor blk.40.ffn_down_shexp.weight (size = 557056 bytes) -- ignoring
+0.05.381.919 W model has unused tensor blk.40.nextn.eh_proj.weight (size = 8912896 bytes) -- ignoring
+0.05.381.935 W model has unused tensor blk.40.nextn.enorm.weight (size = 8192 bytes) -- ignoring
+0.05.381.951 W model has unused tensor blk.40.nextn.hnorm.weight (size = 8192 bytes) -- ignoring
+0.05.381.988 W model has unused tensor blk.40.nextn.shared_head_norm.weight (size = 8192 bytes) -- ignoring
+0.10.169.509 I cmn          init: llama threadpool init, n_threads = 12
+0.10.307.978 I common_speculative_init_result: loading draft model 'D:\LMStudio\models\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-DFlash-williamliao-Q8_0.gguf'
+0.11.081.360 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 262144, kv_unified = 'false'
+0.11.081.385 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash'
+0.11.081.387 I common_speculative_impl_draft_dflash: - n_max=4, n_min=1, p_min=0.00
+0.11.081.388 I common_speculative_impl_draft_dflash: - block_size=16, mask_token_id=248077, n_extract=8, sample_from_anchor=true
+0.11.298.776 I srv          init: chat template supports preserving reasoning, consider enabling it via --reasoning-preserve
+0.11.298.795 I srv  llama_server: model loaded
+0.11.298.797 I srv  llama_server: listening on http://127.0.0.1:18110
+0.12.570.443 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+0.12.570.520 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.17.169.810 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2062, progress = 0.03, t =   4.10 s / 502.89 tokens per second
+0.19.999.703 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   4110, progress = 0.06, t =   7.33 s / 560.78 tokens per second
+0.22.843.237 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   6158, progress = 0.10, t =  10.17 s / 605.77 tokens per second
+0.25.727.753 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   8206, progress = 0.13, t =  13.05 s / 628.63 tokens per second

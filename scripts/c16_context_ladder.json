@@ -1,0 +1,55 @@
+{
+  "runtime": "50f068f",
+  "context_allocated": 262144,
+  "kv": "q4_0",
+  "corpus": "corpus/pg2600.txt (public-domain substitute; labirint.txt is a 404 response)",
+  "modes": [
+    {
+      "mode": "mtp_n3",
+      "startup_vram": "14877 MiB",
+      "rows": [
+        {
+          "target_tokens": 65536,
+          "actual_prompt_tokens": 64621,
+          "passed": true,
+          "wall_s": 107.33,
+          "prompt_tps": 605.0669707572719,
+          "tg_tps": 50.19450370184465,
+          "vram": "14833 MiB",
+          "answer": "C16-NEEDLE-65536-Ksenia-65850"
+        },
+        {
+          "target_tokens": 131072,
+          "actual_prompt_tokens": 129706,
+          "passed": true,
+          "wall_s": 229.36,
+          "prompt_tps": 567.0624670166922,
+          "tg_tps": 51.12027962792956,
+          "vram": "14863 MiB",
+          "answer": "C16-NEEDLE-131072-Ksenia-131386"
+        },
+        {
+          "target_tokens": 196608,
+          "actual_prompt_tokens": 194972,
+          "passed": true,
+          "wall_s": 374.7,
+          "prompt_tps": 522.2560453927239,
+          "tg_tps": 32.84908309996797,
+          "vram": "14942 MiB",
+          "answer": "C16-NEEDLE-196608-Ksenia-196922"
+        },
+        {
+          "target_tokens": 245000,
+          "actual_prompt_tokens": 243342,
+          "passed": true,
+          "wall_s": 494.67,
+          "prompt_tps": 492.9532150714271,
+          "tg_tps": 38.06110393060192,
+          "vram": "14877 MiB",
+          "answer": "C16-NEEDLE-245000-Ksenia-245314"
+        }
+      ],
+      "server_log": "D:\\!Projects\\benchmark-models-c16\\scripts\\c16_mtp_n3_context_server.log"
+    }
+  ]
+}
