@@ -10,6 +10,7 @@ downloads/kld/
 downloads/ollama-models/
 downloads/*.exe
 downloads/build_ninja.log
+downloads/dflash2-convert-venv/
 
 # Мусор Hermes/временное
 .hermes-tmp.*

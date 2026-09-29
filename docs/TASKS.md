@@ -1,7 +1,7 @@
 # TASKS — очередь проверок, гипотез и моделей
 
-> Статус трекера на 2026-09-26: **C13, C14, A9, A10, A11, A12, B18 выполнены** (см. ниже). Новые задачи: **C15, C16, C17** (Qwen3.6-35B-A3B тяжёлые кванты). Внешние зависимости: A7, B3, C2, C4. Мониторинг: E.
-> Полные результаты — в `RESULTS/`, выводы — в `FINDINGS.md`, журнал — в `LOG-autonomous.md`.
+> Статус трекера на 2026-09-29: **C13, C14, A9, A10, A11, A12, B18 выполнены** (см. ниже). Новые задачи: **C15, C16, C17** (Qwen3.6-35B-A3B тяжёлые кванты) и **C18** (DFlash2 vs DFlash на Q3). Внешние зависимости: A7, B3, C2, C4. Мониторинг: E.
+> Полные результаты — в `RESULTS/`, выводы — в `FINDINGS.md`, журнал — в `LOG-autonomous.md`. Новая задача C18 и рабочие заметки — `DFLASH2.md`.
 
 ## Глобальные ограничения (пользователь, 2026-08-28)
 
@@ -99,13 +99,37 @@
 - DFlash-голова `williamliao` обучена на vanilla весах — совместимость с TQ-apex3 под вопросом.  
 - **Если GGUF-конвертация недоступна → задача переходит в статус «ждёт»** (аналог A7/B3).  
 
-**Критерий «прошёл»:** успешный старт llama-server + NIAH ≥196k; HumanEval ≥7/10; LiveCodeBench ≥60%.  
+**Критерий «прошёл»:** успешный старт llama-server + NIAH ≥196k; HumanEval ≥7/10; LiveCodeBench ≥60%.
 **Артефакты:** `scripts/c17_tqapex3_bench.py`, `docs/RESULTS/2026-xx-xx_c17-tqapex3.md`.
 
 ---
 
-**Порядок выполнения C15–C17:**  
-`C16 → C15 → C17` — от наиболее готового к наиболее рискованному (C17 зависит от конвертации).  
+**C18 — DFlash2 против DFlash на Qwen3.6-35B-A3B UD-Q3_K_XL**
+
+Цель: проверить, повышают ли локальные dynamic convolutions и selector в DFlash2 скорость или acceptance относительно уже проверенного DFlash n4, не ухудшая устойчивость длинного контекста и качество ответов. Это A/B именно между двумя draft-моделями: target, runtime, параметры сервера, запросы и seed должны быть одинаковыми.
+
+**Материалы уже скачаны:**
+1. Draft: `D:\LMStudio\models\incoai\Qwen3.6-35B-A3B-DFlash2\model.safetensors`, источник `incoai/Qwen3.6-35B-A3B-DFlash2`, revision `51ef7b6923ad6c14cb1bb41c37a9041446496ab6`.
+2. Target: существующий `D:\LMStudio\models\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-MTP-UD-Q3_K_XL.gguf`.
+3. Минимальный target-HF каталог для конвертера: `D:\LMStudio\models\Qwen\Qwen3.6-35B-A3B-config` (только config/tokenizer; веса target не скачивать).
+4. Для runtime нужна сборка llama.cpp с поддержкой DFlash2; старый `34af94c` не использовать. Подробности и команды — `docs/DFLASH2.md`.
+
+**Что делать:**
+1. Пересобрать `runtime-mainline` из `src-llama\llama.cpp` на актуальном исходнике с CUDA 12.8; сохранить точный commit и `llama-server --version`.
+2. Конвертировать DFlash2 в отдельный GGUF через `convert_hf_to_gguf.py --target-model-dir ...`; зафиксировать SHA-256, версию конвертера и loader metadata. Если конвертер или loader откажется, сохранить точный текст ошибки и не подменять DFlash2 обычным DFlash.
+3. Smoke test: `llama-server` с Q3 target, `--model-draft <DFlash2.gguf>`, `--spec-type draft-dflash`, q4_0 KV, `--fit on --fit-ctx 262144 -c 262144`, `-np 1`; подтвердить один ответ и отсутствие fallback.
+4. Сделать sweep `n-max=2..8` на 64k. Для каждого значения сохранить TG, draft acceptance, VRAM, ошибки и повторяемость (≥4 запроса); выбрать максимум по средней TG, а не по одному пику.
+5. Честное A/B: DFlash n4 (контроль из A12) против лучшего DFlash2, на 64k и 131k; запускать в перемежающемся порядке после прогрева, с одинаковыми короткими coding/technical prompts, `temperature=0`, `seed=7`, clock lock 2800 MHz.
+6. Для победителя и DFlash n4 выполнить NIAH 65k/131k/196k/245k, HumanEval canonical subset, agentic stress и LiveCodeBench Lite 50. Проверить exact retrieval, VRAM и чистое завершение сервера.
+
+**Критерий «прошёл»:** DFlash2 успешно конвертируется и стартует; нет quality/regression в NIAH; средняя TG на 64k не ниже DFlash n4 более чем на 3%, либо прирост ≥5% при сопоставимой acceptance и VRAM. При невыполнении — оставить DFlash n4 основным режимом, а DFlash2 оформить как отрицательный результат.
+
+**Артефакты:** `scripts/c18_dflash2_vs_dflash.py`, `scripts/c18_dflash2_vs_dflash_results.json`, `scripts/c18_dflash2_*.log`, `docs/RESULTS/2026-xx-xx_c18-dflash2-vs-dflash.md`, `docs/DFLASH2.md`.
+
+---
+
+**Порядок выполнения C15–C18:**
+`C18 → C16 → C15 → C17` — C18 уже обеспечен материалами и проверяет потенциальную замену текущего DFlash; далее от наиболее готового к наиболее рискованному (C17 зависит от конвертации).
 Все три используют общий DFlash-драфт `Qwen3.6-35B-A3B-DFlash-williamliao-Q8_0.gguf` как ускоритель.  
 Скрипты базируются на `a11_dflash_quant_stress.py` + `bonsai_livecodebench_n1.py`.
 
