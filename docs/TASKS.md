@@ -41,6 +41,22 @@
 
 **Артефакт:** `docs/RESULTS/YYYY-MM-DD_mirai-mtp-vs-qwen-q2-dflash-ab.md`.
 
+**C20 — HyperQwen & Context-Lookup Speculative Inference на RTX 4060 Ti 16 GB**
+
+**Статус:** backlog / planned. **Приоритет:** высокий. Постановка по результатам исследований HyperQwen (vLLM + DFlash2 + Prompt Lookup + Requantized Embeddings).
+
+**План:** [TASKS-HYPERQWEN-4060TI.md](TASKS-HYPERQWEN-4060TI.md).
+
+**Что делать:**
+1. На RTX 4060 Ti 16 GB развернуть оптимизированный стек HyperQwen (W4A16 AutoRound + реквантованные в Int8 `lm_head` и `embed_tokens` для экономии 2.6 ГБ VRAM + FP16 recurrent state для DeltaNet).
+2. Задействовать аппаратные тензорные ядра Ada Lovelace sm_89 (`INT8_ACT=int8` и `KV_CACHE_DTYPE=fp8`) для преодоления узкого места шины 288 ГБ/с.
+3. Провести A/B замеры ускорения: baseline без спекуляции vs DFlash 2 pure vs DFlash 2 + Prompt Lookup Drafting (`DFLASH_TOKENS=15`).
+4. Замерить лесенку контекста (8k / 16k / 32k / 64k) на устойчивость VRAM (лимит < 15.6 ГБ).
+5. Прогнать контрольные тесты качества: LiveCodeBench Lite 50, NIAH retrieval, sanity checks.
+
+**Критерий завершения:** подтверждено размещение 27B модели в 16 ГБ VRAM без OOM; достигнуто ускорение $\ge 45$ т/с на свободной генерации и $\ge 150$ т/с на кодинге/рефакторинге с lookup; отчет сформирован в `docs/RESULTS/YYYY-MM-DD_c20-hyperqwen-4060ti.md`.
+
+
 ### Новые и готовые к запуску (2026-09-08)
 
 Эти задачи появились из проверки свежих версий рантаймов: mainline с 17.08 вырос на 381 коммит, ik_llama — на 36, turbo-tan — на 23. Ниже каждая задача расписана: зачем, что делать, как поймём результат.
@@ -163,7 +179,7 @@
 | # | Задача | Почему ждём | Что делать, когда разблокируется |
 |---|---|---|---|
 | **A7** | mradermacher i1 vs unsloth UD на русском | не докачан файл модели | прогнать RU-батарею, сравнить с UD |
-| **B3** | ik_llama + ubergarm IQ4_KS для Qwen3.6 | квант ещё не вышел | тест только на родных квантах ik |
+
 | **C2** | Qwen3-Coder-30B-A3B-2507 | не скачан | полный прогон батареи |
 | **C4** | Qwen3.6-28B-REAP20-A3B | не скачан | проверка, не деградирует ли русский |
 
