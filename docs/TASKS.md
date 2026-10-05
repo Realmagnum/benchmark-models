@@ -24,6 +24,25 @@
 
 ### Бэклог — сравнение практических стеков (добавлено 2026-10-05)
 
+**C21 — Mirai S Qwen3.8-27B: Baseline vs Native MTP vs Prompt-Lookup vs MTP+Lookup на RTX 4060 Ti 16 GB**
+
+**Статус:** in-progress / executing. **Приоритет:** наивысший. Постановка по исследованию HyperQwen & Mirai S trellis-quantization.
+
+**План:** [TASKS-MIRAI-LOOKUP-AB.md](TASKS-MIRAI-LOOKUP-AB.md).
+
+**Что делать:**
+1. Выгрузить фоновый сервер llama-server (освободить VRAM до 15.2 ГБ).
+2. Запустить воспроизводимый A/B/C/D бенчмарк модели Mirai S (`Qwen3.8-27B-S-mirai.gguf`, 10.4 ГБ) в изолированном порту `:18120`:
+   - M0: Baseline (no speculation);
+   - M1: Native MTP n3 (`--spec-type draft-mtp --spec-draft-n-max 3`);
+   - M2: Prompt Lookup (`--spec-type ngram-simple`);
+   - M3: Combo MTP + Lookup (`--spec-type draft-mtp,ngram-simple`).
+3. Замерить скорость генерации (`tg_tps`), префилл (`prompt_tps`), VRAM и acceptance rate на двух классах задач: свободная генерация кода и рефакторинг с цитированием контекста.
+4. Зафиксировать доказательства и составить сводный отчет.
+
+**Критерий завершения:** зафиксированы честные замеры во всех 4 режимах; подтвержден вклад Prompt Lookup при рефакторинге; отчет сохранен в `docs/RESULTS/`.
+
+
 **C19 — Mirai S + MTP n3 vs Qwen3.6-35B-A3B Q2_K_XL + DFlash n4**
 
 **Статус:** backlog / planned. **Приоритет:** высокий. Постановка по прямому запросу пользователя; Mirai S 27B — исключение для этой задачи из общего ограничения на dense-модели >20B.
@@ -40,22 +59,6 @@
 **Критерий завершения:** проверены ускоренные и контрольные режимы, выполнены context/performance matrix и все пять quality suites; raw evidence и воспроизводимый отчёт сохранены. Недоступные этапы означают partial/blocked report. Production и активные серверы не трогать; тестовый порт — свободный изолированный, предпочтительно `:18110`.
 
 **Артефакт:** `docs/RESULTS/YYYY-MM-DD_mirai-mtp-vs-qwen-q2-dflash-ab.md`.
-
-**C20 — HyperQwen & Context-Lookup Speculative Inference на RTX 4060 Ti 16 GB**
-
-**Статус:** backlog / planned. **Приоритет:** высокий. Постановка по результатам исследований HyperQwen (vLLM + DFlash2 + Prompt Lookup + Requantized Embeddings).
-
-**План:** [TASKS-HYPERQWEN-4060TI.md](TASKS-HYPERQWEN-4060TI.md).
-
-**Что делать:**
-1. На RTX 4060 Ti 16 GB развернуть оптимизированный стек HyperQwen (W4A16 AutoRound + реквантованные в Int8 `lm_head` и `embed_tokens` для экономии 2.6 ГБ VRAM + FP16 recurrent state для DeltaNet).
-2. Задействовать аппаратные тензорные ядра Ada Lovelace sm_89 (`INT8_ACT=int8` и `KV_CACHE_DTYPE=fp8`) для преодоления узкого места шины 288 ГБ/с.
-3. Провести A/B замеры ускорения: baseline без спекуляции vs DFlash 2 pure vs DFlash 2 + Prompt Lookup Drafting (`DFLASH_TOKENS=15`).
-4. Замерить лесенку контекста (8k / 16k / 32k / 64k) на устойчивость VRAM (лимит < 15.6 ГБ).
-5. Прогнать контрольные тесты качества: LiveCodeBench Lite 50, NIAH retrieval, sanity checks.
-
-**Критерий завершения:** подтверждено размещение 27B модели в 16 ГБ VRAM без OOM; достигнуто ускорение $\ge 45$ т/с на свободной генерации и $\ge 150$ т/с на кодинге/рефакторинге с lookup; отчет сформирован в `docs/RESULTS/YYYY-MM-DD_c20-hyperqwen-4060ti.md`.
-
 
 ### Новые и готовые к запуску (2026-09-08)
 
