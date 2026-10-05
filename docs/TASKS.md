@@ -24,23 +24,10 @@
 
 ### Бэклог — сравнение практических стеков (добавлено 2026-10-05)
 
-**C21 — Mirai S Qwen3.8-27B: Baseline vs Native MTP vs Prompt-Lookup vs MTP+Lookup на RTX 4060 Ti 16 GB**
+**C21 ✅ — Mirai S Qwen3.8-27B: Baseline vs Native MTP vs Prompt-Lookup vs MTP+Lookup на RTX 4060 Ti 16 GB**
 
-**Статус:** in-progress / executing. **Приоритет:** наивысший. Постановка по исследованию HyperQwen & Mirai S trellis-quantization.
+**Вердикт:** Экспериментально подтверждена природа феномена «370 т/с» на RTX 4060 Ti. Baseline без спекуляции выдаёт **25.07 tok/s**. Включение Prompt Lookup (`--spec-type ngram-simple -n 4 -m 24`) на задачах рефакторинга/цитирования контекста разгоняет генерацию до **191.20 tok/s (7.64× ускорение)**. Комбинированный режим Combo (`--spec-type draft-mtp,ngram-simple`) даёт универсальное ускорение: **51.58 tok/s (2.06×)** на новом коде/логике и **186.17 tok/s (7.44×)** на рефакторинге/кодинге с контекстом при расходе VRAM ~10.5 ГБ. Отчёт: `docs/RESULTS/2026-10-05_c21-mirai-s-lookup-ab.md`.
 
-**План:** [TASKS-MIRAI-LOOKUP-AB.md](TASKS-MIRAI-LOOKUP-AB.md).
-
-**Что делать:**
-1. Выгрузить фоновый сервер llama-server (освободить VRAM до 15.2 ГБ).
-2. Запустить воспроизводимый A/B/C/D бенчмарк модели Mirai S (`Qwen3.8-27B-S-mirai.gguf`, 10.4 ГБ) в изолированном порту `:18120`:
-   - M0: Baseline (no speculation);
-   - M1: Native MTP n3 (`--spec-type draft-mtp --spec-draft-n-max 3`);
-   - M2: Prompt Lookup (`--spec-type ngram-simple`);
-   - M3: Combo MTP + Lookup (`--spec-type draft-mtp,ngram-simple`).
-3. Замерить скорость генерации (`tg_tps`), префилл (`prompt_tps`), VRAM и acceptance rate на двух классах задач: свободная генерация кода и рефакторинг с цитированием контекста.
-4. Зафиксировать доказательства и составить сводный отчет.
-
-**Критерий завершения:** зафиксированы честные замеры во всех 4 режимах; подтвержден вклад Prompt Lookup при рефакторинге; отчет сохранен в `docs/RESULTS/`.
 
 
 **C19 — Mirai S + MTP n3 vs Qwen3.6-35B-A3B Q2_K_XL + DFlash n4**

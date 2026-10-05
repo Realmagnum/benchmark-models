@@ -1,0 +1,107 @@
+{
+  "M0_Baseline": {
+    "gpu": "9475 MiB, 6635 MiB, 2595 MHz",
+    "tasks": {
+      "Task1_Free_Logic": {
+        "wall_sec": 8.97,
+        "tg_tps": 25.07,
+        "prompt_tps": 197.97,
+        "predicted_n": 220,
+        "prompt_n": 37,
+        "content_head": "import threading\nimport time\nfrom typing import Any, Optional\n\n\nclass ThreadSafeMemoryCache:\n    \"\"\"\n    A thread-safe"
+      },
+      "Task2_Code_Quoting_Refactor": {
+        "wall_sec": 9.39,
+        "tg_tps": 25.03,
+        "prompt_tps": 531.82,
+        "predicted_n": 220,
+        "prompt_n": 304,
+        "content_head": "def __init__(self, host: str, port: int, max_connections: int = 10, timeout: float = 30.0):\n        self.host = hos"
+      }
+    }
+  },
+  "M1_Native_MTP_n3": {
+    "gpu": "10534 MiB, 5576 MiB, 2595 MHz",
+    "tasks": {
+      "Task1_Free_Logic": {
+        "wall_sec": 4.28,
+        "tg_tps": 54.5,
+        "prompt_tps": 166.11,
+        "predicted_n": 220,
+        "prompt_n": 37,
+        "content_head": "import threading\nimport time\nfrom typing import Any, Optional\n\n\nclass ThreadSafeMemoryCache:\n    \"\"\"\n    A thread-safe"
+      },
+      "Task2_Code_Quoting_Refactor": {
+        "wall_sec": 4.1,
+        "tg_tps": 64.15,
+        "prompt_tps": 492.41,
+        "predicted_n": 220,
+        "prompt_n": 304,
+        "content_head": "def __init__(self, host: str, port: int, max_connections: int = 10, timeout: float = 30.0):\n        self.host = hos"
+      }
+    }
+  },
+  "M2_Prompt_Lookup": {
+    "gpu": "9485 MiB, 6625 MiB, 2595 MHz",
+    "tasks": {
+      "Task1_Free_Logic": {
+        "wall_sec": 9.07,
+        "tg_tps": 24.78,
+        "prompt_tps": 198.3,
+        "predicted_n": 220,
+        "prompt_n": 37,
+        "content_head": "import threading\nimport time\nfrom typing import Any, Optional\n\n\nclass ThreadSafeMemoryCache:\n    \"\"\"\n    A thread-safe"
+      },
+      "Task2_Code_Quoting_Refactor": {
+        "wall_sec": 1.78,
+        "tg_tps": 191.2,
+        "prompt_tps": 532.7,
+        "predicted_n": 220,
+        "prompt_n": 304,
+        "content_head": "def __init__(self, host: str, port: int, max_connections: int = 10, timeout: float = 30.0):\n        self.host = hos"
+      }
+    }
+  },
+  "M3_Combo_MTP_Lookup": {
+    "gpu": "10538 MiB, 5572 MiB, 2595 MHz",
+    "tasks": {
+      "Task1_Free_Logic": {
+        "wall_sec": 4.5,
+        "tg_tps": 51.58,
+        "prompt_tps": 173.12,
+        "predicted_n": 220,
+        "prompt_n": 37,
+        "content_head": "import threading\nimport time\nfrom typing import Any, Optional\n\n\nclass ThreadSafeMemoryCache:\n    \"\"\"\n    A thread-safe"
+      },
+      "Task2_Code_Quoting_Refactor": {
+        "wall_sec": 1.87,
+        "tg_tps": 186.17,
+        "prompt_tps": 492.27,
+        "predicted_n": 220,
+        "prompt_n": 304,
+        "content_head": "def __init__(self, host: str, port: int, max_connections: int = 10, timeout: float = 30.0):\n        self.host = hos"
+      }
+    }
+  },
+  "M4_Combo_Aggressive": {
+    "gpu": "10732 MiB, 5378 MiB, 2595 MHz",
+    "tasks": {
+      "Task1_Free_Logic": {
+        "wall_sec": 4.84,
+        "tg_tps": 47.99,
+        "prompt_tps": 172.01,
+        "predicted_n": 220,
+        "prompt_n": 37,
+        "content_head": "import threading\nimport time\nfrom typing import Any, Optional\n\n\nclass ThreadSafeMemoryCache:\n    \"\"\"\n    A thread-safe"
+      },
+      "Task2_Code_Quoting_Refactor": {
+        "wall_sec": 1.94,
+        "tg_tps": 174.74,
+        "prompt_tps": 493.95,
+        "predicted_n": 220,
+        "prompt_n": 304,
+        "content_head": "def __init__(self, host: str, port: int, max_connections: int = 10, timeout: float = 30.0):\n        self.host = hos"
+      }
+    }
+  }
+}
