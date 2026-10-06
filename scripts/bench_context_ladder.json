@@ -1,0 +1,170 @@
+{
+  "32k": {
+    "Free_Logic": {
+      "wall_seconds": 57.23,
+      "prompt_tokens": 29711,
+      "prompt_ms": 52858.82,
+      "prompt_tps": 562.08,
+      "predicted_tokens": 150,
+      "predicted_ms": 4329.06,
+      "predicted_tps": 34.42,
+      "draft_n": 223,
+      "draft_n_accepted": 98,
+      "draft_acceptance_rate": 0.439,
+      "sample_content": "def __init__(self, max_workers: int = 4, max_queue_size: int = 10000):\n        self.max_workers = max_workers",
+      "gpu": {
+        "vram_used": "15047 MiB",
+        "vram_total": "16380 MiB",
+        "utilization": "98 %",
+        "temp_c": "56",
+        "power_w": "133.46 W"
+      }
+    },
+    "Refactor_Agentic": {
+      "wall_seconds": 53.7,
+      "prompt_tokens": 29674,
+      "prompt_ms": 52737.88,
+      "prompt_tps": 562.67,
+      "predicted_tokens": 150,
+      "predicted_ms": 932.6,
+      "predicted_tps": 159.77,
+      "draft_n": 162,
+      "draft_n_accepted": 141,
+      "draft_acceptance_rate": 0.87,
+      "sample_content": "\"\"\"Core runtime engine for orchestrating autonomous agent steps, memory checkpoints, and tool dispatches.\"\"\"\n    de",
+      "gpu": {
+        "vram_used": "15047 MiB",
+        "vram_total": "16380 MiB",
+        "utilization": "91 %",
+        "temp_c": "61",
+        "power_w": "132.06 W"
+      }
+    }
+  },
+  "64k": {
+    "Free_Logic": {
+      "wall_seconds": 135.37,
+      "prompt_tokens": 59386,
+      "prompt_ms": 129442.35,
+      "prompt_tps": 458.78,
+      "predicted_tokens": 150,
+      "predicted_ms": 5870.55,
+      "predicted_tps": 25.38,
+      "draft_n": 284,
+      "draft_n_accepted": 93,
+      "draft_acceptance_rate": 0.327,
+      "sample_content": "def __init__(self, max_workers: int = 4, max_queue_size: int = 10000):\n        self.max_workers = max_workers",
+      "gpu": {
+        "vram_used": "15048 MiB",
+        "vram_total": "16380 MiB",
+        "utilization": "98 %",
+        "temp_c": "58",
+        "power_w": "133.80 W"
+      }
+    },
+    "Refactor_Agentic": {
+      "wall_seconds": 130.6,
+      "prompt_tokens": 59341,
+      "prompt_ms": 129424.8,
+      "prompt_tps": 458.5,
+      "predicted_tokens": 150,
+      "predicted_ms": 1096.12,
+      "predicted_tps": 135.93,
+      "draft_n": 162,
+      "draft_n_accepted": 141,
+      "draft_acceptance_rate": 0.87,
+      "sample_content": "\"\"\"Core runtime engine for orchestrating autonomous agent steps, memory checkpoints, and tool dispatches.\"\"\"\n    de",
+      "gpu": {
+        "vram_used": "15047 MiB",
+        "vram_total": "16380 MiB",
+        "utilization": "89 %",
+        "temp_c": "59",
+        "power_w": "128.86 W"
+      }
+    }
+  },
+  "128k": {
+    "Free_Logic": {
+      "wall_seconds": 358.18,
+      "prompt_tokens": 118786,
+      "prompt_ms": 350357.12,
+      "prompt_tps": 339.04,
+      "predicted_tokens": 150,
+      "predicted_ms": 7685.14,
+      "predicted_tps": 19.39,
+      "draft_n": 271,
+      "draft_n_accepted": 95,
+      "draft_acceptance_rate": 0.351,
+      "sample_content": "def __init__(self, max_workers: int = 4, max_queue_size: int = 10000):\n        self.max_workers = max_workers",
+      "gpu": {
+        "vram_used": "15047 MiB",
+        "vram_total": "16380 MiB",
+        "utilization": "99 %",
+        "temp_c": "58",
+        "power_w": "127.54 W"
+      }
+    },
+    "Refactor_Agentic": {
+      "wall_seconds": 351.9,
+      "prompt_tokens": 118753,
+      "prompt_ms": 350340.65,
+      "prompt_tps": 338.96,
+      "predicted_tokens": 150,
+      "predicted_ms": 1435.86,
+      "predicted_tps": 103.77,
+      "draft_n": 162,
+      "draft_n_accepted": 141,
+      "draft_acceptance_rate": 0.87,
+      "sample_content": "\"\"\"Core runtime engine for orchestrating autonomous agent steps, memory checkpoints, and tool dispatches.\"\"\"\n    de",
+      "gpu": {
+        "vram_used": "15047 MiB",
+        "vram_total": "16380 MiB",
+        "utilization": "93 %",
+        "temp_c": "62",
+        "power_w": "139.76 W"
+      }
+    }
+  },
+  "166k": {
+    "Free_Logic": {
+      "wall_seconds": 532.0,
+      "prompt_tokens": 154070,
+      "prompt_ms": 523608.78,
+      "prompt_tps": 294.25,
+      "predicted_tokens": 150,
+      "predicted_ms": 8208.04,
+      "predicted_tps": 18.15,
+      "draft_n": 245,
+      "draft_n_accepted": 99,
+      "draft_acceptance_rate": 0.404,
+      "sample_content": "def __init__(self, max_workers: int = 4, max_queue_size: int = 10000):\n        self.max_workers = max_workers",
+      "gpu": {
+        "vram_used": "15047 MiB",
+        "vram_total": "16380 MiB",
+        "utilization": "97 %",
+        "temp_c": "58",
+        "power_w": "122.77 W"
+      }
+    },
+    "Refactor_Agentic": {
+      "wall_seconds": 525.43,
+      "prompt_tokens": 154034,
+      "prompt_ms": 523642.78,
+      "prompt_tps": 294.16,
+      "predicted_tokens": 150,
+      "predicted_ms": 1634.88,
+      "predicted_tps": 91.14,
+      "draft_n": 162,
+      "draft_n_accepted": 141,
+      "draft_acceptance_rate": 0.87,
+      "sample_content": "\"\"\"Core runtime engine for orchestrating autonomous agent steps, memory checkpoints, and tool dispatches.\"\"\"\n    de",
+      "gpu": {
+        "vram_used": "15048 MiB",
+        "vram_total": "16380 MiB",
+        "utilization": "89 %",
+        "temp_c": "60",
+        "power_w": "145.06 W"
+      }
+    }
+  }
+}
