@@ -1,0 +1,94 @@
+# Индекс результатов
+
+[Карта проекта](../../README.md) · [Очередь и планы](../TASKS.md) · [Выводы](../FINDINGS.md) · [Методика](../METHODOLOGY.md)
+
+Индекс охватывает 49 исходных Markdown-документов и три вспомогательных артефакта на 2026-10-13. Название и наличие отчёта не доказывают успешность всех этапов. Даты в именах — даты отчётов, не гарантия актуальности профиля. Ссылки на evidence ниже проверены на наличие; содержание и результаты всех файлов заново не валидировались. Дополнительные источники и точные границы — в самом отчёте.
+
+## С чего начать
+
+- Mirai: C21/C22 — Lookup и контекст; их скорость на коротком копировании не переносить на новый код. [Треки C24](../TASKS-MIRAI-SPEED-60TPS-TRACKS.md) уточняют методические ограничения. C24 в этом каталоге — описание выбранного двухслотового профиля, отдельное от плана треков с тем же ID.
+- Qwen DFlash: A10/A11 и сравнение Q3 → C18. C18 сохраняет DFlash n4 основным режимом длинного контекста для проверенного Q3 target; DFlash2 — эксперимент.
+- KV/память: сравнения 2026-08-20 и переснятая лесенка 2026-08-21; условия модели, runtime и GPU clock обязательны.
+- Новое A/B: открыть план из TASKS, затем соответствующие отчёты и runner. Отсутствие отчёта о выполнении не заменять планом.
+
+## Mirai и HyperQwen
+
+| Документ / эксперимент | Тип и границы | Доступные runner / raw evidence |
+|---|---|---|
+| [Архитектура и развертывание 2-слотовой конфигурации Mirai-S (256K Unified Tiered KV)](2026-10-12_c24-mirai-s-2slots-256k-unified.md) | Описание профиля; аргументы сверены, нагрузка не подтверждена | Источники и условия — в отчёте |
+| [Отчёт C23: Оптимизация инференса Mirai-S 27B на контекстах 100k-262k (RTX 4060 Ti 16 GB)](2026-10-12_c23-mirai-s-hybrid-optimization-262k.md) | Датированный отчёт; границы и проверка — в тексте | Источники и условия — в отчёте |
+| [C25 — A/B-тест speculative decoding для Mirai-S на mirai-s-ada](2026-10-08_c25-mirai-s-ada-speculative-tuning.md) | Датированный отчёт; границы и проверка — в тексте | Источники и условия — в отчёте |
+| [Архитектура разгона Qwen3.8-27B до 370 t/s на потребительских GPU](2026-10-06_hyperqwen_370ts_mechanics.md) | Датированный отчёт; границы и проверка — в тексте | Источники и условия — в отчёте |
+| [Отчёт C22: Mirai-S Qwen3.8-27B — Лестница контекста 32k, 64k, 128k, 170k на RTX 4060 Ti 16 GB](2026-10-06_c22-mirai-s-context-ladder.md) | Отчёт; ограничение: скорость копирования/короткая генерация, см. треки C24 | [bench_context_ladder.py](../../scripts/bench_context_ladder.py); [bench_context_ladder.json](../../scripts/bench_context_ladder.json) |
+| [Отчёт C21: Mirai S Qwen3.8-27B — A/B матрица Baseline vs Native MTP vs Prompt Lookup на RTX 4060 Ti 16 GB](2026-10-05_c21-mirai-s-lookup-ab.md) | Отчёт; ограничение: скорость копирования/короткая генерация, см. треки C24 | [c21_mirai_ab_full.py](../../scripts/c21_mirai_ab_full.py); [c21_mirai_full_results.json](../../scripts/c21_mirai_full_results.json) |
+
+## Спекуляция и рантаймы
+
+| Документ / эксперимент | Тип и границы | Доступные runner / raw evidence |
+|---|---|---|
+| [C18 — DFlash2 против DFlash на Qwen3.6-35B-A3B UD-Q3_K_XL](2026-09-30_c18-dflash2-vs-dflash.md) | A/B отчёт; DFlash2 отклонён для default long-context профиля | [c18_dflash2_vs_dflash.py](../../scripts/c18_dflash2_vs_dflash.py); [c18_dflash2_vs_dflash_results.json](../../scripts/c18_dflash2_vs_dflash_results.json) |
+| [Qwen3.6 UD-Q3_K_XL: MTP n3 vs DFlash n4](2026-09-18_q3-mtp-vs-dflash.md) | Датированный отчёт; границы и проверка — в тексте | [a11_q3_mtp_n3_results.json](../../scripts/a11_q3_mtp_n3_results.json); [a11_q3_dflash_n4_results.json](../../scripts/a11_q3_dflash_n4_results.json) |
+| [A11 DFlash n4 — Qwen3.6 UD-Q4_K_XL](2026-09-14_a11-dflash-q4-stress.md) | Датированный отчёт; границы и проверка — в тексте | Источники и условия — в отчёте |
+| [A11 DFlash n4 — Qwen3.6 UD-Q3_K_XL](2026-09-14_a11-dflash-q3-stress.md) | Датированный отчёт; границы и проверка — в тексте | Источники и условия — в отчёте |
+| [C13 — Gemma-4-12B-v2 Q6_K + MTP-драфт: max контекст и оптимальные параметры (2026-09-08)](2026-09-08_c13-gemma4-v2-mtp.md) | Датированный отчёт; границы и проверка — в тексте | [c13_server_gemma.py](../../scripts/c13_server_gemma.py); [c13_sweep_nmax.py](../../scripts/c13_sweep_nmax.py) |
+| [B18 — свежий ik_llama, defer-ple и CUDA graphs на Windows (2026-09-08)](2026-09-08_b18-ik-defer-ple.md) | Датированный отчёт; границы и проверка — в тексте | [b18_results.jsonl](../../scripts/b18_results.jsonl); [b18_old_nodefer.log](../../scripts/b18_old_nodefer.log) |
+| [A9 — A/B mainline llama.cpp: 50f068f vs 458681e (2026-09-08)](2026-09-08_a9-mainline-ab.md) | Датированный отчёт; границы и проверка — в тексте | [a9_ab_runtime.py](../../scripts/a9_ab_runtime.py); [a9_ab_runtime_results.jsonl](../../scripts/a9_ab_runtime_results.jsonl) |
+| [A11 — DFlash n4: большие тексты, реальные контексты, HumanEval и агентский стресс](2026-09-08_a11-dflash-stress.md) | Датированный отчёт; границы и проверка — в тексте | [a11_niah_real_server.log](../../scripts/a11_niah_real_server.log); [a11_niah_real_results.json](../../scripts/a11_niah_real_results.json) |
+| [A10 — DFlash против MTP на Qwen3.6-35B-A3B (2026-09-08)](2026-09-08_a10-dflash-vs-mtp.md) | Датированный отчёт; границы и проверка — в тексте | [a10_sweep_results.jsonl](../../scripts/a10_sweep_results.jsonl); [a10_baseline_64k.log](../../scripts/a10_baseline_64k.log) |
+| [E1: Новый билд llama.cpp HEAD (03:47 build-cu12-e1) — A/B и MTP retest](2026-09-01_e1-newbuild-mtp-retest.md) | Датированный отчёт; границы и проверка — в тексте | Источники и условия — в отчёте |
+| [B11: MTP n-max @512k — гипотеза подтверждена (2026-08-29)](2026-08-29_b11-mtp512-nmax.md) | Датированный отчёт; границы и проверка — в тексте | [b11_mtp512_sweep.py](../../scripts/b11_mtp512_sweep.py); [b11_mtp512_results.jsonl](../../scripts/b11_mtp512_results.jsonl) |
+| [Отчёт: MTP mainline vs форк (2026-08-17)](2026-08-17_mtp-mainline-vs-fork.md) | Датированный отчёт; границы и проверка — в тексте | [gguf_inspect.py](../../scripts/gguf_inspect.py) |
+| [Отчёт: A1/A2 завершено + A5 первая часть (2026-08-17)](2026-08-17_mtp-gpu-and-a5-part1.md) | Датированный отчёт; границы и проверка — в тексте | Источники и условия — в отчёте |
+
+## Контекст, KV, fit и память
+
+| Документ / эксперимент | Тип и границы | Доступные runner / raw evidence |
+|---|---|---|
+| [D6: --no-mmap (--load-mode none) — проверка бага «VRAM + RAM x2»](2026-08-31_d6-nommap-q2xl.md) | Датированный отчёт; границы и проверка — в тексте | [d6_nommap_ab.py](../../scripts/d6_nommap_ab.py); [d6_nommap_tg.py](../../scripts/d6_nommap_tg.py) |
+| [B14: `--load-mode none` на 512k (2026-08-29)](2026-08-29_b14-loadmode-none-512k-q2xl.md) | Датированный отчёт; границы и проверка — в тексте | [b14_loadmode_none.py](../../scripts/b14_loadmode_none.py); [b14_llama_loadmode_none.log](../../scripts/b14_llama_loadmode_none.log) |
+| [B13: 512k БЕЗ mmproj — Q2_K_XL (2026-08-29)](2026-08-29_b13-512k-nommproj-q2xl.md) | Датированный отчёт; границы и проверка — в тексте | [b13_512k_nommproj.py](../../scripts/b13_512k_nommproj.py); [b13_llama_nommproj.log](../../scripts/b13_llama_nommproj.log) |
+| [B2: контроль `-b 4096 -ub 4096` в ncmoe-режиме (заявка PP 93->475 t/s)](2026-08-28_b2-batch-ab-ncmoe16.md) | Датированный отчёт; границы и проверка — в тексте | [b2_batch_ab.py](../../scripts/b2_batch_ab.py); [b2_batch_ab_results.jsonl](../../scripts/b2_batch_ab_results.jsonl) |
+| [B12 — Согласование fit-ctx с -c для Q4_K_XL (2026-08-28)](2026-08-28_b12-fitctx-q4xl.md) | Датированный отчёт; границы и проверка — в тексте | Источники и условия — в отчёте |
+| [B1 ncmoe-свип: UD-Q4_K_XL (22.85 ГБ) @ -c 32768, locked 2800, q8_0 KV, MTP n3, thinking off](2026-08-26_b1-ncmoe-sweep-q4xl.md) | Датированный отчёт; границы и проверка — в тексте | [b1_ncmoe_sweep_results.jsonl](../../scripts/b1_ncmoe_sweep_results.jsonl) |
+| [B17: Разброс MTP acceptance / TG — Q2_K_XL @256k, locked 2800](2026-08-25_b17-tg-spread-q2xl.md) | Датированный отчёт; границы и проверка — в тексте | [b17_tg_spread.py](../../scripts/b17_tg_spread.py) |
+| [B17: влияние temperature на TG (MTP acceptance) — Q2_K_XL @256k](2026-08-25_b17-temp-sweep-q2xl.md) | Датированный отчёт; границы и проверка — в тексте | [b17_temp_sweep.py](../../scripts/b17_temp_sweep.py) |
+| [Отчёт: Q2_K_XL 512k/2 слота + LCP-кэш (2026-08-21)](2026-08-21_512k-lcp-q2xl.md) | Датированный отчёт; границы и проверка — в тексте | Источники и условия — в отчёте |
+| [Отчёт: Q2_K_XL 256k/1 слот — лесенка q4_0 vs q8_0, ПЕРЕСНЯТО на зафиксированных частотах (2026-08-21)](2026-08-21_256k-ladder-q2xl.md) | Датированный отчёт; границы и проверка — в тексте | Источники и условия — в отчёте |
+| [Отчёт: Q2_K_XL в fit + максимальный контекст и KV-кэши (2026-08-20)](2026-08-20_maxctx-and-kv.md) | Датированный отчёт; границы и проверка — в тексте | Источники и условия — в отчёте |
+| [Отчёт: A3 — KV bf16 против q4_0/q8_0 (2026-08-20)](2026-08-20_a3-kv-bf16.md) | Датированный отчёт; границы и проверка — в тексте | Источники и условия — в отчёте |
+
+## Другие модели и методики
+
+| Документ / эксперимент | Тип и границы | Доступные runner / raw evidence |
+|---|---|---|
+| [C16 — localweights IQ4_XS + Q8nextn](2026-09-29_c16-localweights-iq4xs.md) | Датированный отчёт; границы и проверка — в тексте | [c16_speed_matrix_50f068f.json](../../scripts/c16_speed_matrix_50f068f.json); [c16_context_ladder_labirint.json](../../scripts/c16_context_ladder_labirint.json) |
+| [Bonsai 2 27B (PQ2_0) — Long-Context Real-World & LiveCodeBench Lite](2026-09-21_bonsai2-pq2-benchmarks.md) | Датированный отчёт; границы и проверка — в тексте | [bonsai_livecodebench_n1.py](../../scripts/bonsai_livecodebench_n1.py); [bonsai_pq2_realctx.py](../../scripts/bonsai_pq2_realctx.py) |
+| [A10: DFlash2 против MTP на Qwen3.6-35B-A3B — воспроизведение](2026-09-08_a10-reproduction-guide.md) | Датированный отчёт; границы и проверка — в тексте | [a10_dflash_sweep.py](../../scripts/a10_dflash_sweep.py); [a10_dflash_262k_probe.py](../../scripts/a10_dflash_262k_probe.py) |
+| [Агентский батарейный прогон: Q2 / Q3 / Q4 Stress Benchmark](2026-09-02_agent_suite_q4_baseline.md) | Датированный отчёт; границы и проверка — в тексте | Источники и условия — в отчёте |
+| [D3: ollama-референс vs llama.cpp — тезис «медленнее в 3 раза» НЕ подтверждён](2026-08-31_d3-ollama-granite.md) | Датированный отчёт; границы и проверка — в тексте | [d3_ollama_test.py](../../scripts/d3_ollama_test.py); [d3_ollama_results.json](../../scripts/d3_ollama_results.json) |
+| [D4 — Vision-тест на аномалию зацикливания UD-квантов](2026-08-30_d4-vision-q2xl.md) | Датированный отчёт; границы и проверка — в тексте | [d4_vision_test.py](../../scripts/d4_vision_test.py) |
+| [D2: Windows vs WSL2 (Linux) — скорость llama.cpp на RTX 4060 Ti](2026-08-29_d2-windows-vs-wsl2-q2xl.md) | Датированный отчёт; границы и проверка — в тексте | Источники и условия — в отчёте |
+| [D1 book-test 2026-08-29 19:46:45 — Qwen3.6-35B-A3B-UD-Q2_K_XL (baseline, 256k, q8_0 KV, MTP n3, locked 2800) @ :8110](2026-08-29_d1-book-test-q2xl.md) | Датированный отчёт; границы и проверка — в тексте | Источники и условия — в отчёте |
+| [A8: presence_penalty sweep — Q2_K_XL @256k baseline (locked 2800)](2026-08-29_a8-presence-penalty-q2xl.md) | Датированный отчёт; границы и проверка — в тексте | Источники и условия — в отчёте |
+| [A8 доп: presence_penalty на длинной генерации — Q2_K_XL baseline](2026-08-29_a8-presence-penalty-longgen-q2xl.md) | Датированный отчёт; границы и проверка — в тексте | Источники и условия — в отчёте |
+| [B16: лесенка глубин UD-Q3_K_XL full GPU @locked 2800 (rerun2/rerun3), 2026-08-26](2026-08-26_b16-ladder-q3xl-fullgpu.md) | Датированный отчёт; границы и проверка — в тексте | Источники и условия — в отчёте |
+| [Отчёт: батарея скачанных моделей (2026-08-20)](2026-08-20_multi-model-battery.md) | Датированный отчёт; границы и проверка — в тексте | Источники и условия — в отчёте |
+| [Отчёт: Book-тест A4/A5 — качество длинного контекста (2026-08-20)](2026-08-20_booktest-a4-a5.md) | Датированный отчёт; границы и проверка — в тексте | [book_test.py](../../scripts/book_test.py) |
+| [Отчёт: Qwen3.6-35B-A3B-TQ3_4S (2026-08-17)](2026-08-17_qwen3.6-35b-a3b-tq3-4s.md) | Датированный отчёт; границы и проверка — в тексте | Источники и условия — в отчёте |
+
+## QA-сводки
+
+| Документ / эксперимент | Тип и границы | Доступные runner / raw evidence |
+|---|---|---|
+| [QA battery 2026-08-29 04:13:09 — model on :8110](qa_battery_0413.md) | Историческая QA-сводка; дата/профиль — в тексте | Источники и условия — в отчёте |
+| [QA battery 2026-08-25 03:06:06 — model on :8110](qa_battery_0306.md) | Историческая QA-сводка; дата/профиль — в тексте | Источники и условия — в отчёте |
+| [QA battery 2026-08-25 01:04:00 — model on :8110](qa_battery_0104.md) | Историческая QA-сводка; дата/профиль — в тексте | Источники и условия — в отчёте |
+| [qa_battery_0101](qa_battery_0101.md) | Историческая QA-сводка; дата/профиль — в тексте | Источники и условия — в отчёте |
+
+При добавлении отчёта обновить этот индекс по [правилам документации](../document_writing.md). Исторические файлы не переименованы.
+
+## PDF-экспорты и генератор
+
+- [Mirai hybrid deployment guide (PDF)](mirai-s-hybrid-deployment-guide.pdf) — существующий экспорт; после исправления C24 не пересоздавался, сведения могут расходиться с Markdown.
+- [Mirai quickstart guide (PDF)](mirai-s-quickstart-guide.pdf) — существующий экспорт; актуальность содержимого отдельно не проверялась.
+- [Генератор hybrid PDF](generate_mirai_hybrid_guide_pdf.py) — исходный генератор; наличие файла не подтверждает соответствие исправленному профилю.

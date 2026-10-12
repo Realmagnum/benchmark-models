@@ -253,7 +253,7 @@ Fit-модели (Q3XL/Q4XL/AgentWorld): KV для CPU-слоёв в RAM → VRA
 - На 262k DFlash n4 стабилен (6/6): **122.03 t/s**, VRAM 15.94 ГБ. Long context reduces speed but no crash.
 - DFlash block sweep: n4=145.15, n8=126.25, n15=103.12 t/s @64k. Acceptance falls as block grows (n4 0.43-0.80, n8 0.26-0.62, n15 0.12-0.36); use n4, not n8/n15.
 - `abhinand` DFlash GGUF was rejected by current loader (missing flat `target_layers` metadata). `williamliao` GGUF (421060896 bytes) loads correctly; keep source provenance in reports.
-- DFlash2 is now the preferred Qwen3.6 speculative method. It is not a Gemma4 draft: the drafter is target-specific.
+- **Уточнение C18 (2026-09-30):** DFlash n4 остаётся основным режимом для длинного контекста на проверенном Qwen3.6 UD-Q3_K_XL; DFlash2 n3 выигрывал на 64k, но нестабильно проигрывал при выделенном 131k. См. [отчёт C18](RESULTS/2026-09-30_c18-dflash2-vs-dflash.md). Драфтер зависит от target; это не Gemma4 draft.
 
 ## B18 (2026-09-08) — ik_llama defer-ple не даёт пользы на Windows
 - Свежий ik_llama `fe215a8` (version 374) против старого `8337e4c` на native Qwen3.8 IQ4_KS: **18.39 vs 18.35 t/s** (+0.2%, погрешность), CUDA 12.8, locked 2800, ctx 64k, q4_0 KV.

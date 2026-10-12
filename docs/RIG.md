@@ -1,5 +1,7 @@
 # Стенд (RIG) — srv-test
 
+> Описание содержит исторические значения ОС, свободного места и старый commit mainline; перед запуском сверять среду и выбранный бинарник. Для Mirai использовать отдельный профиль из README и отчёта C24.
+
 ## Железо
 | Компонент | Значение |
 |---|---|
@@ -44,5 +46,5 @@
 - Проект: `D:\!Projects\benchmark-models\`
 - Рантайм TQ3: `runtime-tq3\build-cu12\bin\Release\llama-server.exe`
 - **Рантайм mainline (MTP merged): `runtime-mainline\build-cu12\bin\Release\llama-server.exe` (commit 34af94c, CUDA 12.8, sm_89)**
-- Скачивание моделей: `scripts/hf_download.sh` (авторизованный hf CLI; токен берётся из `.env` Hermes, в команды не печатать)
+- Скачивание моделей: `archive_legacy/hf_download.sh` (историческая процедура) (авторизованный hf CLI; токен берётся из `.env` Hermes, в команды не печатать)
 - Ссылки: CUDA 12.8.1 инсталлятор — `https://developer.download.nvidia.com/compute/cuda/12.8.1/local_installers/cuda_12.8.1_572.61_windows.exe`
