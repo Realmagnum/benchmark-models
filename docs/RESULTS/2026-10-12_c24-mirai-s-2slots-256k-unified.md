@@ -33,6 +33,7 @@
 | **Единый пул KV-кэша (`--kv-vram-cells 200000` в q4_0)** | **VRAM** | **~3 510 MiB** |
 | Запас стабильности (CUDA Headroom) | VRAM | **~2 965 MiB** |
 | **Всего в GPU VRAM** | — | **~13.4 ГБ / 16.0 ГБ** |
+| Системный лимит RAM под хвост кэша (`--cache-ram 16384`) | **RAM (DDR5)** | **16 384 MiB (16 ГБ)** |
 | Хвост при 100% заполнении обоих слотов (2 x 262k) | **RAM (DDR5)** | **~4.3 ГБ** |
 
 ---
@@ -49,8 +50,10 @@
 
 Запуск осуществляется вызовом PowerShell-скрипта на `srv-test`:
 ```powershell
-powershell -File "D:\!Projects\mirai-s-ada\run_mirai_2slots_11200.ps1"
+powershell -File "D:\!Projects\mirai-s-ada\run_mirai_11200.ps1"
 ```
+
+Команда запуска содержит аргумент `--cache-ram 16384` для жесткого ограничения системного кэша оперативной памяти host RAM.
 
 Скрипт автоматически:
 1. Задает переменные ядра Ada Lovelace (`GGML_CUDA_SHARED_POOL=1`, `GGML_MIRAI_PREFILL_PLANES=ffn`, `GGML_MIRAI_LEVELS_MIB=128`).
