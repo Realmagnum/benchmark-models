@@ -36,11 +36,11 @@
 | Упакованная маска внимания (`--kq-mask-packed`) | VRAM | ~160 MiB |
 | Compute Workspace (`-ub 1024`) | VRAM | ~450 MiB |
 | Снапшоты состояния GDN (DeltaNet rollback) | VRAM | ~300 MiB |
-| **Единый пул KV-кэша (`--kv-vram-cells 230000` в q4_0)** | **VRAM** | **~4 030 MiB** |
-| Запас стабильности (CUDA Headroom под DWM и Prefill) | VRAM | **~944 MiB** |
-| **Всего в GPU VRAM** | — | **~15.4 ГБ / 16.0 ГБ (94%)** |
+| **Единый пул KV-кэша (`--kv-vram-cells 220000` в q4_0)** | **VRAM** | **оценочно ~3 860 MiB** |
+| Запас стабильности (CUDA Headroom под DWM и Prefill) | VRAM | **не фиксирован; проверять по телеметрии** |
+| Мультимодальный проектор (`--mmproj ... --no-mmproj-offload`) | **RAM (DDR5)** | **927 607 008 bytes (~885 MiB)** |
 | Системный лимит RAM под хвост кэша (`--cache-ram 16384`) | **RAM (DDR5)** | **16 384 MiB (16 ГБ)** |
-| Хвост при 100% заполнении обоих слотов (2 x 262k) | **RAM (DDR5)** | **~5.2 ГБ** |
+| Хвост при 100% заполнении обоих слотов (2 x 262k) | **RAM (DDR5)** | **ожидается; требует измерения** |
 
 ---
 
@@ -65,9 +65,10 @@ powershell -File "D:\!Projects\mirai-s-ada\run_mirai_11200.ps1"
 
 Скрипт автоматически:
 1. Задает переменные ядра Ada Lovelace (`GGML_CUDA_SHARED_POOL=1`, `GGML_MIRAI_PREFILL_PLANES=ffn`, `GGML_MIRAI_LEVELS_MIB=128`).
-2. Выполняет `Stop-Process -Name llama-server -Force`: завершает все процессы с этим именем, без фильтра по порту. Перед повторным запуском проверить активные серверы; для изолированного benchmark этот скрипт не подходит без отдельного разрешения на остановку этих процессов.
-3. Спавнит фоновый процесс через WMI CIM, который переживает закрытие SSH-терминала.
-4. Ведет лог в `D:\!Projects\mirai-s-ada\logs\mirai_server_2slots.log`.
+2. Загружает Qwen3.8-compatible `mmproj-Qwen3.8-27B-base-f16.gguf` через `--mmproj` и оставляет его в system RAM флагом `--no-mmproj-offload`.
+3. Завершает старые инстансы на порту 11200.
+4. Спавнит фоновый процесс через WMI CIM, который переживает закрытие SSH-терминала.
+5. Ведет лог в `D:\!Projects\mirai-s-ada\logs\mirai_server_2slots.log`.
 
 ## 5. Что требуется проверить перед эксплуатационным выводом
 
