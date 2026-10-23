@@ -1,0 +1,85 @@
+{
+  "mode": "dflash_n4",
+  "context_allocated": 262144,
+  "target_chars": 210000,
+  "rows": [
+    {
+      "run": 1,
+      "wall_s": 82.08,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 66236,
+        "total_tokens": 66241,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 66236,
+        "prompt_ms": 81731.241,
+        "prompt_per_token_ms": 1.2339398665378343,
+        "prompt_per_second": 810.4122632862017,
+        "predicted_n": 5,
+        "predicted_ms": 165.536,
+        "predicted_per_token_ms": 41.384,
+        "predicted_per_second": 24.16392808815001,
+        "draft_n": 8,
+        "draft_n_accepted": 4
+      },
+      "answer": "acknowledged."
+    },
+    {
+      "run": 2,
+      "wall_s": 0.42,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 66236,
+        "total_tokens": 66241,
+        "prompt_tokens_details": {
+          "cached_tokens": 66232
+        }
+      },
+      "timings": {
+        "cache_n": 66232,
+        "prompt_n": 4,
+        "prompt_ms": 114.475,
+        "prompt_per_token_ms": 28.61875,
+        "prompt_per_second": 34.94212710198734,
+        "predicted_n": 5,
+        "predicted_ms": 120.717,
+        "predicted_per_token_ms": 30.17925,
+        "predicted_per_second": 33.13534961935767,
+        "draft_n": 8,
+        "draft_n_accepted": 4
+      },
+      "answer": "acknowledged."
+    },
+    {
+      "run": 3,
+      "wall_s": 0.41,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 66236,
+        "total_tokens": 66241,
+        "prompt_tokens_details": {
+          "cached_tokens": 66232
+        }
+      },
+      "timings": {
+        "cache_n": 66232,
+        "prompt_n": 4,
+        "prompt_ms": 114.454,
+        "prompt_per_token_ms": 28.6135,
+        "prompt_per_second": 34.948538277386554,
+        "predicted_n": 5,
+        "predicted_ms": 121.312,
+        "predicted_per_token_ms": 30.328,
+        "predicted_per_second": 32.97283038776049,
+        "draft_n": 8,
+        "draft_n_accepted": 4
+      },
+      "answer": "acknowledged."
+    }
+  ]
+}

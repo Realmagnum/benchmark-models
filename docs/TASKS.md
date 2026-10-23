@@ -77,7 +77,7 @@
 
 ---
 
-**C15 — `SC117/Qwen3.6-35B-A3B-uncensored-heretic-Native-MTP-Preserved-APEX-GGUF` (вариант APEX-I-Compact или APEX-I-Balanced, ~21.9 GB)**
+**C15 ✅ — `SC117/Qwen3.6-35B-A3B-uncensored-heretic-Native-MTP-Preserved-APEX-GGUF` (APEX-I-Compact, ~17 GB)**
 
 Цель: проверить, не деградирует ли качество heretic-abliteration + APEX-квантования относительно стандартного unsloth UD-Q3_K_M.
 
@@ -92,6 +92,8 @@
 
 **Критерий «прошёл»:** NIAH PASS до ≥196k; LiveCodeBench ≥50% (ориг. Q3_K_XL/MTP не тестировался на LCB — Bonsai C14 даёт ориентир 70%); TG ≥40 t/s @64k с DFlash.  
 **Артефакты:** `scripts/c15_apex_mtp_bench.py`, `docs/RESULTS/2026-xx-xx_c15-sc117-apex-mtp.md`.
+
+**Вердикт (2026-09-30):** native MTP n3 — практический режим: exact retrieval PASS до **251,813** реальных токенов и **43/50 (86%)** LiveCodeBench Lite. DFlash n4 также стабилен до 251,813, но уступает на всех ключевых long-context глубинах и не проходит формальный speed-порог C15: 29.58 t/s @64k против требуемых ≥40. C15 закрыта как отрицательный результат для DFlash-скорости, но положительный для long context и качества. Отчёт: `docs/RESULTS/2026-09-30_c15-sc117-apex-mtp.md`.
 
 ---
 
