@@ -116,7 +116,7 @@
 
 ---
 
-**C17 — `varjosoft/Qwen3.6-35B-A3B-TQ-apex3` + конвертация MTP-головы в Q8_0 GGUF (~18.6 GB)**
+**C17 ⏳ — `varjosoft/Qwen3.6-35B-A3B-TQ-apex3` + конвертация MTP-головы в Q8_0 GGUF (~18.6 GB)**
 
 Цель: верифицировать, запускается ли TurboQuant в llama.cpp mainline на Windows без кастомного рантайма, и если да — сравнить quality (GSM8K-proxy: HumanEval) против UD-Q3_K_XL.
 
@@ -134,6 +134,8 @@
 
 **Критерий «прошёл»:** успешный старт llama-server + NIAH ≥196k; HumanEval ≥7/10; LiveCodeBench ≥60%.
 **Артефакты:** `scripts/c17_tqapex3_bench.py`, `docs/RESULTS/2026-xx-xx_c17-tqapex3.md`.
+
+**Статус (2026-09-30): ждёт GGUF-конвертацию.** В локальном хранилище нет ни исходного TQ-apex3, ни готового GGUF. Предварительная проверка mainline-конвертера показала, что для нативного формата `tq3_native` нет входного импортёра; среды конвертации также не содержат требуемых Python-зависимостей. Поэтому запуск, NIAH, HumanEval и LiveCodeBench пока не выполнялись. Детали и условия разблокировки: `docs/RESULTS/2026-09-30_c17-tqapex3-preflight.md`.
 
 ---
 
