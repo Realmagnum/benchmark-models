@@ -17,7 +17,7 @@ set FIT_CTX=%CTX%
 REM CUDA 12.8 DLL обязательны
 set PATH=C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.8\bin;%PATH%
 
-"D:\AI\runtimes\benchmark-models\runtime-mainline\build-cu12\bin\Release\llama-server.exe" ^
+"D:\AI\runtimes\runtime-mainline\build-cu12\bin\Release\llama-server.exe" ^
  -m "D:\AI\models\hf\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-MTP-UD-Q4_K_XL.gguf" ^
  --mmproj "D:\AI\models\hf\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\mmproj-F32.gguf" ^
  --alias local ^

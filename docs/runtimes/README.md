@@ -24,8 +24,8 @@
 
 Канонические runtime bundle/build-output корни в `D:\AI\runtimes`:
 
-- `benchmark-models\runtime-mainline`, `runtime-mirai`, `runtime-ik`, `runtime-ik-fresh`, `runtime-tq3`, `runtime-prism-b10709-cuda`, `src-llama`;
-- `benchmark-models\dflash2-convert-venv` (Python build environment for converter utilities; not an inference engine);
+- `runtime-mainline`, `runtime-mirai`, `runtime-ik`, `runtime-ik-fresh`, `runtime-tq3`, `runtime-prism-b10709-cuda`, `src-llama`;
+- `dflash2-convert-venv` (Python build environment for converter utilities; not an inference engine);
 - `llama-swap\llama-b11815-cuda12.4`, `llama-swap-experiments\bonsai2-20261020`, `llama-swap-experiments\bonsai2-dual-20261020`;
 - `mirai-s`, `saluki\ninfer`, `strata\build`, `strata\engine`, `strata-qns\build-win-pinned`, `legacy-llama`, `legacy-llama-new`.
 

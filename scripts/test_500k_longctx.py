@@ -24,7 +24,7 @@ def wait_for_server(port, timeout=300):
 
 def run_500k_benchmark():
     model_path = "D:/AI/models/hf/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf"
-    server_exe = "D:/AI/runtimes/benchmark-models/runtime-mainline/build-cu12/bin/Release/llama-server.exe"
+    server_exe = "D:/AI/runtimes/runtime-mainline/build-cu12/bin/Release/llama-server.exe"
     out_md = "D:/!Projects/benchmark-models/docs/RESULTS/2026-09-02_500k_longctx_test.md"
     
     print("=== 500K LONG CONTEXT BENCHMARK ===")

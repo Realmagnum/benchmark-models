@@ -12,8 +12,8 @@ PORT = 8110
 CTX = int(sys.argv[1]) if len(sys.argv) > 1 else 65536
 NREP = int(sys.argv[2]) if len(sys.argv) > 2 else 4
 RUNTIMES = [
-    ("50f068f", r"D:\AI\runtimes\benchmark-models\src-llama\build-cu12\bin\llama-server.exe"),
-    ("458681e", r"D:\AI\runtimes\benchmark-models\src-llama\build-cu12-e1\bin\llama-server.exe"),
+    ("50f068f", r"D:\AI\runtimes\src-llama\build-cu12\bin\llama-server.exe"),
+    ("458681e", r"D:\AI\runtimes\src-llama\build-cu12-e1\bin\llama-server.exe"),
 ]
 PROMPTS = [
     "Write a Python function to compute the nth Fibonacci number and explain it.\n",

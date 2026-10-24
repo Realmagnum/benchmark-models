@@ -2,7 +2,7 @@
 """D6 v3: TG-замер mmap vs --load-mode none на baseline (full GPU), 3 прогона x 128 ток."""
 import json, os, subprocess, sys, time, urllib.request
 
-SERVER = r"D:\AI\runtimes\benchmark-models\src-llama\build-cu12\bin\llama-server.exe"
+SERVER = r"D:\AI\runtimes\src-llama\build-cu12\bin\llama-server.exe"
 MODEL = r"D:/AI/models/hf/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf"
 MMPROJ = r"D:/AI/models/hf/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/mmproj-F32.gguf"
 LOG_NONE = r"D:\!Projects\benchmark-models\downloads\d6_nommap_server.log"

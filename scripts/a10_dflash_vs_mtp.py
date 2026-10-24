@@ -6,7 +6,7 @@ Usage: python a10_dflash_vs_mtp.py [ctx=65536] [nrep=4]
 import json, os, subprocess, sys, time, urllib.request
 
 ROOT=r"D:\!Projects\benchmark-models"
-SERVER=r"D:\AI\runtimes\benchmark-models\src-llama\build-cu12-e1\bin\llama-server.exe"
+SERVER=r"D:\AI\runtimes\src-llama\build-cu12-e1\bin\llama-server.exe"
 MODEL=r"D:/AI/models/hf/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf"
 MTP=r"D:/AI/models/hf/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-MTP-UD-Q3_K_XL.gguf"
 DFLASH=r"D:/AI/models/hf/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-DFlash-Q8_0.gguf"

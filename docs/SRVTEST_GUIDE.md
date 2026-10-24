@@ -6,7 +6,7 @@
 - **Хост**: Windows SRV-test.
 - **GPU**: NVIDIA GeForce RTX 4060 Ti 16 GB (Ada, sm_89).
 - **CUDA**: 12.8 (nvcc 12.8 быстрее 13.2 на архитектуре Ada).
-- **Путь к сборкам**: `D:\!Projects\benchmark-models\runtime-*`.
+- **Путь к сборкам**: `D:\AI\runtimes\runtime-*`.
   - `runtime-mainline\build-cu12`: ggml-org/llama.cpp (рекомендуется по умолчанию; стандартные K-кванты, MTP, DFlash).
   - `runtime-tq3\build-cu12`: turbo-tan/llama.cpp-tq3 (для TQ3_4S и tq3_0 KV-кэша).
   - `runtime-ik\build-cu12`: ikawrakow/ik_llama.cpp (для IQ4_KS/IQ4_KT).

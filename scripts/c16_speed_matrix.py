@@ -9,7 +9,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SERVER = Path(r"D:\AI\runtimes\benchmark-models\src-llama\build-cu12\bin\llama-server.exe")
+SERVER = Path(r"D:\AI\runtimes\src-llama\build-cu12\bin\llama-server.exe")
 MODEL = Path(r"D:\AI\models\hf\localweights\Qwen3.6-35B-A3B-MTP-IQ4_XS-Q8nextn-GGUF\Qwen3.6-35B-A3B-MTP-IQ4_XS-Q8nextn.gguf")
 DRAFT = Path(r"D:\AI\models\hf\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-DFlash-williamliao-Q8_0.gguf")
 PORT = 18110

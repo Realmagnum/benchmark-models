@@ -2,7 +2,7 @@
 import json, subprocess, time, urllib.request
 from pathlib import Path
 ROOT=Path(r"D:\!Projects\benchmark-models"); SCRIPT=ROOT/'scripts'
-SERVER=ROOT/'src-llama/llama.cpp/build-cu12-e1/bin/llama-server.exe'
+SERVER=Path(r"D:\AI\runtimes\src-llama\build-cu12-e1\bin\llama-server.exe")
 MODEL=Path(r"D:\AI\models\hf\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf")
 DRAFT=Path(r"D:\AI\models\hf\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-DFlash-williamliao-Q8_0.gguf")
 PORT=8110; CTX=262144; BASE=f'http://127.0.0.1:{PORT}'

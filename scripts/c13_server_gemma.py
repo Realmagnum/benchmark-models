@@ -6,7 +6,7 @@ dense 12B -> full GPU (-ngl 999). Рантайм mainline (CUDA 12.8, MTP merged
 """
 import os, subprocess, sys, time
 
-SERVER = r"D:\AI\runtimes\benchmark-models\runtime-mainline\build-cu12\bin\Release\llama-server.exe"
+SERVER = r"D:\AI\runtimes\runtime-mainline\build-cu12\bin\Release\llama-server.exe"
 MDIR   = r"D:/AI/models/hf/yuxinlu1/gemma-4-12B-agentic-fable5-composer2.5-v2-3.5x-tau2-GGUF"
 MODEL  = MDIR + "/gemma4-v2-Q6_K.gguf"
 DRAFT  = MDIR + "/gemma-4-12B-it-MTP-Q8_0.gguf"

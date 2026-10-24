@@ -2,7 +2,7 @@
 """A10: fair sweep baseline vs MTP vs DFlash on Qwen3.6-35B-A3B."""
 import json, os, subprocess, sys, time, urllib.request
 ROOT=r"D:\!Projects\benchmark-models"
-SERVER=r"D:\AI\runtimes\benchmark-models\src-llama\build-cu12-e1\bin\llama-server.exe"
+SERVER=r"D:\AI\runtimes\src-llama\build-cu12-e1\bin\llama-server.exe"
 MDIR=r"D:/AI/models/hf/unsloth/Qwen3.6-35B-A3B-MTP-GGUF"
 MODEL=MDIR+"/Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf"
 MTP=MDIR+"/Qwen3.6-35B-A3B-MTP-UD-Q3_K_XL.gguf"

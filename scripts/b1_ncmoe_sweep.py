@@ -5,7 +5,7 @@ import json, os, socket, subprocess, sys, time, urllib.request
 
 PORT = 8110
 BASE = "http://127.0.0.1:%d" % PORT
-SERVER = r"D:\AI\runtimes\benchmark-models\runtime-mainline\build-cu12\bin\Release\llama-server.exe"
+SERVER = r"D:\AI\runtimes\runtime-mainline\build-cu12\bin\Release\llama-server.exe"
 MODEL = r"D:/AI/models/hf/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-MTP-UD-Q4_K_XL.gguf"
 LOGDIR = r"D:\!Projects\benchmark-models\scripts"
 OUT = os.path.join(LOGDIR, "b1_ncmoe_sweep_results.jsonl")

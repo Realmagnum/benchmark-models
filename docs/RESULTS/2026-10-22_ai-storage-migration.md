@@ -9,7 +9,7 @@
 - Создан [catalog_models.yaml](../../catalog_models.yaml). Валидатор: [validate_ai_catalog.py](../../scripts/validate_ai_catalog.py); staging runner: [stage_ai_storage.ps1](../../scripts/stage_ai_storage.ps1); обновление consumers/evidence: [refresh_ai_catalog.py](../../scripts/refresh_ai_catalog.py).
 - Launchers llama-swap для Sage, Mirai, Saluki, Bonsai, QNS и Strata используют канонические model paths. CPU-ASR/HF-ASR adapters также переведены на новые model paths. Подготовительные профили Strata IQ3 пересозданы и проверены с `D:\AI\models` и `D:\AI\runtimes`.
 - Перенесён в canonical runtime store и установленный Strata engine (`D:\AI\runtimes\strata\engine`); исторический путь сохранён как junction. Runtime bundles/build outputs каталогизированы в `D:\AI\runtimes`; исходные Git/source деревья оставлены на месте.
-- Виртуальное окружение конвертера DFlash2 из `benchmark-models/downloads` также вынесено в `D:\AI\runtimes\benchmark-models\dflash2-convert-venv`; старый путь работает через junction.
+- Виртуальное окружение конвертера DFlash2 из `benchmark-models/downloads` также вынесено в `D:\AI\runtimes\dflash2-convert-venv`; старый путь работает через junction.
 - Расширена инвентаризация на LM Studio/HF, GPT-SoVITS, CosyVoice, ComfyUI, VoxCPM2, Chatterbox и VibeVoice. ComfyUI получил `extra_model_paths.yaml` с базой `D:/AI`.
 
 ## Проверка через llama-swap

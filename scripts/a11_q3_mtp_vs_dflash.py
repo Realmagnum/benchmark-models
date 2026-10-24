@@ -3,7 +3,7 @@
 import gzip,json,subprocess,time,urllib.request,os
 from pathlib import Path
 ROOT=Path(r"D:\!Projects\benchmark-models"); S=ROOT/'scripts'; MD=Path(r"D:\AI\models\hf\unsloth\Qwen3.6-35B-A3B-MTP-GGUF")
-SERVER=ROOT/'src-llama/llama.cpp/build-cu12-e1/bin/llama-server.exe'; PORT=8110; CTX=262144; BASE=f'http://127.0.0.1:{PORT}'
+SERVER=Path(r"D:\AI\runtimes\src-llama\build-cu12-e1\bin\llama-server.exe"); PORT=8110; CTX=262144; BASE=f'http://127.0.0.1:{PORT}'
 TARGET=MD/'Qwen3.6-35B-A3B-MTP-UD-Q3_K_XL.gguf'; DFLASH=MD/'Qwen3.6-35B-A3B-DFlash-williamliao-Q8_0.gguf'
 TARGETS=[65536,131072,196608,245000]; PICKS=[0,1,2,5,10,20,30,40,50,100]
 PROMPTS=['Write a Python function to compute the nth Fibonacci number and explain it.','Explain in detail how TCP three-way handshake works.','Write a regex to validate IPv4 addresses in Python.','Describe the main data structures in Python and their use cases.']
