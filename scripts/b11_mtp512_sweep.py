@@ -10,9 +10,9 @@ import json, os, socket, subprocess, sys, time, urllib.request
 
 PORT = 8110
 BASE = "http://127.0.0.1:%d" % PORT
-SERVER = r"D:\!Projects\benchmark-models\src-llama\llama.cpp\build-cu12\bin\llama-server.exe"
-MODEL = r"D:/LMStudio/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf"
-MMPROJ = r"D:/LMStudio/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/mmproj-F32.gguf"
+SERVER = r"D:\AI\runtimes\src-llama\build-cu12\bin\llama-server.exe"
+MODEL = r"D:/AI/models/hf/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf"
+MMPROJ = r"D:/AI/models/hf/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/mmproj-F32.gguf"
 LOGDIR = r"D:\!Projects\benchmark-models\scripts"
 OUT = os.path.join(LOGDIR, "b11_mtp512_results.jsonl")
 DEPTH = 50000          # глубина префикса (токенов)

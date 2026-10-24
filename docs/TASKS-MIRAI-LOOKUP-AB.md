@@ -1,11 +1,11 @@
 # Комплексная задача C21: Mirai S Qwen3.8-27B — Baseline vs Native MTP vs Prompt-Lookup vs MTP+Lookup на RTX 4060 Ti 16 GB
 
-> **Статус:** in-progress / executing  
-> **Дата:** 2026-10-05  
-> **Приоритет:** наивысший  
-> **Контур:** `srv-test`, RTX 4060 Ti 16 GB (Ada Lovelace, sm_89), Windows 11 25H2, runtime `D:\!Projects\benchmark-models\runtime-mirai`  
-> **Модель:** `D:\LMStudio\models\alesha-pro\Qwen3.8-27B-S-mirai-GGUF\Qwen3.8-27B-S-mirai.gguf` (2.4-bit QTIP trellis, 10.4 GB)  
-> **Основа:** Исследование масштабирования скорости в `HyperQwen` (Prompt Lookup Drafting + MTP) и форк `llama.cpp-mirai-s`  
+> **Статус:** in-progress / executing
+> **Дата:** 2026-10-05
+> **Приоритет:** наивысший
+> **Контур:** `srv-test`, RTX 4060 Ti 16 GB (Ada Lovelace, sm_89), Windows 11 25H2, runtime `D:\AI\runtimes\runtime-mirai`
+> **Модель:** `D:\LMStudio\models\alesha-pro\Qwen3.8-27B-S-mirai-GGUF\Qwen3.8-27B-S-mirai.gguf` (2.4-bit QTIP trellis, 10.4 GB)
+> **Основа:** Исследование масштабирования скорости в `HyperQwen` (Prompt Lookup Drafting + MTP) и форк `llama.cpp-mirai-s`
 
 ---
 

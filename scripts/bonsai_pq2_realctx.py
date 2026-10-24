@@ -1,8 +1,8 @@
 import json, os, subprocess, time, urllib.request, threading, csv
 from pathlib import Path
 
-R=Path(r'D:\!Projects\benchmark-models\runtime-prism-b10709-cuda')
-M=Path(r'D:\LMStudio\models\prism-ml\Ternary-Bonsai-2-27B-gguf\Ternary-Bonsai-2-27B-PQ2_0.gguf')
+R=Path(r'D:\AI\runtimes\runtime-prism-b10709-cuda')
+M=Path(r'D:\AI\models\hf\prism-ml\Ternary-Bonsai-2-27B-gguf\Ternary-Bonsai-2-27B-PQ2_0.gguf')
 BOOK=Path(r'D:\!Projects\benchmark-models\corpus\pg2600.txt')
 BASE='http://127.0.0.1:8098'
 POINTS=[512,4096,16384,32768,65536,131072,196608,245000,260000]

@@ -1,8 +1,8 @@
 {
   "config": {
     "name": "dflash_n4",
-    "target": "D:\\LMStudio\\models\\unsloth\\Qwen3.6-35B-A3B-MTP-GGUF\\Qwen3.6-35B-A3B-MTP-UD-Q3_K_XL.gguf",
-    "draft": "D:\\LMStudio\\models\\unsloth\\Qwen3.6-35B-A3B-MTP-GGUF\\Qwen3.6-35B-A3B-DFlash-williamliao-Q8_0.gguf",
+    "target": "D:\\AI\\models\\hf\\unsloth\\Qwen3.6-35B-A3B-MTP-GGUF\\Qwen3.6-35B-A3B-MTP-UD-Q3_K_XL.gguf",
+    "draft": "D:\\AI\\models\\hf\\unsloth\\Qwen3.6-35B-A3B-MTP-GGUF\\Qwen3.6-35B-A3B-DFlash-williamliao-Q8_0.gguf",
     "spec_type": "draft-dflash",
     "nmax": 4,
     "runtime": "458681e",

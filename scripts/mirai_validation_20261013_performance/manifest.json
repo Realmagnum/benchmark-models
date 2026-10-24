@@ -1,0 +1,36 @@
+{
+  "created_utc": "2026-10-13T04:50:33.168985+00:00",
+  "output": "D:\\!Projects\\benchmark-models\\scripts\\mirai_validation_20261013_performance",
+  "argv": [
+    "D:\\!Projects\\benchmark-models\\scripts\\mirai_validation_20261013.py",
+    "--phase",
+    "performance",
+    "--output",
+    "D:\\!Projects\\benchmark-models\\scripts\\mirai_validation_20261013_performance"
+  ],
+  "binary": "D:\\AI\\runtimes\\mirai-s\\llama-server.exe",
+  "binary_sha256": "b631e1acd3e124859391fb9baa722b2b57e66610c63d1be8684ad4a19ffbd345",
+  "runtime_sha256": {
+    "cublas64_13.dll": "60bbba8868290311e9c1657b2193ddec667744eb555ff843f87acb7c039f9efa",
+    "cublasLt64_13.dll": "cad63434448e7141629e240ea093ad596a7ef6a0f67b468ba9bc1df6e1eeee33",
+    "cudart64_13.dll": "d26fd1c2629594759af569a5252f94e4568d4ebeca67dc323834deb141aa278a",
+    "ggml-base.dll": "701e2915f2c51645041db7ec5c06c6f38ae993c550a934fad54e32adb01b9f21",
+    "ggml-cpu.dll": "0e77bdd40b5c3b2795d228900b11037c439eaef856d62a67048581a259903dee",
+    "ggml-cuda.dll": "4fe2aa08f8251c124fa3debd5d1841ded000a58203de392eeeaf61ac4105f241",
+    "ggml.dll": "33b2345385c4b90c84b6cbe30d91c3ac5e96dd47047a81663c5925590c1fa9bb",
+    "llama-common.dll": "1223117b2cc2cf101655d8e90dd7786a8d495e57ae01ab3831fdf086f4ffead6",
+    "llama-perplexity-impl.dll": "2afe958f1d5129c49e99e4b7c0490b57fef71cdbd7a7bdbba3b04a7ba6883511",
+    "llama-server-impl.dll": "dcf455832afd074cf2c31b066e4499e8372b83174202ab9726979d2a7cbe6efc",
+    "llama.dll": "ccb2c6afbfddda73502d36cddb53c5dbf1dcc6ae8f71ec5df5baef85425b89ec",
+    "mtmd.dll": "465b7bd0019978716b890fceb63d0d100736687de996871c6a33e62116846736",
+    "nvJitLink_130_0.dll": "6044faf21b4979502588ff9319521dd21a42b9068239d3291e53bc5a063b09bf",
+    "nvvm64_40_0.dll": "09e6a41c1b9885afaaaafec78f48ef1e903bd2a226bbc70284f5a2563fecf04c"
+  },
+  "model_sha256": "5aa4365c3362983e52ff71d8ec2452c2e2e199e299f91594dc85523aa62a43ce",
+  "template_sha256": "ac4c9d7d9d7cee2ad2293821512633d12deced846a433b30aff0f02d9e3a312c",
+  "control_vector_sha256": "3f3432d09822864e0bcb4aff27f52ef58424fa92734e352a6abe67c2b570d879",
+  "binary_version": "version: 0.2.0-dev (build 10795, commit 9b28b6057)\nbuilt with MSVC 19.44.35228.0 for Windows AMD64\n",
+  "gpu": "name, driver_version, memory.total [MiB]\nNVIDIA GeForce RTX 4060 Ti, 610.88, 16380 MiB\n",
+  "ada_commit": "0204c8706e7f70df02df95e61122ee059f69e8b0",
+  "benchmark_commit": "354a3852b5ee6bc27e7ba0ccb3489e7b62f8a964"
+}

@@ -1,11 +1,11 @@
 # Отчёт C22: Mirai-S Qwen3.8-27B — Лестница контекста 32k, 64k, 128k, 170k на RTX 4060 Ti 16 GB
 
-> **Дата проведения:** 2026-10-06  
-> **Контур:** `srv-test` (Intel Core i5-12500, 64 GB RAM, NVIDIA GeForce RTX 4060 Ti 16 GB, Ada Lovelace sm_89, драйвер 610.88, CUDA 13.3, Windows 11 25H2)  
-> **Модель:** `D:\LMStudio\models\alesha-pro\Qwen3.8-27B-S-mirai-GGUF\Qwen3.8-27B-S-mirai.gguf` (2.4-bit QTIP trellis, 10.4 GB)  
-> **Рантайм:** `D:\!Projects\benchmark-models\runtime-mirai\build-cu12\bin\Release\llama-server.exe`  
-> **Конфигурация инференса:** `-c 190000 -np 1 -ctk q4_0 -ctv q4_0 -fa on --spec-type draft-mtp,ngram-simple --spec-draft-n-max 3 -n 4 -m 24 -b 1024 -ub 512 -ngl 99 --fit off`  
-> **Скрипт бенчмарка:** `scripts/bench_context_ladder.py`, сырые данные: `scripts/bench_context_ladder.json`  
+> **Дата проведения:** 2026-10-06
+> **Контур:** `srv-test` (Intel Core i5-12500, 64 GB RAM, NVIDIA GeForce RTX 4060 Ti 16 GB, Ada Lovelace sm_89, драйвер 610.88, CUDA 13.3, Windows 11 25H2)
+> **Модель:** `D:\LMStudio\models\alesha-pro\Qwen3.8-27B-S-mirai-GGUF\Qwen3.8-27B-S-mirai.gguf` (2.4-bit QTIP trellis, 10.4 GB)
+> **Рантайм:** `D:\AI\runtimes\runtime-mirai\build-cu12\bin\Release\llama-server.exe`
+> **Конфигурация инференса:** `-c 190000 -np 1 -ctk q4_0 -ctv q4_0 -fa on --spec-type draft-mtp,ngram-simple --spec-draft-n-max 3 -n 4 -m 24 -b 1024 -ub 512 -ngl 99 --fit off`
+> **Скрипт бенчмарка:** `scripts/bench_context_ladder.py`, сырые данные: `scripts/bench_context_ladder.json`
 
 ---
 

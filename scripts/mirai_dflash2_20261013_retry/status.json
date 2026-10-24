@@ -1,0 +1,6 @@
+{
+  "stage": "failed",
+  "utc": "2026-10-13T11:57:12.020957+00:00",
+  "error": "dflash2_n3_16000: retrieval/infrastructure failed",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\!Projects\\benchmark-models\\scripts\\mirai_dflash2_20261013.py\", line 141, in main\n    if not retrieval.get('capacity_pass'): raise RuntimeError(f'{tag}: retrieval/infrastructure failed')\n                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: dflash2_n3_16000: retrieval/infrastructure failed\n"
+}

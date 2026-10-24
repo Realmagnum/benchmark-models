@@ -6,10 +6,10 @@ from pathlib import Path
 
 ROOT = Path(r"D:\!Projects\benchmark-models")
 OUT = ROOT / "scripts" / "c18_dflash2_vs_dflash_results.json"
-SERVER = ROOT / "runtime-mainline" / "build-cu128-dflash2-v2" / "bin" / "Release" / "llama-server.exe"
-MODEL = Path(r"D:\LMStudio\models\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-MTP-UD-Q3_K_XL.gguf")
-DFLASH = Path(r"D:\LMStudio\models\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-DFlash-williamliao-Q8_0.gguf")
-DFLASH2 = Path(r"D:\LMStudio\models\incoai\Qwen3.6-35B-A3B-DFlash2\Qwen3.6-35B-A3B-DFlash2-Q8_0.gguf")
+SERVER = Path(r"D:\AI\runtimes\runtime-mainline\build-cu128-dflash2-v2\bin\Release\llama-server.exe")
+MODEL = Path(r"D:\AI\models\hf\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-MTP-UD-Q3_K_XL.gguf")
+DFLASH = Path(r"D:\AI\models\hf\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-DFlash-williamliao-Q8_0.gguf")
+DFLASH2 = Path(r"D:\AI\models\hf\incoai\Qwen3.6-35B-A3B-DFlash2\Qwen3.6-35B-A3B-DFlash2-Q8_0.gguf")
 PORT = 18118
 BASE = f"http://127.0.0.1:{PORT}"
 PROMPTS = [

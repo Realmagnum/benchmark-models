@@ -1,0 +1,67 @@
+{
+  "init": {
+    "vram_peak_mib": 13105.0,
+    "host_avail_min_mib": 33375,
+    "full_prompt_busy_samples": 0
+  },
+  "smoke": {
+    "vram_peak_mib": 15356.0,
+    "host_avail_min_mib": 32460,
+    "full_prompt_busy_samples": 0
+  },
+  "quality": {
+    "vram_peak_mib": 15724.0,
+    "host_avail_min_mib": 27471,
+    "full_prompt_busy_samples": 0
+  },
+  "single_128000": {
+    "vram_peak_mib": 15763.0,
+    "host_avail_min_mib": 31204,
+    "full_prompt_busy_samples": 0
+  },
+  "dual_128000": {
+    "vram_peak_mib": 15779.0,
+    "host_avail_min_mib": 30749,
+    "full_prompt_busy_samples": 0
+  },
+  "single_150000": {
+    "vram_peak_mib": 15687.0,
+    "host_avail_min_mib": 31322,
+    "full_prompt_busy_samples": 0
+  },
+  "dual_150000": {
+    "vram_peak_mib": 15706.0,
+    "host_avail_min_mib": 30806,
+    "full_prompt_busy_samples": 0
+  },
+  "single_180000": {
+    "vram_peak_mib": 15715.0,
+    "host_avail_min_mib": 31359,
+    "full_prompt_busy_samples": 0
+  },
+  "dual_180000": {
+    "vram_peak_mib": 15713.0,
+    "host_avail_min_mib": 30850,
+    "full_prompt_busy_samples": 0
+  },
+  "single_200000": {
+    "vram_peak_mib": 15702.0,
+    "host_avail_min_mib": 31452,
+    "full_prompt_busy_samples": 0
+  },
+  "dual_200000": {
+    "vram_peak_mib": 15702.0,
+    "host_avail_min_mib": 29994,
+    "full_prompt_busy_samples": 0
+  },
+  "single_250000": {
+    "vram_peak_mib": 15698.0,
+    "host_avail_min_mib": 31178,
+    "full_prompt_busy_samples": 0
+  },
+  "dual_250000": {
+    "vram_peak_mib": 15702.0,
+    "host_avail_min_mib": 30431,
+    "full_prompt_busy_samples": 0
+  }
+}

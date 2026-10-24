@@ -45,7 +45,7 @@ DFlash model requires 'target_layers' in GGUF metadata
 Использовался свежий mainline llama.cpp:
 
 ```text
-D:\!Projects\benchmark-models\src-llama\llama.cpp\build-cu12-e1\bin\llama-server.exe
+D:\AI\runtimes\src-llama\build-cu12-e1\bin\llama-server.exe
 version: 0.3.0-dev (build 51, commit 458681e)
 ```
 

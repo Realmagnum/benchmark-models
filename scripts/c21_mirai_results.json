@@ -1,0 +1,226 @@
+[
+  {
+    "name": "M0_baseline",
+    "gpu_state": "9403 MiB, 6707 MiB, 2595 MHz",
+    "results": {
+      "free_generation": {
+        "runs": [
+          {
+            "wall_sec": 10.08,
+            "predicted_n": 250,
+            "predicted_per_second": 25.21,
+            "prompt_n": 34,
+            "prompt_per_second": 214.52,
+            "draft_acceptance": null,
+            "content_preview": "\n\n<think>\nThe user wants a Python class called `TokenBucketRateLimiter` that:\n1. Uses thread safety with RLock (reentrant lock)\n2. Implements leaky bucket rate limiting (note: they said \"TokenBucketRa"
+          },
+          {
+            "wall_sec": 10.09,
+            "predicted_n": 250,
+            "predicted_per_second": 25.2,
+            "prompt_n": 34,
+            "prompt_per_second": 232.98,
+            "draft_acceptance": null,
+            "content_preview": "\n\n<think>\nThe user wants a Python class called `TokenBucketRateLimiter` that:\n1. Uses thread safety with RLock (reentrant lock)\n2. Implements leaky bucket rate limiting (note: they said \"TokenBucketRa"
+          }
+        ],
+        "best_tg_tps": 25.21,
+        "prompt_tps": 214.52,
+        "draft_acceptance": null
+      },
+      "refactoring_lookup": {
+        "runs": [
+          {
+            "wall_sec": 14.52,
+            "predicted_n": 350,
+            "predicted_per_second": 25.2,
+            "prompt_n": 363,
+            "prompt_per_second": 542.69,
+            "draft_acceptance": null,
+            "content_preview": "\n\n<think>\nThe user wants me to refactor a Python database repository class to:\n1. Add async support (`async def`)\n2. Replace `UserModel` queries with async SQLAlchemy 2.0 select statements (`select(Us"
+          },
+          {
+            "wall_sec": 14.54,
+            "predicted_n": 350,
+            "predicted_per_second": 25.2,
+            "prompt_n": 363,
+            "prompt_per_second": 539.77,
+            "draft_acceptance": null,
+            "content_preview": "\n\n<think>\nThe user wants me to refactor a Python database repository class to:\n1. Add async support (`async def`)\n2. Replace `UserModel` queries with async SQLAlchemy 2.0 select statements (`select(Us"
+          }
+        ],
+        "best_tg_tps": 25.2,
+        "prompt_tps": 542.69,
+        "draft_acceptance": null
+      }
+    }
+  },
+  {
+    "name": "M1_mtp_n3",
+    "gpu_state": "10453 MiB, 5657 MiB, 2595 MHz",
+    "results": {
+      "free_generation": {
+        "runs": [
+          {
+            "wall_sec": 5.19,
+            "predicted_n": 250,
+            "predicted_per_second": 50.16,
+            "prompt_n": 34,
+            "prompt_per_second": 185.8,
+            "draft_acceptance": null,
+            "content_preview": "\n\n<think>\nThe user wants a Python class called `TokenBucketRateLimiter` that:\n1. Uses thread safety with RLock (reentrant lock)\n2. Implements leaky bucket rate limiting (note: they said \"TokenBucketRa"
+          },
+          {
+            "wall_sec": 5.2,
+            "predicted_n": 250,
+            "predicted_per_second": 50.2,
+            "prompt_n": 34,
+            "prompt_per_second": 189.82,
+            "draft_acceptance": null,
+            "content_preview": "\n\n<think>\nThe user wants a Python class called `TokenBucketRateLimiter` that:\n1. Uses thread safety with RLock (reentrant lock)\n2. Implements leaky bucket rate limiting (note: they said \"TokenBucketRa"
+          }
+        ],
+        "best_tg_tps": 50.2,
+        "prompt_tps": 189.82,
+        "draft_acceptance": null
+      },
+      "refactoring_lookup": {
+        "runs": [
+          {
+            "wall_sec": 7.85,
+            "predicted_n": 350,
+            "predicted_per_second": 48.9,
+            "prompt_n": 363,
+            "prompt_per_second": 507.59,
+            "draft_acceptance": null,
+            "content_preview": "\n\n<think>\nThe user wants me to refactor a Python database repository class to:\n1. Add async support (`async def`)\n2. Replace `UserModel` queries with async SQLAlchemy 2.0 select statements (`select(Us"
+          },
+          {
+            "wall_sec": 7.79,
+            "predicted_n": 350,
+            "predicted_per_second": 49.32,
+            "prompt_n": 363,
+            "prompt_per_second": 508.3,
+            "draft_acceptance": null,
+            "content_preview": "\n\n<think>\nThe user wants me to refactor a Python database repository class to:\n1. Add async support (`async def`)\n2. Replace `UserModel` queries with async SQLAlchemy 2.0 select statements (`select(Us"
+          }
+        ],
+        "best_tg_tps": 49.32,
+        "prompt_tps": 508.3,
+        "draft_acceptance": null
+      }
+    }
+  },
+  {
+    "name": "M2_lookup",
+    "gpu_state": "9403 MiB, 6707 MiB, 2595 MHz",
+    "results": {
+      "free_generation": {
+        "runs": [
+          {
+            "wall_sec": 10.23,
+            "predicted_n": 250,
+            "predicted_per_second": 24.82,
+            "prompt_n": 34,
+            "prompt_per_second": 227.35,
+            "draft_acceptance": null,
+            "content_preview": "\n\n<think>\nThe user wants a Python class called `TokenBucketRateLimiter` that:\n1. Uses thread safety with RLock (reentrant lock)\n2. Implements leaky bucket rate limiting (note: they said \"TokenBucketRa"
+          },
+          {
+            "wall_sec": 10.23,
+            "predicted_n": 250,
+            "predicted_per_second": 24.87,
+            "prompt_n": 34,
+            "prompt_per_second": 215.93,
+            "draft_acceptance": null,
+            "content_preview": "\n\n<think>\nThe user wants a Python class called `TokenBucketRateLimiter` that:\n1. Uses thread safety with RLock (reentrant lock)\n2. Implements leaky bucket rate limiting (note: they said \"TokenBucketRa"
+          }
+        ],
+        "best_tg_tps": 24.87,
+        "prompt_tps": 215.93,
+        "draft_acceptance": null
+      },
+      "refactoring_lookup": {
+        "runs": [
+          {
+            "wall_sec": 14.1,
+            "predicted_n": 350,
+            "predicted_per_second": 26.04,
+            "prompt_n": 363,
+            "prompt_per_second": 539.16,
+            "draft_acceptance": null,
+            "content_preview": "\n\n<think>\nThe user wants me to refactor a Python database repository class to:\n1. Add async support (`async def`)\n2. Replace `UserModel` queries with async SQLAlchemy 2.0 select statements (`select(Us"
+          },
+          {
+            "wall_sec": 14.09,
+            "predicted_n": 350,
+            "predicted_per_second": 26.02,
+            "prompt_n": 363,
+            "prompt_per_second": 539.57,
+            "draft_acceptance": null,
+            "content_preview": "\n\n<think>\nThe user wants me to refactor a Python database repository class to:\n1. Add async support (`async def`)\n2. Replace `UserModel` queries with async SQLAlchemy 2.0 select statements (`select(Us"
+          }
+        ],
+        "best_tg_tps": 26.04,
+        "prompt_tps": 539.16,
+        "draft_acceptance": null
+      }
+    }
+  },
+  {
+    "name": "M3_combo",
+    "gpu_state": "10453 MiB, 5657 MiB, 2595 MHz",
+    "results": {
+      "free_generation": {
+        "runs": [
+          {
+            "wall_sec": 5.4,
+            "predicted_n": 250,
+            "predicted_per_second": 48.39,
+            "prompt_n": 34,
+            "prompt_per_second": 179.06,
+            "draft_acceptance": null,
+            "content_preview": "\n\n<think>\nThe user wants a Python class called `TokenBucketRateLimiter` that:\n1. Uses thread safety with RLock (reentrant lock)\n2. Implements leaky bucket rate limiting (note: they said \"TokenBucketRa"
+          },
+          {
+            "wall_sec": 5.37,
+            "predicted_n": 250,
+            "predicted_per_second": 48.58,
+            "prompt_n": 34,
+            "prompt_per_second": 192.25,
+            "draft_acceptance": null,
+            "content_preview": "\n\n<think>\nThe user wants a Python class called `TokenBucketRateLimiter` that:\n1. Uses thread safety with RLock (reentrant lock)\n2. Implements leaky bucket rate limiting (note: they said \"TokenBucketRa"
+          }
+        ],
+        "best_tg_tps": 48.58,
+        "prompt_tps": 192.25,
+        "draft_acceptance": null
+      },
+      "refactoring_lookup": {
+        "runs": [
+          {
+            "wall_sec": 7.52,
+            "predicted_n": 350,
+            "predicted_per_second": 51.27,
+            "prompt_n": 363,
+            "prompt_per_second": 507.37,
+            "draft_acceptance": null,
+            "content_preview": "\n\n<think>\nThe user wants me to refactor a Python database repository class to:\n1. Add async support (`async def`)\n2. Replace `UserModel` queries with async SQLAlchemy 2.0 select statements (`select(Us"
+          },
+          {
+            "wall_sec": 7.52,
+            "predicted_n": 350,
+            "predicted_per_second": 51.26,
+            "prompt_n": 363,
+            "prompt_per_second": 509.26,
+            "draft_acceptance": null,
+            "content_preview": "\n\n<think>\nThe user wants me to refactor a Python database repository class to:\n1. Add async support (`async def`)\n2. Replace `UserModel` queries with async SQLAlchemy 2.0 select statements (`select(Us"
+          }
+        ],
+        "best_tg_tps": 51.27,
+        "prompt_tps": 507.37,
+        "draft_acceptance": null
+      }
+    }
+  }
+]

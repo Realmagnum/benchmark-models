@@ -1,11 +1,11 @@
 # Отчёт C21: Mirai S Qwen3.8-27B — A/B матрица Baseline vs Native MTP vs Prompt Lookup на RTX 4060 Ti 16 GB
 
-> **Дата проведения:** 2026-10-05  
-> **Контур:** `srv-test` (Intel Core i5-12500, 64 GB RAM, NVIDIA GeForce RTX 4060 Ti 16 GB, Ada Lovelace sm_89, драйвер 610.88, CUDA 13.3)  
-> **ОС:** Windows 11 25H2  
-> **Модель:** `D:\LMStudio\models\alesha-pro\Qwen3.8-27B-S-mirai-GGUF\Qwen3.8-27B-S-mirai.gguf` (2.4-bit QTIP trellis, 10.4 GB)  
-> **Рантайм:** `D:\!Projects\benchmark-models\runtime-mirai\build-cu12\bin\Release\llama-server.exe`  
-> **Скрипт эксперимента:** `scripts/c21_mirai_ab_full.py`, сырые данные: `scripts/c21_mirai_full_results.json`  
+> **Дата проведения:** 2026-10-05
+> **Контур:** `srv-test` (Intel Core i5-12500, 64 GB RAM, NVIDIA GeForce RTX 4060 Ti 16 GB, Ada Lovelace sm_89, драйвер 610.88, CUDA 13.3)
+> **ОС:** Windows 11 25H2
+> **Модель:** `D:\LMStudio\models\alesha-pro\Qwen3.8-27B-S-mirai-GGUF\Qwen3.8-27B-S-mirai.gguf` (2.4-bit QTIP trellis, 10.4 GB)
+> **Рантайм:** `D:\AI\runtimes\runtime-mirai\build-cu12\bin\Release\llama-server.exe`
+> **Скрипт эксперимента:** `scripts/c21_mirai_ab_full.py`, сырые данные: `scripts/c21_mirai_full_results.json`
 
 ---
 
@@ -30,7 +30,7 @@
 1. **Эмпирическое подтверждение природы «370 т/с»:**
    - В исследовании HyperQwen разгон до 370–381 т/с на RTX 3090 был зафиксирован именно на задачах рефакторинга/цитирования за счёт Prompt Lookup Drafting.
    - На потребительской карте RTX 4060 Ti 16 GB включение Prompt Lookup (`--spec-type ngram-simple`) показало аналогичный взрывной рост: с **25.03 tok/s** до **191.20 tok/s** (ускорение в **7.64 раза**).
-   
+
 2. **Преимущество гибрида (Combo M3):**
    - Режим **M2 (только Lookup)** ускоряет исключительно совпадения с контекстом, оставаясь на уровне 24.78 tok/s при генерации нового кода.
    - Режим **M3 (`draft-mtp,ngram-simple`)** является **универсальным оптимумом для агентов и DevOps**:

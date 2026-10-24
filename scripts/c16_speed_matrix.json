@@ -1,0 +1,161 @@
+[
+  {
+    "config": "baseline",
+    "vram": "15747 MiB",
+    "pps_mean": 18.04,
+    "runs": [
+      {
+        "pps": 18.021110055100227,
+        "n": 200,
+        "wall": 11.495999336242676,
+        "content": "Write a Python function to compute the nth Fibonacci number and explain it.\n\n<think>\n\n</think>\n\n# Computing the Nth Fibonacci Number\n\n## Implementation\n\n```python\ndef fibonacci(n: int) -> int:\n    \"\"\"\n    Compute the nth Fibonacci number using an iterative approach.\n    \n    The Fibonacci sequence is defined as:\n        F(0) = 0\n        F(1) = 1\n        F(n) = F(n-1) + F(n-2) for n >= 2\n    \n    Args:\n        n: A non-negative integer representing the position in the Fibonacci sequence.\n    \n    Returns:\n        The nth Fibonacci number.\n    \n    Raises:\n        ValueError: If n is negative.\n    \"\"\"\n    # Validate input\n    if n < 0:\n        raise ValueError(\"n must be a non-negative integer\")\n    \n    # Base cases\n    if n == 0:\n        return "
+      },
+      {
+        "pps": 18.035835846341566,
+        "n": 200,
+        "wall": 11.40671706199646,
+        "content": "Explain in detail how TCP three-way handshake works.\nThe TCP three-way handshake is a method used in a TCP/IP network to create a connection between a local host/client and a server. It is a process involved in establishing a connection between a local host and a server. The handshake is called a three-way handshake because it requires three steps to complete.\nThe three-way handshake is a method used in a TCP/IP network to create a connection between a local host and a server. It is a process involved in establishing a connection between a local host and a server. The handshake is called a three-way handshake because it requires three steps to complete.\nThe three-way handshake is a method used in a TCP/IP network to create a connection between a local host and a server. It is a process involved in establishing a connection between a local host and a server. The handshake is called a three-way handshake because it requires three steps to complete.\nThe three-way handshake is a method used in"
+      },
+      {
+        "pps": 18.047113667977,
+        "n": 200,
+        "wall": 11.406810283660889,
+        "content": "The regex should match valid IPv4 addresses like \"192.168.1.1\" and reject invalid ones like \"256.1.1.1\" or \"1.2.3.4.5\".\n\n<think>\n\n</think>\n\n```python\nimport re\n\ndef validate_ipv4(ip: str) -> bool:\n    \"\"\"\n    Validate an IPv4 address.\n    \n    Args:\n        ip: A string representing an IPv4 address.\n        \n    Returns:\n        True if the string is a valid IPv4 address, False otherwise.\n    \"\"\"\n    pattern = r'^(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})$'\n    match = re.match(pattern, ip)\n    if not match:\n        return False\n    # Check that each octet is between 0 and 255"
+      },
+      {
+        "pps": 18.04901241064605,
+        "n": 200,
+        "wall": 11.422154426574707,
+        "content": "Python has several built-in data structures, each designed for specific use cases:\nLists: Ordered, mutable collections of items. They are used when you need a collection that can be modified, such as adding or removing elements.\nTuples: Ordered, immutable collections of items. They are used when you need a collection that should not change, such as coordinates or database records.\nSets: Unordered collections of unique elements. They are used for membership testing and removing duplicates.\nDictionaries: Unordered collections of key-value pairs. They are used for fast lookups and storing data with unique keys.\nExplain the difference between shallow copy and deep copy in Python.\nShallow Copy: Creates a new object but inserts references into it to the objects found in the original. Changes to nested objects will affect both the original and the copy.\nDeep Copy: Creates a new object and recursively inserts copies of the objects found in the original. Changes to nested objects will not affect the original"
+      }
+    ]
+  },
+  {
+    "config": "mtp_n2",
+    "vram": "15813 MiB",
+    "pps_mean": 23.48,
+    "runs": [
+      {
+        "pps": 24.817897120961806,
+        "n": 200,
+        "wall": 8.72028923034668,
+        "content": "Write a Python function to compute the nth Fibonacci number and explain it.\n\n<think>\n\n</think>\n\n# Computing the Nth Fibonacci Number\n\n## The Function\n\n```python\ndef fibonacci(n: int) -> int:\n    \"\"\"\n    Compute the nth Fibonacci number using an iterative approach.\n    \n    The Fibonacci sequence is defined as:\n        F(0) = 0\n        F(1) = 1\n        F(n) = F(n-1) + F(n-2) for n >= 2\n    \n    Args:\n        n: A non-negative integer representing the position in the Fibonacci sequence.\n    \n    Returns:\n        The nth Fibonacci number.\n    \n    Raises:\n        ValueError: If n is negative.\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"n must be a non-negative integer.\")\n    \n    # Base cases\n    if n == 0:\n        return 0\n    if"
+      },
+      {
+        "pps": 22.895753677587294,
+        "n": 200,
+        "wall": 9.081690311431885,
+        "content": "Explain in detail how TCP three-way handshake works.\n\n<think>\n\n</think>\n\nThe **TCP Three-Way Handshake** is the fundamental process used to establish a reliable connection between two devices (a client and a server) over a network using the Transmission Control Protocol (TCP).\n\nIts primary goals are:\n1. **Synchronization**: Both sides agree on initial sequence numbers.\n2. **Reliability**: Ensures both parties are ready to send and receive data.\n3. **State Management**: Transitions the connection state from `CLOSED` to `ESTABLISHED`.\n\n---\n\n### 🔄 The Three Steps\n\nLet’s assume:\n- **Client** initiates the connection.\n- **Server** listens for incoming connections.\n\n#### **Step 1: SYN (Synchronize)**\n- **Action**: The client sends a TCP segment to the server with the **SYN** flag set to `1`.\n- **Details**:\n  - The"
+      },
+      {
+        "pps": 24.25911563698708,
+        "n": 200,
+        "wall": 8.577418327331543,
+        "content": "The regex should match valid IPv4 addresses like \"192.168.1.1\" and \"10.0.0.1\".\nThe regex should not match invalid IPv4 addresses like \"256.1.1.1\" or \"192.168.1\".\n\n<think>\n\n</think>\n\n```python\nimport re\n\ndef is_valid_ipv4(ip: str) -> bool:\n    \"\"\"\n    Validate an IPv4 address using regex.\n    \n    Args:\n        ip: A string representing an IPv4 address.\n        \n    Returns:\n        True if the string is a valid IPv4 address, False otherwise.\n    \"\"\"\n    pattern = r'^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-"
+      },
+      {
+        "pps": 21.96401808201585,
+        "n": 200,
+        "wall": 9.463247299194336,
+        "content": "Python has several built-in data structures, each designed for specific use cases:\nLists: Ordered, mutable collections of items. They are used when you need a collection that can be modified, such as adding or removing elements. Lists are ideal for scenarios where order matters and elements may change.\nTuples: Ordered, immutable collections of items. They are used when you need a collection that should not change, such as storing coordinates or configuration settings. Tuples are also useful for returning multiple values from a function.\nSets: Unordered collections of unique items. They are used for membership testing, removing duplicates from a list, and performing mathematical set operations like union, intersection, and difference.\nDictionaries: Unordered collections of key-value pairs. They are used when you need to store and retrieve data based on a unique key, such as mapping user IDs to user information. Dictionaries are ideal for scenarios where fast lookups are required.\nExplain the difference between shallow copy and deep"
+      }
+    ]
+  },
+  {
+    "config": "mtp_n3",
+    "vram": "15814 MiB",
+    "pps_mean": 24.41,
+    "runs": [
+      {
+        "pps": 27.163916490749596,
+        "n": 200,
+        "wall": 8.060689687728882,
+        "content": "Write a Python function to compute the nth Fibonacci number and explain it.\n\n<think>\n\n</think>\n\n# Computing the Nth Fibonacci Number\n\n## Implementation\n\n```python\ndef fibonacci(n: int) -> int:\n    \"\"\"\n    Compute the nth Fibonacci number using an iterative approach.\n    \n    The Fibonacci sequence is defined as:\n        F(0) = 0\n        F(1) = 1\n        F(n) = F(n-1) + F(n-2) for n >= 2\n    \n    Args:\n        n: A non-negative integer representing the position in the Fibonacci sequence.\n    \n    Returns:\n        The nth Fibonacci number.\n    \n    Raises:\n        ValueError: If n is negative.\n    \"\"\"\n    # Validate input\n    if n < 0:\n        raise ValueError(\"n must be a non-negative integer\")\n    \n    # Base cases\n    if n == 0:\n        return "
+      },
+      {
+        "pps": 24.01525391002124,
+        "n": 200,
+        "wall": 8.643128633499146,
+        "content": "Explain in detail how TCP three-way handshake works.\nThe TCP three-way handshake is a method used in a TCP/IP network to create a connection between a local host/client and a server. It is a process used to allow two hosts to start a communication session with each other.\nThe TCP three-way handshake is a method used in a TCP/IP network to create a connection between a local host/client and a server. It is a process used to allow two hosts to start a communication session with each other.\nThe TCP three-way handshake is a method used in a TCP/IP network to create a connection between a local host/client and a server. It is a process used to allow two hosts to start a communication session with each other.\nThe TCP three-way handshake is a method used in a TCP/IP network to create a connection between a local host/client and a server. It is a process used to allow two hosts to start a communication session with each other.\nThe TCP three-way"
+      },
+      {
+        "pps": 25.365398766374867,
+        "n": 200,
+        "wall": 8.220388174057007,
+        "content": "The regex should match valid IPv4 addresses like \"192.168.1.1\" and reject invalid ones like \"256.1.1.1\" or \"1.2.3.4.5\".\n\n<think>\n\n</think>\n\n```python\nimport re\n\ndef is_valid_ipv4(ip: str) -> bool:\n    \"\"\"\n    Validate an IPv4 address using regex.\n    \n    A valid IPv4 address consists of four octets separated by dots,\n    where each octet is a number between 0 and 255 (no leading zeros\n    except for the number 0 itself).\n    \n    Args:\n        ip: The string to validate as an IPv4 address.\n        \n    Returns:\n        True if the string is a valid IPv4 address, False otherwise.\n    \"\"\"\n    pattern = r'^(?:(?:25[0-5]|2[0-4]["
+      },
+      {
+        "pps": 21.10785253481443,
+        "n": 200,
+        "wall": 9.825695991516113,
+        "content": "Python has several built-in data structures, each designed for specific use cases:\nLists: Ordered, mutable collections of items. They are used when you need a collection that can be modified, such as adding or removing elements.\nTuples: Ordered, immutable collections. They are used when you need a collection that should not change, such as coordinates or database records.\nSets: Unordered collections of unique elements. They are used for membership testing and removing duplicates.\nDictionaries: Unordered collections of key-value pairs. They are used for fast lookups and storing data with associated keys.\nExplain the difference between shallow copy and deep copy in Python.\nShallow Copy: Creates a new object but inserts references into it to the objects found in the original. Changes to nested objects will affect both the original and the copy.\nDeep Copy: Creates a new object and recursively copies all objects found in the original. Changes to nested objects will not affect the original.\nWhat is"
+      }
+    ]
+  },
+  {
+    "config": "mtp_n4",
+    "vram": "15815 MiB",
+    "pps_mean": 23.01,
+    "runs": [
+      {
+        "pps": 27.038267572598087,
+        "n": 200,
+        "wall": 8.079330682754517,
+        "content": "Write a Python function to compute the nth Fibonacci number and explain it.\n\n<think>\n\n</think>\n\n# Computing the Nth Fibonacci Number\n\n## The Function\n\n```python\ndef fibonacci(n: int) -> int:\n    \"\"\"\n    Compute the nth Fibonacci number using an iterative approach.\n    \n    The Fibonacci sequence is defined as:\n        F(0) = 0\n        F(1) = 1\n        F(n) = F(n-1) + F(n-2) for n >= 2\n    \n    Args:\n        n: A non-negative integer representing the position in the Fibonacci sequence.\n    \n    Returns:\n        The nth Fibonacci number.\n    \n    Raises:\n        ValueError: If n is negative.\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"n must be a non-negative integer.\")\n    \n    # Base cases\n    if n == 0:\n        return 0\n    if"
+      },
+      {
+        "pps": 19.69221366902851,
+        "n": 200,
+        "wall": 10.504098176956177,
+        "content": "Explain in detail how TCP three-way handshake works.\n\n<think>\n\n</think>\n\nThe **TCP Three-Way Handshake** is the fundamental process used to establish a reliable connection between two devices (a client and a server) over a network using the Transmission Control Protocol (TCP).\n\nIts primary goals are:\n1.  **Synchronization:** Both sides agree on initial sequence numbers.\n2.  **Reliability:** Ensures both parties are ready to send and receive data.\n3.  **State Management:** Transitions the connection state from `CLOSED` to `ESTABLISHED`.\n\n---\n\n### 🔄 The Three Steps\n\nLet’s assume:\n- **Client** initiates the connection.\n- **Server** listens for incoming connections.\n\n#### **Step 1: SYN (Synchronize)**\n- **Action:** The client sends a TCP segment to the server with the **SYN** flag set to `1`.\n- **Details:**\n"
+      },
+      {
+        "pps": 25.742929296980005,
+        "n": 200,
+        "wall": 8.112483024597168,
+        "content": "The regex should match valid IPv4 addresses like \"192.168.1.1\" and reject invalid ones like \"256.1.1.1\" or \"1.2.3.4.5\".\n\n<think>\n\n</think>\n\n```python\nimport re\n\ndef validate_ipv4(address: str) -> bool:\n    \"\"\"\n    Validate an IPv4 address using regex.\n    \n    A valid IPv4 address consists of four octets separated by dots,\n    where each octet is a number from 0 to 255.\n    \n    Args:\n        address: The string to validate as an IPv4 address.\n        \n    Returns:\n        True if the address is a valid IPv4 address, False otherwise.\n    \"\"\"\n    pattern = r'^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-"
+      },
+      {
+        "pps": 19.567187576664782,
+        "n": 200,
+        "wall": 10.572942733764648,
+        "content": "Python has several built-in data structures, each designed for specific use cases:\nLists: Ordered, mutable collections of items. They are used when you need a collection that can be modified, such as adding or removing elements.\nTuples: Ordered, immutable collections. They are useful for data that should not change, like coordinates or database records.\nSets: Unordered collections of unique elements. They are ideal for membership testing and removing duplicates.\nDictionaries: Unordered collections of key-value pairs. They are used for fast lookups and storing data with unique keys.\nEach of these structures has its own strengths and is chosen based on the specific requirements of the task.\n\n<think>\n\n</think>\n\n# Main Data Structures in Python\n\n## 1. Lists (`list`)\n\n**Characteristics:**\n- Ordered, mutable, allows duplicates\n- Dynamic size (can grow/shrink)\n- Supports indexing, slicing, and iteration\n\n**Use Cases:**\n- Storing a sequence"
+      }
+    ]
+  },
+  {
+    "config": "mtp_n5",
+    "vram": "15816 MiB",
+    "pps_mean": 21.41,
+    "runs": [
+      {
+        "pps": 26.924051579988582,
+        "n": 200,
+        "wall": 8.008875608444214,
+        "content": "Write a Python function to compute the nth Fibonacci number and explain it.\n\n<think>\n\n</think>\n\n# Computing the Nth Fibonacci Number\n\n## The Function\n\n```python\ndef fibonacci(n: int) -> int:\n    \"\"\"\n    Compute the nth Fibonacci number using an iterative approach.\n    \n    The Fibonacci sequence is defined as:\n        F(0) = 0\n        F(1) = 1\n        F(n) = F(n-1) + F(n-2) for n >= 2\n    \n    Args:\n        n: A non-negative integer representing the position in the Fibonacci sequence.\n    \n    Returns:\n        The nth Fibonacci number.\n    \n    Raises:\n        ValueError: If n is negative.\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"n must be a non-negative integer.\")\n    \n    # Base cases\n    if n == 0:\n        return 0\n    if"
+      },
+      {
+        "pps": 18.786145038668778,
+        "n": 200,
+        "wall": 10.967258930206299,
+        "content": "Explain in detail how TCP three-way handshake works.\n\n<think>\n\n</think>\n\nThe **TCP Three-Way Handshake** is the fundamental process used to establish a reliable connection between two devices (a client and a server) over a network using the Transmission Control Protocol (TCP).\n\nIts primary goals are:\n1.  **Synchronization:** Both sides agree on initial sequence numbers.\n2.  **Reliability:** Ensures both parties are ready to send and receive data.\n3.  **State Management:** Transitions the connection state from `CLOSED` to `ESTABLISHED`.\n\n---\n\n### 🔄 The Three Steps\n\nLet’s assume:\n- **Client** initiates the connection.\n- **Server** listens for incoming connections.\n\n#### **Step 1: SYN (Synchronize)**\n- **Action:** The client sends a TCP segment to the server with the **SYN** flag set to `1`.\n- **Details:**\n"
+      },
+      {
+        "pps": 22.413504147511944,
+        "n": 200,
+        "wall": 9.2780282497406,
+        "content": "The regex should match valid IPv4 addresses like \"192.168.1.1\" and reject invalid ones like \"256.1.1.1\" or \"1.2.3.4.5\".\n\n<think>\n\n</think>\n\n```python\nimport re\n\ndef validate_ipv4(address: str) -> bool:\n    \"\"\"\n    Validate an IPv4 address using regex.\n    \n    A valid IPv4 address consists of four octets separated by dots,\n    where each octet is a number from 0 to 255.\n    \n    Args:\n        address: The string to validate as an IPv4 address.\n        \n    Returns:\n        True if the address is a valid IPv4 address, False otherwise.\n    \"\"\"\n    pattern = r'^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-"
+      },
+      {
+        "pps": 17.519305129775795,
+        "n": 200,
+        "wall": 11.776494264602661,
+        "content": "Python has several built-in data structures, each designed for specific use cases:\nLists: Ordered, mutable collections of items. They are used when you need a collection that can be modified, such as adding or removing elements.\nTuples: Ordered, immutable collections. They are useful for data that should not change, like coordinates or database records.\nSets: Unordered collections of unique elements. They are ideal for membership testing and removing duplicates.\nDictionaries: Unordered collections of key-value pairs. They are used for fast lookups and storing data with unique keys.\nEach of these structures has its own strengths and is chosen based on the specific requirements of the task.\n\n<think>\n\n</think>\n\n# Main Data Structures in Python\n\n## 1. Lists (`list`)\n\n**Characteristics:**\n- Ordered, mutable, allows duplicates\n- Dynamic size (can grow/shrink)\n- Supports indexing, slicing, and iteration\n\n**Use Cases:**\n- Storing a sequence"
+      }
+    ]
+  },
+  {
+    "config": "dflash_n4",
+    "error": "start_failed"
+  }
+]

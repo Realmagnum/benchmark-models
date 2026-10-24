@@ -3,9 +3,9 @@
 import json, os, subprocess, time, urllib.request, gzip, ast
 from pathlib import Path
 ROOT=Path(r"D:\!Projects\benchmark-models"); SCRIPT=ROOT/'scripts'
-SERVER=ROOT/'src-llama/llama.cpp/build-cu12-e1/bin/llama-server.exe'
-MODEL=Path(r"D:\LMStudio\models\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf")
-DRAFT=Path(r"D:\LMStudio\models\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-DFlash-williamliao-Q8_0.gguf")
+SERVER=Path(r"D:\AI\runtimes\src-llama\build-cu12-e1\bin\llama-server.exe")
+MODEL=Path(r"D:\AI\models\hf\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf")
+DRAFT=Path(r"D:\AI\models\hf\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-DFlash-williamliao-Q8_0.gguf")
 PORT=8110; CTX=262144; BASE=f'http://127.0.0.1:{PORT}'
 TARGETS=[65536,131072,196608,245000]
 LOG=SCRIPT/'a11_followup_server.log'; OUT=SCRIPT/'a11_followup_results.json'; REPORT=ROOT/'docs/RESULTS/2026-09-08_a11-dflash-stress.md'

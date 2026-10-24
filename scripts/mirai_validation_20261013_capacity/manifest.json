@@ -1,0 +1,20 @@
+{
+  "created_utc": "2026-10-13T02:07:42.943995+00:00",
+  "output": "scripts\\mirai_validation_20261013_capacity",
+  "argv": [
+    "scripts/mirai_validation_20261013.py",
+    "--phase",
+    "capacity",
+    "--output",
+    "scripts/mirai_validation_20261013_capacity"
+  ],
+  "binary": "D:\\AI\\runtimes\\mirai-s\\llama-server.exe",
+  "binary_sha256": "b631e1acd3e124859391fb9baa722b2b57e66610c63d1be8684ad4a19ffbd345",
+  "model_sha256": "5aa4365c3362983e52ff71d8ec2452c2e2e199e299f91594dc85523aa62a43ce",
+  "template_sha256": "ac4c9d7d9d7cee2ad2293821512633d12deced846a433b30aff0f02d9e3a312c",
+  "control_vector_sha256": "3f3432d09822864e0bcb4aff27f52ef58424fa92734e352a6abe67c2b570d879",
+  "binary_version": "version: 0.2.0-dev (build 10795, commit 9b28b6057)\nbuilt with MSVC 19.44.35228.0 for Windows AMD64\n",
+  "gpu": "name, driver_version, memory.total [MiB]\nNVIDIA GeForce RTX 4060 Ti, 610.88, 16380 MiB\n",
+  "ada_commit": "0204c8706e7f70df02df95e61122ee059f69e8b0",
+  "benchmark_commit": "354a3852b5ee6bc27e7ba0ccb3489e7b62f8a964"
+}

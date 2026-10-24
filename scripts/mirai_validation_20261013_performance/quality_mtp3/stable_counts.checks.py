@@ -1,0 +1,6 @@
+assert stable_counts([]) == []
+assert stable_counts(['b','a','b','c','a']) == [('b',2),('a',2),('c',1)]
+assert stable_counts(['','Я','я','','Я']) == [('',2),('Я',2),('я',1)]
+source = ['z','z','x']
+assert stable_counts(source) == [('z',2),('x',1)] and source == ['z','z','x']
+assert stable_counts(['x']*10000+['y']) == [('x',10000),('y',1)]

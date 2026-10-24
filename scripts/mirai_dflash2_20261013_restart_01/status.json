@@ -1,0 +1,6 @@
+{
+  "stage": "stopped_after_completed_16000_retrieval",
+  "utc": "2026-10-13T15:21:42.6812+03:00",
+  "stop_reason": "Intentional stop after the 16k retrieval replay. The 603-640 s prefill and differing retrieval outcomes made more cold prefills disproportionate. First decode repetition was interrupted and is invalid.",
+  "successful_replay": true
+}

@@ -4,8 +4,8 @@ Dense 8B, G-Q5 mixed-квант. Smoke + замер d0 (test_speed.py).
 """
 import os, subprocess, sys
 
-SERVER = r"D:\!Projects\benchmark-models\src-llama\llama.cpp\build-cu12\bin\llama-server.exe"
-MODEL = r"D:/LMStudio/models/darioooooo0o/granite-4.2-8b-G-Q5-GGUF/granite-4.2-8b-G-Q5-Q5_K_M.gguf"
+SERVER = r"D:\AI\runtimes\src-llama\build-cu12\bin\llama-server.exe"
+MODEL = r"D:/AI/models/hf/darioooooo0o/granite-4.2-8b-G-Q5-GGUF/granite-4.2-8b-G-Q5-Q5_K_M.gguf"
 LOG = r"D:\!Projects\benchmark-models\scripts\llama_restart_granite.log"
 
 env = dict(os.environ)

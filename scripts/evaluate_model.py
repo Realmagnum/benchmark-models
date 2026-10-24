@@ -181,8 +181,8 @@ def run_bench(model_path, llama_bench_exe):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", required=True)
-    parser.add_argument("--server-exe", default="D:/!Projects/benchmark-models/runtime-tq3/build-cu12/bin/Release/llama-server.exe")
-    parser.add_argument("--bench-exe", default="D:/!Projects/benchmark-models/runtime-tq3/build-cu12/bin/Release/llama-bench.exe")
+    parser.add_argument("--server-exe", default="D:/AI/runtimes/runtime-tq3/build-cu12/bin/Release/llama-server.exe")
+    parser.add_argument("--bench-exe", default="D:/AI/runtimes/runtime-tq3/build-cu12/bin/Release/llama-bench.exe")
     parser.add_argument("--ctx", default="16384", help="Context size")
     parser.add_argument("--np", default="1", help="Number of parallel slots")
     parser.add_argument("--fit", action="store_true", help="Enable --fit on (no -ngl)")
@@ -190,8 +190,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     
     if not os.path.exists(args.server_exe):
-        args.server_exe = "D:/!Projects/benchmark-models/runtime-mainline/build-cu12/bin/Release/llama-server.exe"
-        args.bench_exe = "D:/!Projects/benchmark-models/runtime-mainline/build-cu12/bin/Release/llama-bench.exe"
+        args.server_exe = "D:/AI/runtimes/runtime-mainline/build-cu12/bin/Release/llama-server.exe"
+        args.bench_exe = "D:/AI/runtimes/runtime-mainline/build-cu12/bin/Release/llama-bench.exe"
 
     port = find_free_port()
     print(f"Starting server on port {port}...")
