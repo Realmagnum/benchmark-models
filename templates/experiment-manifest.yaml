@@ -1,0 +1,86 @@
+# Copy to experiments/<ID>/manifest.yaml before the first run.
+schema: 1
+experiment:
+  id: "CXX"
+  title: ""
+  status: planned # planned | ready | running | partial | blocked | passed | failed | superseded
+  hypothesis: ""
+  decision_question: ""
+  owner: ""
+  created_at: "YYYY-MM-DD"
+  plan: "experiments/CXX/plan.md"
+  report: "docs/RESULTS/YYYY-MM-DD_CXX-slug.md"
+  task_tracker: "docs/TASKS.md"
+
+hardware:
+  host: srv-test
+  os_build: ""
+  cpu: ""
+  gpu: ""
+  driver: ""
+  ram_gib: null
+  cuda_runtime: ""
+  gpu_clock_policy: ""
+
+inputs:
+  target:
+    catalog_id: ""
+    path: "D:/AI/models/..."
+    sha256: ""
+    bytes: null
+  draft:
+    catalog_id: null
+    path: null
+    sha256: null
+    bytes: null
+  runtime:
+    catalog_id: ""
+    executable: "D:/AI/runtimes/..."
+    version_output: ""
+    source_commit: ""
+    executable_sha256: ""
+  tokenizer_revision: ""
+  dataset_revision: ""
+  prompt_manifest: ""
+
+controls:
+  context_allocated: null
+  slots: null
+  kv_k: ""
+  kv_v: ""
+  fit: ""
+  offload: ""
+  speculation: ""
+  sampling:
+    seed: 0
+    temperature: 0
+    top_p: 1
+    max_output_tokens: null
+  warmup_runs: null
+  measured_repeats: null
+  concurrency: 1
+  variables_changed: []
+  controls_held_constant: []
+
+gates:
+  compatibility_smoke: planned
+  correctness: planned
+  context_capacity: planned
+  performance: planned
+  quality_suites: planned
+  stability: planned
+
+measurement:
+  prompts:
+    - id: ""
+      expected_prompt_tokens: null
+      actual_prompt_tokens: null
+      retrieval_positions: []
+  runs: []
+  metrics: [cold_load_s, ttft_s, prefill_tokens_per_s, decode_tokens_per_s, vram_peak_mib, ram_peak_mib]
+
+evidence:
+  root: "D:/AI/evidence/benchmark-models/CXX/"
+  run_ids: []
+  summary: ""
+  known_gaps: []

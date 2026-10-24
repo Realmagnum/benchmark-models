@@ -1,6 +1,6 @@
 # TASKS — очередь проверок, гипотез и моделей
 
-> Статус трекера на 2026-09-29: **C13, C14, A9, A10, A11, A12, B18 выполнены** (см. ниже). Новые задачи: **C15, C16, C17** (Qwen3.6-35B-A3B тяжёлые кванты) и **C18** (DFlash2 vs DFlash на Q3). Внешние зависимости: A7, B3, C2, C4. Мониторинг: E.
+> Статус сверки на 2026-10-24: **C15, C16 и C18 закрыты; C17 остановлена на preflight и остаётся blocked до появления валидного `tq3_native` importer.** Наличие preflight-отчёта не означает, что conversion или inference выполнены.
 > Полные результаты — в `RESULTS/`, выводы — в `FINDINGS.md`, журнал — в `LOG-autonomous.md`. Новая задача C18 и рабочие заметки — `DFLASH2.md`.
 
 ## Глобальные ограничения (пользователь, 2026-08-28)
@@ -80,46 +80,15 @@
 
 ---
 
-**C15 ✅ — `SC117/Qwen3.6-35B-A3B-uncensored-heretic-Native-MTP-Preserved-APEX-GGUF` (APEX-I-Compact, ~17 GB)**
-
-Цель: проверить, не деградирует ли качество heretic-abliteration + APEX-квантования относительно стандартного unsloth UD-Q3_K_M.
-
-**Что делать:**
-1. Скачать APEX-I-Compact (~17–18 GB) или APEX-I-Balanced (~21.9 GB) из HF.  
-2. Выяснить рабочий вариант DFlash под эти веса: проверить `williamliao` Q8_0 DFlash-голову (она обучена на vanilla Qwen3.6-35B-A3B, совместимость — главный вопрос).  
-3. Запустить: `--fit on --fit-ctx <CTX> -c <CTX> -ctk q4_0 -ctv q4_0 -fa on -np 1 -t 12`, locked 2800 MHz.  
-4. **Лесенка реального контекста** (A12/C14-стиль): labirint.txt, 64k / 131k / 196k / 245k / 260k.  
-5. **DFlash n4 sweep @64k и @131k**: средний TG, VRAM, acceptance.  
-6. **LiveCodeBench Lite 50 задач** (скрипт `bonsai_livecodebench_n1.py` — адаптировать).  
-7. Сравнить с A11 (UD-Q2_K_XL DFlash 4/4 NIAH) и A12 (Q3_K_XL DFlash 74.3 t/s).  
-
-**Критерий «прошёл»:** NIAH PASS до ≥196k; LiveCodeBench ≥50% (ориг. Q3_K_XL/MTP не тестировался на LCB — Bonsai C14 даёт ориентир 70%); TG ≥40 t/s @64k с DFlash.  
-**Артефакты:** `scripts/c15_apex_mtp_bench.py`, `docs/RESULTS/2026-xx-xx_c15-sc117-apex-mtp.md`.
-
-**Вердикт (2026-09-30):** native MTP n3 — практический режим: exact retrieval PASS до **251,813** реальных токенов и **43/50 (86%)** LiveCodeBench Lite. DFlash n4 также стабилен до 251,813, но уступает на всех ключевых long-context глубинах и не проходит формальный speed-порог C15: 29.58 t/s @64k против требуемых ≥40. C15 закрыта как отрицательный результат для DFlash-скорости, но положительный для long context и качества. Отчёт: `docs/RESULTS/2026-09-30_c15-sc117-apex-mtp.md`.
+**C15 ✅ — закрыта.** SC117 APEX-I-Compact: native MTP n3 прошёл retrieval до 251,813 реальных токенов и получил 43/50 в LiveCodeBench Lite; DFlash n4 не достиг заданного порога скорости. Подробные критерии, протокол и ограничения: `docs/RESULTS/2026-09-30_c15-sc117-apex-mtp.md`.
 
 ---
 
-**C16 ✅ — `localweights/Qwen3.6-35B-A3B-MTP-IQ4_XS-Q8nextn-GGUF` (~19.4 GB)**
-
-Цель: проверить, даёт ли изолированная Q8_0 MTP-голова (nextn) заметно более высокий acceptance rate и/или качество vs DFlash Q8_0. Размер меньше SC117 → больше VRAM под KV-кэш.
-
-**Что делать:**
-1. Скачать GGUF-файл из HF (`localweights/Qwen3.6-35B-A3B-MTP-IQ4_XS-Q8nextn-GGUF`).  
-2. **A: Нативный MTP** (`--spec-type draft-mtp`, nextn-слои встроены): sweep n-max 2..5 @64k.  
-3. **B: DFlash** (`williamliao` Q8_0 драфт): DFlash n4 @64k, сравнить с нативным MTP.  
-4. **Лесенка контекста** (C14-стиль, labirint.txt): 64k / 131k / 196k / 245k с обоими режимами.  
-5. **LiveCodeBench Lite 50 задач** в лучшем по TG режиме.  
-6. VRAM-профиль: IQ4_XS меньше — проверить, освободившийся VRAM реально уходит под KV (ожидание: +1–2 ГБ под KV на 262k).  
-
-**Критерий «прошёл»:** NIAH PASS до ≥196k; нативный MTP TG ≥50 t/s @64k (иначе DFlash обязателен); LiveCodeBench ≥50%.  
-**Артефакты:** `scripts/c16_iq4xs_q8nextn_bench.py`, `docs/RESULTS/2026-xx-xx_c16-localweights-iq4xs.md`.
-
-**Вердикт (2026-09-29):** native MTP n3 — лучший режим: 73.28 t/s @64k; DFlash n4 совместим, но медленнее (50.29 t/s). Оба режима проходят retrieval до 246,622 реальных токенов; DFlash набрал 43/50 (86%) в LiveCodeBench Lite. Отчёт: `docs/RESULTS/2026-09-29_c16-localweights-iq4xs.md`.
+**C16 ✅ — закрыта.** IQ4_XS + Q8nextn: native MTP n3 показал 73.28 t/s @64k; DFlash n4 — 50.29 t/s; retrieval обоих режимов прошёл до 246,622 токенов. Полная матрица и ограничения: `docs/RESULTS/2026-09-29_c16-localweights-iq4xs.md`.
 
 ---
 
-**C17 ⏳ — `varjosoft/Qwen3.6-35B-A3B-TQ-apex3` + конвертация MTP-головы в Q8_0 GGUF (~18.6 GB)**
+**C17 ⚠️ BLOCKED — `varjosoft/Qwen3.6-35B-A3B-TQ-apex3` + конвертация MTP-головы в Q8_0 GGUF (~18.6 GB)**
 
 Цель: верифицировать, запускается ли TurboQuant в llama.cpp mainline на Windows без кастомного рантайма, и если да — сравнить quality (GSM8K-proxy: HumanEval) против UD-Q3_K_XL.
 
@@ -138,38 +107,15 @@
 **Критерий «прошёл»:** успешный старт llama-server + NIAH ≥196k; HumanEval ≥7/10; LiveCodeBench ≥60%.
 **Артефакты:** `scripts/c17_tqapex3_bench.py`, `docs/RESULTS/2026-xx-xx_c17-tqapex3.md`.
 
-**Статус (2026-09-30): ждёт GGUF-конвертацию.** В локальном хранилище нет ни исходного TQ-apex3, ни готового GGUF. Предварительная проверка mainline-конвертера показала, что для нативного формата `tq3_native` нет входного импортёра; среды конвертации также не содержат требуемых Python-зависимостей. Поэтому запуск, NIAH, HumanEval и LiveCodeBench пока не выполнялись. Детали и условия разблокировки: `docs/RESULTS/2026-09-30_c17-tqapex3-preflight.md`.
+**Статус (сверен 2026-10-24; исходный preflight 2026-09-30): blocked до внешнего разблокирующего изменения.** Отчёт доказывает, что проверенный тогда mainline-конвертер не имел importer для `tq3_native` и что inference/correctness/benchmark не выполнялись; наличие/отсутствие файлов сегодня из него не следует. Возобновить после read-only проверки актуального источника/конвертера, нового revision и успешного smoke. Детали и условия разблокировки: `docs/RESULTS/2026-09-30_c17-tqapex3-preflight.md`.
 
 ---
 
-**C18 ✅ — DFlash2 против DFlash на Qwen3.6-35B-A3B UD-Q3_K_XL**
-
-**Вердикт:** DFlash2 Q8_0 с `n=3` быстрее DFlash n4 на 64k (**70.51 против 65.36 t/s, +7.9%**) и использует примерно на 0.4 ГБ меньше VRAM. Но при выделении 131k контекста он нестабилен и даёт **41.16 против 63.90 t/s (-35.6%)**. Поэтому DFlash n4 остаётся основным режимом для длинного контекста; DFlash2 n3 — только эксперимент для коротких запросов. NIAH/coding/agentic/LCB для DFlash2 не запускались: кандидат не прошёл практический long-context gate. Отчёт: `RESULTS/2026-09-30_c18-dflash2-vs-dflash.md`.
-
-Цель: проверить, повышают ли локальные dynamic convolutions и selector в DFlash2 скорость или acceptance относительно уже проверенного DFlash n4, не ухудшая устойчивость длинного контекста и качество ответов. Это A/B именно между двумя draft-моделями: target, runtime, параметры сервера, запросы и seed должны быть одинаковыми.
-
-**Материалы уже скачаны:**
-1. Draft: `D:\LMStudio\models\incoai\Qwen3.6-35B-A3B-DFlash2\model.safetensors`, источник `incoai/Qwen3.6-35B-A3B-DFlash2`, revision `51ef7b6923ad6c14cb1bb41c37a9041446496ab6`.
-2. Target: существующий `D:\LMStudio\models\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-MTP-UD-Q3_K_XL.gguf`.
-3. Минимальный target-HF каталог для конвертера: `D:\LMStudio\models\Qwen\Qwen3.6-35B-A3B-config` (только config/tokenizer; веса target не скачивать).
-4. Для runtime нужна сборка llama.cpp с поддержкой DFlash2; старый `34af94c` не использовать. Подробности и команды — `docs/DFLASH2.md`.
-
-**Что делать:**
-1. Пересобрать `runtime-mainline` из `src-llama\llama.cpp` на актуальном исходнике с CUDA 12.8; сохранить точный commit и `llama-server --version`.
-2. Конвертировать DFlash2 в отдельный GGUF через `convert_hf_to_gguf.py --target-model-dir ...`; зафиксировать SHA-256, версию конвертера и loader metadata. Если конвертер или loader откажется, сохранить точный текст ошибки и не подменять DFlash2 обычным DFlash.
-3. Smoke test: `llama-server` с Q3 target, `--model-draft <DFlash2.gguf>`, `--spec-type draft-dflash`, q4_0 KV, `--fit on --fit-ctx 262144 -c 262144`, `-np 1`; подтвердить один ответ и отсутствие fallback.
-4. Сделать sweep `n-max=2..8` на 64k. Для каждого значения сохранить TG, draft acceptance, VRAM, ошибки и повторяемость (≥4 запроса); выбрать максимум по средней TG, а не по одному пику.
-5. Честное A/B: DFlash n4 (контроль из A12) против лучшего DFlash2, на 64k и 131k; запускать в перемежающемся порядке после прогрева, с одинаковыми короткими coding/technical prompts, `temperature=0`, `seed=7`, clock lock 2800 MHz.
-6. Для победителя и DFlash n4 выполнить NIAH 65k/131k/196k/245k, HumanEval canonical subset, agentic stress и LiveCodeBench Lite 50. Проверить exact retrieval, VRAM и чистое завершение сервера.
-
-**Критерий «прошёл»:** DFlash2 успешно конвертируется и стартует; нет quality/regression в NIAH; средняя TG на 64k не ниже DFlash n4 более чем на 3%, либо прирост ≥5% при сопоставимой acceptance и VRAM. При невыполнении — оставить DFlash n4 основным режимом, а DFlash2 оформить как отрицательный результат.
-
-**Артефакты:** `scripts/c18_dflash2_vs_dflash.py`, `scripts/c18_dflash2_vs_dflash_results.json`, `scripts/c18_dflash2_*.log`, `docs/RESULTS/2026-xx-xx_c18-dflash2-vs-dflash.md`, `docs/DFLASH2.md`.
+**C18 ✅ — закрыта.** DFlash2 n3 быстрее DFlash n4 на 64k (+7.9%), но нестабилен и существенно медленнее на 131k; DFlash n4 остаётся рекомендацией для длинного контекста. NIAH/coding/agentic/LCB для DFlash2 не выполнялись. Полный протокол, evidence и ограничения: `docs/RESULTS/2026-09-30_c18-dflash2-vs-dflash.md`; рабочие заметки по runtime/conversion — `docs/DFLASH2.md`.
 
 ---
 
-**Порядок выполнения C15–C18:**
-`C18 → C16 → C15 → C17` — C18 уже обеспечен материалами и проверяет потенциальную замену текущего DFlash; далее от наиболее готового к наиболее рискованному (C17 зависит от конвертации).
+Исходный порядок `C18 → C16 → C15 → C17` — исторический; завершённая часть закрыта, C17 остаётся blocked по preflight, а не ready-to-run.
 Все три используют общий DFlash-драфт `Qwen3.6-35B-A3B-DFlash-williamliao-Q8_0.gguf` как ускоритель.  
 Скрипты базируются на `a11_dflash_quant_stress.py` + `bonsai_livecodebench_n1.py`.
 
@@ -265,4 +211,4 @@
 | E4 | vLLM native Windows («×2 к llama.cpp») | новый рантайм-тест |
 | E5 | ik_llama Windows-сборки (Thireus) | ~~обновить ik-рантайм~~ → **сработало: выполняется в B18** |
 | E6 | LLM-рынок (Kimi K2, Qwen3-235B, Mistral-Medium-3.5-128B, granite-4.1, Qwen3.6-Plus) | кандидаты в C |
-- [x] **C23:** ����������� ��������� Mirai-S 27B �� ���������� 100k-262k (RTX 4060 Ti 16 GB). ��������� ������� MTP vs MTP+N-gram (D3, D6, D15). �������� ���������� ��� D15 (�� 1.9 t/s) � ������� ������� �� 80 t/s ��� D4-D6. �������� ��������� ������� �� :11200.
+- [x] **C23:** Оптимизация инференса Mirai-S 27B на контекстах 100k-262k (RTX 4060 Ti 16 GB). Сравнение чистого MTP vs MTP+N-gram (D3, D6, D15). Фиксация деградации при D15 (до 1.9 t/s) и разгона кодинга до 80 t/s при D4-D6. Развёрнут гибридный профиль на :11200.

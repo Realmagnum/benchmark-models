@@ -17,6 +17,7 @@ benchmark-models/
 ├── docs/
 │   ├── METHODOLOGY.md           — процедура оценки и границы старой батареи
 │   ├── SRVTEST_GUIDE.md          — регламент замеров на стенде
+│   ├── EXPERIMENT_WORKFLOW.md    — единый процесс новых экспериментов и хранения evidence
 │   ├── RIG.md                    — стенд, совместимость форков, известные ловушки
 │   ├── FINDINGS.md               — выводы с условиями применимости
 │   ├── TASKS.md                  — очередь A–E и исключения из общих ограничений
@@ -27,13 +28,15 @@ benchmark-models/
 │   ├── LOG-autonomous.md         — исторический журнал, читать адресно
 │   └── document_writing.md       — правила обновления документации
 ├── templates/model-report.md    — шаблон отчёта
-├── scripts/                     — действующие runners, результаты и логи
-│   ├── evaluate_model.py        — базовая оценка с собственным тестовым сервером
+├── experiments/<ID>/            — новые планы, manifests и experiment-specific runners
+├── scripts/                     — shared tools и исторические runners/артефакты
+│   ├── evaluate_model.py        — legacy smoke-only runner; не использовать для matched benchmark
 │   └── legacy/                  — исторические конфиги запуска
-├── archive_legacy/              — прежняя батарея и вспомогательные скрипты
-├── runtime-*/                   — локальные рантаймы
-├── benchmark/                   — историческая панель
-└── downloads/                   — локальные загрузки и артефакты
+├── archive_legacy/              — замороженные прежние сценарии и методики
+├── benchmark/                   — историческая Linux-панель от 2026-07; archive review pending
+├── downloads/                   — исторические материалы; новые outputs сюда не писать
+├── runtime-*/                   — ignored project-local runtime trees; migration audit pending
+└── D:\AI\evidence\benchmark-models\ — raw evidence вне Git (не внутри проекта)
 ```
 
 ## Что читать по задаче
@@ -43,6 +46,7 @@ Flash-Next QNS (Strata, S/S-small): [референсные профили 128K/
 | Задача | Маршрут |
 |---|---|
 | Оценить новую модель | [Методика](docs/METHODOLOGY.md) → [регламент](docs/SRVTEST_GUIDE.md) → [стенд](docs/RIG.md) → [runner](scripts/evaluate_model.py) |
+| Начать новый эксперимент | [Единый workflow](docs/EXPERIMENT_WORKFLOW.md) → manifest [шаблон](templates/experiment-manifest.yaml) → очередь [TASKS](docs/TASKS.md) |
 | Выбрать KV, fit или спекуляцию | [Выводы](docs/FINDINGS.md) → [индекс отчётов](docs/RESULTS/README.md) → скрипт и raw evidence соответствующего эксперимента |
 | Найти следующую проверку | [Очередь](docs/TASKS.md) → конкретный план; планы не означают выполненные измерения |
 | Mirai MTP против Qwen DFlash, C19 | [План C19](docs/TASKS-MIRAI-MTP-QWEN-DFLASH-AB.md) |
@@ -50,8 +54,7 @@ Flash-Next QNS (Strata, S/S-small): [референсные профили 128K/
 | Mirai: Prompt Lookup и MTP | [План Lookup](docs/TASKS-MIRAI-LOOKUP-AB.md) → раздел Mirai в индексе отчётов |
 | Mirai: двухслотовый профиль и новые треки скорости | [Описание профиля C24](docs/RESULTS/2026-10-12_c24-mirai-s-2slots-256k-unified.md) → [исследовательские треки C24](docs/TASKS-MIRAI-SPEED-60TPS-TRACKS.md); это разные документы с одним ID |
 | Mirai: аудит всех наработок и текущая проверка | [Протокол 2026-10-13](docs/TASKS-MIRAI-VALIDATION-2026-10-13.md) → [аудит и результаты](docs/RESULTS/2026-10-13_mirai-s-audit-and-validation.md) |
-| Централизация моделей и runtime | [План миграции в `D:\AI`](docs/PLAN-2026-10-22-ai-model-storage-migration.md) |
-| Канонические модели и runtime | [Реестр](catalog_models.yaml) → [runtime recipes](docs/runtimes/README.md); текущие пути и статус миграции проверять по manifest |
+| Каноническое хранение моделей/runtime/evidence | `D:\AI`; точные model/runtime IDs и пути — [реестр](catalog_models.yaml), runtime recipes — [README](docs/runtimes/README.md) |
 | HyperQwen и DFlash2 | [План HyperQwen](docs/TASKS-HYPERQWEN-4060TI.md), [DFlash2](docs/DFLASH2.md) → отчёт C18 в индексе |
 | Восстановить историю | [Снимок сентября](docs/SUMMARY.md), [журнал](docs/LOG-autonomous.md), датированные отчёты |
 
@@ -59,12 +62,12 @@ Flash-Next QNS (Strata, S/S-small): [референсные профили 128K/
 
 ## Как добавить новую модель
 
-1. Проверить локальные GGUF в `D:\LMStudio\models\<author>\...` до скачивания; сверить размер, происхождение и hash.
-2. Прочитать ограничения в `docs/TASKS.md` и соответствующий план, затем выбрать совместимый рантайм по `docs/RIG.md` и отчётам.
-3. Изучить параметры `scripts/evaluate_model.py` (можно через `python scripts/evaluate_model.py --help`). Указать модель и оба бинарника явно: runner запускает собственный сервер на свободном порту, завершает его после проверки, затем вызывает llama-bench. Режим `--fit` и дополнительные флаги выбираются по модели.
-4. Базовый runner не заменяет полный план оценки: отдельные quality suites, реальную лесенку контекста, vision и кеширование выполнять по методике и плану эксперимента. Зафиксировать GPU clock и сбросить его после замеров.
-5. Заполнить [шаблон](templates/model-report.md) → `docs/RESULTS/YYYY-MM-DD_<model>.md`; приложить пути к исходным данным и отметить непройденные этапы.
-6. Дополнить `docs/FINDINGS.md`, статус в `docs/TASKS.md` и [индекс отчётов](docs/RESULTS/README.md).
+1. Проверить модель и draft в `D:\AI\models` по `catalog_models.yaml` до скачивания; сверить размер, происхождение, revision и SHA-256. Большие weights не скачивать в рабочую копию.
+2. Создать один experiment ID и план/manifest по [workflow](docs/EXPERIMENT_WORKFLOW.md); уточнить gates и ограничения в `docs/TASKS.md`, compatibility — в `docs/RIG.md` и runtime notes.
+3. Проверить exact runtime executable/version и сначала выполнить compatibility smoke. `scripts/evaluate_model.py` — старый smoke-only runner; его `llama-bench` флаги не соответствуют server run, поэтому численные сравнения через него не публиковать.
+4. Сравнивать один фактор за раз, matched baseline/candidate и отдельные short/long decode, prefill, correctness и фактическую контекстную глубину. Не запускать параллельно тяжёлые GPU-модели; active profile сохранять/возвращать.
+5. Сохранять подробные логи/telemetry в `D:\AI\evidence\benchmark-models\<ID>\<run-id>`; в отчёте оставить компактные таблицы и прямую ссылку на evidence.
+6. Заполнить [отчёт](templates/model-report.md) и manifest; обновить статус `TASKS`, одну ссылку в `RESULTS/README.md`, а обобщаемый вывод — `FINDINGS.md`.
 
 Прежняя батарея находится в `archive_legacy/`. Её примеры сохранены в методике как исторические; возвращать скрипты в `scripts/` для следования старому README не требуется.
 

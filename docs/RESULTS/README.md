@@ -2,7 +2,7 @@
 
 [Карта проекта](../../README.md) · [Очередь и планы](../TASKS.md) · [Выводы](../FINDINGS.md) · [Методика](../METHODOLOGY.md)
 
-Индекс охватывает 49 исходных Markdown-документов и три вспомогательных артефакта на 2026-10-13. Название и наличие отчёта не доказывают успешность всех этапов. Даты в именах — даты отчётов, не гарантия актуальности профиля. Ссылки на evidence ниже проверены на наличие; содержание и результаты всех файлов заново не валидировались. Дополнительные источники и точные границы — в самом отчёте.
+Rolling index актуализирован 2026-10-24. Это навигация, а не автоматическая валидация каждого результата: название и наличие отчёта не доказывают успешность всех этапов. Даты в именах — даты отчётов, не гарантия актуальности профиля. Границы, источники и завершённые этапы указаны в самом отчёте; raw evidence размещается вне Git по [единому workflow](../EXPERIMENT_WORKFLOW.md).
 
 ## С чего начать
 
@@ -32,6 +32,9 @@
 | Документ / эксперимент | Тип и границы | Доступные runner / raw evidence |
 |---|---|---|
 | [C18 — DFlash2 против DFlash на Qwen3.6-35B-A3B UD-Q3_K_XL](2026-09-30_c18-dflash2-vs-dflash.md) | A/B отчёт; DFlash2 отклонён для default long-context профиля | [c18_dflash2_vs_dflash.py](../../scripts/c18_dflash2_vs_dflash.py); [c18_dflash2_vs_dflash_results.json](../../scripts/c18_dflash2_vs_dflash_results.json) |
+| [C17 — TQ-APEX3 conversion preflight](2026-09-30_c17-tqapex3-preflight.md) | Только preflight; conversion/inference не выполнены, blocker — `tq3_native` import path | Условия возобновления и границы — в отчёте |
+| [C16 — localweights IQ4_XS + Q8nextn](2026-09-29_c16-localweights-iq4xs.md) | Завершённый эксперимент; границы — в отчёте | [speed matrix](../../scripts/c16_speed_matrix_50f068f.json); [context ladder](../../scripts/c16_context_ladder_labirint.json) |
+| [C15 — SC117 APEX-I-Compact: native MTP vs DFlash](2026-09-30_c15-sc117-apex-mtp.md) | Завершён; native MTP прошёл long-context/coding критерии, DFlash не прошёл заданный TG порог | Evidence и точные критерии — в отчёте |
 | [Qwen3.6 UD-Q3_K_XL: MTP n3 vs DFlash n4](2026-09-18_q3-mtp-vs-dflash.md) | Датированный отчёт; границы и проверка — в тексте | [a11_q3_mtp_n3_results.json](../../scripts/a11_q3_mtp_n3_results.json); [a11_q3_dflash_n4_results.json](../../scripts/a11_q3_dflash_n4_results.json) |
 | [A11 DFlash n4 — Qwen3.6 UD-Q4_K_XL](2026-09-14_a11-dflash-q4-stress.md) | Датированный отчёт; границы и проверка — в тексте | Источники и условия — в отчёте |
 | [A11 DFlash n4 — Qwen3.6 UD-Q3_K_XL](2026-09-14_a11-dflash-q3-stress.md) | Датированный отчёт; границы и проверка — в тексте | Источники и условия — в отчёте |
@@ -66,7 +69,6 @@
 
 | Документ / эксперимент | Тип и границы | Доступные runner / raw evidence |
 |---|---|---|
-| [C16 — localweights IQ4_XS + Q8nextn](2026-09-29_c16-localweights-iq4xs.md) | Датированный отчёт; границы и проверка — в тексте | [c16_speed_matrix_50f068f.json](../../scripts/c16_speed_matrix_50f068f.json); [c16_context_ladder_labirint.json](../../scripts/c16_context_ladder_labirint.json) |
 | [Bonsai 2 27B (PQ2_0) — Long-Context Real-World & LiveCodeBench Lite](2026-09-21_bonsai2-pq2-benchmarks.md) | Датированный отчёт; границы и проверка — в тексте | [bonsai_livecodebench_n1.py](../../scripts/bonsai_livecodebench_n1.py); [bonsai_pq2_realctx.py](../../scripts/bonsai_pq2_realctx.py) |
 | [A10: DFlash2 против MTP на Qwen3.6-35B-A3B — воспроизведение](2026-09-08_a10-reproduction-guide.md) | Датированный отчёт; границы и проверка — в тексте | [a10_dflash_sweep.py](../../scripts/a10_dflash_sweep.py); [a10_dflash_262k_probe.py](../../scripts/a10_dflash_262k_probe.py) |
 | [Агентский батарейный прогон: Q2 / Q3 / Q4 Stress Benchmark](2026-09-02_agent_suite_q4_baseline.md) | Датированный отчёт; границы и проверка — в тексте | Источники и условия — в отчёте |

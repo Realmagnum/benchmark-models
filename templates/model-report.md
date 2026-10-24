@@ -1,43 +1,54 @@
-# Отчёт: <MODEL_NAME> (<дата>)
+# <ID> — <тема / модель> (<дата>)
 
-**Репозиторий:** <author>/<repo>
-**Квант:** <тип>, <BPW>, <размер>
-**Рантайм:** <llama.cpp / форк + CUDA версия>
-**Стенд:** RTX 4060 Ti 16 GB, 64 GB RAM
+**Статус:** planned / partial / blocked / passed / failed / superseded
+**Вопрос и гипотеза:**
+**Критерии до запуска:**
+**Manifest:** `experiments/<ID>/manifest.yaml`
+**Raw evidence:** `D:\AI\evidence\benchmark-models\<ID>\<run-id>`
 
-## Рабочий конфиг
-```bash
-<llama-server команда целиком>
-```
+## Входы и среда
+
+| Элемент | ID / revision | Canonical path | SHA-256 / версия |
+|---|---|---|---|
+| Target | | `D:\AI\models\...` | |
+| Draft/mmproj (если есть) | | `D:\AI\models\...` | |
+| Runtime executable | | `D:\AI\runtimes\...` | |
+| Host / driver / CUDA | | | |
+| Prompts / datasets / tokenizer | | | |
+
+Указать точный серверный command line (секреты удалить), seed, sampling, slots, KV, fit/offload, batch, GPU-clock policy и переменные, которые менялись.
+
+## Gate status
+
+| Gate | Статус | Evidence / причина пропуска |
+|---|---|---|
+| Artifact + compatibility smoke | | |
+| Correctness / tool / SSE (если применимо) | | |
+| Context capacity + retrieval | | |
+| Matched performance | | |
+| Quality suites | | |
+| Stability / concurrency | | |
+
+## Метрики по каждому повтору
+
+| Run | Context allocated / actual prompt tokens | Cold load | TTFT | Prefill tok/s | Decode tok/s | VRAM peak | RAM peak | Output tokens / wall time | Failures |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| | | | | | | | | | |
+
+Для context ladder укажи retrieval needle positions/depth, prompt/output tokens и корректность отдельно; для speculation — draft type, `n-max`, acceptance/fallback. Представь все измеренные повторы, затем медиану/разброс; не выбирать лучший run молча.
 
 ## Качество
-| Тест | Результат | Комментарий |
-|---|---|---|
-| QA (10 вопросов) | x/10 | язык ответов? |
-| Tool-calls | x/3 | зацикливания? |
-| Vision OCR | OK/FAIL | если mmproj |
-| Язык RU | | |
 
-## Скорость (таблица: контекст → PP → TG, по KV-типам)
-| Факт. контекст | PP (t/s) | TG (t/s) | KV-тип |
-|---|---|---|---|
-| короткий | | | |
-| ~30k | | | |
-| ~80k | | | |
-| ~макс | | | |
+| Suite / version | N completed / N total | Pass rate / score | Failure classes | Evidence |
+|---|---:|---:|---|---|
+| | | | | |
 
-## Контекст
-- Загрузка лесенки: до какого -c стартует, VRAM на пике.
-- KV на токен (КБ): ...
-- Максимум комфортный: ...
+## Вывод и ограничения
 
-## Кеширование KV
-- Follow-up после Nk контекста: X с (f_keep=...).
-- Вывод для агентов: ...
+- **Результат по критериям:**
+- **Что изменилось относительно matched baseline:**
+- **Что не измерено / блокеры:**
+- **Вывод применим только к:** target/draft, runtime commit, CUDA, KV, context, workload.
+- **Следующее решение / задача:**
 
-## Сравнение с предыдущими моделями
-| Модель | TG короткий | TG ~80k | Вердикт |
-|---|---|---|---|
-
-## Вердикт и грабли
-- ...
+После заполнения: обновить `docs/TASKS.md`, одну строку в `docs/RESULTS/README.md` и обобщаемый вывод в `docs/FINDINGS.md`.

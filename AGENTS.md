@@ -5,5 +5,10 @@
 - До изменения области прочитай документы по нужному маршруту и сверь утверждения с действующим скриптом, конфигурацией и доступными проверками. Ограничения и исключения — в `docs/TASKS.md` и плане конкретного эксперимента; условия выводов — в `docs/FINDINGS.md` и исходном отчёте.
 - Перед правкой документации прочитай `docs/document_writing.md`. Сохраняй публичные пути и исторические свидетельства; обновляй карту при добавлении документа.
 - `docs/SUMMARY.md` — снимок сентября 2026; `docs/LOG-autonomous.md` — история. План, выбранный профиль, успешный запуск и подтверждённая нагрузочная стабильность — разные статусы.
+- Для нового эксперимента следуй `docs/EXPERIMENT_WORKFLOW.md` и начинай с одного ID и manifest; не создавай дубли runner/plan/evidence в нескольких папках.
+- `D:\AI` — единственный canonical root моделей, runtime и raw evidence. В активных командах используй пути из `catalog_models.yaml`; старые `D:\LMStudio`/project-local пути оставляй только в датированной истории, явно помеченной как историческая.
+- Raw logs, datasets, build trees, weights и runtime files не добавляй в Git. Raw evidence сохраняй в `D:\AI\evidence\benchmark-models\<ID>\<run-id>`; в Git — reproducible source, manifest и компактный итог.
+- Не удаляй ignored runtime/source trees, данные или исторические логи без проверки file identity, Git/source status, consumer references и сохранённой canonical копии. Предпочитай recoverable archive/move, а не потерю единственного evidence.
+- После явной просьбы коммитить/push использовать author и committer `realmagnum@gmail.com`, проверять точную ветку/base/head и staged diff; не переписывать уже опубликованную историю.
 
 Этот файл служит точкой входа для Codex. Другим агентам маршрут доступен через README; отдельные конкурирующие файлы инструкций без необходимости не создавай.

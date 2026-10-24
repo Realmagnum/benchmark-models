@@ -12,9 +12,9 @@ DFlash и DFlash2 — target-specific block-parallel draft-модели для l
 
 | Роль | Источник | Revision / файл | Локальное место |
 |---|---|---|---|
-| DFlash2 draft | `incoai/Qwen3.6-35B-A3B-DFlash2` | `51ef7b6923ad6c14cb1bb41c37a9041446496ab6`, `model.safetensors` | `D:\LMStudio\models\incoai\Qwen3.6-35B-A3B-DFlash2` |
-| Target-HF metadata | `Qwen/Qwen3.6-35B-A3B` | фиксировать hash download в журнале C18 | `D:\LMStudio\models\Qwen\Qwen3.6-35B-A3B-config` |
-| Q3 target GGUF | локальный unsloth | `Qwen3.6-35B-A3B-MTP-UD-Q3_K_XL.gguf` | `D:\LMStudio\models\unsloth\Qwen3.6-35B-A3B-MTP-GGUF` |
+| DFlash2 draft source | `incoai/Qwen3.6-35B-A3B-DFlash2` | `51ef7b6923ad6c14cb1bb41c37a9041446496ab6`, `model.safetensors` | `D:\AI\models\hf\incoai\Qwen3.6-35B-A3B-DFlash2` |
+| Target-HF metadata | `Qwen/Qwen3.6-35B-A3B` | зафиксировать revisions и hashes в manifest | `D:\AI\models\hf\Qwen\Qwen3.6-35B-A3B-config` |
+| Q3 target GGUF | local unsloth artifact | ID/path — `catalog_models.yaml` | `D:\AI\models\hf\unsloth\Qwen3.6-35B-A3B-MTP-GGUF` |
 
 Draft весит около 1.05 GB. Для конвертации нужен target-HF каталог с `config.json` и tokenizer-файлами, но **не нужны** target-веса в safetensors: target уже представлен локальным GGUF.
 
@@ -40,10 +40,10 @@ Draft весит около 1.05 GB. Для конвертации нужен ta
 
    ```powershell
    py -3 convert_hf_to_gguf.py `
-     D:\LMStudio\models\incoai\Qwen3.6-35B-A3B-DFlash2 `
-     --target-model-dir D:\LMStudio\models\Qwen\Qwen3.6-35B-A3B-config `
+     D:\AI\models\hf\incoai\Qwen3.6-35B-A3B-DFlash2 `
+     --target-model-dir D:\AI\models\hf\Qwen\Qwen3.6-35B-A3B-config `
      --outtype q8_0 `
-     --outfile D:\LMStudio\models\incoai\Qwen3.6-35B-A3B-DFlash2\Qwen3.6-35B-A3B-DFlash2-Q8_0.gguf
+     --outfile D:\AI\models\hf\incoai\Qwen3.6-35B-A3B-DFlash2\Qwen3.6-35B-A3B-DFlash2-Q8_0.gguf
    ```
 
    Перед запуском сверить help конвертера: его интерфейс может измениться. Не считать конвертацию успешной до smoke-load в `llama-server`.
@@ -56,8 +56,8 @@ Draft весит около 1.05 GB. Для конвертации нужен ta
 
 ```powershell
 llama-server.exe `
-  -m D:\LMStudio\models\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-MTP-UD-Q3_K_XL.gguf `
-  --model-draft D:\LMStudio\models\incoai\Qwen3.6-35B-A3B-DFlash2\Qwen3.6-35B-A3B-DFlash2-Q8_0.gguf `
+  -m D:\AI\models\hf\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-MTP-UD-Q3_K_XL.gguf `
+  --model-draft D:\AI\models\hf\incoai\Qwen3.6-35B-A3B-DFlash2\Qwen3.6-35B-A3B-DFlash2-Q8_0.gguf `
   --spec-type draft-dflash --spec-draft-n-min 1 --spec-draft-n-max 4 --spec-draft-ngl all `
   --fit on --fit-ctx 262144 -c 262144 -np 1 `
   -ctk q4_0 -ctv q4_0 -fa on -t 12 -b 2048 -ub 512 --jinja

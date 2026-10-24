@@ -1,44 +1,22 @@
-# Методология и регламент тестирования LLM на SRV-test
+# Регламент запусков на srv-test
 
-> Базовый регламент для прежних CUDA 12.8 профилей. Флаги и оптимум драфта не универсальны: сверять модель/runtime и [отчёты](RESULTS/README.md). Выбранный Mirai-профиль описан отдельно в корневом README и C24.
+Это operational safety checklist, не каталог текущих версий и не источник универсальных model flags. Методика — [`METHODOLOGY.md`](METHODOLOGY.md), новый run — [`EXPERIMENT_WORKFLOW.md`](EXPERIMENT_WORKFLOW.md), точные model/runtime пути — `catalog_models.yaml` и [`runtimes/README.md`](runtimes/README.md).
 
-## 1. Среда и рантаймы
-- **Хост**: Windows SRV-test.
-- **GPU**: NVIDIA GeForce RTX 4060 Ti 16 GB (Ada, sm_89).
-- **CUDA**: 12.8 (nvcc 12.8 быстрее 13.2 на архитектуре Ada).
-- **Путь к сборкам**: `D:\AI\runtimes\runtime-*`.
-  - `runtime-mainline\build-cu12`: ggml-org/llama.cpp (рекомендуется по умолчанию; стандартные K-кванты, MTP, DFlash).
-  - `runtime-tq3\build-cu12`: turbo-tan/llama.cpp-tq3 (для TQ3_4S и tq3_0 KV-кэша).
-  - `runtime-ik\build-cu12`: ikawrakow/ik_llama.cpp (для IQ4_KS/IQ4_KT).
+## До запуска
 
-## 2. Подготовка и запуск
-- Перед замерами обязательно фиксировать частоту GPU во избежание троттлинга / энергосбережения:
-  ```bash
-  nvidia-smi --lock-gpu-clocks=2800
-  ```
-- Сброс после тестов:
-  ```bash
-  nvidia-smi --reset-gpu-clocks
-  ```
-- Окружение:
-  ```bash
-  export PATH="C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.8/bin:$PATH"
-  ```
+1. Прочитать план/manifest и его stop gates; убедиться, что model и runtime берутся из `D:\AI`.
+2. Снять read-only состояние машины: host/OS, GPU/driver/CUDA, свободную RAM/VRAM/disk, активный профиль и GPU-процессы. Не выгружать модели и не менять служебный профиль без разрешения в плане.
+3. Проверить, что требуемый port свободен и runner нацелен на точный runtime/model ID, а не на `assistant`/другой стабильный alias, если задача требует explicit ID.
+4. Записать точную команду, time, model/draft hashes и runtime version до старта. Удалить из записей токены, credentials и иные секреты.
+5. Если измерение требует GPU-clock lock, сначала сохранить исходное состояние и использовать одну политику для обеих сторон. После теста восстановить штатный режим и убедиться, что только собственный процесс завершён.
 
-## 3. Флаги инференса
-- **Контекст и кэш**:
-  `-np 1 -fa on -ctk q4_0 -ctv q4_0 -t 12 -b 2048 -ub 512`
-- **Модели, выходящие за VRAM 16 GB**:
-  - Использовать строго `--fit on` (опционально `--fit-ctx <N>`).
-  - **НЕ использовать** ручной `-ngl 99` или `-ngl 999` вместе с `--fit`: это заставляет llama.cpp выгружать MoE-эксперты в RAM, сбрасывая скорость до 10-11 t/s.
-- **Спекулятивное декодирование**:
-  - **MTP**: `--spec-type draft-mtp --spec-draft-n-min 1 --spec-draft-n-max 3` (оптимум `n-max=3`).
-  - **DFlash**: `--model-draft <dflash.gguf> --spec-type draft-dflash --spec-draft-n-max 4 --spec-draft-ngl all` (оптимум `n-max=4`).
+## Во время и после
 
-## 4. Набор задач (Battery)
-1. **QA** (русский и английский язык).
-2. **Математические задачи и код**.
-3. **JSON / Structured Output**.
-4. **Tool calling** (включая мульти-параметрические вызовы).
-5. **Long-context retrieval** (NIAH и тесты на литературном корпусе без синтетических вставок).
-6. **Canonical HumanEval subset** (10 задач) и **LiveCodeBench Lite**.
+- Запускать только один тяжёлый GPU тест одновременно. Проверять readiness и actual generated/prompt tokens; не считать открытый порт или выделенный context PASS.
+- Сохранять stdout/stderr, exit code, cold-load, TTFT, PP/decode, timings, peak VRAM/RAM и каждый failure в `D:\AI\evidence\benchmark-models\<ID>\<run-id>`.
+- Не глушить логи и не завершать процессы по общему имени. Останавливать только PID, который создал данный runner, и подтверждать shutdown.
+- После завершения восстановить прежний профиль/процессы, сбросить временную частоту GPU и проверить live endpoint. Публиковать статус `partial`, если любой заявленный gate не проведён.
+
+## Текущесть и legacy
+
+Хост ранее зафиксирован как Windows `srv-test`, RTX 4060 Ti 16 GB, 64 GB RAM; проверяй фактическое железо, драйвер, CUDA, свободную память и active runtime непосредственно перед каждым сравнением. Исторические заметки о CUDA 12.8, портах 8095/18110, `-ngl 99`, `MTP n3` и `DFlash n4` не являются текущими defaults и не взаимозаменяемы между профилями. Старые команды с `D:\LMStudio\models`, `archive_legacy/` или project-local runtime paths годятся только для реконструкции своего датированного исторического запуска; новые запускать по canonical paths из `D:\AI`.
