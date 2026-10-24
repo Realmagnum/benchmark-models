@@ -1,0 +1,9 @@
+{
+  "path": "D:\\!Projects\\benchmark-models\\corpus\\pg2600.txt",
+  "sha256": "2d5bb2ad5f422765e714617e21fa31bbaf8958aa79682c86fca6660fcc5d1b2b",
+  "chars": 3227614,
+  "tokens": 787268,
+  "repeated": false,
+  "slot0_offset": 0,
+  "slot1_offset": 393634
+}

@@ -1,0 +1,428 @@
+[
+  {
+    "name": "arithmetic_integer",
+    "kind": "arithmetic",
+    "prompt": "Compute 137*29-418. Return only the integer.",
+    "expected": "3555",
+    "pass_condition": "complete content stripped equals the expected decimal integer"
+  },
+  {
+    "name": "arithmetic_signed",
+    "kind": "arithmetic",
+    "prompt": "Compute (-43)*17 + 208. Return only the integer.",
+    "expected": "-523",
+    "pass_condition": "complete content stripped equals the expected decimal integer"
+  },
+  {
+    "name": "arithmetic_percent",
+    "kind": "arithmetic",
+    "prompt": "A 2400 ruble item has a 15 percent discount. Return only its final integer price.",
+    "expected": "2040",
+    "pass_condition": "complete content stripped equals the expected decimal integer"
+  },
+  {
+    "name": "json_flat",
+    "kind": "json",
+    "prompt": "Return precisely this JSON value: {\"camera\": \"C07\", \"count\": 3, \"active\": true}",
+    "expected": {
+      "camera": "C07",
+      "count": 3,
+      "active": true
+    },
+    "extra": {
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "json_flat",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "camera": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer"
+              },
+              "active": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "camera",
+              "count",
+              "active"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "pass_condition": "content parses as JSON and exactly matches expected keys, types and values"
+  },
+  {
+    "name": "json_nested",
+    "kind": "json",
+    "prompt": "Return precisely this JSON value: {\"project\": {\"name\": \"Двор\", \"priority\": 2}, \"tags\": [\"камера\", \"кабель\"]}",
+    "expected": {
+      "project": {
+        "name": "Двор",
+        "priority": 2
+      },
+      "tags": [
+        "камера",
+        "кабель"
+      ]
+    },
+    "extra": {
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "json_nested",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "project": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "priority": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "name",
+                  "priority"
+                ],
+                "additionalProperties": false
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "project",
+              "tags"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "pass_condition": "content parses as JSON and exactly matches expected keys, types and values"
+  },
+  {
+    "name": "json_nullable",
+    "kind": "json",
+    "prompt": "Return precisely this JSON value: {\"owner\": null, \"measurements\": [1.25, 2.5], \"confirmed\": false}",
+    "expected": {
+      "owner": null,
+      "measurements": [
+        1.25,
+        2.5
+      ],
+      "confirmed": false
+    },
+    "extra": {
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "json_nullable",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "owner": {
+                "type": "null"
+              },
+              "measurements": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "confirmed": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "owner",
+              "measurements",
+              "confirmed"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "pass_condition": "content parses as JSON and exactly matches expected keys, types and values"
+  },
+  {
+    "name": "tool_sum",
+    "kind": "tool",
+    "prompt": "Call add_values with a=17, b=28.",
+    "expected": {
+      "name": "add_values",
+      "arguments": {
+        "a": 17,
+        "b": 28
+      }
+    },
+    "extra": {
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "add_values",
+            "description": "Test function add_values",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "a": {
+                  "type": "integer"
+                },
+                "b": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "function",
+        "function": {
+          "name": "add_values"
+        }
+      },
+      "parallel_tool_calls": false
+    },
+    "pass_condition": "exactly one function call, correct name, JSON arguments equal expected keys/types/values; finish_reason tool_calls"
+  },
+  {
+    "name": "tool_search",
+    "kind": "tool",
+    "prompt": "Call search_records for query 'камера C07', limit 5.",
+    "expected": {
+      "name": "search_records",
+      "arguments": {
+        "query": "камера C07",
+        "limit": 5
+      }
+    },
+    "extra": {
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_records",
+            "description": "Test function search_records",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                },
+                "limit": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "query",
+                "limit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "function",
+        "function": {
+          "name": "search_records"
+        }
+      },
+      "parallel_tool_calls": false
+    },
+    "pass_condition": "exactly one function call, correct name, JSON arguments equal expected keys/types/values; finish_reason tool_calls"
+  },
+  {
+    "name": "tool_five_choice",
+    "kind": "tool",
+    "prompt": "Use exactly one appropriate tool to obtain weather for Москва in celsius. Do not call any other tool.",
+    "expected": {
+      "name": "get_weather",
+      "arguments": {
+        "city": "Москва",
+        "unit": "celsius"
+      }
+    },
+    "extra": {
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "description": "Test function get_weather",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                },
+                "unit": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_records",
+            "description": "Test function search_records",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                },
+                "limit": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "query",
+                "limit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "add_values",
+            "description": "Test function add_values",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "a": {
+                  "type": "integer"
+                },
+                "b": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_stock_price",
+            "description": "Test function get_stock_price",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "symbol": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "symbol"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "convert_currency",
+            "description": "Test function convert_currency",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "amount": {
+                  "type": "integer"
+                },
+                "from_currency": {
+                  "type": "string"
+                },
+                "to_currency": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "amount",
+                "from_currency",
+                "to_currency"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "parallel_tool_calls": false
+    },
+    "pass_condition": "exactly one function call, correct name, JSON arguments equal expected keys/types/values; finish_reason tool_calls"
+  },
+  {
+    "name": "merge_ranges",
+    "kind": "code",
+    "prompt": "Implement merge_ranges(ranges). Input is a list of (start,end) integer pairs, start <= end. Return a sorted list of tuple ranges merging overlap AND touching endpoints. Do not modify input. Empty input returns []. Reversed pairs raise ValueError. Python code only.",
+    "max_tokens": 1200,
+    "pass_condition": "generated function passes all persisted assertions in isolated subprocess within 8 seconds; functional correctness only, complexity not proven"
+  },
+  {
+    "name": "stable_counts",
+    "kind": "code",
+    "prompt": "Implement stable_counts(values) for a list of strings. Return a list of (value,count) tuples in order of FIRST occurrence, case-sensitive, preserving empty strings and Unicode. Do not modify input. Use O(n) time. Python code only.",
+    "max_tokens": 1200,
+    "pass_condition": "generated function passes all persisted assertions in isolated subprocess within 8 seconds; functional correctness only, complexity not proven"
+  },
+  {
+    "name": "window_sums",
+    "kind": "code",
+    "prompt": "Implement window_sums(numbers,k). Return sums of all consecutive windows of exactly k elements. k must be a positive integer; bool, non-integer, zero, negative raise ValueError. If k exceeds length return []. Do not modify input. Use O(n) time. Python code only.",
+    "max_tokens": 1200,
+    "pass_condition": "generated function passes all persisted assertions in isolated subprocess within 8 seconds; functional correctness only, complexity not proven"
+  },
+  {
+    "name": "russian_answer",
+    "kind": "russian",
+    "prompt": "Ответь по-русски в 2–4 предложениях: почему число слотов и заданный размер контекста сервера сами по себе не доказывают устойчивость под нагрузкой? Упомяни одновременные запросы, память и ошибки.",
+    "pass_condition": "nonempty Russian content; contains stems for simultaneous requests, memory and errors; 2-4 sentences, no reasoning-only answer. This is a language/instruction smoke heuristic, not semantic grading."
+  }
+]

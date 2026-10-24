@@ -301,7 +301,7 @@ def build_pdf(filename="/home/realmagnum/Documents/projects/benchmark-models/mir
         "    '-b', '2048', '-ub', '1024', '-ngl', '99', '-fa', 'on', '-np', '1',",
         "    '--host', '0.0.0.0', '--port', '11200', '--alias', 'Mirai-S-27B', '--metrics', '--slots'",
         ")",
-        "$cmd = 'D:\\!Projects\\mirai-s-ada\\bin\\llama-server.exe ' + ($ServerArgs -join ' ')",
+        "$cmd = 'D:\\AI\\runtimes\\mirai-s\\llama-server.exe ' + ($ServerArgs -join ' ')",
         "Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = $cmd; CurrentDirectory = 'D:\\!Projects\\mirai-s-ada' }"
     ]
     formatted_code = "<br/>".join(line.replace(" ", "&nbsp;") for line in raw_lines)
