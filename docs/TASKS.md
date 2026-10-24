@@ -80,7 +80,7 @@
 
 ---
 
-**C15 — `SC117/Qwen3.6-35B-A3B-uncensored-heretic-Native-MTP-Preserved-APEX-GGUF` (вариант APEX-I-Compact или APEX-I-Balanced, ~21.9 GB)**
+**C15 ✅ — `SC117/Qwen3.6-35B-A3B-uncensored-heretic-Native-MTP-Preserved-APEX-GGUF` (APEX-I-Compact, ~17 GB)**
 
 Цель: проверить, не деградирует ли качество heretic-abliteration + APEX-квантования относительно стандартного unsloth UD-Q3_K_M.
 
@@ -95,6 +95,8 @@
 
 **Критерий «прошёл»:** NIAH PASS до ≥196k; LiveCodeBench ≥50% (ориг. Q3_K_XL/MTP не тестировался на LCB — Bonsai C14 даёт ориентир 70%); TG ≥40 t/s @64k с DFlash.  
 **Артефакты:** `scripts/c15_apex_mtp_bench.py`, `docs/RESULTS/2026-xx-xx_c15-sc117-apex-mtp.md`.
+
+**Вердикт (2026-09-30):** native MTP n3 — практический режим: exact retrieval PASS до **251,813** реальных токенов и **43/50 (86%)** LiveCodeBench Lite. DFlash n4 также стабилен до 251,813, но уступает на всех ключевых long-context глубинах и не проходит формальный speed-порог C15: 29.58 t/s @64k против требуемых ≥40. C15 закрыта как отрицательный результат для DFlash-скорости, но положительный для long context и качества. Отчёт: `docs/RESULTS/2026-09-30_c15-sc117-apex-mtp.md`.
 
 ---
 
@@ -117,7 +119,7 @@
 
 ---
 
-**C17 — `varjosoft/Qwen3.6-35B-A3B-TQ-apex3` + конвертация MTP-головы в Q8_0 GGUF (~18.6 GB)**
+**C17 ⏳ — `varjosoft/Qwen3.6-35B-A3B-TQ-apex3` + конвертация MTP-головы в Q8_0 GGUF (~18.6 GB)**
 
 Цель: верифицировать, запускается ли TurboQuant в llama.cpp mainline на Windows без кастомного рантайма, и если да — сравнить quality (GSM8K-proxy: HumanEval) против UD-Q3_K_XL.
 
@@ -135,6 +137,8 @@
 
 **Критерий «прошёл»:** успешный старт llama-server + NIAH ≥196k; HumanEval ≥7/10; LiveCodeBench ≥60%.
 **Артефакты:** `scripts/c17_tqapex3_bench.py`, `docs/RESULTS/2026-xx-xx_c17-tqapex3.md`.
+
+**Статус (2026-09-30): ждёт GGUF-конвертацию.** В локальном хранилище нет ни исходного TQ-apex3, ни готового GGUF. Предварительная проверка mainline-конвертера показала, что для нативного формата `tq3_native` нет входного импортёра; среды конвертации также не содержат требуемых Python-зависимостей. Поэтому запуск, NIAH, HumanEval и LiveCodeBench пока не выполнялись. Детали и условия разблокировки: `docs/RESULTS/2026-09-30_c17-tqapex3-preflight.md`.
 
 ---
 
