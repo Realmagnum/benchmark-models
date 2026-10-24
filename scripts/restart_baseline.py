@@ -6,9 +6,9 @@ Qwen3.6-35B-A3B-UD-Q2_K_XL full GPU (-ngl 999) / 256k / q8_0 KV / MTP n3 / mmpro
 """
 import os, subprocess, sys
 
-SERVER = r"D:\!Projects\benchmark-models\runtime-mainline\build-cu12\bin\Release\llama-server.exe"
-MODEL = r"D:/LMStudio/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf"
-MMPROJ = r"D:/LMStudio/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/mmproj-F32.gguf"
+SERVER = r"D:\AI\runtimes\benchmark-models\runtime-mainline\build-cu12\bin\Release\llama-server.exe"
+MODEL = r"D:/AI/models/hf/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf"
+MMPROJ = r"D:/AI/models/hf/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/mmproj-F32.gguf"
 LOG = r"D:\!Projects\benchmark-models\scripts\llama_restart_08xx.log"
 
 env = dict(os.environ)

@@ -6,8 +6,8 @@
 """
 import os, subprocess, sys
 
-SERVER = r"D:\!Projects\benchmark-models\src-llama\llama.cpp\build-cu12\bin\llama-server.exe"
-MODEL = r"D:/LMStudio/models/unsloth/GLM-4.7-Flash-GGUF/GLM-4.7-Flash-UD-Q3_K_XL.gguf"
+SERVER = r"D:\AI\runtimes\benchmark-models\src-llama\build-cu12\bin\llama-server.exe"
+MODEL = r"D:/AI/models/hf/unsloth/GLM-4.7-Flash-GGUF/GLM-4.7-Flash-UD-Q3_K_XL.gguf"
 LOG = r"D:\!Projects\benchmark-models\scripts\llama_restart_glm_newbuild.log"
 
 env = dict(os.environ)

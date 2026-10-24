@@ -1,8 +1,8 @@
 {
   "config": {
     "quant": "Q4",
-    "model": "D:\\LMStudio\\models\\unsloth\\Qwen3.6-35B-A3B-MTP-GGUF\\Qwen3.6-35B-A3B-MTP-UD-Q4_K_XL.gguf",
-    "draft": "D:\\LMStudio\\models\\unsloth\\Qwen3.6-35B-A3B-MTP-GGUF\\Qwen3.6-35B-A3B-DFlash-williamliao-Q8_0.gguf",
+    "model": "D:\\AI\\models\\hf\\unsloth\\Qwen3.6-35B-A3B-MTP-GGUF\\Qwen3.6-35B-A3B-MTP-UD-Q4_K_XL.gguf",
+    "draft": "D:\\AI\\models\\hf\\unsloth\\Qwen3.6-35B-A3B-MTP-GGUF\\Qwen3.6-35B-A3B-DFlash-williamliao-Q8_0.gguf",
     "runtime": "458681e",
     "ctx": 262144,
     "np": 1,

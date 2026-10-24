@@ -6,14 +6,14 @@ Outputs JSONL to scripts/a9_ab_runtime_results.jsonl.
 import json, os, subprocess, sys, time, urllib.request
 
 ROOT = r"D:\!Projects\benchmark-models"
-MODEL = r"D:/LMStudio/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf"
-DRAFT = r"D:/LMStudio/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-MTP-UD-Q3_K_XL.gguf"
+MODEL = r"D:/AI/models/hf/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf"
+DRAFT = r"D:/AI/models/hf/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-MTP-UD-Q3_K_XL.gguf"
 PORT = 8110
 CTX = int(sys.argv[1]) if len(sys.argv) > 1 else 65536
 NREP = int(sys.argv[2]) if len(sys.argv) > 2 else 4
 RUNTIMES = [
-    ("50f068f", r"D:\!Projects\benchmark-models\src-llama\llama.cpp\build-cu12\bin\llama-server.exe"),
-    ("458681e", r"D:\!Projects\benchmark-models\src-llama\llama.cpp\build-cu12-e1\bin\llama-server.exe"),
+    ("50f068f", r"D:\AI\runtimes\benchmark-models\src-llama\build-cu12\bin\llama-server.exe"),
+    ("458681e", r"D:\AI\runtimes\benchmark-models\src-llama\build-cu12-e1\bin\llama-server.exe"),
 ]
 PROMPTS = [
     "Write a Python function to compute the nth Fibonacci number and explain it.\n",

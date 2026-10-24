@@ -5,8 +5,8 @@ import json, os, socket, subprocess, sys, time, urllib.request
 
 PORT = 8110
 BASE = "http://127.0.0.1:%d" % PORT
-SERVER = r"D:\!Projects\benchmark-models\runtime-mainline\build-cu12\bin\Release\llama-server.exe"
-MODEL = r"D:/LMStudio/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-MTP-UD-Q4_K_XL.gguf"
+SERVER = r"D:\AI\runtimes\benchmark-models\runtime-mainline\build-cu12\bin\Release\llama-server.exe"
+MODEL = r"D:/AI/models/hf/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-MTP-UD-Q4_K_XL.gguf"
 LOGDIR = r"D:\!Projects\benchmark-models\scripts"
 OUT = os.path.join(LOGDIR, "b1_ncmoe_sweep_results.jsonl")
 NCMOE_LIST = [int(x) for x in (sys.argv[1].split(",") if len(sys.argv) > 1 else ["20", "26", "32", "38", "44"])]

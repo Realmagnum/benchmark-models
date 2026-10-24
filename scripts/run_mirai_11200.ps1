@@ -1,6 +1,6 @@
 # Mirai-S 27B on :11200, 262K ctx, High-Performance Hybrid (MTP D4 + NGram M32).
 # Benchmarked 2026-10-12: 530 t/s prefill on 102K, 70-80 t/s on code refactor, ~45 t/s on reasoning.
-$Root = 'D:\!Projects\mirai-s-ada'
+$Root = 'D:\AI\projects\mirai-s-ada'
 $Bin  = Join-Path $Root 'bin'
 $Log  = Join-Path $Root 'logs\mirai_11200.log'
 $Err  = Join-Path $Root 'logs\mirai_11200.stderr'

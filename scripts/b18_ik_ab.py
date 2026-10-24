@@ -2,10 +2,10 @@
 """B18: ik_llama old/new A/B with defer-ple and CUDA graphs on native IQ4_KS."""
 import json, os, subprocess, sys, time, urllib.request
 ROOT=r"D:\!Projects\benchmark-models"
-MODEL=r"D:/LMStudio/models/cHunter789/Qwen3.8-27B-i1-IQ4_KS_KT-GGUF/Qwen3.8-27B.i1-IQ4_KT-attn_qkv-IQ4_KS.gguf"
+MODEL=r"D:/AI/models/hf/cHunter789/Qwen3.8-27B-i1-IQ4_KS_KT-GGUF/Qwen3.8-27B.i1-IQ4_KT-attn_qkv-IQ4_KS.gguf"
 PORT=8110; CTX=65536; NREP=4
-OLD=r"D:\!Projects\benchmark-models\runtime-ik\build-cu12\bin\Release\llama-server.exe"
-NEW=r"D:\!Projects\benchmark-models\runtime-ik-fresh\build-cu12\bin\Release\llama-server.exe"
+OLD=r"D:\AI\runtimes\benchmark-models\runtime-ik\build-cu12\bin\Release\llama-server.exe"
+NEW=r"D:\AI\runtimes\benchmark-models\runtime-ik-fresh\build-cu12\bin\Release\llama-server.exe"
 PROMPTS=["Write a Python function to compute Fibonacci numbers and explain it.\n","Explain TCP three-way handshake.\n","Write a Python regex for IPv4 validation.\n","Explain Python dictionaries and their complexity.\n"]
 
 def kill():

@@ -2,8 +2,8 @@
 """A10: DFlash n4 at 262k, six sequential requests for stability/speed."""
 import json, os, subprocess, sys, time, urllib.request, socket
 ROOT=r"D:\!Projects\benchmark-models"
-SERVER=r"D:\!Projects\benchmark-models\src-llama\llama.cpp\build-cu12-e1\bin\llama-server.exe"
-M=r"D:/LMStudio/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF"
+SERVER=r"D:\AI\runtimes\benchmark-models\src-llama\build-cu12-e1\bin\llama-server.exe"
+M=r"D:/AI/models/hf/unsloth/Qwen3.6-35B-A3B-MTP-GGUF"
 MODEL=M+"/Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf"; DRAFT=M+"/Qwen3.6-35B-A3B-DFlash-williamliao-Q8_0.gguf"
 PORT=8110
 prompts=["Write a Python function to compute the nth Fibonacci number and explain it.\n","Explain in detail how TCP three-way handshake works.\n","Write a regex to validate IPv4 addresses in Python.\n","Describe the main data structures in Python and their use cases.\n","Write a function to reverse a linked list in place.\n","Explain what a semaphore is and give a code example.\n"]

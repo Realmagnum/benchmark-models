@@ -10,7 +10,7 @@ import json, os, subprocess, sys, time, urllib.request, socket
 
 PORT = 11434
 BASE = "http://127.0.0.1:%d" % PORT
-GGUF = r"D:/LMStudio/models/darioooooo0o/granite-4.2-8b-G-Q5-GGUF/granite-4.2-8b-G-Q5-Q5_K_M.gguf"
+GGUF = r"D:/AI/models/hf/darioooooo0o/granite-4.2-8b-G-Q5-GGUF/granite-4.2-8b-G-Q5-Q5_K_M.gguf"
 MODELS_DIR = r"D:\!Projects\benchmark-models\downloads\ollama-models"
 MODEL_NAME = "granite"
 CORPUS = r"D:\!Projects\benchmark-models\corpus\pg2600_slice.txt"

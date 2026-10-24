@@ -1,6 +1,6 @@
 {
   "config": {
-    "server": "D:\\!Projects\\benchmark-models\\src-llama\\llama.cpp\\build-cu12-e1\\bin\\llama-server.exe",
+    "server": "D:\\AI\\runtimes\\benchmark-models\\src-llama\\build-cu12-e1\\bin\\llama-server.exe",
     "commit": "458681e",
     "ctx_allocated": 262144,
     "np": 1,

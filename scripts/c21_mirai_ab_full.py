@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(r"D:\!Projects\benchmark-models")
 SERVER = ROOT / "runtime-mirai" / "build-cu12" / "bin" / "Release" / "llama-server.exe"
-MODEL = Path(r"D:\LMStudio\models\alesha-pro\Qwen3.8-27B-S-mirai-GGUF\Qwen3.8-27B-S-mirai.gguf")
+MODEL = Path(r"D:\AI\models\hf\alesha-pro\Qwen3.8-27B-S-mirai-GGUF\Qwen3.8-27B-S-mirai.gguf")
 OUT_JSON = ROOT / "scripts" / "c21_mirai_full_results.json"
 PORT = 18130
 BASE = f"http://127.0.0.1:{PORT}"

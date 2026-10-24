@@ -3,7 +3,7 @@ setlocal
 set "PATH=C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.8\bin;%PATH%"
 set "ROOT=D:\!Projects\benchmark-models"
 set "BIN=%ROOT%\src-llama\llama.cpp\build-cu12-e1\bin\llama-server.exe"
-set "M=D:\LMStudio\models\unsloth\Qwen3.6-35B-A3B-MTP-GGUF"
+set "M=D:\AI\models\hf\unsloth\Qwen3.6-35B-A3B-MTP-GGUF"
 "%BIN%" ^
  -m "%M%\Qwen3.6-35B-A3B-MTP-UD-Q3_K_XL.gguf" ^
  --model-draft "%M%\Qwen3.6-35B-A3B-DFlash-williamliao-Q8_0.gguf" ^

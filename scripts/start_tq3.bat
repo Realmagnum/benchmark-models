@@ -9,9 +9,9 @@ if "%PORT%"=="" set PORT=8095
 REM ВАЖНО: PATH на CUDA 12.8 — иначе cudart/cublas 12 не найдутся (exit 127)
 set PATH=C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.8\bin;%PATH%
 
-"D:\!Projects\benchmark-models\runtime-mainline\build-cu12\bin\Release\llama-server.exe" ^
- -m "D:\LMStudio\models\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf" ^
- --mmproj "D:\LMStudio\models\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\mmproj-F32.gguf" ^
+"D:\AI\runtimes\benchmark-models\runtime-mainline\build-cu12\bin\Release\llama-server.exe" ^
+ -m "D:\AI\models\hf\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf" ^
+ --mmproj "D:\AI\models\hf\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\mmproj-F32.gguf" ^
  --alias local ^
  -ngl 99 -c 131072 -np 1 ^
  -ctk q4_0 -ctv q4_0 -fa on ^
