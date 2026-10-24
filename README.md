@@ -38,6 +38,8 @@ benchmark-models/
 
 ## Что читать по задаче
 
+Flash-Next QNS (Strata, S/S-small): [референсные профили 128K/256K и сравнение с Mirai](docs/RESULTS/2026-10-20_flash-next-qns-reference.md). Статус: исследование и подготовка, без локального запуска QNS.
+
 | Задача | Маршрут |
 |---|---|
 | Оценить новую модель | [Методика](docs/METHODOLOGY.md) → [регламент](docs/SRVTEST_GUIDE.md) → [стенд](docs/RIG.md) → [runner](scripts/evaluate_model.py) |
@@ -48,6 +50,8 @@ benchmark-models/
 | Mirai: Prompt Lookup и MTP | [План Lookup](docs/TASKS-MIRAI-LOOKUP-AB.md) → раздел Mirai в индексе отчётов |
 | Mirai: двухслотовый профиль и новые треки скорости | [Описание профиля C24](docs/RESULTS/2026-10-12_c24-mirai-s-2slots-256k-unified.md) → [исследовательские треки C24](docs/TASKS-MIRAI-SPEED-60TPS-TRACKS.md); это разные документы с одним ID |
 | Mirai: аудит всех наработок и текущая проверка | [Протокол 2026-10-13](docs/TASKS-MIRAI-VALIDATION-2026-10-13.md) → [аудит и результаты](docs/RESULTS/2026-10-13_mirai-s-audit-and-validation.md) |
+| Централизация моделей и runtime | [План миграции в `D:\AI`](docs/PLAN-2026-10-22-ai-model-storage-migration.md) |
+| Канонические модели и runtime | [Реестр](catalog_models.yaml) → [runtime recipes](docs/runtimes/README.md); текущие пути и статус миграции проверять по manifest |
 | HyperQwen и DFlash2 | [План HyperQwen](docs/TASKS-HYPERQWEN-4060TI.md), [DFlash2](docs/DFLASH2.md) → отчёт C18 в индексе |
 | Восстановить историю | [Снимок сентября](docs/SUMMARY.md), [журнал](docs/LOG-autonomous.md), датированные отчёты |
 
