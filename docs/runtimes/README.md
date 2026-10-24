@@ -2,6 +2,16 @@
 
 Канонические веса и runtime bundles размещаются в `D:\AI`. Реестр: [catalog_models.yaml](../../catalog_models.yaml). Код, DLL, веса и build trees в этот каталог документации не копировать.
 
+## Проверка каталога
+
+По умолчанию `python scripts/validate_ai_catalog.py` проверяет записи моделей и ключевые исполняемые файлы каждого runtime bundle. Он не обходит каталоги рантаймов рекурсивно и не запускает `fsutil` для каждого файла; идентификатор NTFS сверяется через файловую метаинформацию процесса. Это быстрая проверка после обычных изменений.
+
+- Только один runtime: `python scripts/validate_ai_catalog.py --runtime runtime-mainline` (значение — ID из `catalog_models.yaml`).
+- Полный аудит всех runtime-файлов по `D:\AI\manifests\runtime-inventory.json`: `python scripts/validate_ai_catalog.py --deep`.
+- Обновить полный runtime-манифест после установки/пересборки: `python scripts/compact_runtime_catalog.py --refresh-inventory`. Эта отдельная команда обходит только перечисленные в реестре runtime-корни; не запускается быстрым валидатором.
+
+`catalog_models.yaml` хранит краткие сведения о runtime-корнях и контрольных файлах. Полный список файлов и их размеры/NTFS IDs находится вне репозитория в `D:\AI\manifests\runtime-inventory.json`.
+
 ## Sage: mainline llama.cpp CUDA 12.4
 
 - Upstream: https://github.com/ggml-org/llama.cpp

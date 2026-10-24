@@ -30,6 +30,13 @@ Raw evidence: `D:\AI\evidence\storage-migration-20261022\smoke`, `retry`, `resto
 
 Проверки на 2026-10-23: `validate_ai_catalog.py` — 31 848 артефактов, 0 ошибок (совпадают размеры и NTFS file IDs); `llama-swap -validate` — 26 моделей, 0 peers; подготовка Strata IQ3 — artifact checks и разбор параметров engine прошли, runtime/model не запускались. ComfyUI YAML валиден. Gateway `/running` пуст; активный профиль сохранён как `strata`. Профиль не переключался и GPU-модели не загружались в этой финальной фазе. Канонический DFlash2 converter Python runtime отвечает `Python 3.12.10`; Strata engine прошёл `--help` без загрузки модели.
 
+### Упрощение runtime-аудита — 2026-10-24
+
+- `catalog_models.yaml` уплотнён: 524 model/non-runtime artifacts и 16 карточек runtime bundles; 31 324 детальных runtime-записей вынесены в `D:\AI\manifests\runtime-inventory.json` вне Git.
+- Быстрая проверка: 524 артефакта + 90 ключевых файлов в 16 runtime bundles; таргетный `--runtime saluki` прошёл за 0,31 с. Полная проверка runtime-манифеста: 31 324 файла, 0 runtime-ошибок за 6,21 с. Полный аудит одного Saluki: 2 994 файла, 0 ошибок за 0,92 с.
+- Общий проход валидатора пока завершается с ошибками каталога моделей: 5 отсутствующих путей и 37 несовпадений NTFS file ID в HF/audio cache. Это отдельные существующие расхождения; компактизация их не меняла и не исправляла.
+- Для полного runtime-перечня после явного изменения bundle: `python scripts/compact_runtime_catalog.py --refresh-inventory`. Повседневная проверка не обходит runtime-деревья и не запускает `fsutil` для каждого файла.
+
 Старые корни совместимости (включая `D:\LMStudio\models` и `D:\!Projects\models`) теперь junctions в `D:\AI\models`. Их сохранение намеренно: приложения продолжают работать, но каноническим местом данных считается только `D:\AI`. Три экспериментальных Bonsai GGUF ещё видны по старым именам в папке эксперимента как hardlinks на те же файлы, а не отдельные копии; их file IDs проверены при staging. `origin_path` в каталоге — только provenance старого расположения, тогда как `path`/`source_path` — canonical.
 
 ## Оставшиеся задачи (не блокируют централизацию)

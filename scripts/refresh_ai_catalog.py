@@ -12,14 +12,22 @@ PROFILES = Path(r'D:\!Projects\llama-swap\profiles')
 EVIDENCE = AI / 'evidence' / 'storage-migration-20261022'
 
 
+def is_runtime_entry(artifact):
+    path = str(artifact.get('path', '')).replace('/', '\\').casefold()
+    return artifact.get('kind') == 'runtime' or path.startswith('runtimes\\') or '\\runtimes\\' in path
+
+
 def main():
     catalog_path = ROOT / 'catalog_models.yaml'
     catalog = yaml.safe_load(catalog_path.read_text(encoding='utf-8-sig'))
     candidate_path = AI / 'manifests' / 'catalog-staging-candidate.json'
     if candidate_path.exists():
         candidate = json.loads(candidate_path.read_text(encoding='utf-8-sig'))
+        if not catalog.get('runtimes') or not catalog.get('runtime_manifest'):
+            raise RuntimeError('Compact runtime catalog is required; run compact_runtime_catalog.py first')
         merged = {a['id']: a for a in catalog.get('artifacts', [])}
-        merged.update({a['id']: a for a in candidate.get('artifacts', [])})
+        # Runtime file rows belong in D:\AI\manifests\runtime-inventory.json, not YAML.
+        merged.update({a['id']: a for a in candidate.get('artifacts', []) if not is_runtime_entry(a)})
         catalog['artifacts'] = list(merged.values())
     inventory = json.loads((AI / 'manifests' / 'storage-migration-inventory.json').read_text(encoding='utf-8-sig'))
     by_target = {os.path.abspath(row['path']).casefold(): row for row in inventory}
@@ -27,8 +35,8 @@ def main():
         row = by_target.get(os.path.abspath(AI / artifact['path']).casefold())
         if row:
             artifact['origin_path'] = row['source']
-            artifact['source_path'] = str(AI / artifact['path'])
-            artifact['bytes'] = Path(row['source']).stat().st_size
+            artifact.pop('source_path', None)
+            artifact['bytes'] = (AI / artifact['path']).stat().st_size
             artifact['file_id'] = row['file_id']
             artifact['integrity'] = row['integrity']
     consumer_files = set(PROFILES.glob('*.ps1')) | set(PROFILES.glob('*.json')) | set((ROOT / 'scripts').glob('*.ps1')) | set((ROOT / 'scripts').glob('*.py'))
