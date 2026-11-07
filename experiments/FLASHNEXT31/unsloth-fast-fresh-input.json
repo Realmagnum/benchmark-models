@@ -1,0 +1,61 @@
+{
+  "port": 18185,
+  "user_args": [
+    "--draft-conf",
+    "0.65",
+    "--mtp-draft-vocab",
+    "D:\\AI\\models\\hf\\unsloth\\Qwen3.8-Flash-Next-GGUF\\dflash2\\draft_vocab_cyrillic.bin",
+    "--spec",
+    "5"
+  ],
+  "log": "D:/AI/evidence/benchmark-models/FLASHNEXT31/mtp5-32-runtime.log",
+  "args": [
+    "--pack",
+    "D:\\AI\\models\\hf\\unsloth\\Qwen3.8-Flash-Next-GGUF\\packs\\ud-iq3_xxs",
+    "--native",
+    "D:\\AI\\models\\hf\\unsloth\\Qwen3.8-Flash-Next-GGUF\\UD-IQ3_XXS\\Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf",
+    "--expert-profile",
+    "D:\\AI\\runtimes\\strata-flashnext31\\control-prep\\data\\expert-profile.bin",
+    "--expert-cache",
+    "auto",
+    "--prefill",
+    "auto:16384",
+    "--max-context",
+    "262144",
+    "--kv",
+    "int8",
+    "--kv-resident",
+    "20480",
+    "--resident-budget-gib",
+    "32",
+    "--ple-io",
+    "direct",
+    "--vram-reserve-mib",
+    "1536",
+    "--conversation-cache-mib",
+    "0",
+    "--adapt-async",
+    "1",
+    "--mtp",
+    "D:\\AI\\models\\strata-mtp\\rt",
+    "--spec-min-p",
+    "0.5"
+  ],
+  "open_browser": false,
+  "gpu": 0,
+  "cwd": "D:\\AI\\runtimes\\strata-flashnext31\\control-prep",
+  "drafting": "mtp",
+  "fit_max_tokens": false,
+  "model_name": "qwen3.8-flash-next-unsloth-ud-iq3_xxs",
+  "env": {
+    "STRATA_HC_Q8": "1",
+    "STRATA_ROUTE_TAIL_SKIP": "7",
+    "STRATA_NO_LARGEPAGES": "1"
+  },
+  "host": "127.0.0.1",
+  "tokenizer": "D:\\AI\\models\\hf\\unsloth\\Qwen3.8-Flash-Next-GGUF\\packs\\ud-iq3_xxs\\tokenizer",
+  "exe": "D:\\AI\\runtimes\\strata-flashnext31\\engine-verified\\strata.exe",
+  "lib_dirs": [
+    "D:\\AI\\runtimes\\strata-flashnext31\\engine-verified"
+  ]
+}

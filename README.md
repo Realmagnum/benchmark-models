@@ -38,6 +38,8 @@ benchmark-models/
 
 ## Что читать по задаче
 
+Flash-Next Unsloth UD-IQ3_XXS — [краткая карточка](docs/RESULTS/2026-11-07_FLASHNEXT31-working-profile.md), [подробный отчёт](docs/RESULTS/2026-11-07_FLASHNEXT31-unsloth-optimization.md) и [покрытие](experiments/FLASHNEXT31/optimization-coverage.md).
+
 Flash-Next QNS (Strata, S/S-small): [референсные профили 128K/256K и сравнение с Mirai](docs/RESULTS/2026-10-20_flash-next-qns-reference.md). Статус: исследование и подготовка, без локального запуска QNS.
 
 Strata sampling, seed и сравнение стеков: [кандидат для разбора](docs/TASKS-STRATA-SEED-CANDIDATE.md); эксперимент не запускался.
