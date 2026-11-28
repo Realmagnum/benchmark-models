@@ -1,0 +1,68 @@
+schema: 1
+snapshot_date: 2026-11-02
+scope: >-
+  Стартовый реестр для srv-test; не исчерпывающая автоматическая инвентаризация.
+  Фактический статус и пути перепроверять в текущем llama-swap config и профилях.
+catalog: ../../../catalog_models.yaml
+entries:
+  - id: llama-mainline-sage
+    upstream: https://github.com/ggml-org/llama.cpp
+    profiles: ["D:/!Projects/llama-swap/profiles/run-sage-apex.ps1", "D:/!Projects/llama-swap/profiles/run-sage-a15.ps1"]
+    executable: "D:/AI/runtimes/llama-swap/llama-b11887-cuda12.4/llama-server.exe"
+    baseline: "Путь из профиля; версия и связь с upstream бинарника не подтверждены. run-sage-a15 выбирает первый exe рекурсивно."
+    checkpoint: null
+  - id: mirai-bundle
+    upstream: https://github.com/professorpalmer/mirai-s-ada
+    additional_source: https://github.com/alesha-pro/llama.cpp-mirai-s
+    profiles: ["D:/!Projects/llama-swap/profiles/run-mirai.ps1"]
+    executable: "D:/AI/runtimes/mirai-s-bundle-20261019d/bin/llama-server.exe"
+    baseline: "Путь и Q4 KV из профиля; соответствие checkout и бинарника не подтверждено."
+    checkpoint: null
+  - id: saluki-mirai-bundle
+    upstream: https://github.com/professorpalmer/mirai-s-ada
+    profiles: ["D:/!Projects/llama-swap/profiles/run-saluki.ps1"]
+    executable: "D:/AI/runtimes/mirai-s/llama-server.exe"
+    baseline: "Путь и Q4 KV из профиля; версия бинарника и происхождение проверить. NInfer учитывать отдельно."
+    checkpoint: null
+  - id: bonsai-dual
+    upstream: https://github.com/professorpalmer/bonsai-ada-surgery
+    profiles: ["D:/!Projects/llama-swap/profiles/run-bonsai2-dual.ps1", "D:/!Projects/llama-swap/profiles/run-bonsai2-dual-dflash2.ps1"]
+    executable: "D:/AI/runtimes/llama-swap-experiments/bonsai2-dual-20261020/bin/llama-server.exe"
+    baseline: "Путь из профилей; происхождение, revision и настройки сборки установить."
+    checkpoint: null
+  - id: strata
+    upstream: https://github.com/Niko1221/Strata
+    profiles: ["D:/!Projects/llama-swap/profiles/strata-iq2_xs.json", "D:/!Projects/llama-swap/profiles/strata-iq3-256k-test.json"]
+    executable: "D:/AI/runtimes/strata-0.1.50/strata.exe"
+    baseline: "Для первого профиля; прочие тестовые профили сверять отдельно. Версия бинарника и checkout не сопоставлены."
+    checkpoint: null
+  - id: strata-qns
+    upstream: https://github.com/alesha-pro/Strata
+    profiles: ["D:/!Projects/llama-swap/profiles/qns-s-long-256k.json", "D:/!Projects/llama-swap/profiles/qns-small-fast-128k.json", "D:/!Projects/llama-swap/profiles/qns-small-long-256k.json"]
+    executable: "D:/AI/runtimes/strata-qns/build-win-pinned/strata.exe"
+    baseline: "Путь и int8 KV из профиля qns-s-long-256k; revision бинарника не установлен."
+    checkpoint: null
+  - id: llama-swap
+    upstream: https://github.com/mostlygeek/llama-swap
+    profiles: ["D:/!Projects/llama-swap/config.yaml"]
+    executable: "D:/!Projects/llama-swap/bin/llama-swap.exe"
+    baseline: "Путь проверить по способу запуска службы; текущая версия и upstream checkpoint не сверены."
+    checkpoint: null
+  - id: ninfer-saluki
+    upstream: null
+    profiles: ["D:/!Projects/llama-swap/docs/NInfer_Deploy_Saluki.md"]
+    executable: null
+    baseline: "Наличие NInfer в активных профилях, источник и revision не подтверждены; отдельно проверить."
+    checkpoint: null
+  - id: vibeasr-cpu
+    upstream: https://github.com/microsoft/VibeASR.cpp
+    profiles: ["D:/!Projects/llama-swap/profiles/run-vibeasr-bitnet.ps1"]
+    executable: "D:/AI/projects/VibeASR.cpp/build/bin/asr_stream_server.exe"
+    baseline: "CPU ASR через адаптер; версия бинарника и связанный checkout проверять отдельно."
+    checkpoint: null
+  - id: vibevoice-transformers
+    upstream: https://github.com/huggingface/transformers
+    profiles: ["D:/!Projects/llama-swap/profiles/run-vibevoice-hf.ps1"]
+    executable: null
+    baseline: "Python adapter и отдельные зависимости; версии проверять без импорта модели."
+    checkpoint: null
