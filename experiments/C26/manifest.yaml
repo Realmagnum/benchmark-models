@@ -1,0 +1,80 @@
+schema: 1
+experiment:
+  id: C26
+  title: Sage A1.5 APEX-I MiniPlus V2.1 intake on the current Ada host
+  status: running
+  created_at: '2026-10-26'
+  plan: docs/TASKS-SAGE-A1.5-APEX-MINIPLUS.md
+  source_branch: sage-a15-apex-miniplus
+  source_head: b69785661b32e1ad92a37605619a979c7dd1682d
+  source_repository: https://git.example.invalid/realmagnum/benchmark-models
+  scope_note: The source plan targets a future 5070 Ti/128GB system; this run records current 4060 Ti/64GB results separately.
+hardware:
+  host: srv-test
+  cpu: Intel Core i5-12500
+  gpu: NVIDIA GeForce RTX 4060 Ti 16 GB
+  driver: '610.88'
+  ram_gib: 64
+  gpu_clock_policy: unchanged
+inputs:
+  repository: IsValorum/Sage-A1.5-APEX-I-MiniPlus-V2.1-GGUF
+  revision: d7a48aec858865a85b31f7d6848a134d1abdebec
+  model: D:\AI\models\sage-a15-apex-miniplus\Sage-A1.5.APEX-I-MiniPlus-V2.1.gguf
+  bytes: 15230815712
+  expected_sha256: 70af13c8e8914d79fe217b68f40879a07dfe8c2a1cb88e6d0de13af17f329842
+  runtime: D:\AI\runtimes\llama-swap\llama-b11887-cuda12.4\llama-server.exe
+  runtime_commit: 6050b467c
+  kv: q4_0
+  slots: 1
+  fit_target_mib: 768
+matrix:
+  speculation: [none, draft-mtp-n2]
+  context_allocation: [8192, 32768, 65536, 131072]
+  gates: [sha256, loader, SSE, draft_counters, resources, quality_smoke, actual_context]
+  promotion: sequential; larger allocation requires successful preceding fit and inference
+evidence:
+  root: D:\AI\evidence\benchmark-models\C26\20261026
+  integration: D:\AI\evidence\llama-swap\runtime-upgrade-20261025
+  wrapper: D:\!Projects\llama-swap\profiles\run-sage-apex.ps1
+limitations:
+  - Initial integration does not complete the full scientific, coding and agent battery in the source plan.
+  - No forecasts for RTX 5070 Ti are counted as measurements.
+  - DFlash2 and DSpark require independent compatible-drafter gates and are not enabled.
+
+verified_stage:
+  artifact_sha256: passed
+  text_integration: passed
+  largest_actual_prompt: 260096
+  repeat_source: experiments/C26/repeat.ps1
+  quality_source: scripts/mirai_validation_quality.py
+  full_plan: pending
+
+long_context_20261028:
+  evidence: D:\AI\evidence\benchmark-models\C26\20261028
+  actual_input_tokens: [150047, 192077]
+  output_tokens_each: 512
+  retrieval_values: passed-both
+  single_line_json_format: failed-both
+  truncation: none
+  repetitions_per_depth: 1
+  allocation: [163840, 196608]
+  full_256k: see-separate-soak-256k-20261028
+
+soak_256k_20261028:
+  status: measured
+  evidence: D:\AI\evidence\benchmark-models\C26\20261028-256k
+  source: experiments/C26/stability.py
+  allocation: 262144
+  minimum_load_seconds: 1200
+  fresh_contexts: 3
+  expected_input_range: [250000, 261000]
+  output_caps: [1024, 1024, 4096]
+  followup_and_queue: passed
+  measured_seconds: 1246.2
+  completed_requests: 6
+  retrieval_failures: []
+  same_server_pid: true
+  actual_fresh_inputs: [250016, 260096, 255056]
+  cached_followup_tokens: 259151
+  cached_followup_ttft_seconds: 0.859
+  all_sse_completed: true

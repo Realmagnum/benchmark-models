@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "experiment": {
+    "id": "SWIFT15",
+    "status": "download_verified_waiting_for_gpu",
+    "created_at": "2026-10-25",
+    "plan": "experiments/SWIFT15/plan.md"
+  },
+  "inputs": {
+    "repository": "ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+    "revision": "99bb8f7f95c7aa7b24a36a7786a4f657b30f5d3d",
+    "destination": "D:\\AI\\models\\hf\\ukisai\\Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF\\IQ2_XS",
+    "runtime": "D:/AI/runtimes/strata/engine/strata.exe",
+    "runtime_sha256": "90020f43f95e7c6f618794bec51a741294184b0d3ef0bb218372dfe7760aa596",
+    "strata_source_commit": "a0116b2782a5b82622358c04a06496485d12b2d6",
+    "shards": [
+      {
+        "rfilename": "Swift-Qwen3.8-Flash-Next-GSQ-RCO-IQ2_XS-00001-of-00002.gguf",
+        "blobId": "4fe44ebf89f682795fb735f3642a932f52c7d5d0",
+        "size": 39788473344,
+        "lfs": {
+          "sha256": "ca3b302d3d1eb6eddce3ea4acc79854e6cc5fdc0583e374a6a8b6bb67327743b",
+          "size": 39788473344,
+          "pointerSize": 136
+        }
+      },
+      {
+        "rfilename": "Swift-Qwen3.8-Flash-Next-GSQ-RCO-IQ2_XS-00002-of-00002.gguf",
+        "blobId": "e327ad314863e6a90a0507d3020f92456377e180",
+        "size": 28363693824,
+        "lfs": {
+          "sha256": "e4996a6de18fd49c58d9a0040fcfd73787db6407c51973f29884bee7b14c9dbb",
+          "size": 28363693824,
+          "pointerSize": 136
+        }
+      }
+    ]
+  },
+  "gates": {
+    "download": "sha256_verified",
+    "pack": "not_run",
+    "lifecycle": "not_run",
+    "smoke": "not_run",
+    "performance": "not_run",
+    "context": "not_run",
+    "quality": "not_run",
+    "stability": "not_run"
+  },
+  "evidence": {
+    "root": "D:/AI/evidence/benchmark-models/SWIFT15",
+    "run_ids": [
+      "20261025-intake",
+      "20261026-download"
+    ]
+  },
+  "live_gateway_changed": false,
+  "candidate_validation": "llama-swap -validate passed, 27 models; no runtime inference",
+  "initial_state": {
+    "active_profile": "strata",
+    "running": [
+      "mirai-s-llama.cpp*mtp4-ngram-1slot-27b*262k-UNC"
+    ]
+  },
+  "hf_cli": {
+    "python": "D:/AI/runtimes/hf-cli/Scripts/python.exe",
+    "dependencies": "isolated, uv pip check passed"
+  },
+  "pipeline_evidence": "D:\\AI\\evidence\\benchmark-models\\SWIFT15\\resume-20261028-083852",
+  "pipeline_error": null,
+  "current_blockers": [
+    "llama-swap is running with the separate Sage A1.5 256K stability workload; do not switch the GPU until it finishes",
+    "Swift native pack and live llama-swap registration are not yet completed"
+  ],
+  "download_resume": {
+    "PID": 34836,
+    "status": "completed_sha256_verified",
+    "Evidence": "D:/AI/evidence/benchmark-models/SWIFT15/resume-20261028-083852"
+  }
+}

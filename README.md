@@ -21,6 +21,7 @@ benchmark-models/
 │   ├── RIG.md                    — стенд, совместимость форков, известные ловушки
 │   ├── FINDINGS.md               — выводы с условиями применимости
 │   ├── TASKS.md                  — очередь A–E и исключения из общих ограничений
+│   ├── MODELS-QUICK-REFERENCE.md — быстрый справочник по моделям (что есть, что проверено, что снято)
 │   ├── TASKS-*.md                — подробные планы отдельных сравнений
 │   ├── DFLASH2.md                — подготовка и ограничения DFlash2
 │   ├── RESULTS/README.md         — тематический индекс всех отчётов
@@ -41,6 +42,14 @@ benchmark-models/
 
 ## Что читать по задаче
 
+Быстрый обзор моделей: [MODELS-QUICK-REFERENCE.md](docs/MODELS-QUICK-REFERENCE.md) — статус, сила/слабость и применение в одну строку на модель.
+
+Flash-Next Unsloth UD-IQ3_XXS: [краткая карточка](docs/RESULTS/2026-11-07_FLASHNEXT31-working-profile.md), [оптимизация](docs/RESULTS/2026-11-07_FLASHNEXT31-unsloth-optimization.md), [покрытие](experiments/FLASHNEXT31/optimization-coverage.md). 51 измеренный запуск отбора, подтверждены 253697 входных токенов и 36/36 ответов за час.
+
+Sage APEX-I MiniPlus: [C26 intake](experiments/C26/manifest.yaml), [принятый upstream-план](docs/TASKS-SAGE-A1.5-APEX-MINIPLUS.md). Выполняется на текущей RTX 4060 Ti / 64 ГБ; прогнозы для будущего стенда отделены от измерений.
+
+Swift 1.5 Flash-Next: [SWIFT15 plan](experiments/SWIFT15/plan.md), [manifest](experiments/SWIFT15/manifest.yaml). Статус: оба шарда скачаны и прошли SHA-256; inference пока не запускался. Интеграция и бенч отложены до завершения текущей GPU-нагрузки Sage A1.5 256K.
+
 Flash-Next QNS (Strata, S/S-small): [референсные профили 128K/256K и сравнение с Mirai](docs/RESULTS/2026-10-20_flash-next-qns-reference.md). Статус: исследование и подготовка, без локального запуска QNS.
 
 | Задача | Маршрут |
@@ -55,6 +64,7 @@ Flash-Next QNS (Strata, S/S-small): [референсные профили 128K/
 | Mirai: двухслотовый профиль и новые треки скорости | [Описание профиля C24](docs/RESULTS/2026-10-12_c24-mirai-s-2slots-256k-unified.md) → [исследовательские треки C24](docs/TASKS-MIRAI-SPEED-60TPS-TRACKS.md); это разные документы с одним ID |
 | Mirai: аудит всех наработок и текущая проверка | [Протокол 2026-10-13](docs/TASKS-MIRAI-VALIDATION-2026-10-13.md) → [аудит и результаты](docs/RESULTS/2026-10-13_mirai-s-audit-and-validation.md) |
 | Каноническое хранение моделей/runtime/evidence | `D:\AI`; точные model/runtime IDs и пути — [реестр](catalog_models.yaml), runtime recipes — [README](docs/runtimes/README.md) |
+| Сравнить обновления используемых рантаймов | [Runtime watch](docs/runtimes/watch/README.md) → реестр источников и профилей → последний обзор и находки |
 | HyperQwen и DFlash2 | [План HyperQwen](docs/TASKS-HYPERQWEN-4060TI.md), [DFlash2](docs/DFLASH2.md) → отчёт C18 в индексе |
 | Восстановить историю | [Снимок сентября](docs/SUMMARY.md), [журнал](docs/LOG-autonomous.md), датированные отчёты |
 
@@ -92,3 +102,7 @@ Flash-Next QNS (Strata, S/S-small): [референсные профили 128K/
 ```sh
 git config core.hooksPath .githooks
 ```
+
+- [C26: Sage MiniPlus, проверка 150K/192K](docs/RESULTS/2026-10-28_c26-sage-long-context.md).
+
+- [C26: Sage MiniPlus 256K — ёмкость и длительная нагрузка](docs/RESULTS/2026-10-28_c26-sage-256k-stability.md).

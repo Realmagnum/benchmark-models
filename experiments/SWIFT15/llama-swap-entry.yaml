@@ -1,0 +1,19 @@
+  swift1.5-flash-next-strata*nospec-1slot-iq2-xs*64k:
+    name: Swift 1.5 Flash-Next IQ2_XS 64K - experimental
+    description: Prepared candidate; weights, native pack and inference gates not passed. One 65536-token slot, INT8 KV, no speculation.
+    cmd: >-
+      C:/Users/realmagnum/AppData/Local/Programs/Python/Python312/python.exe -u
+      D:/AI/projects/Strata/serve/server.py --engine strata
+      --config D:/!Projects/benchmark-models/experiments/SWIFT15/runtime-candidate.json
+      --host 127.0.0.1 --port ${PORT}
+    proxy: http://127.0.0.1:${PORT}
+    useModelName: swift-1.5-flash-next-iq2_xs
+    concurrencyLimit: 1
+    metadata:
+      test_profile: true
+      validation: prepared-not-downloaded
+    capabilities:
+      context: 65536
+      tools: true
+      in: [text]
+      out: [text]

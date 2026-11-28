@@ -22,6 +22,14 @@
 
 ## Открытые задачи
 
+
+**ORBITLM — OrbitLM-1.8B-Thinking (Ouro, 4 прохода): passed (2026-11-28).** [План](../experiments/ORBITLM/plan.md), [manifest](../experiments/ORBITLM/manifest.yaml), [отчёт](../docs/RESULTS/2026-11-26_ORBITLM-engines-quants-context.md) — в docs/RESULTS/. vLLM FP8 держит 26 624 токена (потолок 27 584 из-за отсутствия INT4 KV), llama.cpp из PR #29823 с квантованным KV — 32 768 нативно и 44 032 с yarn (needle PASS). MATH-500 50 задач: при 8192 токенах FP8 74.0%, Q8_0 68.0%, Q4_K_M 62.0% (при 4096 — 60/58/44); Q4 тратит на 30% больше токенов на задачу. CPU: 7.0/9.5 tok/s decode, 37–62 tok/s prefill, 14.7/11.5 ГиБ RAM на 32K. 3-проходный профиль измерен: prefill 3.0–5.8k, MATH-500 64.0% при 8192 — четвёртый проход важнее точности весов. Отклонение «CUDA 12.x» зафиксировано в manifest. MATH-500 50 задач: FP8 60.0%, Q8_0 58.0%, Q4_K_M 44.0% (18/18/28 обрезаний по 4096). [Отчёт](RESULTS/2026-11-26_ORBITLM-engines-quants-context.md).
+**FLASHNEXT31 — оптимизация Unsloth завершена.** [Отчёт](RESULTS/2026-11-07_FLASHNEXT31-unsloth-optimization.md). Подтверждены 253697 входных токенов, 36/36 ответов за час, отдельные профили для скорости генерации и свежего входа.
+
+**C26 — Sage APEX-I MiniPlus: running (2026-10-26).** Принята ветка sage-a15-apex-miniplus, head b6978566. [План](TASKS-SAGE-A1.5-APEX-MINIPLUS.md), [manifest текущего стенда](../experiments/C26/manifest.yaml). SHA256 и первичная текстовая интеграция MiniPlus проверены: baseline/MTP2, 3 повтора на 32K, SSE до 119940 входных токенов, retrieval 119965; полная quality/agent battery остаётся открытой. [Intake-отчёт](RESULTS/2026-10-26_c26-sage-apex-intake.md). Проверки текущего Sage IQ3_S отделены от C26.
+
+**SWIFT15 — Swift 1.5 Flash-Next: running (download).** [План](../experiments/SWIFT15/plan.md), [manifest](../experiments/SWIFT15/manifest.yaml). IQ2_XS = 68.15 GB; 2026-10-26 предоставлено место. Выполняется resumable загрузка. HF CLI проверен в изолированном D:/AI/runtimes/hf-cli. Pipeline выполняет SHA → pack → state gate → регистрацию → начальный A/B benchmark; большие quality suites и MTP остаются отдельным треком.
+
 **Mirai S: цикл проверки 2026-10-13 завершён.** [Протокол](TASKS-MIRAI-VALIDATION-2026-10-13.md), [аудит и результаты](RESULTS/2026-10-13_mirai-s-audit-and-validation.md). Ёмкость retrieval: 17/17 PASS до250000 в каждом из двух одновременно поданных запросов; без OOM/усечения. Два250k очень медленны: последний ответ через41.6мин. Sustained decode двух полностью заполненных busy-слотов ещё не проверен. Контроли none/MTPn3/hybridn4 завершены, короткое качество12/13 во всех режимах; greedy output parity частичная. Тестовые серверы остановлены. C19/Bonsai, большие suites, cache/interleaving и законченный код остаются открытыми; старые C21/C22 цифры ограничены короткими workloads и копированием промпта.
 
 
@@ -212,3 +220,8 @@
 | E5 | ik_llama Windows-сборки (Thireus) | ~~обновить ik-рантайм~~ → **сработало: выполняется в B18** |
 | E6 | LLM-рынок (Kimi K2, Qwen3-235B, Mistral-Medium-3.5-128B, granite-4.1, Qwen3.6-Plus) | кандидаты в C |
 - [x] **C23:** Оптимизация инференса Mirai-S 27B на контекстах 100k-262k (RTX 4060 Ti 16 GB). Сравнение чистого MTP vs MTP+N-gram (D3, D6, D15). Фиксация деградации при D15 (до 1.9 t/s) и разгона кодинга до 80 t/s при D4-D6. Развёрнут гибридный профиль на :11200.
+
+
+C26, 2026-10-28: ступени 150K/192K фактического входа измерены отдельно; [результат, гейты и ограничения](RESULTS/2026-10-28_c26-sage-long-context.md). 256K и полный C26 остаются открытыми.
+
+C26 256K, 2026-10-28: 20.8 min ограниченного прогона; transport errors 0, retrieval failures []. [Измерения и ограничения](RESULTS/2026-10-28_c26-sage-256k-stability.md). Полный C26 остаётся running.

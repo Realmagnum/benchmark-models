@@ -1,0 +1,150 @@
+schema: 1
+experiment:
+  id: ORBITLM
+  title: OrbitLM-1.8B-Thinking on RTX 4060 Ti - vLLM vs Ouro-enabled llama.cpp, quantisation
+    and context ceiling
+  status: passed
+  created_at: '2026-11-26'
+  plan: experiments/ORBITLM/plan.md
+  source_repository: https://git.example.invalid/realmagnum/benchmark-models
+  scope_note: Looped (Ouro) model with four recurrent passes over 24 shared layers.
+    Weights are a small part of the budget; the KV cache dominates (about 417 KiB/token
+    at Q8 KV), which is why vLLM stops near 27.5k tokens while llama.cpp can quantise
+    KV and reach past 40k.
+hardware:
+  host: srv-test
+  gpu: NVIDIA GeForce RTX 4060 Ti 16 GB
+  driver: '610.88'
+  ram_gib: 64
+  wsl_ram_gib: 47
+  gpu_clock_policy: unchanged
+artifacts:
+  model:
+    id: orbitlm-1.8b-thinking
+    path: models\hf\ai-forever\OrbitLM-1.8B-Thinking
+    safetensors_bytes: 7422654740
+    tensors: 267
+    architecture: OuroForCausalLM
+    layers: 24
+    total_ut_steps: 4
+    max_position_embeddings: 32768
+    rope_theta: 4000000.0
+    dtype: bfloat16
+    source:
+      repository: ai-forever/OrbitLM-1.8B-Thinking
+  quants:
+  - id: orbitlm-q8_0
+    path: models\hf\ai-forever\OrbitLM-1.8B-Thinking\gguf\orbitlm-Q8_0.gguf
+    bytes: 1978166304
+    bpw: 8.5
+    sha256: dac0b3641bb17132f854b1b5ec09f988b2dc156bac24759cdf876cf12acd0365
+  - id: orbitlm-q4_k_m
+    path: models\hf\ai-forever\OrbitLM-1.8B-Thinking\gguf\orbitlm-Q4_K_M.gguf
+    bytes: 1191216160
+    bpw: 5.11
+    sha256: c433ad1581bba7b0a9f47e0b2fef97ef3ff6ce21a5d6f3f6bd3f14145fd86668
+  runtimes:
+    vllm:
+      version: 0.34.0
+      torch: 2.14.0+cu130
+      plugin: orbit-vllm 0.1.0 (vllm_plugin from the model repository)
+      venv: /root/venvs/orbitlm (Python 3.12.3)
+    llama_cpp:
+      source: BrandeisPatrick/llama.cpp branch ouro-arch
+      pr: ggml-org/llama.cpp#29823
+      pr_head: 3b6e334e43
+      pr_state: open (not merged)
+      build: GGML_CUDA=ON, CUDA 13.5.37 from nvidia pip wheels, gcc 13.3.0, sm_89
+  consumers:
+  - llama-swap/profiles/run-orbitlm.ps1
+  - llama-swap/profiles/run-orbitlm-gguf.ps1
+  - llama-swap/profiles/bench-orbitlm.py
+  - llama-swap/profiles/math500-bench.py
+kv_math:
+  method: llama-server loaded at -c 8192 and -c 32768 for every weights/KV combination;
+    VRAM from nvidia-smi; slope = (vram_32768 - vram_8192) / 24576 tokens.
+  points:
+  - weights: Q8_0
+    kv: q8_0/q8_0
+    vram_8192_mib: 5449
+    vram_32768_mib: 15457
+  - weights: Q8_0
+    kv: q8_0/q4_0
+    vram_8192_mib: 4683
+    vram_32768_mib: 12387
+  - weights: Q4_K_M
+    kv: q8_0/q8_0
+    vram_8192_mib: 4847
+    vram_32768_mib: 14855
+  - weights: Q4_K_M
+    kv: q8_0/q4_0
+    vram_8192_mib: 4081
+    vram_32768_mib: 11785
+  derived:
+    kv_per_token_q8_q8_kib: 417
+    kv_per_token_q8_q4_kib: 321
+    max_ctx_q8_q8: 32530
+    max_ctx_q8_q4: 42250
+    max_ctx_q4_q8: 34030
+    max_ctx_q4_q4: 44170
+run_matrix:
+- id: V4P
+  engine: vllm
+  weights: fp8-w8a8
+  kv: fp8/fp8
+  context: 26624
+  passes: 4
+- id: V3P
+  engine: vllm
+  weights: fp8-w8a8
+  kv: fp8/fp8
+  context: 30720
+  passes: 3
+- id: LQ8
+  engine: llama.cpp
+  weights: Q8_0
+  kv: q8_0/q8_0
+  context: 32768
+  passes: 4
+- id: LQ4
+  engine: llama.cpp
+  weights: Q4_K_M
+  kv: q8_0/q4_0
+  context: 32768
+  passes: 4
+benchmarks:
+  speed:
+    prompts:
+    - 143
+    - 2183
+    - 8903
+    metrics:
+    - ttft_s
+    - decode_tok_s
+    - total_s
+  context:
+    ladder:
+    - 4000
+    - 8000
+    - 12000
+    - 16000
+    - 20000
+    - 24000
+    - 26400
+    - 30000
+    cpu_only: llama-bench 12 threads, pp 512/2048/4096, tg 128, tg at depth 4096,
+      server RSS at 32K
+  niah: needle at 50 percent depth, five-character code, answer exact match
+  quality:
+    dataset: HuggingFaceH4/MATH-500 test.jsonl, 500 rows, levels 1-5 with 43/90/105/128/134
+      each
+    sample: 50 stratified (10 per level), seed 20261126
+    generation: temperature 0, max_tokens 4096, thinking enabled
+    second_pass_maxtok: 8192
+    token_accounting: completion_tokens per case, tokens per solved problem
+    grading: last \boxed{...} vs reference, exact or numeric equality (1e-6)
+evidence:
+  root: D:\AI\evidence\benchmark-models\ORBITLM
+  runs:
+  - id: 20261126-deploy
+    note: deployment, engine comparison, context ceiling, MATH-500 subsets
