@@ -52,6 +52,8 @@ Swift 1.5 Flash-Next: [SWIFT15 plan](experiments/SWIFT15/plan.md), [manifest](ex
 
 Flash-Next QNS (Strata, S/S-small): [референсные профили 128K/256K и сравнение с Mirai](docs/RESULTS/2026-10-20_flash-next-qns-reference.md). Статус: исследование и подготовка, без локального запуска QNS.
 
+Strata sampling, seed и сравнение стеков: [кандидат для разбора](docs/TASKS-STRATA-SEED-CANDIDATE.md); эксперимент не запускался.
+
 | Задача | Маршрут |
 |---|---|
 | Оценить новую модель | [Методика](docs/METHODOLOGY.md) → [регламент](docs/SRVTEST_GUIDE.md) → [стенд](docs/RIG.md) → [runner](scripts/evaluate_model.py) |

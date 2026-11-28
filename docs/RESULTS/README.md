@@ -15,6 +15,10 @@ Rolling index актуализирован 2026-10-24. Это навигация
 
 - [C26 — Sage APEX-I MiniPlus: intake](2026-10-26_c26-sage-apex-intake.md) — partial: принят upstream-план, идёт загрузка; локальных замеров MiniPlus ещё нет.
 
+- [FLASHNEXT31 — краткая карточка](2026-11-07_FLASHNEXT31-working-profile.md). Один слот, CPU vision и mix-r1.
+- [FLASHNEXT31 — настройка Unsloth UD-IQ3_XXS](2026-11-07_FLASHNEXT31-unsloth-optimization.md). Замеры и ответы на вопросы.
+- [FLASHNEXT31 — сравнение Strata-профилей на 250K](2026-11-07_FLASHNEXT31-strata-250k.md).
+
 - [Миграция хранилища в D:\AI: первая волна](2026-10-22_ai-storage-migration.md) — 407 проверенных hardlink-путей, новый реестр, smoke пяти GPU-профилей; весь план ещё in-progress.
 
 - Mirai: C21/C22 — Lookup и контекст; их скорость на коротком копировании не переносить на новый код. [Треки C24](../TASKS-MIRAI-SPEED-60TPS-TRACKS.md) уточняют методические ограничения. C24 в этом каталоге — описание выбранного двухслотового профиля, отдельное от плана треков с тем же ID.

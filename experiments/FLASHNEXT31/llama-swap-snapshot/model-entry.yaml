@@ -1,0 +1,27 @@
+# Snapshot. Add this model ID to the existing GPU swap group when integrating.
+models:
+  "QNF-Strata-UD-Q3-XXS-DFlash2-256k-1slot-UNC":
+    name: "QNF-Strata-UD-Q3-XXS-DFlash2-256k-1slot-UNC"
+    description: >-
+      Qwen3.8-Flash-Next 177B MoE, Unsloth Dynamic v3.1 UD-IQ3_XXS, Strata 0.2.10.
+      One 262144-token slot, DFlash2 spec6 with confidence 0.65 and suffix lookup, INT8 streamed KV,
+      requested 40 GiB expert RAM, BF16 CPU vision and mix-r1 refusal-direction projection.
+      Budget40 passed a short vision check. Multimodal 250K was verified at budgets 35 and 36 GiB.
+    cmd: D:/AI/runtimes/strata-flashnext31/control-prep/python/python.exe -u D:/AI/runtimes/strata-flashnext31/control-prep/serve/server.py
+      --engine strata --config D:/!Projects/llama-swap/profiles/qnf-strata-ud-q3-xxs-dflash2-256k-1slot-unc.json
+      --host 127.0.0.1 --port ${PORT} --no-api-key
+    proxy: http://127.0.0.1:${PORT}
+    useModelName: qwen3.8-flash-next-unsloth-ud-iq3_xxs
+    concurrencyLimit: 1
+    metadata:
+      quantization: UD-IQ3_XXS
+      validation: budget40-vision-smoke-budget35-36-multimodal-250k
+      documentation: docs/20261107-qnf-strata-ud-q3-xxs-dflash2-256k-1slot-unc.md
+      model_url: https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF/tree/d96201194f103c906994f283f504209dc8d2a10c/UD-IQ3_XXS
+      runtime_url: https://github.com/Niko1221/Strata/releases/tag/v0.2.10
+      vector_url: https://github.com/alesha-pro/qwen38-flashnext-strata-4x3090/tree/main/vectors
+    capabilities:
+      context: 262144
+      tools: true
+      in: [text, image]
+      out: [text]

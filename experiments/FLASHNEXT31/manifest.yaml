@@ -1,0 +1,70 @@
+schema: 1
+experiment:
+  id: FLASHNEXT31
+  title: Flash-Next Unsloth Dynamic v3.1 UD-IQ3_XXS on Strata DFlash2
+  status: partial
+  created_at: '2026-11-05'
+  plan: experiments/FLASHNEXT31/plan.md
+  task_tracker: docs/TASKS.md
+  decision_question: 'Useful stable context first, speed second, quality third with mandatory correctness floor'
+hardware:
+  host: srv-test
+  gpu: NVIDIA GeForce RTX 4060 Ti
+  vram_mib: 16380
+  driver: '610.88'
+  ram_gib: 63.76
+  cuda_policy: '12.x; do not substitute recipe CUDA13'
+inputs:
+  recipe:
+    url: https://github.com/alesha-pro/qwen38-flashnext-strata-4x3090
+    commit: null
+  target:
+    repository: unsloth/Qwen3.8-Flash-Next-GGUF
+    revision: d96201194f103c906994f283f504209dc8d2a10c
+    quant: UD-IQ3_XXS
+    catalog_id: null
+    path: D:/AI/models/hf/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ3_XXS
+    bytes: 83626438426
+    sha256_verified: true
+  draft:
+    repository: incoai/Qwen3.8-Flash-Next-DFlash2
+    revision: a22a1744e85c17364dcc54a6a420af7135d4c7f6
+    pack_variant: q4_0-selq4
+    sha256_verified: true
+  runtime:
+    release: v0.2.10
+    engine_version: 0.1.56
+    executable: D:/AI/runtimes/strata-flashnext31/engine-verified/strata.exe
+    executable_sha256: c8bb79a8fefd847aa9166ac822e3a8f8c1dac6b028e41d3ac14945e8d5403d94
+    windows_cuda12_sm89_verified: true
+    platform_asset_available: strata-engine-0.1.56-windows-x86_64-cuda-cuda12.tar.gz
+    platform_archive_bytes: 915332848
+controls:
+  context_allocated: 262144
+  prompt_token_ladder: [8000, 64000, 128000, 150000, 180000, 200000, 250000]
+  output_reserve_tokens: 8192
+  slots: 1
+  kv: int8
+  warmup_runs: 1
+  measured_repeats: 3
+  speculation_arms: [none, mtp, dflash2]
+  vector_arms: [none, mix-r1]
+  draft_conf_start: 0.5
+  sampling:
+    seed: 0
+    temperature: 0
+    top_p: 1
+gates:
+  disk_memory_platform_preflight: passed
+  compatibility_smoke: passed
+  context_capacity: passed_253697_unsloth_and_qns_small
+  performance: unsloth_optimization_matrix_complete
+  quality_suites: unsloth_smoke_11_of_13_mode_checks_passed
+  stability: unsloth_endurance_36_of_36_passed_queue_verified
+evidence:
+  root: D:/AI/evidence/benchmark-models/FLASHNEXT31/
+  run_ids: [decode-ab-20261106-213706, long-finals-20261106-231114]
+  known_gaps:
+    - '2026-11-06 disk refresh: 144.16 GiB free; disk intake blocker cleared, pack peak budget still pending'
+    - 'Full agent benchmark and concurrent decode beyond one-slot queue are outside confirmed results'
+    - 'External 256K speed plateau and +15 percent quality claim not locally established'
