@@ -40,3 +40,5 @@ __pycache__/
 
 # Логи сборок (гигантские), оставляем только логи тестов
 downloads/*ninja*.log
+# Local API keys for benchmark runners
+artifacts/api_key.txt
