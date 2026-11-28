@@ -1442,7 +1442,7 @@ artifacts:
   file_id: '0x000000000000000000010000000dfd92'
   sha256: 5b595e6dc71908b30a4d8c4e1bde9947715d3bd98ce211c0f52b96b17b12c502
   integrity: same-ntfs-file-id
-  status: linked-file-identity-verified
+  status: retired-removed-2026-11-28
   source:
     repository: pending
     revision: pending
@@ -1458,7 +1458,7 @@ artifacts:
   file_id: '0x000000000000000000020000000dfd8e'
   sha256: pending
   integrity: same-ntfs-file-id
-  status: linked-file-identity-verified
+  status: retired-removed-2026-11-28
   source:
     repository: pending
     revision: pending
@@ -1477,7 +1477,7 @@ artifacts:
   file_id: '0x000000000000000001d80000000dfd91'
   sha256: 2db92bcca026f9ef6a2a3d3d9d264e34125951efad59c30e8c78a7390c80bc31
   integrity: same-ntfs-file-id
-  status: linked-file-identity-verified
+  status: retired-removed-2026-11-28
   source:
     repository: pending
     revision: pending
@@ -1493,7 +1493,7 @@ artifacts:
   file_id: '0x000000000000000000020000000d6c71'
   sha256: pending
   integrity: same-ntfs-file-id
-  status: linked-file-identity-verified
+  status: retired-removed-2026-11-28
   source:
     repository: pending
     revision: pending
@@ -1512,7 +1512,7 @@ artifacts:
   file_id: '0x000000000000000000010000000dfd8f'
   sha256: 6b7e7908ac4e6c9a2fba082f1318b5675a78246ad9438f01be4482d8b56b8311
   integrity: same-ntfs-file-id
-  status: linked-file-identity-verified
+  status: retired-removed-2026-11-28
   source:
     repository: pending
     revision: pending
@@ -1848,7 +1848,7 @@ artifacts:
   file_id: '0x000000000000000000020000000c2ada'
   sha256: 0b5fd7f418b9a01029067e51b1d2cc36f70fc85c17d0c889fff2273006a4fff5
   integrity: same-ntfs-file-id
-  status: linked-file-identity-verified
+  status: retired-removed-2026-11-28
   source:
     repository: pending
     revision: pending
@@ -1864,7 +1864,7 @@ artifacts:
   file_id: '0x000000000000000000020000000c2ad8'
   sha256: pending
   integrity: same-ntfs-file-id
-  status: linked-file-identity-verified
+  status: retired-removed-2026-11-28
   source:
     repository: pending
     revision: pending
@@ -1880,7 +1880,7 @@ artifacts:
   file_id: '0x000000000000000000020000000c2ad9'
   sha256: 1afe12b36cd2d13bf122b741fa0e81e1f751319cc3c451e54ba75524d825f148
   integrity: same-ntfs-file-id
-  status: linked-file-identity-verified
+  status: retired-removed-2026-11-28
   source:
     repository: pending
     revision: pending
@@ -1896,7 +1896,7 @@ artifacts:
   file_id: '0x000000000000000000020000000c2ae1'
   sha256: ae28cf7a2a1c9063c4b55d6c8cf86d4d079dcddcf597f9e8697c9157d462c0ee
   integrity: same-ntfs-file-id
-  status: linked-file-identity-verified
+  status: retired-removed-2026-11-28
   source:
     repository: pending
     revision: pending
@@ -1912,7 +1912,7 @@ artifacts:
   file_id: '0x000000000000000000020000000c2ae0'
   sha256: 12827f24b742ea4e80cdc12dbcf9622227056b9f797252a3149263d4f9aaadce
   integrity: same-ntfs-file-id
-  status: linked-file-identity-verified
+  status: retired-removed-2026-11-28
   source:
     repository: pending
     revision: pending
@@ -1928,7 +1928,7 @@ artifacts:
   file_id: '0x000000000000000000020000000c2add'
   sha256: pending
   integrity: same-ntfs-file-id
-  status: linked-file-identity-verified
+  status: retired-removed-2026-11-28
   source:
     repository: pending
     revision: pending
@@ -1944,7 +1944,7 @@ artifacts:
   file_id: '0x000000000000000000020000000c2adf'
   sha256: 87be2ac47d8bc7393b7435df6ccd276740019a393941a2585d5edce59f450c54
   integrity: same-ntfs-file-id
-  status: linked-file-identity-verified
+  status: retired-removed-2026-11-28
   source:
     repository: pending
     revision: pending
@@ -1960,7 +1960,7 @@ artifacts:
   file_id: '0x000000000000000000020000000c2ade'
   sha256: 5088c8c298fc06af8382ddb3b76c888703ac2634e82263b97eedcc2ad202738b
   integrity: same-ntfs-file-id
-  status: linked-file-identity-verified
+  status: retired-removed-2026-11-28
   source:
     repository: pending
     revision: pending
@@ -1976,7 +1976,7 @@ artifacts:
   file_id: '0x000000000000000000020000000c2adc'
   sha256: pending
   integrity: same-ntfs-file-id
-  status: linked-file-identity-verified
+  status: retired-removed-2026-11-28
   source:
     repository: pending
     revision: pending
@@ -8499,6 +8499,48 @@ artifacts:
   dependencies: []
   evidence: []
   origin_path: D:\chatterbox-venv\ruaccent_model\nn\nn_yo_homograph_resolver\vocab.txt
+- id: orbitlm-1-8b-thinking-bf16
+  kind: model
+  path: models\hf\ai-forever\OrbitLM-1.8B-Thinking\model.safetensors
+  source_path: D:\AI\models\hf\ai-forever\OrbitLM-1.8B-Thinking\model.safetensors
+  bytes: 7422654740
+  sha256: b3b254173c611cae237a89181f9d4b04e32e58a2137af73d7ae0efd2729a5d3c
+  integrity: sha256-verified
+  status: deployed-vllm-fp8-and-llamacpp-measured
+  source:
+    repository: ai-forever/OrbitLM-1.8B-Thinking
+    revision: main
+  consumers: [llama-swap/profiles/run-orbitlm.ps1]
+  dependencies: []
+  evidence: [D:\AI\evidence\benchmark-models\ORBITLM\20261126-deploy]
+- id: orbitlm-1-8b-thinking-q8_0
+  kind: model
+  path: models\hf\ai-forever\OrbitLM-1.8B-Thinking\gguf\orbitlm-Q8_0.gguf
+  source_path: D:\AI\models\hf\ai-forever\OrbitLM-1.8B-Thinking\gguf\orbitlm-Q8_0.gguf
+  bytes: 1978166304
+  sha256: dac0b3641bb17132f854b1b5ec09f988b2dc156bac24759cdf876cf12acd0365
+  integrity: sha256-verified
+  status: measured-on-gpu-32k-native
+  source:
+    repository: local-conversion-from-ai-forever/OrbitLM-1.8B-Thinking
+    revision: f16-to-Q8_0
+  consumers: [llama-swap/profiles/run-orbitlm-gguf.ps1]
+  dependencies: []
+  evidence: [D:\AI\evidence\benchmark-models\ORBITLM\20261126-deploy]
+- id: orbitlm-1-8b-thinking-q4_k_m
+  kind: model
+  path: models\hf\ai-forever\OrbitLM-1.8B-Thinking\gguf\orbitlm-Q4_K_M.gguf
+  source_path: D:\AI\models\hf\ai-forever\OrbitLM-1.8B-Thinking\gguf\orbitlm-Q4_K_M.gguf
+  bytes: 1191216160
+  sha256: c433ad1581bba7b0a9f47e0b2fef97ef3ff6ce21a5d6f3f6bd3f14145fd86668
+  integrity: sha256-verified
+  status: measured-on-gpu-32k-native
+  source:
+    repository: local-conversion-from-ai-forever/OrbitLM-1.8B-Thinking
+    revision: f16-to-Q4_K_M
+  consumers: [llama-swap/profiles/run-orbitlm-gguf.ps1]
+  dependencies: []
+  evidence: [D:\AI\evidence\benchmark-models\ORBITLM\20261126-deploy]
 storage_smoke:
 - model: strata-flash-next-64k
   passed: true
