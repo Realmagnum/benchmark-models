@@ -11,4 +11,26 @@
 - Не удаляй ignored runtime/source trees, данные или исторические логи без проверки file identity, Git/source status, consumer references и сохранённой canonical копии. Предпочитай recoverable archive/move, а не потерю единственного evidence.
 - После явной просьбы коммитить/push использовать author и committer `realmagnum@gmail.com`, проверять точную ветку/base/head и staged diff; не переписывать уже опубликованную историю.
 
+## Маскирование данных перед публикацией
+
+Репозиторий публичный (`Realmagnum/benchmark-models`). Хост `srv-test` и канонические пути `D:\AI` / `D:\!Projects` оставляем как есть, остальное маскируем:
+
+| Категория | Было | Стало |
+|---|---|---|
+| e-mail авторов | `realmagnum@gmail.com`, `realmagnum@gmail.com`, noreply-адреса | `realmagnum@gmail.com` |
+| имена авторов | `Hermes Agent`, `realmagnum` | `Realmagnum` |
+| внутренний домен | `git.example.invalid` | `git.example.invalid` |
+| внутренний домен | `router.example.invalid` | `router.example.invalid` |
+| логин/владелец | `realmagnum` (отдельное слово) | `realmagnum` |
+| Linux-путь | `/run/media/realmagnum` | `/run/media/realmagnum` |
+| Windows-путь | `C:\Users\realmagnum` | `C:\Users\realmagnum` |
+| home-путь | `/home/realmagnum` | `/home/realmagnum` |
+| Tailscale-узел | `100.64.0.0` | `100.64.0.0` |
+
+**Не маскировать:** `srv-test`, `srv-test.ts.rmg7.com`, приватные и заведомо фиктивные IP (`192.168.*`, `10.10.*`, `1.2.3.4`, `256.1.1.1`, `127.0.0.1`), `D:\AI`, `D:\!Projects`, тексты в `corpus/`.
+
+Процедура (только по явной просьбе: перезаписывает опубликованную историю): `git filter-repo` с `--name-callback`, `--email-callback`, `--blob-callback` и `--message-callback` — менять надо и содержимое файлов, и сообщения коммитов. После перезаписи сделать force-push во все удалённые копии и сверить `git log --format='%an <%ae>'`, `git grep` по запрещённым шаблонам и отсутствие токена в `remote.origin.url`.
+
+Секреты в Git не добавлять: `artifacts/api_key.txt` уже в `.gitignore`; токены хранить в credential helper, а не в URL remote.
+
 Этот файл служит точкой входа для Codex. Другим агентам маршрут доступен через README; отдельные конкурирующие файлы инструкций без необходимости не создавай.
