@@ -1,0 +1,101 @@
+schema: 1
+experiment:
+  id: GIGACHAT4
+  title: GigaChat 4 37B-A4B on RTX 4060 Ti - own-forward engine vs llama.cpp MTP-3, context and expert/indexer cost
+  status: running
+  hypothesis: The bottleneck is the CPU lightning indexer (O(pos) scoring in 8 DSA layers) and expert misses, not the 21.7 GiB weights, which fit in 64 GiB RAM.
+  decision_question: Which engine/config gives acceptable decode at 0.5k-32K, what is the real context ceiling, and does MTP-3 pay off on this card?
+  owner: ""
+  created_at: "2026-11-28"
+  plan: experiments/GIGACHAT4/plan.md
+  report: "docs/RESULTS/2026-11-28_GIGACHAT4-engine-context.md"
+  task_tracker: "docs/TASKS.md"
+  scope_note: Separate experiment, not ORBITLM. Hybrid GDN+DSA MoE, 37B total / 4B active, 32 layers, 192 routed + 1 shared expert, 1M trained context (yarn from 32K).
+
+hardware:
+  host: srv-test
+  os_build: "Windows, driver 610.88, CUDA runtime 13.3; no DNS/internet on host"
+  cpu: ""
+  gpu: "NVIDIA GeForce RTX 4060 Ti 16 GB"
+  driver: "610.88"
+  ram_gib: 63.8
+  cuda_runtime: "CUDA 12.8 nvrtc64_120_0.dll via STRATA_NVRTC"
+  gpu_clock_policy: unchanged
+
+inputs:
+  target:
+    catalog_id: "gigachat4-37b-a4b-q4_k_m"
+    path: "D:/AI/models/hf/ai-sage/GigaChat4-37B-A4B-Q4_K_M/GigaChat4-37B-A4B-Q4_K_M.gguf"
+    sha256: "pending-download"
+    bytes: 23300000000
+  draft:
+    catalog_id: null
+    path: null
+    sha256: null
+    bytes: null
+  runtime:
+    catalog_id: "rustingstrata-e2d6e67"
+    executable: "D:/tmp/RustingStrata/target/release/rustingstrata.exe"
+    version_output: "rustingstrata 1.4.2 (built from e2d6e67; release v1.4.2 does not include gigachat4)"
+    source_commit: "e2d6e67b0d1fb6919c26655151620fa9813747f"
+    executable_sha256: "pending"
+  tokenizer_revision: ""
+  dataset_revision: ""
+  prompt_manifest: "experiments/GIGACHAT4/gigachat4_bench.py"
+
+controls:
+  context_allocated: 32768
+  slots: 1
+  kv_k: "f16 MLA latent"
+  kv_v: "f16 MLA latent + f32 indexer keys, about 13 KiB/token"
+  fit: ""
+  offload: "experts split CPU/GPU adaptively; --fixed-experts for deterministic A/B"
+  speculation: "none in RustingStrata; draft-mtp n3 in llama.cpp control"
+  sampling:
+    seed: 0
+    temperature: 0
+    top_p: 1
+    max_output_tokens: 64
+  warmup_runs: 1
+  measured_repeats: 3
+  concurrency: 1
+  variables_changed: [engine, context, STRATA_DS_CHUNK, expert_placement, speculation]
+  controls_held_constant: [weights, prompt_set, temperature, output_tokens, gpu_clock_policy]
+
+gates:
+  compatibility_smoke: running
+  correctness: planned
+  context_capacity: planned
+  performance: planned
+  quality_suites: planned
+  stability: planned
+
+measurement:
+  prompts:
+    - id: short-143
+      expected_prompt_tokens: 143
+      actual_prompt_tokens: null
+      retrieval_positions: []
+    - id: mid-2048
+      expected_prompt_tokens: 2048
+      actual_prompt_tokens: null
+      retrieval_positions: []
+    - id: long-8192
+      expected_prompt_tokens: 8192
+      actual_prompt_tokens: null
+      retrieval_positions: []
+    - id: deep-32768
+      expected_prompt_tokens: 32768
+      actual_prompt_tokens: null
+      retrieval_positions: [16384]
+  runs: []
+  metrics: [cold_load_s, ttft_s, prefill_tokens_per_s, decode_tokens_per_s, vram_peak_mib, ram_peak_mib]
+
+evidence:
+  root: "D:/AI/evidence/benchmark-models/GIGACHAT4/"
+  run_ids: []
+  summary: ""
+  known_gaps:
+    - No published RustingStrata benchmark for this model; all speed figures in the plan are estimates.
+    - GPU slot with Qwen3.8-Flash-Next was unloaded with explicit user approval; restore after measurements.
+    - llama.cpp PR #32767 control run is not started yet.
