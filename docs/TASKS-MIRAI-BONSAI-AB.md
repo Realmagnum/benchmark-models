@@ -99,7 +99,7 @@
 Создать:
 
 ```text
-benchmark/cross_model_ab/
+experiments/cross_model_ab/
   README.md
   config.yaml
   client.py
@@ -329,7 +329,7 @@ Throughput не использовать как quality proxy. Performance repor
 Создать:
 
 ```text
-benchmark/cross_model_ab/results/<run_id>/
+experiments/cross_model_ab/results/<run_id>/
   config.json
   manifest/
   raw/<model>/<benchmark>/

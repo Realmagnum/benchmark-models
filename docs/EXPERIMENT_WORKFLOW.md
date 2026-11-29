@@ -9,7 +9,7 @@
 - `experiments/<ID>/plan.md` и `manifest.yaml` — гипотеза, точные артефакты, переменные и протокол одного эксперимента. Если он пока ведётся в `docs/TASKS-*.md`, не создавать вторую копию плана: мигрировать при ближайшем изменении задачи.
 - `docs/RESULTS/YYYY-MM-DD_<ID>-<slug>.md` — итог и границы вывода; `docs/RESULTS/README.md` — единственный индекс завершённых отчётов.
 - `docs/FINDINGS.md` — актуальные переносимые выводы с областью применимости и ссылкой на evidence. Старые данные остаются в датированных отчётах.
-- `D:\AI\evidence\benchmark-models\<ID>\<run-id>\` — подробные логи, request/response dumps, telemetry, profiler output и иные raw evidence. В Git остаются код воспроизведения, компактный manifest и проверенный summary; не дублировать большие сырые результаты в `scripts/`, `downloads/` и `benchmark/`.
+- `D:\AI\evidence\benchmark-models\<ID>\<run-id>\` — подробные логи, request/response dumps, telemetry, profiler output и иные raw evidence. В Git остаются код воспроизведения, компактный manifest и проверенный summary; не дублировать большие сырые результаты в `scripts/`, `downloads/` и `archive_legacy/`.
 
 ## Где что хранить
 
@@ -26,7 +26,7 @@ D:\AI\evidence\benchmark-models\<ID>\<run-id>\
   *.log, telemetry, dumps  подробные сырые данные
 ```
 
-Не заводить копии runner в нескольких папках и не хранить один и тот же log одновременно в `scripts/`, `downloads/`, `benchmark/` и evidence. Для уже существующего эксперимента сначала продолжать его каталог/runner, а не создавать новый набор с похожим названием.
+Не заводить копии runner в нескольких папках и не хранить один и тот же log одновременно в `scripts/`, `downloads/`, `archive_legacy/` и evidence. Для уже существующего эксперимента сначала продолжать его каталог/runner, а не создавать новый набор с похожим названием.
 
 ## Гейты и сравнимость
 

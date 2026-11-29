@@ -34,7 +34,7 @@ benchmark-models/
 │   ├── evaluate_model.py        — legacy smoke-only runner; не использовать для matched benchmark
 │   └── legacy/                  — исторические конфиги запуска
 ├── archive_legacy/              — замороженные прежние сценарии и методики
-├── benchmark/                   — историческая Linux-панель от 2026-07; archive review pending
+├── archive_legacy/benchmark-panel/ — сценарии исторической Linux-панели 2026-07 (итоги — в docs/RESULTS/2026-07-08_llamacpp-16gb-panel.md)
 ├── downloads/                   — исторические материалы; новые outputs сюда не писать
 ├── runtime-*/                   — ignored project-local runtime trees; migration audit pending
 └── D:\AI\evidence\benchmark-models\ — raw evidence вне Git (не внутри проекта)

@@ -89,10 +89,10 @@
 
 ## Единый harness и manifest
 
-Переиспользовать структуру из Mirai/Bonsai-плана. На момент подготовки этого документа `benchmark/cross_model_ab/` отсутствует; его создание является будущей работой.
+Переиспользовать структуру из Mirai/Bonsai-плана. На момент подготовки этого документа `experiments/cross_model_ab/` отсутствует; его создание является будущей работой.
 
 ```text
-benchmark/cross_model_ab/
+experiments/cross_model_ab/
   README.md
   configs/mirai_mtp_vs_qwen_q2_dflash.yaml
   client.py
@@ -212,7 +212,7 @@ AppWorld_budget = tasks × attempts × per_attempt_wall_cap × 2 участни�
 ## Артефакты и отчёт
 
 ```text
-benchmark/cross_model_ab/results/<run_id>/
+experiments/cross_model_ab/results/<run_id>/
   config.json
   manifest/
   raw/<A0|A1|B0|B1>/<suite>/
