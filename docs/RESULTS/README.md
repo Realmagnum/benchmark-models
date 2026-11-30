@@ -2,11 +2,12 @@
 
 [Карта проекта](../../README.md) · [Очередь и планы](../TASKS.md) · [Выводы](../FINDINGS.md) · [Методика](../METHODOLOGY.md)
 
-Rolling index актуализирован 2026-10-24. Это навигация, а не автоматическая валидация каждого результата: название и наличие отчёта не доказывают успешность всех этапов. Даты в именах — даты отчётов, не гарантия актуальности профиля. Границы, источники и завершённые этапы указаны в самом отчёте; raw evidence размещается вне Git по [единому workflow](../EXPERIMENT_WORKFLOW.md).
+Rolling index актуализирован 2026-11-30. Это навигация, а не автоматическая валидация каждого результата: название и наличие отчёта не доказывают успешность всех этапов. Даты в именах — даты отчётов, не гарантия актуальности профиля. Границы, источники и завершённые этапы указаны в самом отчёте; raw evidence размещается вне Git по [единому workflow](../EXPERIMENT_WORKFLOW.md).
 
 ## С чего начать
 - [Историческая Linux-панель llama.cpp, 2026-07-08](2026-07-08_llamacpp-16gb-panel.md) — 16 ГБ / RTX 4060 Ti, `--fit on` и 262K; старый раннер, несовместим с текущими matched-замерами.
 - [ORBITLM — движки, кванты и предел контекста](2026-11-26_ORBITLM-engines-quants-context.md). vLLM FP8 держит 26 624 токена, llama.cpp с квантованным KV — 32K нативно и 44K с yarn. MATH-500 50 задач: FP8 60.0%, Q8_0 58.0%, Q4_K_M 44.0% при 56% обрезаний по лимиту.
+- [INKLING2 — IQ3_S на 4060 Ti 16 GB: контекст против скорости](2026-11-29_INKLING2-iq3s-16gb.md). Подтверждено 261 565 токенов с NIAH; sweet spot 131K при 45.6 tok/s, DSpark даёт 1.64× на коротком. Движок `maya-ik2`, не llama.cpp.
 
 
 - [FLASHNEXT31 — оптимизация именно Unsloth UD-IQ3_XXS](2026-11-07_FLASHNEXT31-unsloth-optimization.md). 51 измеренный запуск отбора, длинные повторы и часовая нагрузка завершены.
@@ -14,11 +15,7 @@ Rolling index актуализирован 2026-10-24. Это навигация
 
 - [FLASHNEXT31 — сравнение четырёх Strata профилей на 250K](2026-11-07_FLASHNEXT31-strata-250k.md). QNS S-small лидирует по генерации, ISTA по TTFT. У S-small подтверждены два свежих входа по 253697 токенов.
 
-- [C26 — Sage APEX-I MiniPlus: intake](2026-10-26_c26-sage-apex-intake.md) — partial: принят upstream-план, идёт загрузка; локальных замеров MiniPlus ещё нет.
-
-- [FLASHNEXT31 — краткая карточка](2026-11-07_FLASHNEXT31-working-profile.md). Один слот, CPU vision и mix-r1.
-- [FLASHNEXT31 — настройка Unsloth UD-IQ3_XXS](2026-11-07_FLASHNEXT31-unsloth-optimization.md). Замеры и ответы на вопросы.
-- [FLASHNEXT31 — сравнение Strata-профилей на 250K](2026-11-07_FLASHNEXT31-strata-250k.md).
+- [C26 — Sage APEX-I MiniPlus: intake](2026-10-26_c26-sage-apex-intake.md) — замерены [150K/192K](2026-10-28_c26-sage-long-context.md) (decode 35.3/32.1 t/s) и [256K](2026-10-28_c26-sage-256k-stability.md) (20.8-часовая нагрузка 6/6, retrieval exact, TG 24.7–25.5 t/s); полная quality/agent battery открыта.
 
 - [Миграция хранилища в D:\AI: первая волна](2026-10-22_ai-storage-migration.md) — 407 проверенных hardlink-путей, новый реестр, smoke пяти GPU-профилей; весь план ещё in-progress.
 
@@ -96,6 +93,7 @@ Rolling index актуализирован 2026-10-24. Это навигация
 | [Отчёт: батарея скачанных моделей (2026-08-20)](2026-08-20_multi-model-battery.md) | Датированный отчёт; границы и проверка — в тексте | Источники и условия — в отчёте |
 | [Отчёт: Book-тест A4/A5 — качество длинного контекста (2026-08-20)](2026-08-20_booktest-a4-a5.md) | Датированный отчёт; границы и проверка — в тексте | [book_test.py](../../scripts/book_test.py) |
 | [Отчёт: Qwen3.6-35B-A3B-TQ3_4S (2026-08-17)](2026-08-17_qwen3.6-35b-a3b-tq3-4s.md) | Датированный отчёт; границы и проверка — в тексте | Источники и условия — в отчёте |
+| [SWIFT15 — initial local evaluation (2026-10-26)](2026-10-26_SWIFT15-initial.md) | Запись о состоянии: pipeline остановлен на этапе загрузки; качество и MTP не установлены | Raw evidence — в отчёте |
 
 ## QA-сводки
 
@@ -113,9 +111,3 @@ Rolling index актуализирован 2026-10-24. Это навигация
 - [Mirai hybrid deployment guide (PDF)](mirai-s-hybrid-deployment-guide.pdf) — существующий экспорт; после исправления C24 не пересоздавался, сведения могут расходиться с Markdown.
 - [Mirai quickstart guide (PDF)](mirai-s-quickstart-guide.pdf) — существующий экспорт; актуальность содержимого отдельно не проверялась.
 - [Генератор hybrid PDF](generate_mirai_hybrid_guide_pdf.py) — исходный генератор; наличие файла не подтверждает соответствие исправленному профилю.
-
-- [SWIFT15 initial local evaluation](2026-10-26_SWIFT15-initial.md) — status and evidence; full public quality suites remain unverified.
-
-- [C26: Sage MiniPlus, 150K/192K — скорости и exact retrieval](2026-10-28_c26-sage-long-context.md).
-
-- [C26: Sage MiniPlus 256K — ёмкость и длительная нагрузка](2026-10-28_c26-sage-256k-stability.md).

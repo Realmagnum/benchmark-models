@@ -3,9 +3,11 @@
 Лаборатория тестирования локальных LLM на стенде **srv-test** (RTX 4060 Ti 16GB / 64GB RAM / Windows).
 Стартовая точка — Qwen3.6-35B-A3B-TQ3_4S (2026-08-17). Каждая следующая модель тестируется по единой методике.
 
-## Текущая основная рабочая сборка Mirai S
+## Рабочие профили
 
-**Выбранная конфигурация для повседневной работы** — профиль сервера на `srv-test`, запускаемый `D:\!Projects\mirai-s-ada\run_mirai_11200.ps1`. Параметры сверены 2026-10-15: Mirai S, порт `11200`, 2 слота по 262144 токена (`-c 524288 -np 2`), `--kv-unified`, `--kv-vram-cells 220000`, KV `q4_0`, `--cache-ram 16384`, MTP n4 + N-gram n4/m32, tail n2, draft-window 8192. Мультимодальный проектор: `models/mmproj-Qwen3.8-27B-base-f16.gguf` с флагом `--no-mmproj-offload` (веса проектора загружаются в системную RAM DDR5, не занимая VRAM). `--cache-ram` относится к серверному prompt cache, а не к лимиту памяти всего хвоста Tiered KV.
+Активный набор на `srv-test` и роли профилей — [быстрый справочник](docs/MODELS-QUICK-REFERENCE.md) (сверка 2026-11-30): **Mirai S 27B** — одна тяжёлая сессия с реально длинным контекстом; **QNS S-small** — длинная генерация со свежим 250K входом (51.8 tok/s @250K); **Strata IQ2_XS** — активный шлюз повседневных задач; **Unsloth UD-IQ3_XXS** — база для сравнения квантов и драфтеров. Ниже — параметры и последняя полная проверка профиля Mirai S, ранее называвшегося основной рабочей сборкой.
+
+**Профиль Mirai S (тяжёлая сессия)** — сервер на `srv-test`, запускаемый `D:\!Projects\mirai-s-ada\run_mirai_11200.ps1`. Параметры сверены 2026-10-15: Mirai S, порт `11200`, 2 слота по 262144 токена (`-c 524288 -np 2`), `--kv-unified`, `--kv-vram-cells 220000`, KV `q4_0`, `--cache-ram 16384`, MTP n4 + N-gram n4/m32, tail n2, draft-window 8192. Мультимодальный проектор: `models/mmproj-Qwen3.8-27B-base-f16.gguf` с флагом `--no-mmproj-offload` (веса проектора загружаются в системную RAM DDR5, не занимая VRAM). `--cache-ram` относится к серверному prompt cache, а не к лимиту памяти всего хвоста Tiered KV.
 
 **Результат проверки 2026-10-13:** на том же ADA-бинарнике build 10795 / commit 9b28b6057, с весами и параметрами этого профиля, в изолированном запуске на 18110 пройдены 17/17 smoke/retrieval-проверок до250000 токенов в каждом запросе. Два холодных 250k дали последний ответ через 41.6 мин; одновременная генерация двух полностью заполненных слотов ещё не проверена. Короткое качество 12/13 во всех контрольных режимах; преимущество hybrid над чистым MTP n3 по качеству не установлено. Рабочая конфигурация сохранена, сервис 11200 после тестов остановлен. Рекомендация: сохранить сборку как основу для одной тяжёлой сессии, отдельно проверить законченный код и повторное использование кеша и параллельную нагрузку. [Подробные выводы](docs/RESULTS/2026-10-13_mirai-s-audit-and-validation.md#выводы-о-текущей-основной-рабочей-сборке).
 
@@ -44,13 +46,19 @@ benchmark-models/
 
 Быстрый обзор моделей: [MODELS-QUICK-REFERENCE.md](docs/MODELS-QUICK-REFERENCE.md) — статус, сила/слабость и применение в одну строку на модель.
 
+OrbitLM 1.8B Thinking: [движки, кванты и предел контекста](docs/RESULTS/2026-11-26_ORBITLM-engines-quants-context.md). vLLM FP8 — 26 624 токена; llama.cpp с квантованным KV — 32K нативно и 44K с yarn; MATH-500 (50 задач): FP8 60.0%, Q8_0 58.0%, Q4_K_M 44.0%.
+
 Flash-Next Unsloth UD-IQ3_XXS: [краткая карточка](docs/RESULTS/2026-11-07_FLASHNEXT31-working-profile.md), [оптимизация](docs/RESULTS/2026-11-07_FLASHNEXT31-unsloth-optimization.md), [покрытие](experiments/FLASHNEXT31/optimization-coverage.md). 51 измеренный запуск отбора, подтверждены 253697 входных токенов и 36/36 ответов за час.
 
-Sage APEX-I MiniPlus: [C26 intake](experiments/C26/manifest.yaml), [принятый upstream-план](docs/TASKS-SAGE-A1.5-APEX-MINIPLUS.md). Выполняется на текущей RTX 4060 Ti / 64 ГБ; прогнозы для будущего стенда отделены от измерений.
+Inkling-2-Mini GSQ-RCO IQ3_S на 16 ГБ: [контекст против скорости](docs/RESULTS/2026-11-29_INKLING2-iq3s-16gb.md). Движок `maya-ik2`, FP8 KV; подтверждено 261 565 токенов с NIAH, практический профиль 131K при 45.6 tok/s. Статус: partial — quality suites не запускались.
 
-Swift 1.5 Flash-Next: [SWIFT15 plan](experiments/SWIFT15/plan.md), [manifest](experiments/SWIFT15/manifest.yaml). Статус: оба шарда скачаны и прошли SHA-256; inference пока не запускался. Интеграция и бенч отложены до завершения текущей GPU-нагрузки Sage A1.5 256K.
+Sage APEX-I MiniPlus: [C26 intake](experiments/C26/manifest.yaml), [принятый upstream-план](docs/TASKS-SAGE-A1.5-APEX-MINIPLUS.md). Измерено на текущей RTX 4060 Ti / 64 ГБ: [150K/192K](docs/RESULTS/2026-10-28_c26-sage-long-context.md) — decode 35.3/32.1 t/s; [256K](docs/RESULTS/2026-10-28_c26-sage-256k-stability.md) — 20.8-часовая нагрузка 6/6, retrieval exact, TG 24.7–25.5 t/s. Полная quality/agent battery открыта.
 
-Flash-Next QNS (Strata, S/S-small): [референсные профили 128K/256K и сравнение с Mirai](docs/RESULTS/2026-10-20_flash-next-qns-reference.md). Статус: исследование и подготовка, без локального запуска QNS.
+Swift 1.5 Flash-Next: [SWIFT15 plan](experiments/SWIFT15/plan.md), [manifest](experiments/SWIFT15/manifest.yaml). Статус: оба шарда скачаны и прошли SHA-256 (`download_verified_waiting_for_gpu`); inference пока не запускался. Первая попытка pipeline 2026-10-26 остановилась на загрузке — [запись](docs/RESULTS/2026-10-26_SWIFT15-initial.md).
+
+GigaChat 4 37B-A4B: [план](experiments/GIGACHAT4/plan.md), [manifest](experiments/GIGACHAT4/manifest.yaml). Поставлен в очередь; локальных замеров нет.
+
+Flash-Next QNS (Strata, S/S-small): [сравнение четырёх профилей на 250K](docs/RESULTS/2026-11-07_FLASHNEXT31-strata-250k.md), [референсные профили 128K/256K и сравнение с Mirai](docs/RESULTS/2026-10-20_flash-next-qns-reference.md). Локально измерены: S-small — 52.5 tok/s @64K и 51.8 @250K (рабочий выбор для длинной генерации), S — 45.5 @250K; часовая нагрузка 34/34.
 
 Strata sampling, seed и сравнение стеков: [кандидат для разбора](docs/TASKS-STRATA-SEED-CANDIDATE.md); эксперимент не запускался.
 
@@ -108,7 +116,3 @@ Strata sampling, seed и сравнение стеков: [кандидат дл
 ```sh
 git config core.hooksPath .githooks
 ```
-
-- [C26: Sage MiniPlus, проверка 150K/192K](docs/RESULTS/2026-10-28_c26-sage-long-context.md).
-
-- [C26: Sage MiniPlus 256K — ёмкость и длительная нагрузка](docs/RESULTS/2026-10-28_c26-sage-256k-stability.md).

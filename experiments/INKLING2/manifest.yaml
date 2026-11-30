@@ -1,0 +1,123 @@
+schema: 1
+experiment:
+  id: "INKLING2"
+  title: "Inkling-2-Mini GSQ-RCO IQ3_S — max usable context and speed on 4060 Ti 16GB"
+  status: partial
+  hypothesis: "maya-ik2 v1.1.84 with FP8 KV and RAM expert tier runs IQ3_S on 16 GB; max useful context is bounded by VRAM/RAM tiering and must be measured, not read from the model card."
+  decision_question: "Which configuration gives the largest verified-retrieval context and the best decode/prefill at short and filled context for IQ3_S on srv-test?"
+  owner: "realmagnum"
+  created_at: "2026-11-29"
+  plan: "experiments/INKLING2/plan.md"
+  report: "docs/RESULTS/2026-11-29_INKLING2-iq3s-16gb.md"
+  task_tracker: "docs/TASKS.md"
+
+hardware:
+  host: srv-test
+  os_build: "Windows 11 Pro, build 26300"
+  cpu: "Intel Core i5-12500 (6 cores / 12 threads)"
+  gpu: "NVIDIA GeForce RTX 4060 Ti 16 GB, sm_89"
+  driver: "610.88 / CUDA UMD 13.3"
+  ram_gib: 63.8
+  cuda_runtime: "CUDA Toolkit 12.8 (nvcc 12.8.93), MSVC 19.44.35226"
+  gpu_clock_policy: "default (no lock); idle 210 MHz, recorded per run"
+
+inputs:
+  target:
+    catalog_id: "8a3515374c3cd9b6"
+    path: "D:/AI/models/hf/alesha-pro/Inkling-2-Mini-GSQ-RCO-Uncensored-GGUF/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf"
+    sha256: "8a3515374c3cd9b65a1677b17e805bb1e32df8e98756e5f0d2fe1837d62aa4cb"
+    bytes: 11425259648
+  draft:
+    catalog_id: "7cca0010feae71c2"
+    path: "D:/AI/models/hf/alesha-pro/Inkling-2-Mini-GSQ-RCO-Uncensored-GGUF/dspark-Inkling-2-Mini-Q8_0.gguf"
+    sha256: "7cca0010feae71c25c8530b202e05fd9d1eae09f635ae4f5f31b9f20470e8c48"
+    bytes: 404128576
+  control_vector:
+    path: "D:/AI/models/hf/alesha-pro/Inkling-2-Mini-GSQ-RCO-Uncensored-GGUF/refusal-directions/Inkling-2-Mini-GSQ-RCO-IQ3_S-refusal-direction.gguf"
+    sha256: "1e7a5d6ee7134ff1831ab7b17676881f5ee2d5626265570cd9a5c8b7c605a229"
+  runtime:
+    catalog_id: "maya-ik2"
+    executable: "D:/AI/runtimes/maya-inkling-mini/build/maya-ik2.exe"
+    version_output: "no --version flag; CMake arch 89, build logs in evidence"
+    source_commit: "262540e42ddc3523ee8b0e1cb94fa3cd9d879210"
+    executable_sha256: "fd0cad858ea4c6ced3f31a52f6d5a234bdc0e794b91a4aca0d90cf14d44e049f"
+  tokenizer_revision: "HF pack tokenizer/*, repo sha 2b15984a79552851e68d823073c886dd3ea1c30b"
+  dataset_revision: "INKLING2 synthetic filler + NIAH facts (generated per run)"
+  prompt_manifest: "experiments/INKLING2/tools/bench_ik2.py"
+
+controls:
+  context_allocated: null
+  slots: 1
+  kv_k: "fp8"
+  kv_v: "fp8"
+  fit: "engine auto-sizing; explicit --cache-gb / IK2_OFF per run"
+  offload: "RAM expert tier via 8-16 GB path; exact env per run"
+  speculation: "DSpark Q8_0, IK2_DRAFT_CTX per run"
+  sampling:
+    seed: 0
+    temperature: 0
+    top_p: 1
+    max_output_tokens: null
+  warmup_runs: 1
+  measured_repeats: 3
+  concurrency: 1
+  variables_changed: ["max-context", "draft", "ablate", "expert tier"]
+  controls_held_constant: ["model artifact", "runtime commit", "KV type", "sampling", "prompt set", "output budget", "GPU clock policy"]
+
+gates:
+  compatibility_smoke: passed
+  correctness: passed
+  context_capacity: passed
+  performance: passed
+  quality_suites: not_planned
+  stability: passed
+
+measurement:
+  prompts: []
+  runs: []
+  metrics: [cold_load_s, ttft_s, prefill_tokens_per_s, decode_tokens_per_s, vram_peak_mib, ram_peak_mib, retrieval_ok]
+
+evidence:
+  root: "D:/AI/evidence/benchmark-models/INKLING2/"
+  run_ids:
+    - smoke-32k-nodraft
+    - short-32k-nodraft
+    - short-32k-draft
+    - short-32k-ablate
+    - verify-prompt-32k
+    - ladder-262k-nodraft
+    - ladder262k-real
+    - ladder131k-nodraft
+    - short-131k-nodraft
+    - short-131k-draft
+    - long131k-draft
+    - long196k-nodraft
+    - long224k-nodraft
+    - stability262k
+    - stream262k-res3
+    - stream262k-res5
+    - stream262k-res6
+    - stream262k-res7
+    - short-220k-draft
+    - short-220k-draft-stream6
+    - long220k-draftflag
+    - draft-limit-192k
+    - draft-limit-160k
+    - draft-limit-176k
+    - draft-limit-168k
+    - draft-limit-168k-b
+    - draft-limit-164k
+    - draft-limit-162k
+    - draft-limit-163k
+    - long162k-draft
+    - draft-gate-off-163k
+    - draft-off-control-163k
+    - draft-forced-163k
+  summary: "D:/AI/evidence/benchmark-models/INKLING2/summary.json"
+  known_gaps:
+    - "Status downgraded to partial vs full METHODOLOGY.md: quality_suites were declared not_planned in the original plan, and RAM peak / GPU clock were not sampled in the 2026-11-29 runs."
+    - "RAM peak and SM clock are sampled in the 2026-11-30 stream262k-* runs (requests.jsonl), not retroactively in the original runs."
+    - "GPU clocks were not locked; default policy held constant across compared runs, and observed SM range is recorded for the new runs."
+    - "First ladder run (ladder-262k-nodraft) used a wrong tokens-to-chars coefficient and under-filled prompts; kept as historical, excluded from conclusions."
+    - "A running strata.exe Flash-Next process was stopped with user approval before measurements; it is not restarted by this experiment."
+    - "Forced KV streaming at 262K was tested with kv-resident 3/5/6(/7); no adequate-speed (>=30 tok/s) configuration was found for IQ3_S."

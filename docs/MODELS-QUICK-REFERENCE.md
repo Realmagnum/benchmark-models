@@ -1,6 +1,6 @@
 # MODELS — быстрый справочник
 
-Сверка: **28.11.2026**. Источники: `catalog_models.yaml`, `llama-swap\config.yaml`, `docs/RESULTS/`. Веса всегда в `D:\AI\models`; подробности и raw evidence — в [индексе отчётов](RESULTS/README.md).
+Сверка: **30.11.2026**. Источники: `catalog_models.yaml`, `llama-swap\config.yaml`, `docs/RESULTS/`. Веса всегда в `D:\AI\models`; подробности и raw evidence — в [индексе отчётов](RESULTS/README.md).
 
 **Обозначения:** `[работа]` — активный профиль; `[проверено]` — есть измерение, но сейчас не в маршруте; `[ожидает]` — скачано, инференс не запускался; `[история]` — старый результат; `[снято]` — удалено.
 
@@ -28,7 +28,8 @@
 | **QNS S** `[работа]` | Тот же QNS, полный размер S | Больше экспертов, отдельный профиль 256K | Медленнее S-small (45.5 @250K), RAM Process ~40 GiB по данным автора | Сравнение качества S против S-small |
 | **Strata IQ2_XS** `[работа]` | Flash-Next 177B MoE, GSQ-RCO IQ2_XS, pack в RAM, 64K/128K | Активный шлюз, MTP4, INT8 KV, кириллический draft vocabulary | Профиль на 64K; слабее по контексту, чем QNS | Быстрые повседневные запросы, исходный контроль |
 | **Unsloth UD-IQ3_XXS** `[работа]` | Flash-Next, Unsloth Dynamic v3.1, 4 шарда, DFlash2, 256K | 253697 токенов, 36/36 ответов за час; 51 запуск отбора | Пак ~46.8 GiB экспертов в RAM; полная agent-батарея открыта | Свежий длинный вход; база для настройки ([карточка](RESULTS/2026-11-07_FLASHNEXT31-working-profile.md)) |
-| **Sage APEX-I MiniPlus V2.1** `[проверено]` | Sage-A1.5 на базе Qwen3.6-35B-A3B, 15.2 ГБ, C26 | MTP2: 101.9 tok/s короткий, 79.3 @31.5K; SSE до 119940 | Smoke 10/13; MTP замедляет prefill; полная battery открыта | Кандидат на длинный контекст на 16 ГБ ([intake](RESULTS/2026-10-26_c26-sage-apex-intake.md)) |
+| **Sage APEX-I MiniPlus V2.1** `[проверено]` | Sage-A1.5 на базе Qwen3.6-35B-A3B, 15.2 ГБ, C26 | MTP2: 101.9 tok/s короткий, 79.3 @31.5K; SSE до 119940; [256K: 20.8 ч нагрузка 6/6](RESULTS/2026-10-28_c26-sage-256k-stability.md) | Smoke 10/13; MTP замедляет prefill; полная battery открыта | Кандидат на длинный контекст на 16 ГБ ([intake](RESULTS/2026-10-26_c26-sage-apex-intake.md)) |
+| **Inkling-2-Mini IQ3_S** `[проверено]` | Inkling-2-Mini GSQ-RCO, движок `maya-ik2` (не llama.cpp), FP8 KV | 261 565 токенов NIAH 3/3; 45.6 tok/s @131K; DSpark 1.64× на коротком | 262K — ~9 tok/s; quality suites не запускались (статус partial) | Длинный контекст вне llama.cpp ([отчёт](RESULTS/2026-11-29_INKLING2-iq3s-16gb.md)) |
 | **Sage A1.5 IQ3_S** `[проверено]` | Отдельный старый квант, 16K-профиль | Прошёл storage-migration smoke | Не путать с MiniPlus; узкий контекст | Резервный короткий профиль |
 | **OrbitLM 1.8B Thinking** `[проверено]` | Ouro: 24 shared слоя × 4 прохода, vLLM FP8 и GGUF | FP8 74% MATH-500 при 8192; llama.cpp 32768 (44032 с yarn) | Упирается в KV, не в веса; 3 прохода 64%, Q4_K_M 62%; проигрывает MoE в быту | Reasoning-бенч и ориентир 16 ГБ ([отчёт](RESULTS/2026-11-26_ORBITLM-engines-quants-context.md)) |
 | **Bonsai 2 27B PQ2_0** `[проверено]` | Тернарная квантовка Qwen3.8-27B, ~7.2 ГБ | 260K при 13.2 ГБ VRAM без OOM; LiveCodeBench 35/50 (70%); ~31.9 tok/s | Prefill падает с 874 до 167 tok/s на 260K | Код и длинный реальный контекст ([отчёт](RESULTS/2026-09-21_bonsai2-pq2-benchmarks.md)) |

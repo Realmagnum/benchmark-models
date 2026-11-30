@@ -8541,6 +8541,59 @@ artifacts:
   consumers: [llama-swap/profiles/run-orbitlm-gguf.ps1]
   dependencies: []
   evidence: [D:\AI\evidence\benchmark-models\ORBITLM\20261126-deploy]
+- id: 8a3515374c3cd9b6
+  kind: model
+  path: models\hf\alesha-pro\Inkling-2-Mini-GSQ-RCO-Uncensored-GGUF\Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf
+  source_path: D:\AI\models\hf\alesha-pro\Inkling-2-Mini-GSQ-RCO-Uncensored-GGUF\Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf
+  bytes: 11425259648
+  file_id: '0x000000000000000000010000000fb286'
+  sha256: 8a3515374c3cd9b65a1677b17e805bb1e32df8e98756e5f0d2fe1837d62aa4cb
+  integrity: same-ntfs-file-id
+  status: linked-file-identity-verified-and-hash-matched
+  source:
+    repository: alesha-pro/Inkling-2-Mini-GSQ-RCO-Uncensored-GGUF
+    revision: 2b15984a79552851e68d823073c886dd3ea1c30b
+  consumers:
+  - D:\!Projects\benchmark-models\experiments\INKLING2\tools\run_profile.py
+  dependencies: []
+  evidence:
+  - D:\AI\evidence\benchmark-models\INKLING2\intake\intake.json
+  origin_path: null
+- id: 7cca0010feae71c2
+  kind: draft
+  path: models\hf\alesha-pro\Inkling-2-Mini-GSQ-RCO-Uncensored-GGUF\dspark-Inkling-2-Mini-Q8_0.gguf
+  source_path: D:\AI\models\hf\alesha-pro\Inkling-2-Mini-GSQ-RCO-Uncensored-GGUF\dspark-Inkling-2-Mini-Q8_0.gguf
+  bytes: 404128576
+  file_id: '0x000000000000000000010000000fb2b2'
+  sha256: 7cca0010feae71c25c8530b202e05fd9d1eae09f635ae4f5f31b9f20470e8c48
+  integrity: same-ntfs-file-id
+  status: linked-file-identity-verified-and-hash-matched
+  source:
+    repository: alesha-pro/Inkling-2-Mini-GSQ-RCO-Uncensored-GGUF
+    revision: 2b15984a79552851e68d823073c886dd3ea1c30b
+  consumers:
+  - D:\!Projects\benchmark-models\experiments\INKLING2\tools\run_profile.py
+  dependencies: []
+  evidence:
+  - D:\AI\evidence\benchmark-models\INKLING2\intake\intake.json
+  origin_path: null
+- id: 1e7a5d6ee7134ff1
+  kind: control-vector
+  path: models\hf\alesha-pro\Inkling-2-Mini-GSQ-RCO-Uncensored-GGUF\refusal-directions\Inkling-2-Mini-GSQ-RCO-IQ3_S-refusal-direction.gguf
+  source_path: D:\AI\models\hf\alesha-pro\Inkling-2-Mini-GSQ-RCO-Uncensored-GGUF\refusal-directions\Inkling-2-Mini-GSQ-RCO-IQ3_S-refusal-direction.gguf
+  bytes: 885280
+  file_id: '0x000000000000000000010000000fb2b5'
+  sha256: 1e7a5d6ee7134ff1831ab7b17676881f5ee2d5626265570cd9a5c8b7c605a229
+  integrity: same-ntfs-file-id
+  status: linked-file-identity-verified-and-hash-matched
+  source:
+    repository: alesha-pro/Inkling-2-Mini-GSQ-RCO-Uncensored-GGUF
+    revision: 2b15984a79552851e68d823073c886dd3ea1c30b
+  consumers: []
+  dependencies: []
+  evidence:
+  - D:\AI\evidence\benchmark-models\INKLING2\intake\intake.json
+  origin_path: null
 storage_smoke:
 - model: strata-flash-next-64k
   passed: true
@@ -8928,3 +8981,11 @@ runtimes:
   - path: build-win-pinned\strata.exe
     bytes: 93381632
     file_index: 00020000000d54b1
+- id: maya-ik2
+  path: maya-inkling-mini
+  kind: maya-ik2
+  files_in_inventory: 0
+  key_files:
+  - path: build\maya-ik2.exe
+    bytes: 12816896
+    file_index: 00010000000fb282
