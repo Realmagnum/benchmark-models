@@ -1,0 +1,28 @@
+schema: 1
+experiment:
+  id: QWEN4IQ4
+  title: Qwen4 IQ4 engine comparison and optimization
+  status: measured_with_limitations
+  created_at: '2026-12-04'
+  plan: experiments/QWEN4IQ4/plan.md
+hardware:
+  host: srv-test
+  gpu: NVIDIA GeForce RTX 4060 Ti 16GB
+  cuda_toolkit: '12.8'
+inputs:
+  target:
+    repo: unsloth/Qwen4-35B-A3B-GGUF
+    revision: 85a51187d937d87d799be9a10fa30732ee31432c
+    quant: UD-IQ4_XS
+    path: F:/_AI/models/Qwen4-35B-A3B-UD-IQ4_XS
+    sha256: verified_against_revision
+    iq2_quant: UD-IQ2_XXS
+    iq2_sha256: verified_against_revision
+  runtimes:
+    strata_commit: 3c7556d8b940b6547927767161afed78926ca7e6
+    llama_cpp_commit: 72a780e6a6b5e64aee96379f67765760003d7948
+controls:
+  slots: 1
+  target_repeats: 3
+  context_targets: [128000, 150000, 180000, 200000, 250000]
+evidence_root: D:/AI/evidence/benchmark-models/QWEN4IQ4

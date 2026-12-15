@@ -1,0 +1,8 @@
+﻿[
+ {"id":"r1-committee","payload":"payloads/r1-committee.json","repeats":1,"reasoning_effort":"low"},
+ {"id":"r2-lru","payload":"payloads/r2-lru.json","repeats":1,"reasoning_effort":"low"},
+ {"id":"r3-truth","payload":"payloads/r3-truth.json","repeats":1,"reasoning_effort":"low"},
+ {"id":"r4-consistency","payload":"payloads/r4-consistency.json","repeats":1,"reasoning_effort":"low"},
+ {"id":"r5-intervals","payload":"payloads/r5-intervals.json","repeats":1,"reasoning_effort":"low"},
+ {"id":"r6-bytes","payload":"payloads/r6-bytes.json","repeats":1,"reasoning_effort":"low"}
+]

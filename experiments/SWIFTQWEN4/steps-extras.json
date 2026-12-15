@@ -1,0 +1,4 @@
+﻿[
+ {"id":"vision","payload":"payloads/vision.json","repeats":1},
+ {"id":"tool-call","payload":"payloads/tool-call.json","repeats":1}
+]

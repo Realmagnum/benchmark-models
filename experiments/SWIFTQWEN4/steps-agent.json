@@ -1,0 +1,17 @@
+[
+  {
+    "id": "code-edit",
+    "payload": "payloads/code-edit.json",
+    "repeats": 1
+  },
+  {
+    "id": "json-write",
+    "payload": "payloads/json-write.json",
+    "repeats": 1
+  },
+  {
+    "id": "diff-edit",
+    "payload": "payloads/diff-edit.json",
+    "repeats": 1
+  }
+]

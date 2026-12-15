@@ -1,0 +1,102 @@
+schema: 1
+experiment:
+  id: "SWIFTQWEN4"
+  title: "Swift-Qwen4-35B-A3B vs base Qwen4-35B-A3B (GSQ-RCO IQ3_XXS) on RTX 4060 Ti"
+  status: running
+  hypothesis: "Swift reduces reasoning tokens and time-to-correct-answer at equal context/quality; xhigh is its best effort; IQ3_XXS fits all experts in 16 GiB."
+  decision_question: "Which Strata configuration gives the best useful context / decode speed / quality balance, and is Swift better than the base model at the same quant?"
+  owner: "Realmagnum"
+  created_at: "2026-12-13"
+  plan: "experiments/SWIFTQWEN4/plan.md"
+  report: "docs/RESULTS/2026-12-13_SWIFTQWEN4-swift-vs-base.md"
+  task_tracker: "docs/TASKS.md"
+
+hardware:
+  host: srv-test
+  os_build: "Windows (to be recorded in run manifest)"
+  cpu: "to be recorded"
+  gpu: "NVIDIA RTX 4060 Ti 16 GiB (sm_89)"
+  driver: "610.88"
+  ram_gib: 64
+  cuda_runtime: "12.x"
+  gpu_clock_policy: "stock, no lock"
+
+inputs:
+  target:
+    catalog_id: "qwen4-35b-a3b-gsq-rco-iq3-xxs"
+    path: "F:/_AI/models/Qwen4-35B-A3B-GSQ-RCO"
+    sha256: "see SHA256SUMS.txt per repository"
+    bytes: null
+  ple:
+    catalog_id: "qwen4-ud-iq4-xs-shard2-ngram"
+    path: "F:/_AI/models/Qwen4-35B-A3B-UD-IQ4_XS/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf"
+    sha256: "verified in QWEN4IQ4 intake"
+    bytes: 11523279648
+  draft:
+    catalog_id: "qwen4-mtp-blk40"
+    path: "prepared mtp runtime from shard 1 blk.40"
+    sha256: null
+    bytes: null
+  runtime:
+    catalog_id: "strata-alesha-pro-sm89-3c7556d"
+    executable: "D:/AI/projects/strata-qwen4-opt/build-sm89-cu128/Release/strata.exe"
+    version_output: "alesha-pro Strata 3c7556d, CUDA 12.8 sm_89 build"
+    source_commit: "3c7556d8b940b6547927767161afed78926ca7e6"
+    executable_sha256: "fb2509cfd0e3d6b567556b4a034f8278ba8807d1913653057d40beaf31ce019a"
+  tokenizer_revision: "from qwen4_split_gguf pack"
+  dataset_revision: "local FLASHNEXT31 retrieval requests + real repo corpus"
+  prompt_manifest: "docs/RESULTS/2026-12-05_QWEN4IQ4-intake.md + experiments/QWEN4IQ4"
+
+controls:
+  context_allocated: [32768, 65536, 131072, 262144]
+  slots: 1
+  kv_k: "int8"
+  kv_v: "int8"
+  fit: "n/a"
+  offload: "expert-cache auto, resident-budget 12 GiB, PLE in RAM"
+  speculation: "MTP off/2/4"
+  sampling:
+    seed: 0
+    temperature: 0
+    top_p: 1
+    max_output_tokens: 512
+  warmup_runs: 1
+  measured_repeats: 3
+  concurrency: 1
+  variables_changed: ["model", "context", "mtp", "reasoning_effort"]
+  controls_held_constant: ["runtime", "quant", "KV", "slot count", "prompts", "sampling", "output limit"]
+
+gates:
+  compatibility_smoke: planned
+  correctness: planned
+  context_capacity: planned
+  performance: planned
+  quality_suites: planned
+  stability: planned
+
+measurement:
+  prompts:
+    - id: "smoke"
+      expected_prompt_tokens: 2000
+      actual_prompt_tokens: null
+      retrieval_positions: []
+    - id: "retrieval-126k"
+      expected_prompt_tokens: 125961
+      actual_prompt_tokens: null
+      retrieval_positions: []
+    - id: "real-repo-188k"
+      expected_prompt_tokens: 188773
+      actual_prompt_tokens: null
+      retrieval_positions: []
+    - id: "real-repo-247k"
+      expected_prompt_tokens: 247509
+      actual_prompt_tokens: null
+      retrieval_positions: []
+  runs: []
+  metrics: [cold_load_s, ttft_s, prefill_tokens_per_s, decode_tokens_per_s, reasoning_tokens, vram_peak_mib, ram_peak_mib, mtp_acceptance]
+
+evidence:
+  root: "D:/AI/evidence/benchmark-models/SWIFTQWEN4/"
+  run_ids: []
+  summary: ""
+  known_gaps: ["quality beyond smoke not run yet", "vision/tool re-check pending", "Swift name not in 0.1.79 family table; local rename workaround"]

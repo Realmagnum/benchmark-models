@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen4-35B-A3B на RTX 4060 Ti — итоги проверок 13–15.12.2026</title>
+<style>
+  :root{
+    --ink:#0f172a; --muted:#5b6472; --line:#e2e6ee; --bg:#eef1f6;
+    --teal:#0f766e; --teal-soft:#e6f4f1; --violet:#6d28d9; --violet-soft:#f1ebfd;
+    --amber:#b45309; --amber-soft:#fdf3e3; --red:#b91c1c; --red-soft:#fdecec;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .deck{display:flex;flex-direction:column;align-items:center;gap:26px;padding:26px 0}
+  .slide{position:relative;width:1280px;height:720px;background:#fff;overflow:hidden;
+    border-radius:14px;box-shadow:0 18px 48px rgba(15,23,42,.14);padding:54px 64px 62px}
+  .slide:before{content:"";position:absolute;left:0;top:0;width:10px;height:100%;
+    background:linear-gradient(180deg,var(--teal),var(--violet))}
+  .kicker{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);
+    font-weight:700;margin-bottom:10px}
+  h1{font-size:54px;line-height:1.08;margin:0 0 16px;letter-spacing:-.02em}
+  h2{font-size:34px;line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+  h3{font-size:19px;margin:0 0 6px}
+  p{margin:0 0 12px;font-size:19px;line-height:1.45;color:#28303d}
+  .lead{font-size:21px;color:#3a4352}
+  .muted{color:var(--muted)}
+  .small{font-size:14px;line-height:1.4;color:var(--muted)}
+  .tiny{font-size:12px;color:#7b8494}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .card{background:#fbfcfe;border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+  .card.teal{background:var(--teal-soft);border-color:#c8e5df}
+  .card.violet{background:var(--violet-soft);border-color:#ddd0fa}
+  .card.amber{background:var(--amber-soft);border-color:#f3ddb9}
+  .card.red{background:var(--red-soft);border-color:#f5caca}
+  .metric{font-size:38px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+  .metric.teal{color:var(--teal)} .metric.violet{color:var(--violet)}
+  .metric.amber{color:var(--amber)} .metric.red{color:var(--red)}
+  .label{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);
+    font-weight:700;margin-bottom:6px}
+  table{width:100%;border-collapse:collapse;font-size:16px}
+  th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);border-bottom:2px solid var(--line);padding:8px 10px}
+  td{padding:10px 10px;border-bottom:1px solid #edf0f5;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .win{background:var(--teal-soft);font-weight:700}
+  .bad{color:var(--red);font-weight:600}
+  .good{color:var(--teal);font-weight:700}
+  .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;
+    background:#eef1f6;color:#3b4453;margin-right:6px}
+  .pill.teal{background:var(--teal-soft);color:var(--teal)}
+  .pill.violet{background:var(--violet-soft);color:var(--violet)}
+  .pill.amber{background:var(--amber-soft);color:var(--amber)}
+  ul{margin:0 0 10px;padding-left:20px}
+  li{font-size:18px;line-height:1.45;margin-bottom:8px}
+  .foot{position:absolute;left:64px;right:64px;bottom:22px;display:flex;justify-content:space-between;
+    align-items:center;font-size:12px;color:#8a93a3;border-top:1px solid #edf0f5;padding-top:10px}
+  .foot b{color:#5b6472;font-weight:600}
+  .title-slide{display:flex;flex-direction:column;justify-content:center;
+    background:radial-gradient(circle at 82% 18%,#e7f6f3 0,#ffffff 45%),
+               radial-gradient(circle at 12% 88%,#f1ebfd 0,#ffffff 42%)}
+  .title-slide h1{font-size:66px}
+  .title-slide .lead{max-width:900px}
+  .tag-row{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap}
+  .tag{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;
+    font-size:14px;font-weight:600;color:#39424f}
+  .two-col{display:grid;grid-template-columns:1.05fr .95fr;gap:30px}
+  .kv{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .kv .cell{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .kv .cell .metric{font-size:26px}
+  .note{font-size:15px;color:var(--muted);margin-top:10px}
+  .takeaway{margin-top:18px;background:#f7f9fc;border-left:4px solid var(--teal);padding:14px 18px;border-radius:8px;font-size:16px;color:#2c3542}
+  .takeaway b{color:var(--ink)}
+  @media print{
+    body{background:#fff}
+    .deck{gap:0;padding:0}
+    .slide{border-radius:0;box-shadow:none;margin:0;page-break-after:always;break-after:page}
+    .slide:last-child{page-break-after:auto}
+  }
+  @page{size:1280px 720px;margin:0}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- 1 -->
+<section class="slide title-slide">
+  <div class="kicker">srv-test · итоги проверок · 13–15 декабря 2026</div>
+  <h1>Qwen4-35B-A3B<br>на RTX 4060 Ti 16 ГБ</h1>
+  <p class="lead">Swift против базы, контекст до 1M, MTP-голова 7 Dec,<br>
+  DFlash2 и prompt lookup, агентские и кодовые сценарии.</p>
+  <div class="tag-row">
+    <span class="tag">Strata 0.2.30 / q4-lite 0.1.79</span>
+    <span class="tag">Swift IQ3_XXS</span>
+    <span class="tag">247K / 512K / 1M</span>
+    <span class="tag">MTP4 · DFlash2 · shadow drafter</span>
+  </div>
+  <div class="foot"><b>benchmark-models · SWIFTQWEN4</b><span>1 / 11</span></div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kicker">Стенд и что сравнивали</div>
+  <h2>Одна карта, 64 ГБ RAM, три уровня стека</h2>
+  <div class="grid3" style="margin-top:18px">
+    <div class="card teal">
+      <div class="label">Железо</div>
+      <h3>RTX 4060 Ti 16 ГБ</h3>
+      <p class="small">Ada sm_89, 288 ГБ/с, 64 ГБ DDR5, Windows, драйвер 610.88. Пик VRAM в тестах — 14,1–14,8 ГБ.</p>
+    </div>
+    <div class="card violet">
+      <div class="label">Модель</div>
+      <h3>Qwen4-35B-A3B</h3>
+      <p class="small">GSQ-RCO IQ3_XXS: Swift (UkisAI) и база ISTA. 40 слоёв: 30 GDN + 10 QSA, MTP-голова 7 Dec, 1M обученного контекста.</p>
+    </div>
+    <div class="card amber">
+      <div class="label">Движки</div>
+      <h3>Strata + форки</h3>
+      <p class="small">Официальный 0.1.79, alesha-pro main (sm_89), Maya qwen4moe (собран), tandem.cpp — оценка по данным автора.</p>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:18px">
+    <div class="card">
+      <div class="label">Что измеряли</div>
+      <ul>
+        <li>prefill, TTFT, decode, MTP/lookup acceptance, пик VRAM</li>
+        <li>реальный retrieval 247K, 512K и 900K токенов</li>
+        <li>агентские сценарии: вывод файла, JSON write_file, unified diff</li>
+        <li>две параллельные сессии и переиспользование KV-кэша</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="label">Как читать цифры</div>
+      <p class="small">Скорость prefill/decode — из <b>engine.log</b>, не из клиентского <code>timings</code>:
+      при втором проходе сервер суммирует prompt_ms двух чтений и занижает tok/s вдвое.</p>
+      <p class="small">Пик VRAM — <code>nvidia-smi</code> каждые 2 с. Все замеры — один прогон, если не указано иное.</p>
+    </div>
+  </div>
+  <div class="takeaway"><b>Итог:</b> все дальнейшие сравнения — matched по кванту, движку, PLE и MTP-голове; иначе разница не атрибутируется.</div>
+  <div class="foot"><b>Стенд</b><span>2 / 11</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="kicker">Swift против базы</div>
+  <h2>Один квант, один движок — разница в поведении</h2>
+  <div class="grid2">
+    <div>
+      <table>
+        <tr><th>Качество, 6 задач</th><th class="num">Passed</th><th class="num">Reasoning</th><th class="num">Wall</th></tr>
+        <tr class="win"><td>Swift · low</td><td class="num">5/6</td><td class="num">608</td><td class="num">7,4 с</td></tr>
+        <tr class="win"><td>Swift · xhigh</td><td class="num">5/6</td><td class="num">1 337</td><td class="num">12,1 с</td></tr>
+        <tr><td>База · low</td><td class="num">4/6</td><td class="num">1 496</td><td class="num">16,6 с</td></tr>
+        <tr><td>База · xhigh</td><td class="num">5/6</td><td class="num">1 820</td><td class="num">145,1 с</td></tr>
+      </table>
+      <p class="note">Обе ошиблись на одной задаче r6 (ГиБ→биты; Swift забыл ×8). Swift верно решил r3, где база дала 14/33.</p>
+    </div>
+    <div class="card teal">
+      <div class="label">247 531 токен, MTP</div>
+      <div class="metric teal">97,1 с</div>
+      <p class="small" style="margin-top:6px">Swift, spec 2: prefill 2 791 tok/s, decode 91,2 tok/s, ответ завершён.</p>
+      <div class="metric red" style="margin-top:14px">187,9 с</div>
+      <p class="small" style="margin-top:6px">База: исчерпала thinking-бюджет 512 и сделала <b>второй полный проход</b>
+      (prefill 2 789 + 2 818, decode 88,1 + 103,3).</p>
+      <p class="note"><b>Вывод:</b> одинаковая скорость одного прохода, но Swift укладывается в один проход.</p>
+    </div>
+  </div>
+  <div class="takeaway"><b>Итог:</b> база 187,9 с против 97,1 с у Swift при одинаковом per-pass throughput — это и есть практическая разница.</div>
+  <div class="foot"><b>Swift vs база</b><span>3 / 11</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="kicker">Контекст</div>
+  <h2>256K — не предел: до 1M через KV streaming</h2>
+  <div class="grid2">
+    <div>
+      <table>
+        <tr><th>Конфигурация</th><th class="num">Prompt</th><th class="num">Prefill</th><th class="num">Decode</th><th class="num">TTFT</th></tr>
+        <tr><td>512K · q4_0 в VRAM</td><td class="num">474 647</td><td class="num">2 175</td><td class="num">90,8</td><td class="num">219 с</td></tr>
+        <tr class="win"><td>512K · int8 stream 20480</td><td class="num">474 647</td><td class="num">2 287</td><td class="num">103,3</td><td class="num">208 с</td></tr>
+        <tr><td>1M · q4_0 в VRAM</td><td class="num">902 114</td><td class="num">1 597</td><td class="num">59,2</td><td class="num">566 с</td></tr>
+        <tr class="win"><td>1M · int8 stream 20480</td><td class="num">902 114</td><td class="num">1 728</td><td class="num">77,9</td><td class="num">523 с</td></tr>
+      </table>
+      <p class="note">Пик VRAM 14,15 ГБ. KV: 5,16 ГиБ pinned RAM на 512K, 10,31 ГиБ на 1M.</p>
+    </div>
+    <div>
+      <div class="card violet">
+        <div class="label">Почему streaming быстрее</div>
+        <p class="small">Освобождённая VRAM уходит resident-экспертам (8 439 из 10 240), а QSA читает не весь KV,
+        а ~2 048 выбранных токенов. Hit rate блоков: <b>90,1 %</b> на 512K, <b>87,2 %</b> на 1M.</p>
+      </div>
+      <div class="card red" style="margin-top:14px">
+        <div class="label">Где ломается</div>
+        <p class="small">Мало resident-ячеек → <code>OVERFLOW</code>: DFlash2 с 4096 ячеек читал 11,3 ГиБ из RAM.
+        Также: обзорные вопросы по всему документу, много параллельных слотов, нехватка pinned RAM.</p>
+      </div>
+    </div>
+  </div>
+  <div class="takeaway"><b>Итог:</b> 512K — лучший decode (103 tok/s); 1M — когда действительно нужен весь контекст (78 tok/s).</div>
+  <div class="foot"><b>Контекст</b><span>4 / 11</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="kicker">MTP-голова 7 декабря</div>
+  <h2>Старые головы были не везде — обновили и перемерили</h2>
+  <div class="grid2">
+    <div>
+      <div class="card">
+        <div class="label">Аудит</div>
+        <p class="small">Swift и база ISTA — <b>уже новые</b>: 30/30 тензоров <code>blk.40</code> байт-в-байт равны
+        <code>mtp-patch-20261207.bin</code>. Старыми были: Unsloth IQ4/IQ2 (sidecar и встроенная голова).</p>
+        <p class="small">Обновлено: новый MTP Q8_0 (SHA <code>09ee7bbe…</code>) → <code>rt-q4_0</code>;
+        <code>graft_mtp.py</code> пропатчил IQ2 (<code>a3279790…</code>) и IQ4 (<code>9ac1d6d2…</code>).</p>
+      </div>
+      <div class="card teal" style="margin-top:14px">
+        <div class="label">Что это дало</div>
+        <p class="small">Выигрыш там, где принимаются 2-й и 3-й драфты: <b>MTP4</b>, а не MTP2.
+        Поэтому лучший профиль — spec 4 (на 256K), spec 3–4 на коротких.</p>
+      </div>
+    </div>
+    <div>
+      <table>
+        <tr><th>Старая → новая голова</th><th class="num">Decode</th><th class="num">Δ</th></tr>
+        <tr><td>llama.cpp IQ2, 73K, ub512</td><td class="num">36,5 → 43,3</td><td class="num good">+18,6 %</td></tr>
+        <tr><td>llama.cpp IQ2, 73K, ub1024</td><td class="num">34,2 → 38,1</td><td class="num good">+11,4 %</td></tr>
+        <tr><td>Strata IQ4 MTP4, 188K</td><td class="num">93,8 → 119,1</td><td class="num good">+27,0 %</td></tr>
+        <tr><td>Strata IQ4 MTP4, 247K</td><td class="num">87,9 → 98,4</td><td class="num good">+11,9 %</td></tr>
+        <tr><td>Strata IQ4 MTP2, 188K</td><td class="num">103,4 → 104,8</td><td class="num">+1,4 %</td></tr>
+      </table>
+      <p class="note">Swift: spec2 91,2 → spec3 96,1 → <b>spec4 101,6 tok/s</b> на 247K.</p>
+    </div>
+  </div>
+  <div class="takeaway"><b>Итог:</b> spec 4 для 256K, spec 3–4 для коротких; MTP2 больше не оптимум.</div>
+  <div class="foot"><b>MTP 7 Dec</b><span>5 / 11</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="kicker">Два лайфхака префилла</div>
+  <h2>Одна строка конфига — вдвое меньше TTFT</h2>
+  <div class="grid2">
+    <div class="card teal">
+      <div class="label">Strata · Qwen4 IQ4 / Swift</div>
+      <div class="metric teal">194 → 78 с</div>
+      <p class="small" style="margin-top:8px">TTFT на 188K после <code>--prefill 512 → auto:8192</code>;
+      prefill 975 → <b>2 438 tok/s</b>, decode не изменился, пик VRAM тот же 14 150 МиБ.</p>
+    </div>
+    <div class="card violet">
+      <div class="label">llama.cpp · Qwen4 IQ2</div>
+      <div class="metric violet">200 → 92 с</div>
+      <p class="small" style="margin-top:8px">TTFT на 73K после <code>-b 2048 -ub 1024</code>;
+      prefill 362 → <b>792 tok/s</b>. <code>-ub 2048</code> уже регрессирует (392 tok/s).</p>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card">
+      <div class="label">Prompt lookup / suffix</div>
+      <ul>
+        <li>На копирующем выводе suffix-драфты дают <b>+55–59 %</b> decode (DFlash2 122,6 → 194,9 на 512K).</li>
+        <li>На прозе почти не срабатывают: 11–26 принятых драфтов на 247K.</li>
+        <li><code>--lookup-chain 4</code> на агенте не вредит: JSON +4,7 %, diff −11 % total; ранее −16 % было на fp16/resident 4096 с OVERFLOW.</li>
+      </ul>
+    </div>
+    <div class="card red">
+      <div class="label">Чего не делать</div>
+      <ul>
+        <li><code>--prefill-head-alias</code> требует <code>--short-read 0</code> и на 4060 Ti рушит prefill: 324–862 tok/s на коротких, 1 237 vs 2 874 на 247K.</li>
+        <li>DFlash2 с <code>--kv-resident 4096</code> — OVERFLOW и чтение 3,8–11,3 ГиБ из RAM. Минимум — 20 480.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><b>Префилл и lookup</b><span>6 / 11</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="kicker">Агентские и кодовые задачи</div>
+  <h2>Для агента важнее не движок, а shadow-драфтер</h2>
+  <table style="margin-top:8px">
+    <tr><th>Конфигурация</th><th class="num">code-edit · TG / total</th><th class="num">json-write · TG / total</th><th class="num">diff-edit · TG / total</th></tr>
+    <tr><td>0.1.79 · MTP4</td><td class="num">249,2 / 20,9 с</td><td class="num">180,0 / 36,8 с</td><td class="num">147,8 / 3,1 с</td></tr>
+    <tr><td>0.1.79 · DFlash2 suffix</td><td class="num">281,2 / 22,5 с</td><td class="num">136,5 / 49,6 с</td><td class="num">144,1 / 3,9 с</td></tr>
+    <tr><td>0.1.79 · DFlash2 chain 4</td><td class="num">281,2 / 20,1 с</td><td class="num">142,9 / 47,5 с</td><td class="num">136,1 / 3,5 с</td></tr>
+    <tr class="win"><td>alesha main · DFlash2 + shadow JSON/diff</td><td class="num">301,7 / 21,1 с</td><td class="num">216,4 / 32,0 с</td><td class="num">151,5 / 3,6 с</td></tr>
+  </table>
+  <div class="grid3" style="margin-top:16px">
+    <div class="card teal">
+      <div class="label">JSON write_file</div>
+      <div class="metric teal">+58 %</div>
+      <p class="small">к официальному DFlash2; драфты 5 276/7 132 против 4 174/7 974.</p>
+    </div>
+    <div class="card violet">
+      <div class="label">code-edit</div>
+      <div class="metric violet">301,7</div>
+      <p class="small">tok/s, 99 % принятых драфтов, лидер среди всех конфигураций.</p>
+    </div>
+    <div class="card amber">
+      <div class="label">diff-edit</div>
+      <div class="metric amber">151,5</div>
+      <p class="small">tok/s; формально лучший, но разница с MTP4 в пределах 3 %.</p>
+    </div>
+  </div>
+  <div class="takeaway"><b>Итог:</b> alesha main + DFlash2 + shadow; официальный DFlash2 — если нужен только официальный билд.</div>
+  <div class="foot"><b>Агентские задачи</b><span>7 / 11</span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="kicker">Лучший setup · два слота</div>
+  <h2>alesha + DFlash2 + shadow: ~124 tok/s на два слота</h2>
+  <table style="margin-top:6px">
+    <tr><th>Режим</th><th class="num">Окна batch</th><th class="num">Строк/окно</th><th class="num">мс/окно</th><th class="num">Суммарно tok/s</th><th class="num">На слот tok/s</th><th class="num">Wall</th></tr>
+    <tr class="win"><td>без <code>--batch-mtp</code></td><td class="num">564</td><td class="num">5,18</td><td class="num">41,87</td><td class="num">~123,7</td><td class="num">~61,9</td><td class="num">70,7 с</td></tr>
+    <tr><td>с <code>--batch-mtp</code></td><td class="num">567</td><td class="num">5,16</td><td class="num">41,80</td><td class="num">~123,4</td><td class="num">~61,7</td><td class="num">68,9 с</td></tr>
+  </table>
+  <div class="grid2" style="margin-top:14px">
+    <div>
+      <table style="font-size:14px">
+        <tr><th>Слот одновременно</th><th class="num">Prompt</th><th class="num">Comp</th><th class="num">TTFT</th><th class="num">Total</th><th class="num">tok/s*</th></tr>
+        <tr><td>A · TANGERINE</td><td class="num">54 438</td><td class="num">1 757</td><td class="num">52,2 с</td><td class="num">70,7 с</td><td class="num">102,4</td></tr>
+        <tr><td>B · VERMILLION</td><td class="num">40 518</td><td class="num">1 582</td><td class="num">18,7 с</td><td class="num">66,2 с</td><td class="num">33,5</td></tr>
+      </table>
+      <p class="tiny" style="margin-top:6px">* predicted_per_second слота; B декодирует, пока A в prefill, поэтому значения не складываются. Суммарный rate — из <code>strata batch</code>.</p>
+    </div>
+    <div class="card teal" style="padding:14px 18px">
+      <div class="label">RAM-кэш: park → restore</div>
+      <table style="font-size:14px">
+        <tr><th>Сессия</th><th class="num">Park</th><th class="num">Cached</th><th class="num">TTFT</th><th>Ответ</th></tr>
+        <tr><td>A</td><td class="num">54 438 · 379 мс</td><td class="num">56 194</td><td class="num">0,234 с</td><td>TANGERINE-4820</td></tr>
+        <tr><td>B</td><td class="num">40 519 · 280 мс</td><td class="num">42 099</td><td class="num">1,133 с</td><td>VERMILLION-7391</td></tr>
+      </table>
+      <p class="small" style="margin-top:8px">Park двух сессий — 1,72 ГБ RAM, evictions=0. С <code>--batch-mtp</code>: TTFT A 0,272 с, B 0,876 с; оба кода верны.</p>
+    </div>
+  </div>
+  <div class="takeaway"><b>Итог:</b> на одном слоте shadow даёт 216,4 tok/s JSON (+58 % к официальному DFlash2); на двух одновременно — ~124 tok/s (~62/слот), <code>--batch-mtp</code> прироста не даёт. Официальный MTP4 + <code>--batch-mtp</code>: 130,5 (~65/слот). В llama-swap добавлены 1M-варианты shadow (1slot/2slot), DFlash2 и MTP4 2slot.</div>
+  <div class="foot"><b>Лучший setup · 2 слота</b><span>8 / 11</span></div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <div class="kicker">Параллельные сессии и кэш</div>
+  <h2>Два слота, 8 слотов кэша — TTFT падает в 9–20 раз</h2>
+  <div class="grid2">
+    <div>
+      <table>
+        <tr><th>Фаза</th><th class="num">Prompt</th><th class="num">Cached</th><th class="num">TTFT</th><th class="num">Total</th></tr>
+        <tr><td>холодная A</td><td class="num">52 811</td><td class="num">0</td><td class="num">16,6 с</td><td class="num">23,1 с</td></tr>
+        <tr><td>холодная B</td><td class="num">52 810</td><td class="num">49 152</td><td class="num">18,9 с</td><td class="num">21,8 с</td></tr>
+        <tr class="win"><td>тёплая A</td><td class="num">53 035</td><td class="num">53 011</td><td class="num">1,83 с</td><td class="num">3,06 с</td></tr>
+        <tr class="win"><td>тёплая B</td><td class="num">52 970</td><td class="num">52 946</td><td class="num">0,85 с</td><td class="num">3,06 с</td></tr>
+      </table>
+      <p class="note">Лог: <code>batch 139 windows, avg 1.98 rows</code> — оба слота декодировали одновременно.</p>
+    </div>
+    <div class="card teal">
+      <div class="label">Что включено в профилях</div>
+      <ul>
+        <li><code>--conversation-cache-mib 16384</code></li>
+        <li><code>--conversation-cache-slots 8</code></li>
+        <li><code>--prompt-cache 8</code></li>
+        <li><code>parallel 2</code> — для одновременных сессий</li>
+      </ul>
+      <p class="small">Одна беседа 53K занимает ~1,0 ГБ RAM; бюджета 16 ГиБ хватает на несколько длинных сессий.</p>
+    </div>
+  </div>
+  <div class="takeaway"><b>Итог:</b> 16 ГиБ кэша и 8 слотов хватает на несколько длинных агентских сессий; тёплый ход — 1–2 с TTFT.</div>
+  <div class="foot"><b>Параллельные сессии</b><span>9 / 11</span></div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="kicker">Движки вокруг Strata</div>
+  <h2>Кто быстрее и в каких условиях</h2>
+  <div class="grid3">
+    <div class="card">
+      <div class="label">alesha-pro main · sm_89</div>
+      <h3>±3 %, плюс shadow</h3>
+      <p class="small">Собран под CUDA 12.8. 53K: prefill +2,5 %, decode −6 %; 247K total −2,3 %.
+      Ценность — shadow JSON/diff и SuffixDrafter v5, а не сам движок.</p>
+    </div>
+    <div class="card">
+      <div class="label">Project Maya · maya-qwen4moe</div>
+      <h3>Собран, ждёт прогона</h3>
+      <p class="small">CUDA 12.8 sm_89. <code>--info</code> видит наш Swift shard + UD PLE: 1M контекст, mtp usable.
+      Скорость не измерена — нужен его stdio-протокол.</p>
+    </div>
+    <div class="card">
+      <div class="label">tandem.cpp · llama.cpp fork</div>
+      <h3>+8 % к Strata, но без драфтеров</h3>
+      <p class="small">На 5070 Ti 16G+64G: 274 против 253 tok/s; обгон только при нехватке RAM.
+      Нет DFlash2, shadow и KV streaming — для агентского JSON/кода слабее.</p>
+    </div>
+  </div>
+  <div class="card violet" style="margin-top:16px">
+    <div class="label">Итог по движкам</div>
+    <p class="small">Официальный 0.1.79 остаётся базой; alesha main нужен ради shadow-драфтера (JSON +58 %);
+    Maya и tandem.cpp — кандидаты на отдельные прогоны, не на замену текущего стека.</p>
+  </div>
+  <div class="takeaway"><b>Итог:</b> Maya и tandem.cpp — кандидаты на отдельный замер, не на замену текущего стека.</div>
+  <div class="foot"><b>Движки</b><span>10 / 11</span></div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <div class="kicker">Что оставляем</div>
+  <h2>Три профиля и причины выбора</h2>
+  <div class="grid3">
+    <div class="card teal">
+      <div class="label">По умолчанию</div>
+      <h3>Swift · MTP4 · 1M</h3>
+      <p class="small">IQ3_XXS, MTP4 (голова 7 Dec), 1 048 576, int8 KV + <code>--kv-resident 20480</code>,
+      prefill auto:8192, spec 4, кэш 16 ГиБ / 8 слотов.</p>
+      <p class="small"><b>Почему:</b> 247K за 97 с, 512K — 103 tok/s, 1M — 78 tok/s; лучший баланс контекст/скорость.</p>
+      <p class="small">2-слотовая альтернатива: MTP4 2slot 1M с <code>--batch-mtp</code> (+14 % суммарно на двух JSON).</p>
+    </div>
+    <div class="card violet">
+      <div class="label">Код / JSON / агент</div>
+      <h3>Swift · DFlash2 + shadow</h3>
+      <p class="small">DFlash2 q4_0-sel4, kv int8, resident 20480, suffix 4, lookup-max-t 16, chain 0,
+      256K и 1M (1slot / 2slot), кэш 16 ГиБ / 8 слотов.</p>
+      <p class="small"><b>Почему:</b> 216 tok/s на JSON write_file (+58 %), 302 на code-edit; для длинного контекста — профили DFlash2 / shadow 1M.</p>
+    </div>
+    <div class="card amber">
+      <div class="label">llama.cpp</div>
+      <h3>IQ2 · MTP4 · 256K</h3>
+      <p class="small">Q8 KV, <code>-b 2048 -ub 1024</code>, expert cache 6144 МиБ, CPU vision.</p>
+      <p class="small"><b>Почему:</b> prefill 792 tok/s и TTFT 92 с на 73K; новая MTP-голова даёт +18,6 % decode.</p>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card">
+      <div class="label">Доказательства и журнал</div>
+      <p class="small"><code>docs/RESULTS/2026-12-14_SWIFTQWEN4-swift-first.md</code><br>
+      <code>CHANGELOG.md</code> · <code>D:/AI/evidence/benchmark-models/SWIFTQWEN4/</code></p>
+    </div>
+    <div class="card">
+      <div class="label">Ограничения</div>
+      <p class="small">Один прогон на точку; качество — короткий exact-answer набор без исполнения кода;
+      сравнения с IQ4/llama.cpp — конфигурации целиком. Maya и tandem.cpp не прогнаны.</p>
+    </div>
+  </div>
+  <div class="foot"><b>Итоги</b><span>11 / 11</span></div>
+</section>
+
+</div>
+</body>
+</html>

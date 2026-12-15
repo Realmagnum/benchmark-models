@@ -1,0 +1,3 @@
+__pycache__/
+# Generated test payloads (reproducible via make_*.py; raw evidence stored in D:\AI\evidence)
+payloads/

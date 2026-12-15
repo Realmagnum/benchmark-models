@@ -1,0 +1,4 @@
+﻿[
+ {"id": "smoke", "payload": "payloads/smoke.json", "repeats": 1},
+ {"id": "retrieval-120k", "payload": "payloads/retrieval-120k.json", "repeats": 1}
+]

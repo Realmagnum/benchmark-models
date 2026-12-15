@@ -26,19 +26,20 @@ inputs:
   target:
     catalog_id: "gigachat4-37b-a4b-q4_k_m"
     path: "D:/AI/models/hf/ai-sage/GigaChat4-37B-A4B-Q4_K_M/GigaChat4-37B-A4B-Q4_K_M.gguf"
-    sha256: "pending-download"
-    bytes: 23300000000
+    sha256: "336fd6c4e50494aa24f38efb50bee76a08052e664b691df67bc068eecbf6c80a"
+    bytes: 23253070016
   draft:
     catalog_id: null
     path: null
     sha256: null
     bytes: null
   runtime:
-    catalog_id: "rustingstrata-e2d6e67"
-    executable: "D:/tmp/RustingStrata/target/release/rustingstrata.exe"
-    version_output: "rustingstrata 1.4.2 (built from e2d6e67; release v1.4.2 does not include gigachat4)"
-    source_commit: "e2d6e67b0d1fb6919c26655151620fa9813747f"
-    executable_sha256: "pending"
+    catalog_id: "rustingstrata-v1.8.0"
+    executable: "D:/tmp/rustingstrata-v180.exe"
+    version_output: "rustingstrata 1.8.0"
+    source_commit: "b53d6db13f42 (tag v1.8.0, 2026-12-08)"
+    executable_sha256: "253c493472acdf53a2b7ef84b21193e82c26c54e61fe1c80f150355ddc826444"
+  build_status: "prebuilt release binary verified locally; old e2d6e67 offline build kept at D:/tmp/RustingStrata but is superseded"
   tokenizer_revision: ""
   dataset_revision: ""
   prompt_manifest: "experiments/GIGACHAT4/gigachat4_bench.py"
@@ -50,23 +51,24 @@ controls:
   kv_v: "f16 MLA latent + f32 indexer keys, about 13 KiB/token"
   fit: ""
   offload: "experts split CPU/GPU adaptively; --fixed-experts for deterministic A/B"
-  speculation: "none in RustingStrata; draft-mtp n3 in llama.cpp control"
+  speculation: "--mtp 1 in RustingStrata v1.8.0; draft-mtp n3 in llama.cpp control"
   sampling:
     seed: 0
     temperature: 0
     top_p: 1
     max_output_tokens: 64
   warmup_runs: 1
+  serve_warmup: "512-token untimed prefill at load by default (STRATA_WARMUP=0 disables; cold first request ~33 tok/s vs 180-231)"
   measured_repeats: 3
   concurrency: 1
   variables_changed: [engine, context, STRATA_DS_CHUNK, expert_placement, speculation]
   controls_held_constant: [weights, prompt_set, temperature, output_tokens, gpu_clock_policy]
 
 gates:
-  compatibility_smoke: running
+  compatibility_smoke: passed
   correctness: planned
-  context_capacity: planned
-  performance: planned
+  context_capacity: partial
+  performance: partial
   quality_suites: planned
   stability: planned
 
@@ -93,9 +95,54 @@ measurement:
 
 evidence:
   root: "D:/AI/evidence/benchmark-models/GIGACHAT4/"
-  run_ids: []
-  summary: ""
+  run_ids:
+    - "20261209-rs-v180"
+  summary: "First measured speed ladder 182-31912 tokens on RustingStrata v1.8.0; report docs/RESULTS/2026-12-09_GIGACHAT4-engine-context.md"
   known_gaps:
     - No published RustingStrata benchmark for this model; all speed figures in the plan are estimates.
     - GPU slot with Qwen3.8-Flash-Next was unloaded with explicit user approval; restore after measurements.
-    - llama.cpp PR #32767 control run is not started yet.
+    - llama.cpp GigaChat 4 branch 0541e50e2 control run is not started yet.
+    - Upstream 2026-11-29 speed table (RS 32.3/31.8 tok/s decode, llama.cpp 37.2/39.9) was measured on a different machine (RTX 3060 12 GB / 30 GB RAM); it is a reference, not our result.
+    - Tag v1.8.1 exists but has no published binary; v1.8.0 is the newest released executable.
+    - 2026-12-09: the model file was left at 0 bytes after the interrupted stream; resumable chunked download restarted. GPU is held by llama-server.exe (PID 13196); measurements wait for an explicit decision to unload it.
+    - 2026-12-08: reproducible GSM8K/mgsm_ru quality suite source exists under D:/AI/evidence/benchmark-models/GIGACHAT4/quality-suite-source/ but has not been executed.
+
+quality_suite:
+  runner: experiments/GIGACHAT4/quality_suite.py
+  comparator: experiments/GIGACHAT4/compare_quality.py
+  source_copy_on_srv_test: "D:/AI/evidence/benchmark-models/GIGACHAT4/quality-suite-source/"
+  protocol: paired-target-quants, same prompts/order/sampling/template/output budget
+  runtime_request_styles:
+    llama.cpp: chat_template_kwargs.reasoning=false
+    RustingStrata: reasoning_effort=none and enable_thinking=false
+  scoring: final explicit Answer line, normalized numeric exact match; report Wilson 95% interval and per-case outcomes
+  sampling:
+    seed: deterministic-sha256-of-suite-and-row-index
+    gsm8k_n: 200
+    mgsm_ru_n: 250
+    temperature: 0
+    top_p: 1
+    max_tokens: 1024
+    reasoning: false
+  datasets:
+    - id: gsm8k-en-test
+      source: openai/gsm8k@740312add88f781978c0658806c59bc2815b9866:main/test
+      format: JSONL from Hugging Face Dataset Viewer API, row order preserved
+      rows: 1319
+      jsonl_sha256: 752adc99f23132275139f1f7be57126b08735a55daf0c56859ee6df70abafbac
+      local_copy: "D:/AI/datasets/benchmark-models/GIGACHAT4/quality-suite/gsm8k_test.jsonl"
+    - id: mgsm-ru-test
+      source: juletxara/mgsm@702348e17ce32f1afcdf90af7dc8f6b3c6ebc6c9:ru/test
+      format: JSONL from Hugging Face Dataset Viewer API, row order preserved
+      rows: 250
+      jsonl_sha256: 69089d8891a6df7cb9654706cccef210b180aaf61049b946eea5f0cfebcdca81
+      local_copy: "D:/AI/datasets/benchmark-models/GIGACHAT4/quality-suite/mgsm_ru_test.jsonl"
+  comparison:
+    reference_quant: official Q4_K_M
+    candidate_quants: [Q3_K_M, IQ3_M, Q4_K_S, IQ4_XS, Q4_K_M, Q5_K_M, Q6_K, Q8_0]
+    paired_case_comparison: true
+    confidence_interval: Wilson-95-per-arm; publish paired per-case win/loss/tie counts, no claims of significance from small samples
+  excluded:
+    - Xylolabs 7/7 Answers: prompts and scoring key not published
+    - Third-party private KL prompts and scripts not obtainable/reconstructable
+    - Tool-call scorecard until the publicly documented underlying cases and exact local scorer are packaged

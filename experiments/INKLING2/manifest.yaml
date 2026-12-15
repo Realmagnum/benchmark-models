@@ -113,6 +113,12 @@ evidence:
     - draft-gate-off-163k
     - draft-off-control-163k
     - draft-forced-163k
+    - short-220k-draft-nogrow-patched
+    - long162k-draft-patched
+    - kvgrow-smoke-20261130
+    - kvgrow-smoke-20261130b
+    - kvgrow-smoke-windowcheck
+    - kvgrow-full-20261130
   summary: "D:/AI/evidence/benchmark-models/INKLING2/summary.json"
   known_gaps:
     - "Status downgraded to partial vs full METHODOLOGY.md: quality_suites were declared not_planned in the original plan, and RAM peak / GPU clock were not sampled in the 2026-11-29 runs."
@@ -121,3 +127,4 @@ evidence:
     - "First ladder run (ladder-262k-nodraft) used a wrong tokens-to-chars coefficient and under-filled prompts; kept as historical, excluded from conclusions."
     - "A running strata.exe Flash-Next process was stopped with user approval before measurements; it is not restarted by this experiment."
     - "Forced KV streaming at 262K was tested with kv-resident 3/5/6(/7); no adequate-speed (>=30 tok/s) configuration was found for IQ3_S."
+    - "2026-11-30/12-01 (the drafter-dynamic-unload patch, fork D:/AI/runtimes/maya-inkling-mini-fork branch inkling2/drafter-dynamic-unload): kvgrow-full-20261130 is the IK2_KV_GROW acceptance run (tools/ik2_check_unload.py, 32/32 asserts PASS: READY 225280 with the drafter at kv_cap 165888, short 3-repeat 126.1 tok/s, 162K NIAH 48.7 tok/s, unload reason=probes 0.54 GiB with vram_free 409->937 MiB, KV grown 165888->225280, 224K NIAH 33.0 tok/s with no draft stats, VRAM peak 15847). short-220k-draft-nogrow-patched is the IK2_KV_GROW=0 A/B (old behaviour). The engine's ik2_kernels_test on this sm_89 card shows 2 borderline pre-existing FAILs (repack_q8p Q6_K rel_rmse 0.00508 and BF16 0.00667 vs the 0.005 bar) in code the patch does not touch (its sources unchanged at HEAD 262540e)."

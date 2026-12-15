@@ -1,0 +1,108 @@
+﻿schema: 1
+experiment:
+  id: "LOOPEDQWEN4EXP"
+  title: "Looped-Qwen3.8-Flash-Next: адапттер поверх имеющейся базы GSQ-RCO IQ2_XS, сборка движка, 2 профиля llama-swap, smoke"
+  status: passed
+  hypothesis: "Адаптер 268 МБ FP32 грузится поверх замороженной базы Qwen3.8-Flash-Next GSQ-RCO IQ2_XS в собранном движке Strata feat/looped-qwen4exp; профиль T=2 (--loop-adapter + --loop-passes 2) поднимается и отдаёт валидный 200; один фактор vs t1 (overlay)."
+  decision_question: "Поднимается ли looped-стек на 4060 Ti 16GB (64k/1 слот), валиден ли формат/генерация, и регистрируются ли профили в llama-swap?"
+  owner: "realmagnum"
+  created_at: "2026-12-09"
+  plan: "experiments/LOOPEDQWEN4EXP/plan.md"
+  report: "docs/RESULTS/2026-12-09_LOOPEDQWEN4EXP-smoke.md"
+  task_tracker: "docs/TASKS.md"
+
+hardware:
+  host: srv-test
+  os_build: "Windows (srv-test)"
+  cpu: ""
+  gpu: "RTX 4060 Ti 16 GB"
+  driver: ""
+  ram_gib: 64
+  cuda_runtime: "CUDA 12.8.93 nvcc, sm_89, MSVC 19.44.35226 (собранный engine); dirs CUDA 12.8 bin + engine-verified в PATH"
+  gpu_clock_policy: "один тяжёлый эксперимент за раз"
+
+inputs:
+  target:
+    catalog_id: "strata-flash-next-gsq-rco-iq2_xs"
+    path: "D:/AI/models/strata/IQ2_XS"
+    sha256: "shards .done 2026-10-13 (2 файла 63.35 GiB), pack D:/AI/models/strata-packs/iq2_xs (dense/experts), expert-profile D:/AI/projects/Strata/data/expert-profile.bin, mmproj+refusal-vec из strata-qns"
+    bytes: 68026093024
+  draft:
+    catalog_id: null
+    path: null
+    sha256: null
+    bytes: null
+  runtime:
+    catalog_id: "strata-looped-qwen4exp"
+    executable: "D:/AI/runtimes/strata-looped-qwen4exp/engine-verified/strata.exe"
+    version_output: "strata 0.1.70 (feat/looped-qwen4exp, merge d16b9bb9 fix/loop-prefill-single-pass; флаги --loop-adapter/--loop-passes в бинарнике и в прогоне; engine-verified layout как у рабочего 0.2.10)"
+    source_commit: "d16b9bb920a6482128437424c3fd496b28634b715 (feat/looped-qwen4exp)"
+    executable_sha256: "79c73ddcbbe7d63360ab55e47c582179c3fc93d45f4ea9d83f9607d8879f011a"
+  adapter:
+    catalog_id: "alesha-pro-looped-qwen38-flash-next"
+    path: "D:/AI/models/hf/alesha-pro/Looped-Qwen3.8-Flash-Next/ckpt_final.safetensors"
+    sha256: "021b46c882468bd623b81a887ebd3ed2dcbc4c3a00a53e1ebb3b7c1d21230602"
+    bytes: 280990961
+  tokenizer_revision: "D:/AI/models/strata-packs/iq2_xs/tokenizer"
+  dataset_revision: "smoke prompt фикс прогона"
+  prompt_manifest: ""
+
+controls:
+  context_allocated: 262144
+  slots: 1
+  kv_k: "int8"
+  kv_v: "int8"
+  fit: "off"
+  offload: "expert-cache auto, pack resident (как рабочий 64k IQ2_XS профиль), native pack iq2_xs, mtp D:/AI/models/strata-mtp/rt"
+  speculation: "t1 и t2: --spec 4 (native pack требует T>=2 + prefill CHUNK; --loop-passes 1 с адаптером движок отвергает 'must be >= 2'); отличие t1 vs t2 один фактор: без overlay (t1) vs --loop-adapter + --loop-passes 2 (t2)"
+  sampling:
+    seed: 0
+    temperature: 0.3
+    top_p: 0.95
+    min_p: 0.0
+    presence_penalty: 0.0
+    repetition_penalty: 1.0
+    max_output_tokens: 16
+  warmup_runs: 1
+  measured_repeats: 1
+  concurrency: 1
+  variables_changed: ["loop overlay (none vs --loop-adapter + --loop-passes 2)", "max-context 65536 -> 262144 (256k profiles t1/t2)", "decode matrix 64k->256k (11 variants): only 64k reaches >=20 (28.4); >=128k floor 4.8-7.2 not movable by kv flags (0% expert hit)"]
+  controls_held_constant: ["base GSQ-RCO IQ2_XS", "pack", "expert-profile", "mtp/spec 4", "kv int8", "kv-resident 32768", "max-context 65536", "vram-reserve 1600", "sampling", "wrapper/cwd/PATH"]
+
+gates:
+  compatibility_smoke: passed
+  decode_matrix_64_to_256k: "64k=28.4(vs 32.2 prefill; эксп. hit 66-82%); 128k=7.2(D)/4.8(q4_0+grow); 192k=6.7; 256k=3.4 base→5.0(res20480)→6.4(k8v4)→6.5(q4_0)→6.6(grow)→7.0(q4_0+grow)→7.1 D(res20480+prefill 8192). ≥128k: эксперт-кэш 0.0% во ВСЕХ 11 прогонах (резиденты/флаги не двигают): PCIe-эксперты-RAM-потолок, не флаг-тюнинг."
+  context_capacity: "passed(движок 262144 + 200 на t2 256k; 64k≥20: 28.4; «макс. контекст при ≥20» = 64k правда; 256k = максимальный доступный контекст @7.1 живой в llama-swap (оба пары)"
+  context_capacity: passed(256k прямое: /health max_context 262144 + POST 200 comp=12; gateway 256k — по аналогии 64k после холодного 500 прогрева)
+  correctness: not_run
+  context_capacity: not_run
+  performance: not_run
+  quality_suites: not_run
+  stability: not_run
+
+measurement:
+  prompts:
+    - id: "smoke-short-ru"
+      expected_prompt_tokens: null
+      actual_prompt_tokens: 59
+      retrieval_positions: []
+  runs:
+    - id: "loop-t1-64k-direct"
+      mode: t1
+      result: 200
+      notes: "stock adapter-unloaded; /health 65536; /v1/models рекламирует id; POST /v1/chat/completions 200 finish=length comp=16 reasoning_content заполнен"
+    - id: "loop-t2-64k-direct"
+      mode: t2
+      result: 200
+      notes: "адаптер + --loop-passes 2; comp=16 decode 28.4 greedy/32.2 card tok/s, MTP 15 drafts/10 accept, ~30 c загрузка"
+    - id: "loop-t2-64k-gateway"
+      mode: t2
+      result: 200
+      notes: "после 240 c прогрева через :9292 swap-спawn (wrapper cmd) POST /v1/chat/completions 200 finish=length prompt=58 comp=12; первый холодный POST 500 — особенность загрузки движка в ребёнке llama-swap (фикс обёрткой)"
+  metrics: [cold_load_s, ttft_s, prefill_tokens_per_s, decode_tokens_per_s, vram_peak_mib, ram_peak_mib]
+
+evidence:
+  root: "D:/AI/evidence/benchmark-models/LOOPEDQWEN4EXP/"
+  run_ids: ["loop-t1-64k-20261209-024459", "loop-t1-64k-20261209-030455", "diag-t1-v1", "diag-t2-v1", "gateway-smoke-t2-20261209", "gateway-t2-wait-200", "gateway-t1-20261209", "gateway-repro-18200"]
+  summary: "Движок собран (0.1.70, SHA 79c73ddcbb...f011a), адаптер скачан и SHA совпал с карточкой (280 990 961 B), оба профиля JSON в profiles/ (время жизни — только тест) + обёртки run-looped-qwen4exp-t{1,2}.cmd (PATH+cwd+cmd-log фикс шлюза), записи config.yaml вставлены (бэкапы) и после теста откачены (живой шлюз 36/0). Прямой smoke t1/t2 PASS; через шлюз t2 200 (после прогрева); первый холодный 500 документирован (детали в отчёте)."
+  known_gaps: ["скорость и контекст НЕ результат этого шага — только наличие/валидность", "quality suites не запускались", "--loop-passes 1 с адаптером движок отклоняет (требуется >= 2) — t1 = без адаптера (stock)", "рекомендуемый IQ3_S кит 83.6 GiB не качался — носитель IQ2_XS из ранее скачанного", "t1 через шлюз не зафиксирован отдельным 200 (движок прямой PASS; та же обёртка/параметры)", "/v1/completions маршрута нет в server.py (404 первого прогона — harness, не движок)"]

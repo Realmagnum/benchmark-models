@@ -1,0 +1,1 @@
+﻿[{"id":"smoke","payload":"payloads/smoke.json","repeats":1},{"id":"retrieval-900k","payload":"payloads/retrieval-900k.json","repeats":1}]

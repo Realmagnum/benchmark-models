@@ -64,6 +64,7 @@ Strata sampling, seed и сравнение стеков: [кандидат дл
 
 | Задача | Маршрут |
 |---|---|
+| GigaChat4 quant quality Q3+ | [план](experiments/GIGACHAT4/plan.md) → [manifest](experiments/GIGACHAT4/manifest.yaml) → [quality runner](experiments/GIGACHAT4/quality_suite.py) + [paired comparator](experiments/GIGACHAT4/compare_quality.py) |
 | Оценить новую модель | [Методика](docs/METHODOLOGY.md) → [регламент](docs/SRVTEST_GUIDE.md) → [стенд](docs/RIG.md) → [runner](scripts/evaluate_model.py) |
 | Начать новый эксперимент | [Единый workflow](docs/EXPERIMENT_WORKFLOW.md) → manifest [шаблон](templates/experiment-manifest.yaml) → очередь [TASKS](docs/TASKS.md) |
 | Выбрать KV, fit или спекуляцию | [Выводы](docs/FINDINGS.md) → [индекс отчётов](docs/RESULTS/README.md) → скрипт и raw evidence соответствующего эксперимента |

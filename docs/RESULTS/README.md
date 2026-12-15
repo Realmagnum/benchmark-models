@@ -5,6 +5,10 @@
 Rolling index актуализирован 2026-11-30. Это навигация, а не автоматическая валидация каждого результата: название и наличие отчёта не доказывают успешность всех этапов. Даты в именах — даты отчётов, не гарантия актуальности профиля. Границы, источники и завершённые этапы указаны в самом отчёте; raw evidence размещается вне Git по [единому workflow](../EXPERIMENT_WORKFLOW.md).
 
 ## С чего начать
+
+- [QWEN4IQ4 — первичный запуск и 250K retrieval (partial)](2026-12-05_QWEN4IQ4-intake.md).
+- [SWIFTQWEN4 — Swift-Qwen4-35B-A3B против базы: 247K, MTP 7 Dec, quality (2026-12-14)](2026-12-14_SWIFTQWEN4-swift-first.md).
+
 - [Историческая Linux-панель llama.cpp, 2026-07-08](2026-07-08_llamacpp-16gb-panel.md) — 16 ГБ / RTX 4060 Ti, `--fit on` и 262K; старый раннер, несовместим с текущими matched-замерами.
 - [ORBITLM — движки, кванты и предел контекста](2026-11-26_ORBITLM-engines-quants-context.md). vLLM FP8 держит 26 624 токена, llama.cpp с квантованным KV — 32K нативно и 44K с yarn. MATH-500 50 задач: FP8 60.0%, Q8_0 58.0%, Q4_K_M 44.0% при 56% обрезаний по лимиту.
 - [INKLING2 — IQ3_S на 4060 Ti 16 GB: контекст против скорости](2026-11-29_INKLING2-iq3s-16gb.md). Подтверждено 261 565 токенов с NIAH; sweet spot 131K при 45.6 tok/s, DSpark даёт 1.64× на коротком. Движок `maya-ik2`, не llama.cpp.
@@ -94,6 +98,7 @@ Rolling index актуализирован 2026-11-30. Это навигация
 | [Отчёт: Book-тест A4/A5 — качество длинного контекста (2026-08-20)](2026-08-20_booktest-a4-a5.md) | Датированный отчёт; границы и проверка — в тексте | [book_test.py](../../scripts/book_test.py) |
 | [Отчёт: Qwen3.6-35B-A3B-TQ3_4S (2026-08-17)](2026-08-17_qwen3.6-35b-a3b-tq3-4s.md) | Датированный отчёт; границы и проверка — в тексте | Источники и условия — в отчёте |
 | [SWIFT15 — initial local evaluation (2026-10-26)](2026-10-26_SWIFT15-initial.md) | Запись о состоянии: pipeline остановлен на этапе загрузки; качество и MTP не установлены | Raw evidence — в отчёте |
+| [LOOPEDQWEN4EXP — Looped-Qwen3.8-Flash-Next smoke (2026-12-09)](2026-12-09_LOOPEDQWEN4EXP-smoke.md) | Движок форка собран (0.1.70, --loop-adapter), адаптер 280 990 961 B SHA совпадает с карточкой; прямой smoke t1 (stock, без адаптера) и t2 (--loop-passes 2) PASS — 200 + 16 completion-токенов (reasoning_content, decode t2 28.4/32.2 tok/s, MTP 10/15); регистрация в llama-swap 38/2 id подтверждена и откачена после теста (живой шлюз 36/0); холодный POST t2 через шлюз 500 — открытый пункт (engine parity тем же cmd вне шлюза ОК); скорость/контекст/quality — не этот шаг | Evidence: `D:\AI\evidence\benchmark-models\LOOPEDQWEN4EXP\`, профили `profiles\looped-qwen4exp-t{1,2}-64k.json` |
 
 ## QA-сводки
 
