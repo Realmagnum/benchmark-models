@@ -333,3 +333,32 @@ estored 53011 tokens in 66.3 ms,
 - **Файлы:** `docs/RESULTS/2026-12-16_BETELGEUSE-qwen4-windows-sm89.md`,
   `experiments/SWIFTQWEN4/betelgeuse_bench.py`, `profiles/betelgeuse/`,
   `betelgeuse-sm89.patch`; evidence `D:/AI/evidence/benchmark-models/SWIFTQWEN4/20261216-betelgeuse-*`.
+
+## 2026-12-16 — V1004X: инструкция по развёртыванию лучшего Qwen4-профиля на 4× V100 + 512 ГБ RAM
+
+- **Причина:** нужен воспроизводимый план для агента: поднять лучший одиночный агентский
+  профиль (`swift-qwen4-dflash2-shadow-1slot-1m`: alesha-main + Swift IQ3_XXS + DFlash2 pack +
+  shadow SuffixDrafter v5, 1 слот, 1M) на 4× Tesla V100 + 512 ГБ RAM и оптимизировать его под
+  sm_70/4 GPU, не меняя модель/квант/PLE/pack.
+- **Документ:** `docs/V1004X-DEPLOY.md`. Содержит: identity артефактов (Swift trunk40 SHA
+  `14366e76…`, PLE UD-IQ4_XS shard 2, DFlash2 pack `5998c272…`), эталонный профиль и его
+  адаптацию под Linux/4 GPU (убрать `CUDA_VISIBLE_DEVICES` из env, `gpu: [0,1,2,3]`,
+  `layer_split: auto`), сборку `strata` sm_70 с CUDA 12.x (`STRATA_EXPERIMENTAL_SM60=ON`,
+  `CMAKE_CUDA_ARCHITECTURES=70`, `STRATA_GEOMETRY=q4_lite`, `STRATA_WINDOW_MAX_T=16`) и
+  `strata-vision`.
+- **Содержание находок:** максимум эффекта — shadow-драфтер (JSON 216,4 tok/s: +58% к
+  официальному DFlash2, +20% к MTP4), `int8 KV + --kv-resident 20480` (1M 77,9 tok/s;
+  512K 103,3), `--prefill auto:8192`, suffix lookup с `--lookup-chain 0` (+55–59% copy-heavy),
+  conversation cache 16384/8/8 и Dec-7 MTP-голова для альтернативного MTP4-маршрута.
+  Вредно: `--prefill-head-alias`, `--lookup-chain 4`, fp16/4096 KV, q4_0 KV на длинном
+  контексте, `--batch-mtp` с DFlash2, `--draft-conf 0.7` (сервер ставит 0.5). Отмечено, что
+  `QWEN4_SUFFIX_*`/`QWEN4_DRAFT_BUCKETS` в текущих исходниках/бинарнике alesha-main инертны, а
+  DFlash2 на sm_70 использует fallback attention без tensor cores и требует проверки.
+- **Гипотезы V100 (не замеры):** 4×V100 суммарно 64–128 ГБ VRAM → все 10 240 экспертов в VRAM,
+  больший `--kv-resident`, отказ от `--mmap-experts`/RAM-арена на 512 ГБ, большие conversation
+  cache/parallel, `auto:16384/32768` chunk, sm_70-переключатели (`STRATA_Q8_INPLACE`,
+  `STRATA_PF_WMMA`, `STRATA_FUSE_DECODE`, ...), сравнение 1/2/3/4 карт и auto/manual split,
+  а также A/B DFlash2+shadow против MTP4 на цели.
+- **Проверка:** это инструкция; на V100 ничего не запускалось, `llama-swap`/`srv-test` не
+  менялись. После выполнения замеры и решение по профилю внести сюда же с датой и evidence в
+  `D:/AI/evidence/benchmark-models/SWIFTQWEN4/20261216-v1004x-*`.

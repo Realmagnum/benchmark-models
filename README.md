@@ -76,6 +76,7 @@ Strata sampling, seed и сравнение стеков: [кандидат дл
 | Mirai: аудит всех наработок и текущая проверка | [Протокол 2026-10-13](docs/TASKS-MIRAI-VALIDATION-2026-10-13.md) → [аудит и результаты](docs/RESULTS/2026-10-13_mirai-s-audit-and-validation.md) |
 | Каноническое хранение моделей/runtime/evidence | `D:\AI`; точные model/runtime IDs и пути — [реестр](catalog_models.yaml), runtime recipes — [README](docs/runtimes/README.md) |
 | Сравнить обновления используемых рантаймов | [Runtime watch](docs/runtimes/watch/README.md) → реестр источников и профилей → последний обзор и находки |
+| Развернуть и тюнить лучший Qwen4-профиль на 4× V100 + 512 ГБ RAM | [Инструкция V1004X](docs/V1004X-DEPLOY.md) — alesha-main + DFlash2 + shadow, сборка sm_70/CUDA 12, находки help/harm, гипотезы и ворота |
 | HyperQwen и DFlash2 | [План HyperQwen](docs/TASKS-HYPERQWEN-4060TI.md), [DFlash2](docs/DFLASH2.md) → отчёт C18 в индексе |
 | Восстановить историю | [Снимок сентября](docs/SUMMARY.md), [журнал](docs/LOG-autonomous.md), датированные отчёты |
 
