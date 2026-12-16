@@ -8,6 +8,7 @@ Rolling index актуализирован 2026-11-30. Это навигация
 
 - [QWEN4IQ4 — первичный запуск и 250K retrieval (partial)](2026-12-05_QWEN4IQ4-intake.md).
 - [SWIFTQWEN4 — Swift-Qwen4-35B-A3B против базы: 247K, MTP 7 Dec, quality (2026-12-14)](2026-12-14_SWIFTQWEN4-swift-first.md).
+- [BETELGEUSE — сборка v0.10.1 на Windows/SM89 и сравнение с Qwen4-профилями llama-swap (2026-12-16)](2026-12-16_BETELGEUSE-qwen4-windows-sm89.md).
 
 - [Историческая Linux-панель llama.cpp, 2026-07-08](2026-07-08_llamacpp-16gb-panel.md) — 16 ГБ / RTX 4060 Ti, `--fit on` и 262K; старый раннер, несовместим с текущими matched-замерами.
 - [ORBITLM — движки, кванты и предел контекста](2026-11-26_ORBITLM-engines-quants-context.md). vLLM FP8 держит 26 624 токена, llama.cpp с квантованным KV — 32K нативно и 44K с yarn. MATH-500 50 задач: FP8 60.0%, Q8_0 58.0%, Q4_K_M 44.0% при 56% обрезаний по лимиту.

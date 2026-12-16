@@ -295,3 +295,41 @@ estored 53011 tokens in 66.3 ms,
   `qwen4-35b-a3b*strata-iq4-xs-mtp4-1slot*1m`; YAML и routing-члены валидны.
 - Evidence: `20261215-iq4-mtp4-1m-smoke/`; профили llama-swap — локальные файлы (у репозитория
   llama-swap нет настроенного remote).
+
+## 2026-12-16 — Betelgeuse v0.10.1: сборка на Windows/SM89 и тесты Qwen4
+
+- **Собрано:** Betelgeuse-AI/Betelgeuse тег `v0.10.1` (`14e996a`) в `D:\AI\projects\betelgeuse\build-sm89`:
+  MSVC 19.44, CUDA 12.8.93, `GGML_CUDA_ARCHITECTURES=89`, `CMAKE_CUDA_ARCHITECTURES=89`,
+  `GGML_CUDA_CCCL_VERSION=v3.3.4`, `LLAMA_BUILD_INKLING2_ENGINE=OFF`; `bel-server.exe --version`
+  = 0.10.1 (build 1, commit 14e996a). Без локальных правок v0.10.1 не собирается/не запускает
+  host-store на Windows/SM89; патч `experiments/SWIFTQWEN4/betelgeuse-sm89.patch` (5 файлов):
+  `#ifndef _WIN32` для POSIX pread-блока, `llama` CUDA_ARCHITECTURES 86→${CMAKE_CUDA_ARCHITECTURES},
+  разрешение Ada в tiled-QSA (upstream только GA10X), compact tile (dense=false, width=32) и
+  расширенный лимит plan() в host-store.
+- **Модели:** уже скачанные UD-IQ4_XS (shard1+shard2 PLE) и Swift IQ3_XXS (shard1 + UD PLE)
+  загрузились; скачан Sagittarius-A DFlash2 MXFP4 (221 253 280 B, SHA `98f618f2…` совпал).
+- **Скорость (legacy 32K, DFlash2+Sagittarius-A, batched verifier):** Swift: code-edit
+  103,1 tok/s (49,4 с), json-write 70,9 (91,4 с), diff-edit 70,3 (6,05 с), prefill 1,5–1,9K;
+  UD-IQ4_XS: 77,4 / 47,4 / 50,9 tok/s, prefill 1,7–1,8K (первый запрос 462). Против нашего
+  Strata alesha Swift DFlash2+shadow (301,7/216,4/151,5 tok/s, 21,1/32,0/3,6 с) Betelgeuse в
+  2–4 раза медленнее; llama.cpp IQ2-маршрут (38–43 tok/s decode) Betelgeuse обгоняет, но
+  Strata остаётся быстрее.
+- **Длинный контекст:** legacy UD-IQ4_XS на 128K (`-c 131072`, cache 2048): prompt 109 813,
+  prefill 1230 ток/с, TTFT 89,5 с, decode 32,7, total 120,8 с, peak 13 956 MiB;
+  на 256K (`-c 262144`, cache 1024, reasoning off): prompt 247 524, prefill 1564, TTFT 158,5 с,
+  decode 19,7, total 179,9 с, stop, ответ по 4 пунктам (peak 14 894 MiB, RSS 17,4 ГиБ);
+  с reasoning high — TTFT 221,4 с, decode 20,7, length. Наш Strata Swift 1M: 512K 2287/103,3,
+  1M (902K) 1728/77,9.
+- **BasinKV 512K:** с локальным Ada-патчем smoke 56 ток. проходит, но populated 52 785 ток. —
+  prefill 153 ток/с, decode **4,05 tok/s**, total 471 с; 474K — ~94 ток/с prefill, за ~40 мин
+  обработано 225K/474K, прогон прерван (прогноз ~84 мин prefill). Upstream 512K populated не
+  квалифицирует; на SM86/GA10X цифры иные, наш SM89-путь непрактичен.
+- **Качество (6 exact-answer, no-spec):** Swift и UD-IQ4_XS на Betelgeuse — **5/6** low и
+  **5/6** xhigh (ошибка r6-bytes: 12/36; strict-ключ 35, 36 допустим при ceil); Strata Swift — 5/6
+  low/xhigh. Качество на этом малом наборе не хуже.
+- **Вывод:** для нашего 4060 Ti/Windows-стенда Betelgeuse не даёт преимущества и в llama-swap не
+  добавлен; сборка/патч/скрипты/профили и evidence сохранены для будущих версий. Native Inkling
+  не тестировался (Linux-only и checkpoint не скачан).
+- **Файлы:** `docs/RESULTS/2026-12-16_BETELGEUSE-qwen4-windows-sm89.md`,
+  `experiments/SWIFTQWEN4/betelgeuse_bench.py`, `profiles/betelgeuse/`,
+  `betelgeuse-sm89.patch`; evidence `D:/AI/evidence/benchmark-models/SWIFTQWEN4/20261216-betelgeuse-*`.

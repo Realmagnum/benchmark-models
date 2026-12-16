@@ -1,0 +1,9 @@
+[
+  {
+    "id": "retrieval-247k-off",
+    "payload": "payloads/retrieval-full.json",
+    "repeats": 1,
+    "reasoning_effort": "off",
+    "max_tokens": 512
+  }
+]
