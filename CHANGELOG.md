@@ -3,6 +3,37 @@
 Только изменения стенда, профилей и методики с датой, причиной и проверкой. Исторические
 результаты не переписываются: датированный отчёт остаётся снимком на свою дату.
 
+## 2026-12-26 — репозиторий: ствол `main`, защита публикации, чистка сырых артефактов
+
+- **Причина:** перед публикацией новых результатов — устранить расхождения карты (`README.md`,
+  `docs/TASKS.md`, индекс отчётов), вернуть невлитую работу и убрать из Git то, что в нём
+  быть не должно.
+- **Возвращено:** C4 REAP20 — отчёт `docs/RESULTS/2026-09-30_c4-reap20-q3km.md`, runner'ы
+  `scripts/c4_reap20_context_ladder.py` и `scripts/c4_ru_quality.py`. Работа 2026-09-30 лежала
+  только в ветке; исходные файлы — в `D:/AI/evidence/benchmark-models/C4/20260930-reap20-q3km/`.
+- **Карта:** `README.md`, `docs/TASKS.md`, `docs/RESULTS/README.md` синхронизированы
+  (GIGACHAT4 — partial по отчёту 2026-12-09, C4 закрыт, ссылка на CHANGELOG);
+  `experiments/LOOPEDQWEN4EXP/manifest.yaml` стал валидным YAML (три записи
+  `gates.context_capacity` объединены).
+- **Убрано из отслеживания:** 267 сырых логов и результатов (`scripts/*.log|json|jsonl`,
+  `downloads/*.log`) — побайтовые копии с SHA-256 лежат в
+  `D:/AI/evidence/benchmark-models/legacy-tracked/`, на стенде файлы остались на прежних
+  местах. Отрывок `corpus/books/Лабиринт отражений.txt` — только локально (`.gitignore`).
+- **Ветки:** `main` — единственная длинживущая ветка. Девять старых веток (история до
+  маскирования) проверены по содержимому и удалены локально, четыре — на Gitea; резервная
+  копия — `D:/AI/evidence/benchmark-models/_git-history/old-branches-20261226.bundle`.
+- **Инструменты:** `scripts/repo_check.py` (`--pre`, `--post`, `--ci`), `scripts/check_links.py`,
+  `scripts/publish_check.py` с `scripts/install_hooks.py` (хуки действуют на любой ветке),
+  `scripts/publish.py` (публикация снимком дерева, только по явной просьбе),
+  `.gitea/workflows/ci.yml`, общий harness `scripts/lib/bench/` и `templates/run.py`.
+  `pre-commit` переписан на POSIX sh: под dash он молча пропускал большие файлы.
+- **Правила:** `AGENTS.md` (раздел «Ветки и публикация»), `docs/EXPERIMENT_WORKFLOW.md`
+  (раздел «Общий harness»).
+- **Проверка:** 36 unit-тестов (`python -m unittest discover -s scripts/tests`) проходят на
+  Windows и в Linux; `python scripts/repo_check.py --ci` — OK; сквозной тест защиты публикации
+  (`scripts/tests/test_publish_guard.sh`) на временном клоне — 29 из 29. Публичное зеркало не
+  менялось.
+
 ## 2026-12-14 — MTP-голова Qwen4: аудит, обновление, повторные тесты
 
 - **Причина:** Qwen обновила MTP-голову Qwen4-35B-A3B 7 Dec 2026 (commit `e45bb952`); Unsloth
@@ -76,8 +107,7 @@
 
 ## 2026-12-14 — исправление учёта prefill у двухпроходных запросов
 
-- В 
-esult.json/events.sse сервер отдаёт prompt_per_second = prompt_n / prompt_ms, где при
+- В `result.json`/events.sse сервер отдаёт prompt_per_second = prompt_n / prompt_ms, где при
   втором проходе (дописывание reasoning) prompt_ms — сумма обоих чтений, а prompt_n — только
   первое. У Swift 208K: 208387 / 143490.9 ms = 1452.3 — артефакт; движковые проходы дали
   2910.9 tok/s (208 387 токенов, 71 589 мс) и 2905.6 tok/s (208 917 токенов, 71 902 мс),

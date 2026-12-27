@@ -1,0 +1,18 @@
+[
+  {
+    "id": "arith-17-25",
+    "prompt": "What is 17 + 25? Answer with only the number.",
+    "max_tokens": 256
+  },
+  {
+    "id": "ru-capital",
+    "prompt": "Столица Франции? Ответь одним словом.",
+    "max_tokens": 128
+  },
+  {
+    "id": "sse-hello",
+    "prompt": "Say hello in one short sentence.",
+    "max_tokens": 64,
+    "mode": "stream"
+  }
+]

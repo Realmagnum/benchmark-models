@@ -9,7 +9,7 @@
 - `experiments/<ID>/plan.md` и `manifest.yaml` — гипотеза, точные артефакты, переменные и протокол одного эксперимента. Если он пока ведётся в `docs/TASKS-*.md`, не создавать вторую копию плана: мигрировать при ближайшем изменении задачи.
 - `docs/RESULTS/YYYY-MM-DD_<ID>-<slug>.md` — итог и границы вывода; `docs/RESULTS/README.md` — единственный индекс завершённых отчётов.
 - `docs/FINDINGS.md` — актуальные переносимые выводы с областью применимости и ссылкой на evidence. Старые данные остаются в датированных отчётах.
-- `D:\AI\evidence\benchmark-models\<ID>\<run-id>\` — подробные логи, request/response dumps, telemetry, profiler output и иные raw evidence. В Git остаются код воспроизведения, компактный manifest и проверенный summary; не дублировать большие сырые результаты в `scripts/`, `downloads/` и `archive_legacy/`.
+- `D:\AI\evidence\benchmark-models\<ID>\<run-id>\` — подробные логи, request/response dumps, telemetry, profiler output и иные raw evidence. В Git остаются код воспроизведения, компактный manifest и проверенный summary; не дублировать большие сырые результаты в `scripts/`, `downloads/` и `archive_legacy/`. Исторические сырые результаты, попавшие туда до этого правила, с 2026-12-26 не отслеживаются и хранятся в `D:\AI\evidence\benchmark-models\legacy-tracked\`; на стенде файлы оставлены на прежних местах.
 
 ## Где что хранить
 
@@ -45,6 +45,17 @@ D:\AI\evidence\benchmark-models\<ID>\<run-id>\
 - Сначала обновить задачу в `TASKS.md`, затем записать run manifest. После run сохранить evidence, заполнить статус и вывод, добавить одну ссылку в `RESULTS/README.md`, при изменении общего вывода — `FINDINGS.md`.
 - Перед коммитом проверить ссылки и воспроизводимость, запуск runner в `--help`/dry-run, отсутствие больших файлов и точный staged diff. Коммиты разделять по завершённой смысловой единице; автор и коммитер — `realmagnum@gmail.com`.
 - Новые исходники экспериментов и отчёты не копировать в другие project roots; `D:\AI` — единственное место моделей, runtime и raw evidence. Старые ignored runtime/source trees в корне репозитория не удалять до identity + consumer audit.
+
+### Общий harness
+
+Новому runner'у не нужно в очередной раз писать ожидание движка, разбор ответов и запись evidence — ядро общее, `scripts/lib/bench/` (только стандартная библиотека).
+
+- `bench.Client(base_url, api="openai" | "llama")` — клиент уже запущенного движка: `wait_healthy()`, `complete(...)`; со `stream=True` измеряет время до первого токена. Runner не запускает и не перенастраивает движок.
+- `bench.Measurement.from_reply(reply)` — тайминги в одном виде: prefill и decode по отдельности, приём черновиков при спекуляции. `rate_source` показывает, откуда числа: `engine` — движок отчитался сам, `usage` — известны только счётчики токенов, `wall` — только время запроса. Чего движок не сообщил, остаётся `None`, а не заменяется оценкой.
+- `bench.EvidenceWriter` — `manifest.json`, построчные `rows.jsonl` и `summary.json` в `D:\AI\evidence\benchmark-models\<ID>\<run-id>`; существующий прогон не перезаписывает, внутрь репозитория не пишет.
+- `bench.summarize(measurements)` — число, медиана, среднее, минимум и максимум по каждой метрике.
+
+Отправная точка — [`templates/run.py`](../templates/run.py): одна серия повторов одного промпта; базовая линия и кандидат — два запуска с разной `--label` и движком, перенастроенным между ними. Родной API llama.cpp вызывается с `cache_prompt: false`, иначе второй повтор покажет prefill из кэша; если движок понимает это поле и в OpenAI-эндпоинте, передавайте `extra={"cache_prompt": False}`. Ядро проверяется на фейковом движке в [`scripts/tests/test_bench.py`](../scripts/tests/test_bench.py).
 
 ## Статусы и выводы
 

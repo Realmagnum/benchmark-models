@@ -1,7 +1,7 @@
 # ORBITLM — OrbitLM-1.8B-Thinking на RTX 4060 Ti: vLLM против Ouro-llama.cpp, кванты и предел контекста
 
-Дата: 2026-11-26. Эксперимент: [ORBITLM](../experiments/ORBITLM/plan.md),
-[manifest](../experiments/ORBITLM/manifest.yaml). Evidence: `D:\AI\evidence\benchmark-models\ORBITLM\20261126-deploy`. Public mirror with downloadable quants: https://github.com/Realmagnum/orbitlm-16gb
+Дата: 2026-11-26. Эксперимент: [ORBITLM](../../experiments/ORBITLM/plan.md),
+[manifest](../../experiments/ORBITLM/manifest.yaml). Evidence: `D:\AI\evidence\benchmark-models\ORBITLM\20261126-deploy`. Public mirror with downloadable quants: https://github.com/Realmagnum/orbitlm-16gb
 
 ## Вопрос
 

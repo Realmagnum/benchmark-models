@@ -25,12 +25,15 @@
 - **QWEN4IQ4 — основной этап измерен:** Qwen4 UD-IQ4_XS на RTX 4060 Ti: llama.cpp и Strata, затем IQ2. [План](../experiments/QWEN4IQ4/plan.md). IQ4 и IQ2 проверены по SHA-256 и запущены; сопоставление, длинный контекст, quality smoke и кандидаты llama-swap описаны в [отчёте](RESULTS/2026-12-05_QWEN4IQ4-intake.md). Новый форк с IQ2-ядрами и полная проверка качества и устойчивости остаются открытыми.
   - **Следующий этап · backlog:** [QW4-01…04](../experiments/QWEN4IQ4/plan.md#backlog-оптимизации-для-16-гиб-2026-12-10) — бюджет KV/экспертов и MTP, новая Strata с IQ3, llama.cpp expert cache, qwen4_fast/DFlash2. Новых замеров нет.
 
+- **SWIFTQWEN4 — Tundra против Strata: partial (2026-12-27).** [Замеры и повтор 247K](RESULTS/2026-12-27_SWIFTQWEN4-tundra.md). Проверены четыре профиля. Открыто: повтор агентских задач, качество и влияние бюджета рассуждений на второй проход.
 - **SWIFTQWEN4 — Swift-Qwen4-35B-A3B против базы Qwen4-35B-A3B: passed (2026-12-14).** [Отчёт](RESULTS/2026-12-14_SWIFTQWEN4-swift-first.md). Оба GSQ-RCO IQ3_XXS с новой MTP-головой 7 Dec: Swift проверен 30/30 тензоров по патчу, IQ2/IQ4 Unsloth обновлены graft_mtp. Swift: 247K @ 2,8K tok/s prefill, 91–96 tok/s decode, 14,1 ГиБ VRAM, 5/6 quality при low и xhigh, один проход; база на 110K/247K делала второй проход (188 против 97 с). Лучший профиль — spec 3.
+
+- **MISTRAL5NANO — Mistral 5 Nano Preview (NemoChonk 95B-A7B) GSQ-RCO: partial (2026-12-20).** [План](../experiments/MISTRAL5NANO/plan.md), [manifest](../experiments/MISTRAL5NANO/manifest.yaml), [отчёт](RESULTS/2026-12-20_MISTRAL5NANO-intake.md). Выбран abliter8-ai GSQ-RCO mix-d200 51.66 ГБ (SHA `d8df7521…`), скачаны MTP Q8 и mmproj F16 (не тестировались). Runtime — mainline llama.cpp `3e09b63`, собран Ninja + CUDA 12.8 sm_89 (VS-генератор ошибочно брал nvcc 13.2 — отброшен). На стенде: `--load-mode none` обязателен (mmap+CPU override даёт 1.7–3.9 tok/s, loadnone — 22–28); рабочая конфигурация `--n-cpu-moe 30 -ub 2048 -fa on --reasoning-effort low` (без `--moe-cache-fit`: 617 МиБ кэша, decode ниже). 2K prefill 486.7 tok/s, decode 25.6–27.5; NIAH 3/3: 28K (24 746 ток., prefill 658, decode 25.6), 64K (58 096, 653, 23.6, VRAM 15 857 МиБ), 128K (121 896, prefill упал до 151 tok/s, decode 19.5, 807 с, VRAM 15 939, RSS 39 021 МиБ). Загрузка 81–85 с. Не проверялись MTP/vision/tools/256K/общая quality-батарея и устойчивость. Канал/диск: в ходе подготовки F: освобождено до ~106 ГБ (удалён UD-IQ2_XXS, `.cache`, `.ranges2`; маршрут IQ2 убран из llama-swap, бэкап `backups/iq2-xxs-removed-20261220/`).
 
 
 
 **ORBITLM — OrbitLM-1.8B-Thinking (Ouro, 4 прохода): passed (2026-11-28).** [План](../experiments/ORBITLM/plan.md), [manifest](../experiments/ORBITLM/manifest.yaml), [отчёт](../docs/RESULTS/2026-11-26_ORBITLM-engines-quants-context.md) — в docs/RESULTS/. vLLM FP8 держит 26 624 токена (потолок 27 584 из-за отсутствия INT4 KV), llama.cpp из PR #29823 с квантованным KV — 32 768 нативно и 44 032 с yarn (needle PASS). MATH-500 50 задач: при 8192 токенах FP8 74.0%, Q8_0 68.0%, Q4_K_M 62.0% (при 4096 — 60/58/44); Q4 тратит на 30% больше токенов на задачу. CPU: 7.0/9.5 tok/s decode, 37–62 tok/s prefill, 14.7/11.5 ГиБ RAM на 32K. 3-проходный профиль измерен: prefill 3.0–5.8k, MATH-500 64.0% при 8192 — четвёртый проход важнее точности весов. Отклонение «CUDA 12.x» зафиксировано в manifest. MATH-500 50 задач: FP8 60.0%, Q8_0 58.0%, Q4_K_M 44.0% (18/18/28 обрезаний по 4096). [Отчёт](RESULTS/2026-11-26_ORBITLM-engines-quants-context.md).
-**GIGACHAT4 — добавлена воспроизводимая quant-quality батарея (2026-12-01), основная engine/context серия остаётся running.** [План](../experiments/GIGACHAT4/plan.md), [manifest](../experiments/GIGACHAT4/manifest.yaml), [runner](../experiments/GIGACHAT4/quality_suite.py). Q3+ сравниваются попарно с официальным Q4_K_M на закреплённых GSM8K EN + MGSM RU test splits: deterministic sample, instant mode, greedy, numeric exact match, per-case outcomes и Wilson CI. Это plan/runner-ready; GPU quality measurements ещё не выполнены. Нераскрытый Xylolabs 7/7, их KL prompts/scorer и сторонние tool claims без воспроизводимых assets исключены.
+**GIGACHAT4 — первичные замеры RustingStrata v1.8.0: partial (2026-12-09); quant-quality батарея готова, GPU-измерения качества не выполнены.** [План](../experiments/GIGACHAT4/plan.md), [manifest](../experiments/GIGACHAT4/manifest.yaml), [отчёт](RESULTS/2026-12-09_GIGACHAT4-engine-context.md), [runner](../experiments/GIGACHAT4/quality_suite.py). Q4_K_M на одной RTX 4060 Ti: decode 32–37 tok/s до 18K и 23–29 tok/s на 32K, cold prefill 350–470 tok/s от 2K до 32K, VRAM 14.9–15.5 ГиБ; прогноз обвала prefill из-за CPU-индекера до 32K не подтвердился. Не измерены llama.cpp-контроль, MTP, quality suite и reasoning-режим; частоты не фиксировались. Q3+ сравниваются попарно с официальным Q4_K_M на закреплённых GSM8K EN + MGSM RU test splits: deterministic sample, instant mode, greedy, numeric exact match, per-case outcomes и Wilson CI. Батарея runner-ready. Нераскрытый Xylolabs 7/7, их KL prompts/scorer и сторонние tool claims без воспроизводимых assets исключены.
 **FLASHNEXT31 — оптимизация Unsloth завершена.** [Отчёт](RESULTS/2026-11-07_FLASHNEXT31-unsloth-optimization.md). Подтверждены 253697 входных токенов, 36/36 ответов за час, отдельные профили для скорости генерации и свежего входа.
 
 **C26 — Sage APEX-I MiniPlus: running (2026-10-26).** Принята ветка sage-a15-apex-miniplus, head b6978566. [План](TASKS-SAGE-A1.5-APEX-MINIPLUS.md), [manifest текущего стенда](../experiments/C26/manifest.yaml). SHA256 и первичная текстовая интеграция MiniPlus проверены: baseline/MTP2, 3 повтора на 32K, SSE до 119940 входных токенов, retrieval 119965. Замеры длинного контекста 2026-10-28: [150K/192K](RESULTS/2026-10-28_c26-sage-long-context.md) — decode 35.3/32.1 t/s; [256K](RESULTS/2026-10-28_c26-sage-256k-stability.md) — 20.8-часовая нагрузка 6/6, retrieval exact, TG 24.7–25.5 t/s. Полная quality/agent battery остаётся открытой. [Intake-отчёт](RESULTS/2026-10-26_c26-sage-apex-intake.md). Проверки текущего Sage IQ3_S отделены от C26.
@@ -148,7 +151,8 @@
 | **A7** | mradermacher i1 vs unsloth UD на русском | не докачан файл модели | прогнать RU-батарею, сравнить с UD |
 
 | **C2** | Qwen3-Coder-30B-A3B-2507 | не скачан | полный прогон батареи |
-| **C4** | Qwen3.6-28B-REAP20-A3B | не скачан | проверка, не деградирует ли русский |
+
+C4 из этой таблицы выполнен 2026-09-30; результат оставался на невлитой ветке до 2026-12-26 и перенесён в «Закрыто» → C.
 
 ### Как сверялись с версиями рантаймов (2026-09-08)
 
@@ -193,10 +197,11 @@
 | B17 | разброс TG = глубина контекста + acceptance; температура — 3-й порядок | `RESULTS/2026-08-25_b17-tg-spread-q2xl.md` |
 | B6 | ~~две GPU / -ot~~ — ❌ одна GPU | — |
 
-### C — модели (9 закрыто, 2 отменено, 1 на будущее железо)
+### C — модели (10 закрыто, 2 отменено, 1 на будущее железо)
 
 | # | Вердикт | Отчёт |
 |---|---|---|
+| **C4** | Qwen3.6-28B-REAP20-A3B Q3_K_M (llama.cpp mainline `458681e`, fit on, 262144, KV q4_0, без спекуляции): retrieval 5/5 на 128 717–251 811 реальных токенов, decode 37.2→24.9 t/s, VRAM 15 144 MiB. RU/agent smoke 4/5: неверный автор «Мастера и Маргариты», поэтому «русский не деградирует» по этому прогону не подтверждено. Выполнен 2026-09-30, в `main` возвращён 2026-12-26 из невлитой ветки. | `RESULTS/2026-09-30_c4-reap20-q3km.md` |
 | **C14** | Bonsai 2 27B PQ2_0 (тернарная): 260k real-context (13.2 ГБ VRAM), LiveCodeBench Lite 70% (35/50) | `RESULTS/2026-09-21_bonsai2-pq2-benchmarks.md` |
 | **C13** | Gemma-4-12B-v2 Q6_K+MTP: **MTP +2.26×** (25→56.6 t/s, n5@64k; n4 54 t/s @262k). **Max ctx 262k** — но только на mainline **50f068f** (на 34af94c assert при 262k). Оптим: KV q4_0, `-np 1`, MTP n4. Закрывает B4 (dense+MTP) | `RESULTS/2026-09-08_c13-gemma4-v2-mtp.md` |
 | C1 | Qwen3.8-27B-i1 (ik_llama): QA 10/10, TG 18 t/s — dense-потолок | `RESULTS/2026-08-20_multi-model-battery.md` |

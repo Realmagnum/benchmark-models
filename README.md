@@ -16,6 +16,7 @@
 ```text
 benchmark-models/
 ├── AGENTS.md                    — маршрут чтения для Codex
+├── CHANGELOG.md                 — изменения стенда, профилей и методики по датам (с 2026-12-12)
 ├── docs/
 │   ├── METHODOLOGY.md           — процедура оценки и границы старой батареи
 │   ├── SRVTEST_GUIDE.md          — регламент замеров на стенде
@@ -32,12 +33,12 @@ benchmark-models/
 │   └── document_writing.md       — правила обновления документации
 ├── templates/model-report.md    — шаблон отчёта
 ├── experiments/<ID>/            — новые планы, manifests и experiment-specific runners
-├── scripts/                     — shared tools и исторические runners/артефакты
+├── scripts/                     — shared tools и исторические runners (сырые результаты не отслеживаются)
 │   ├── evaluate_model.py        — legacy smoke-only runner; не использовать для matched benchmark
 │   └── legacy/                  — исторические конфиги запуска
 ├── archive_legacy/              — замороженные прежние сценарии и методики
 ├── archive_legacy/benchmark-panel/ — сценарии исторической Linux-панели 2026-07 (итоги — в docs/RESULTS/2026-07-08_llamacpp-16gb-panel.md)
-├── downloads/                   — исторические материалы; новые outputs сюда не писать
+├── downloads/                   — исторические материалы (логи не отслеживаются); новые outputs сюда не писать
 ├── runtime-*/                   — ignored project-local runtime trees; migration audit pending
 └── D:\AI\evidence\benchmark-models\ — raw evidence вне Git (не внутри проекта)
 ```
@@ -52,15 +53,31 @@ Flash-Next Unsloth UD-IQ3_XXS: [краткая карточка](docs/RESULTS/20
 
 Inkling-2-Mini GSQ-RCO IQ3_S на 16 ГБ: [контекст против скорости](docs/RESULTS/2026-11-29_INKLING2-iq3s-16gb.md). Движок `maya-ik2`, FP8 KV; подтверждено 261 565 токенов с NIAH, практический профиль 131K при 45.6 tok/s. Статус: partial — quality suites не запускались.
 
+Mistral 5 Nano Preview (NemoChonk 95B-A7B, GSQ-RCO): [отчёт](docs/RESULTS/2026-12-20_MISTRAL5NANO-intake.md), [план](experiments/MISTRAL5NANO/plan.md), [manifest](experiments/MISTRAL5NANO/manifest.yaml). Статус: partial. На RTX 4060 Ti (llama.cpp `3e09b63`, `--load-mode none -ub 2048 --n-cpu-moe 30`) decode 25.6–27.5 tok/s на коротком входе; NIAH 3/3 до 128K, на 121 896 токенах prefill падает до 151 tok/s, decode 19.5 tok/s. MTP, vision, tools, общая quality-батарея и 256K не проверялись.
+
+Swift-Qwen4 на RTX 4060 Ti: [Tundra v0.1.0 против Strata, 27 декабря](docs/RESULTS/2026-12-27_SWIFTQWEN4-tundra.md). На трёх задачах с кодом время сократилось на 18,6% с MTP4 и 24,8% с DFlash2. На запросе 247K Tundra дважды прочитала контекст: 168 с против 94 с.
+
+Betelgeuse v0.10.1 на Windows/SM89: [отчёт](docs/RESULTS/2026-12-16_BETELGEUSE-qwen4-windows-sm89.md). Для sm_89 собирается только с локальным патчем (`experiments/SWIFTQWEN4/betelgeuse-sm89.patch`); UD-IQ4_XS, Swift IQ3_XXS и драфт Sagittarius-A DFlash2 загружаются, качество 5/6 на шести задачах. Для этого стенда выигрыша нет: legacy-скорость в 2–4 раза ниже Strata Swift MTP4, максимум контекста 247K при 20 tok/s decode; профиль в llama-swap не добавляли.
+
+Swift-Qwen4-35B-A3B против базы Qwen4-35B-A3B (оба GSQ-RCO IQ3_XXS): [отчёт](docs/RESULTS/2026-12-14_SWIFTQWEN4-swift-first.md). Статус: passed (matched A/B, 2026-12-14). На 247 531 токене Swift даёт prefill 2 791 tok/s и decode 91.2 tok/s за один проход (97 с); база на 110K и 247K делает второй проход (188 с на 247K). Качество 5/6 при low и xhigh. Новая MTP-голова Qwen4 от 7 декабря, DFlash2-маршрут для кода/JSON и контекст 1M — в [CHANGELOG.md](CHANGELOG.md).
+
+Looped-Qwen3.8-Flash-Next (адаптер 268 МБ поверх GSQ-RCO IQ2_XS): [отчёт](docs/RESULTS/2026-12-09_LOOPEDQWEN4EXP-smoke.md), [план](experiments/LOOPEDQWEN4EXP/plan.md). Статус: passed (smoke, 2026-12-09). Движок форка `alesha-pro/Strata` (`feat/looped-qwen4exp`) собран под CUDA 12.8/sm_89; smoke без адаптера и с `--loop-passes 2` прошёл, движок подтвердил контекст 262144. Скорость и качество этим шагом не измерялись.
+
+Qwen4 UD-IQ4_XS на RTX 4060 Ti: [отчёт](docs/RESULTS/2026-12-05_QWEN4IQ4-intake.md), [план](experiments/QWEN4IQ4/plan.md). Статус: основной этап измерен (2026-12-06), проверка неполная. Профиль IQ4 Strata MTP2 в один слот — текущий практический кандидат: 250 171 токен вместе с изображением извлечён верно, 73.3–75.8 tok/s на 250K. Один повтор 250K с другим префиксом модель отказалась выполнять; устойчивость, конкурентность и полная quality-батарея не завершены.
+
+Qwen3.6-28B-REAP20-A3B Q3_K_M (C4): [отчёт](docs/RESULTS/2026-09-30_c4-reap20-q3km.md). Выполнен 2026-09-30, в `main` возвращён 2026-12-26 из невлитой ветки. Retrieval 5/5 на 128 717–251 811 реальных токенах (decode 37.2→24.9 tok/s, VRAM 15 144 MiB). RU/agent smoke 4/5: модель неверно назвала автора «Мастера и Маргариты», поэтому отсутствие деградации русского не подтверждено.
+
 Sage APEX-I MiniPlus: [C26 intake](experiments/C26/manifest.yaml), [принятый upstream-план](docs/TASKS-SAGE-A1.5-APEX-MINIPLUS.md). Измерено на текущей RTX 4060 Ti / 64 ГБ: [150K/192K](docs/RESULTS/2026-10-28_c26-sage-long-context.md) — decode 35.3/32.1 t/s; [256K](docs/RESULTS/2026-10-28_c26-sage-256k-stability.md) — 20.8-часовая нагрузка 6/6, retrieval exact, TG 24.7–25.5 t/s. Полная quality/agent battery открыта.
 
 Swift 1.5 Flash-Next: [SWIFT15 plan](experiments/SWIFT15/plan.md), [manifest](experiments/SWIFT15/manifest.yaml). Статус: оба шарда скачаны и прошли SHA-256 (`download_verified_waiting_for_gpu`); inference пока не запускался. Первая попытка pipeline 2026-10-26 остановилась на загрузке — [запись](docs/RESULTS/2026-10-26_SWIFT15-initial.md).
 
-GigaChat 4 37B-A4B: [план](experiments/GIGACHAT4/plan.md), [manifest](experiments/GIGACHAT4/manifest.yaml). Поставлен в очередь; локальных замеров нет.
+GigaChat 4 37B-A4B (Q4_K_M, RustingStrata v1.8.0): [план](experiments/GIGACHAT4/plan.md), [manifest](experiments/GIGACHAT4/manifest.yaml), [отчёт](docs/RESULTS/2026-12-09_GIGACHAT4-engine-context.md). Статус: partial. Первичные замеры 2026-12-09 на RTX 4060 Ti: decode 32–37 tok/s до 18K и 23–29 tok/s на 32K, cold prefill 350–470 tok/s от 2K до 32K, VRAM до 15.5 ГиБ; прогноз обвала prefill из-за CPU-индекера до 32K не подтвердился. Не измерены llama.cpp-контроль, MTP, quality suite и reasoning-режим.
 
 Flash-Next QNS (Strata, S/S-small): [сравнение четырёх профилей на 250K](docs/RESULTS/2026-11-07_FLASHNEXT31-strata-250k.md), [референсные профили 128K/256K и сравнение с Mirai](docs/RESULTS/2026-10-20_flash-next-qns-reference.md). Локально измерены: S-small — 52.5 tok/s @64K и 51.8 @250K (рабочий выбор для длинной генерации), S — 45.5 @250K; часовая нагрузка 34/34.
 
 Strata sampling, seed и сравнение стеков: [кандидат для разбора](docs/TASKS-STRATA-SEED-CANDIDATE.md); эксперимент не запускался.
+
+Изменения стенда, профилей и методики по датам — [CHANGELOG.md](CHANGELOG.md) (ведётся с 2026-12-12).
 
 | Задача | Маршрут |
 |---|---|
@@ -104,7 +121,7 @@ Strata sampling, seed и сравнение стеков: [кандидат дл
 
 ## Публикация и маскирование
 
-Публичный репозиторий — `Realmagnum/benchmark-models`. История и файлы прошли маскирование: авторы `Realmagnum <realmagnum@gmail.com>`, внутренние домены, логины и адреса узлов заменены нейтральными значениями (`*.example.invalid`, `realmagnum`); хост `srv-test` и канонические пути `D:\AI` сохранены намеренно. Полные правила и процедура — в [AGENTS.md](AGENTS.md#маскирование-данных-перед-публикацией). Перед публикацией новых правок сверяйтесь с ними и не добавляйте токены или локальные ключи в Git.
+Публичный репозиторий — `Realmagnum/benchmark-models`. История и файлы прошли маскирование: авторы `Realmagnum <realmagnum@gmail.com>`, внутренние домены, логины и адреса узлов заменены нейтральными значениями (`*.example.invalid`, `realmagnum`); хост `srv-test` и канонические пути `D:\AI` сохранены намеренно. Полные правила и процедура — в [AGENTS.md](AGENTS.md#маскирование-данных-перед-публикацией). Перед публикацией новых правок сверяйтесь с ними и не добавляйте токены или локальные ключи в Git. Публикация — одной командой `python scripts/publish.py` и только по явной просьбе; правила веток и публикации — в [AGENTS.md](AGENTS.md#ветки-и-публикация).
 
 ## Что остаётся локально
 
@@ -112,9 +129,38 @@ Strata sampling, seed и сравнение стеков: [кандидат дл
 кэши, сборки рантаймов, датасеты и архивы остаются на машине: правила перечислены
 в `.gitignore`.
 
-Дополнительно локальный Git-hook отклоняет любой добавляемый файл больше 25 MiB —
-даже если его попытались добавить принудительно. Для активации после нового клона:
+Пользовательский текст `corpus/books/Лабиринт отражений.txt` не отслеживается с 2026-12-26:
+он нужен историческим runner'ам (C4, C15, C16) и лежит только на стенде.
+
+Исторические сырые логи и результаты (`scripts/*.log|json|jsonl`, `downloads/*.log`) с 2026-12-26
+тоже не отслеживаются. Их канонические копии лежат в `D:\AI\evidence\benchmark-models\legacy-tracked\`,
+а на стенде файлы оставлены на прежних местах: исторические runner'ы пишут и читают их там же,
+и ссылки в датированных отчётах на стенде работают.
+
+Два Git-hook'а лежат в `.githooks/`. `pre-commit` отклоняет любой добавляемый файл больше
+25 MiB — даже если его попытались добавить принудительно. `pre-push` не даёт отправить на
+публичное зеркало ничего, кроме замаскированной ветки `main`. После нового клона их ставит одна
+команда: она пишет лаунчеры в служебный каталог Git, поэтому хуки работают на любой извлечённой
+ветке и берут проверяющий скрипт из `main`.
 
 ```sh
-git config core.hooksPath .githooks
+python scripts/install_hooks.py
 ```
+
+Защита публикации проверяется сквозным тестом: во временном клоне он пробует отправить в
+поддельное зеркало то, что должно быть отклонено, и публикует через `publish.py`; настоящие
+remote не используются.
+
+```sh
+bash scripts/tests/test_publish_guard.sh
+```
+
+Состояние рабочей копии показывает одна команда — в начале работы `--pre`, перед завершением `--post`:
+
+```sh
+python scripts/repo_check.py --pre
+```
+
+Для свежего клона те же проверки запускает `.gitea/workflows/ci.yml` на Gitea (нужен
+зарегистрированный runner): unit-тесты `scripts/tests` и `python scripts/repo_check.py --ci` —
+ссылки, размер файлов, сырые артефакты, YAML и пригодность всего дерева к публикации.

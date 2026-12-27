@@ -72,10 +72,8 @@ controls:
 gates:
   compatibility_smoke: passed
   decode_matrix_64_to_256k: "64k=28.4(vs 32.2 prefill; эксп. hit 66-82%); 128k=7.2(D)/4.8(q4_0+grow); 192k=6.7; 256k=3.4 base→5.0(res20480)→6.4(k8v4)→6.5(q4_0)→6.6(grow)→7.0(q4_0+grow)→7.1 D(res20480+prefill 8192). ≥128k: эксперт-кэш 0.0% во ВСЕХ 11 прогонах (резиденты/флаги не двигают): PCIe-эксперты-RAM-потолок, не флаг-тюнинг."
-  context_capacity: "passed(движок 262144 + 200 на t2 256k; 64k≥20: 28.4; «макс. контекст при ≥20» = 64k правда; 256k = максимальный доступный контекст @7.1 живой в llama-swap (оба пары)"
-  context_capacity: passed(256k прямое: /health max_context 262144 + POST 200 comp=12; gateway 256k — по аналогии 64k после холодного 500 прогрева)
+  context_capacity: "passed(движок 262144 + 200 на t2 256k; 64k≥20: 28.4; «макс. контекст при ≥20» = 64k правда; 256k = максимальный доступный контекст @7.1 живой в llama-swap (оба пары); 256k прямое: /health max_context 262144 + POST 200 comp=12; gateway 256k — по аналогии 64k после холодного 500 прогрева)"
   correctness: not_run
-  context_capacity: not_run
   performance: not_run
   quality_suites: not_run
   stability: not_run

@@ -1,0 +1,18 @@
+#!/bin/sh
+# Runs publish_check.py on every push; it returns at once for remotes that are not the public
+# mirror. With core.hooksPath=.githooks Git runs this copy from the working tree. The launcher
+# written by scripts/install_hooks.py runs a copy loaded from the main branch instead, so the
+# guard also works on branches whose tree does not carry these files.
+
+if command -v python >/dev/null 2>&1; then
+  exec python scripts/publish_check.py --hook "$1" "$2"
+fi
+if command -v python3 >/dev/null 2>&1; then
+  exec python3 scripts/publish_check.py --hook "$1" "$2"
+fi
+if command -v py >/dev/null 2>&1; then
+  exec py -3 scripts/publish_check.py --hook "$1" "$2"
+fi
+
+echo "pre-push: python not found; a push to the public mirror cannot be verified" >&2
+exit 1

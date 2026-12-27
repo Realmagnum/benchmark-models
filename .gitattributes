@@ -1,0 +1,4 @@
+# Git runs hooks with /bin/sh; a CRLF shebang breaks them after a fresh checkout on Windows.
+.githooks/* text eol=lf
+# Bash stops at a CR: shell scripts must stay LF in the working tree too.
+*.sh text eol=lf

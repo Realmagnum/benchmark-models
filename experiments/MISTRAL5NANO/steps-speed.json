@@ -1,0 +1,17 @@
+[
+  {
+    "id": "arith-short",
+    "prompt": "What is 17 + 25? Answer with only the number.",
+    "max_tokens": 64
+  },
+  {
+    "id": "filler-2k",
+    "prompt_repeat": {
+      "prefix": "Read the notes below, then answer the final question.",
+      "text": "The quick brown fox jumps over the lazy dog while the team reviews the deployment checklist and records timings for each request.",
+      "count": 90,
+      "suffix": "Question: what is 17 + 25? Answer with only the number."
+    },
+    "max_tokens": 64
+  }
+]

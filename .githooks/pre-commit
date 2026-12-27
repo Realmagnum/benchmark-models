@@ -1,10 +1,13 @@
 #!/bin/sh
 # Do not put large binaries in the repository.  Model weights and known artifact
 # formats are ignored by .gitignore; this catches every other accidental large file.
+# POSIX sh only: Git runs hooks with /bin/sh, which is dash on Debian and Ubuntu, and a
+# construct dash cannot parse would leave the check silently empty.
 
 max_bytes=$((25 * 1024 * 1024))
-violations=$(git diff --cached --name-only --diff-filter=ACMR -z | \
-  while IFS= read -r -d '' path; do
+violations=$(git diff --cached --name-only --diff-filter=ACMR -z | tr '\000' '\n' | \
+  while IFS= read -r path; do
+    [ -n "$path" ] || continue
     size=$(git cat-file -s ":$path" 2>/dev/null) || continue
     if [ "$size" -gt "$max_bytes" ]; then
       printf '%s (%s bytes)\n' "$path" "$size"

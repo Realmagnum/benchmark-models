@@ -42,3 +42,14 @@ __pycache__/
 downloads/*ninja*.log
 # Local API keys for benchmark runners
 artifacts/api_key.txt
+
+# Пользовательский текст под авторским правом: только локально,
+# в Git и в публичном репозитории не публикуется.
+corpus/books/Лабиринт отражений.txt
+
+# Сырые логи и результаты не отслеживаются. Канонические копии исторических файлов:
+# D:\AI\evidence\benchmark-models\legacy-tracked\ (на стенде сами файлы оставлены на месте).
+/scripts/*.log
+/scripts/*.json
+/scripts/*.jsonl
+/downloads/*.log
