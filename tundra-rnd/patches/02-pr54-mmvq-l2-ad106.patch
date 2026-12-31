@@ -1,0 +1,105 @@
+﻿From 63f88e2153737ca31404841b3cd57934000f7b40 Mon Sep 17 00:00:00 2001
+From: unknown <realmagnum@gmail.com>
+Date: Tue, 29 Dec 2026 15:45:08 +0300
+Subject: [PATCH] [Engine] Enable ad102_b6_on on Ada >=30 MiB L2 and add
+ AD106/AD107 MMVQ_IL tables
+
+---
+ engine/src/kernels/cuda/native_mmvq.cu | 28 +++++++++++++++++++++-----
+ 1 file changed, 23 insertions(+), 5 deletions(-)
+
+diff --git a/engine/src/kernels/cuda/native_mmvq.cu b/engine/src/kernels/cuda/native_mmvq.cu
+index a03b78f22..a09b84d42 100644
+--- a/engine/src/kernels/cuda/native_mmvq.cu
++++ b/engine/src/kernels/cuda/native_mmvq.cu
+@@ -1764,8 +1764,7 @@ bool ad102_b6_on() {
+     if (supported[dev] == 0) {
+         cudaDeviceProp p{};
+         if (cudaGetDeviceProperties(&p, dev) != cudaSuccess) return false;
+-        supported[dev] = p.major == 8 && p.minor == 9 && p.multiProcessorCount == 114 &&
+-                         p.memoryBusWidth == 384 && p.l2CacheSize >= (72 << 20) ? 1 : -1;
++        supported[dev] = p.major == 8 && p.minor == 9 && p.l2CacheSize >= (30 << 20) ? 1 : -1;
+     }
+     return supported[dev] == 1;
+ }
+@@ -6464,6 +6463,14 @@ constexpr IlRows kIlRows_89[] = {
+     {14, {{0, 0, 0, 0, 0}, {0, 0, 1, 0, 0}, {0, 0, 0, 1, 1}}},   // Q6_K
+     {11, {{0, 0, 1, 0, 1}, {0, 1, 1, 1, 1}, {0, 1, 1, 1, 1}}},   // Q3_K
+ };
++// Ada AD106/AD107 (sm_89, <= 36 SMs, e.g. RTX 4060 Ti 8/16 GB): measured via mmvq_il_parity --bench --emit-table.
++constexpr IlRows kIlRows_89_ad106[] = {
++    {23, {{0, 0, 0, 0, 0}, {0, 0, 1, 1, 1}, {0, 0, 1, 1, 1}}},   // IQ4_XS (kept unchanged)
++    {12, {{1, 0, 2, 2, 2}, {1, 0, 1, 1, 1}, {2, 0, 1, 1, 1}}},   // Q4_K
++    {13, {{4, 0, 1, 1, 0}, {2, 0, 1, 1, 0}, {1, 0, 1, 1, 2}}},   // Q5_K
++    {14, {{1, 0, 0, 0, 0}, {1, 0, 0, 0, 0}, {1, 0, 1, 1, 1}}},   // Q6_K
++    {11, {{2, 1, 1, 1, 1}, {4, 1, 1, 1, 1}, {1, 1, 1, 1, 1}}},   // Q3_K
++};
+ // sm_80: read off mmvq_il_parity --bench --emit-table on a CMP 170HX (GA100, 70 SMs, HBM2e 1.5 TB/s), the same 3% rule;
+ // bitwise equal to native_mmvq (the tool checks every case).
+ constexpr IlRows kIlRows_80[] = {
+@@ -6601,10 +6608,18 @@ constexpr IlRows58 kIlRows58_89[] = {   // Ada RTX 4070 (sm_89): mmvq_il_parity
+     {14, {{0, 2, 1, 4, 4}, {0, 2, 4, 2, 2}, {2, 2, 4, 2, 2}, {0, 1, 1, 4, 4}}},   // Q6_K
+     {11, {{2, 4, 2, 2, 4}, {0, 1, 1, 1, 1}, {0, 1, 1, 1, 1}, {0, 4, 2, 4, 2}}},   // Q3_K
+ };
++constexpr IlRows58 kIlRows58_89_ad106[] = {   // Ada AD106/AD107 (sm_89, <= 36 SMs): mmvq_il_parity --bench --emit-table
++    {23, {{0, 4, 4, 2, 2}, {0, 4, 2, 2, 2}, {0, 2, 2, 2, 2}, {0, 1, 1, 1, 1}}},   // IQ4_XS (kept unchanged)
++    {12, {{1, 0, 1, 4, 4}, {4, 1, 2, 4, 4}, {0, 4, 4, 4, 4}, {2, 4, 2, 4, 4}}},   // Q4_K
++    {13, {{2, 0, 2, 4, 4}, {2, 1, 2, 4, 4}, {1, 4, 4, 2, 2}, {2, 1, 1, 4, 4}}},   // Q5_K
++    {14, {{4, 0, 1, 1, 1}, {2, 4, 2, 4, 4}, {4, 2, 4, 4, 4}, {1, 1, 1, 1, 4}}},   // Q6_K
++    {11, {{4, 4, 2, 2, 4}, {2, 4, 1, 1, 1}, {2, 4, 4, 4, 4}, {2, 4, 4, 4, 2}}},   // Q3_K
++};
+ constexpr Il58Arch kIl58Arch[] = {
+     {70, kIlRows58_70, sizeof(kIlRows58_70) / sizeof(IlRows58)},
+     {80, kIlRows58_80, sizeof(kIlRows58_80) / sizeof(IlRows58)},
+     {89, kIlRows58_89, sizeof(kIlRows58_89) / sizeof(IlRows58)},
++    {890, kIlRows58_89_ad106, sizeof(kIlRows58_89_ad106) / sizeof(IlRows58)},   // AD106/AD107 (<= 36 SMs)
+ #ifdef STRATA_RTX30_CUDA
+     {861, kIlRows58_86, sizeof(kIlRows58_86) / sizeof(IlRows58)},   // sm_86 under STRATA_RTX30_Q4=1
+ #endif  // STRATA_RTX30_CUDA
+@@ -6676,6 +6691,7 @@ constexpr IlArch kIlArch[] = {
+     {861, kIlRows_86_rtx30, sizeof(kIlRows_86_rtx30) / sizeof(IlRows)},   // STRATA_RTX30_Q4=1 on sm_86 (RTX 3090 Ti measured)
+ #endif  // STRATA_RTX30_CUDA
+     {89, kIlRows_89, sizeof(kIlRows_89) / sizeof(IlRows)},   // Ada: the cells where an RTX 4070 and an RTX 4080 agree
++    {890, kIlRows_89_ad106, sizeof(kIlRows_89_ad106) / sizeof(IlRows)},   // Ada AD106/AD107 (<= 36 SMs: RTX 4060 / 4060 Ti)
+     // 147-verify: RTX PRO 5000 Blackwell (110 SMs).  Only 12.0 cards with 80+ SMs (il_cc's 1201) take it: the shared table
+     // was measured on an RTX 5070 (48 SMs) and stays that card's
+     {1201, kIlRows_120, sizeof(kIlRows_120) / sizeof(IlRows)},
+@@ -6723,7 +6739,7 @@ int native_mmvq_il_rows_for(int cc, int type, int ncols, int n_out) {
+         if (!wide) return 0;
+         if (type == 11 && !il_q3k_on()) return 0;
+         for (const Il58Arch& a : kIl58Arch)
+-            if (a.cc == cc && (cc != 89 || il_89_opt_in()))
++            if (a.cc == cc && ((cc != 89 && cc != 890) || il_89_opt_in()))
+                 for (size_t i = 0; i < a.n; ++i)
+                     if (a.t[i].type == type) return a.t[i].r[ncols - 5][cls];
+         return 0;
+@@ -6733,7 +6749,7 @@ int native_mmvq_il_rows_for(int cc, int type, int ncols, int n_out) {
+     if (ncols == 1) {   // 143-dense: one column (the plain q8_1 blocks, no interleaved copy); STRATA_MMVQ_IL_T1=0 turns it off
+         if (!il_t1_on()) return 0;
+         for (const Il1Arch& a : kIl1Arch)
+-            if (a.cc == cc && (cc != 89 || il_89_opt_in()))
++            if (a.cc == cc && ((cc != 89 && cc != 890) || il_89_opt_in()))
+                 for (size_t i = 0; i < a.n; ++i)
+                     if (a.t[i].type == type) return a.t[i].r[cls];
+         return 0;
+@@ -6743,7 +6759,7 @@ int native_mmvq_il_rows_for(int cc, int type, int ncols, int n_out) {
+     size_t n = sizeof(kIlRowsShared) / sizeof(IlRows);
+     static const bool own120 = il_env_on("STRATA_MMVQ_IL_120");   // 147-verify: =0 gives a big 12.0 card the shared table again
+     for (const IlArch& a : kIlArch)
+-        if (a.cc == cc && a.t != nullptr && (cc != 1201 || own120) && (cc != 89 || il_89_opt_in())) { t = a.t; n = a.n; }
++        if (a.cc == cc && a.t != nullptr && (cc != 1201 || own120) && ((cc != 89 && cc != 890) || il_89_opt_in())) { t = a.t; n = a.n; }
+     for (size_t i = 0; i < n; ++i)
+         if (t[i].type == type) return t[i].r[ncols - 2][cls];
+     return 0;
+@@ -6770,6 +6786,8 @@ int il_cc() {
+         int sms = 0;
+         if (cc[dev] == 120 && cudaDeviceGetAttribute(&sms, cudaDevAttrMultiProcessorCount, dev) == cudaSuccess && sms >= 80)
+             cc[dev] = 1201;
++        if (cc[dev] == 89 && cudaDeviceGetAttribute(&sms, cudaDevAttrMultiProcessorCount, dev) == cudaSuccess && sms > 0 && sms <= 36)
++            cc[dev] = 890;
+ #ifdef STRATA_RTX30_CUDA
+         if (cc[dev] == 86 && strata::core::rtx30_q4_active(dev) &&
+             strata::core::rtx30_q4_env_sub("STRATA_RTX30_Q4_MMVQ_IL58", true))
+-- 
+2.55.0.windows.3
+

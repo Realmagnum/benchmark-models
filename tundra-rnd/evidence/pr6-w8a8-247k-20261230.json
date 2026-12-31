@@ -1,0 +1,213 @@
+{
+  "runs": [
+    {
+      "run_tag": "run-01-A",
+      "arm": "A",
+      "label": "base-W8A8=1",
+      "exe_sha256": "ad49ada19d38da7539e0fcbbdd06d37336ccb0be0213d8e54376ca9809436fe9",
+      "env_overrides": {},
+      "cold_load_s": 28.31,
+      "gpu_peak_mib": 14735,
+      "wall_s": 118.37,
+      "pre_gpu_mib": 801,
+      "post_gpu_mib": 801,
+      "steps": [
+        {
+          "step": "retrieval-247k",
+          "repeat": 1,
+          "prompt_tokens": 247508,
+          "completion_tokens": 1024,
+          "reasoning_tokens": 528,
+          "prompt_per_s": 3096.5,
+          "decode_per_s": 113.0,
+          "draft_accepted": 644,
+          "draft_total": 1059,
+          "first_delta_s": 80.40697140013799,
+          "total_s": 89.434413400013,
+          "finish_reason": "length",
+          "answer_sha16": "6b8e2e709d00bd77",
+          "answer_len": 1742,
+          "tool_calls_sha16": "4f53cda18c2baa0c"
+        }
+      ],
+      "engine_highlights": {
+        "line_count": 129,
+        "highlights": [
+          "[strata] 2026-12-30 13:46:16 engine started: F:\\tundra-work\\bin\\base\\strata.exe --serve --pack F:/_AI/models/Qwen4-35B-A3B-GSQ-RCO/SWIFT/prepared079/pack --native F:/_AI/models/Qwen4-35B-A3B-GSQ-RCO/SWIFT/prepared079/Swift-trunk40.gguf --ple-gguf F:/_AI/models/Qwen4-35B-A3B-UD-IQ4_XS/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf --ple-io ram --expert-profile F:/_AI/models/Qwen4-35B-A3B-UD-IQ4_XS/expert-profile-balanced-40x256.bin --expert-cache auto --resident-budget-gib 12 --prefill auto:8192 --kv int8 --vram-reserve-mib 1200 --conversation-cache-mib 0 --prompt-cache 0 --native-dense-gguf F:/_AI/models/Qwen4-35B-A3B-GSQ-RCO/SWIFT/prepared079/Swift-trunk40.gguf --max-context 262144 --spec 4 --mtp D:/AI/models/qwen4-mtp-dec7/rt-q4_0 --mtp-q4 all --spec-min-p 0.35",
+          "strata: sm_89 ADA (Lovelace): 28 speed switches on by default (STRATA_SM89_PERF=0 turns them off, as does STRATA_DEFAULTS=026; a switch you set is kept): ADAPT_LAG ATTN_DAILY GR_UP75 GU_SWIGLU QSA_ROWS B6_MMVQ_ROWS HC_UPMIX Q80_ROWS1 EXP_MODE SIDE_MIXER DEQUANT_SIDE LFUSE PLE_COMPACT PLE_COPY_STREAM PREFILL_CPU_SHARE_NT PREFILL_CPU_SHARE_MAX KQP_CUDA KQP_CUDA_FAST HC_BF16TC K256_CPASYNC PF_GEMM_W8A8 PA_I8_TR DQ_FAST AD102_QSA AD102_OPT NV8211 QFUSE SMALL_UNR",
+          "strata: STRATA_HC_Q8=1: 0.33 GiB of Q8_0 hyper-connection projections for the verify read",
+          "strata generate: auto KV-spill: --kv-resident 16384 of 262144 cells (partial_cliff_recovery, 1 session, freed 2.42 GiB VRAM -> est. 6723 -> 8917/10240 experts, 2.58 GiB host RAM; STRATA_KV_AUTO_RESIDENT=0 disables)",
+          "strata generate: KV streaming: 16384 of 262144 cells per QSA layer in VRAM, the K/V in 2.58 GiB of pinned RAM",
+          "strata prefill: warmed the BF16 and FP16 GEMM libraries on GPU 0 in 676 ms (STRATA_PREFILL_WARM=0 skips)",
+          "strata generate: expert cache auto: 11.05 GiB free, 1200 MiB reserved (+7 MiB for the draft head, +192 MiB for what is allocated after the cache) -> 8794 slots",
+          "strata generate: only 1205 MiB free once the slots are written (need 1399 MiB: reserve 1200 MiB + 199 MiB post-cache); shrinking the expert cache",
+          "strata generate: expert cache 8565 slots, 9.43 GiB of VRAM; policy is",
+          "prefill: CPU share rule: the card's link reads 13.0 GB/s and 1675 of 10240 experts are not on it (2.0 GB, a stream floor of 153 ms), 5 pool workers: chunks up to 3072 tokens take the share, experts of up to 8 tokens go to the CPU. STRATA_PREFILL_CPU_SHARE_AUTO=0 keeps 3,072 and 8; STRATA_PREFILL_CPU_SHARE_MAX / _NT set them by hand.",
+          "prefill: the CPU share is ON by default for prompt chunks up to 6144 tokens (the idle CPU takes some of the experts the GPU would stream; answers can differ slightly from 0.1.40.3, mean KL ~0.004 below 1024 tokens, ~0.011 at 1-3K). STRATA_PREFILL_CPU_SHARE=0 turns it off, STRATA_PREFILL_CPU_SHARE_MAX=1024 keeps the old limit.",
+          "strata: prompt kernels: chunks of 6144 tokens or more run 39 of 40 layers on the fused kernels and 1 on the int8 kernels; shorter chunks run 39 on the staged fused entry and 1 on the int8 kernels.",
+          "FileExpertSource: the prompt path's lend region: 2370 of its 2370 slots keep their experts in RAM too (2.61 GiB of the budget's remaining 10.15 GiB)",
+          "FileExpertSource: 2370 of the prompt path's 2370 lendable slots keep their experts in RAM too",
+          "strata generate: resident RAM mode: 4.46 GiB of experts in RAM (page-locked), 8565 in the GPU cache; adaptive swaps exchange them with the GPU cache (no file reads)",
+          "strata: prefill plan: chunk 8192, ring 96 kept: file set 0.3 GiB fits the page cache 27.5 GiB -> about 0.0 GB read from the drive per 32768-token prompt (4 chunks)",
+          "strata: prefill plan inputs: 11.3 GiB experts, 9.4 GiB in the GPU caches, 4.5 GiB RAM copy (2370 lend slots kept), file tier 0.0 GiB; 27.5 GiB available for the page cache; PCIe 13.0 GB/s; drive 1.50 GB/s (assumed); a 32768-token prompt",
+          "strata serve: prompt chunk auto: 8192 tokens, a 96-slot ring",
+          "strata serve: the prompt path borrows 2370 CUDA0 cache slots (2.61 GiB)",
+          "strata prefill: chunk 8192 tokens: STRATA_PF_HC_REGION on (the hyper-connection read's scratch is in the shared region);",
+          "strata hc: CUDA0: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card (STRATA_HC_SPLIT=1 or 0 for the earlier ones)",
+          "strata mtp: --mtp-q4 head/all has no effect: it requantizes the draft head's subset, and none is installed (rt/draft_vocab.bin or --mtp-draft-vocab FILE is absent or empty, or STRATA_MTP_FULL_HEAD=1 excludes it); drafting runs over the full head. Install a subset (tools/draft_vocab.py) to use it",
+          "strata serve: adaptive overlap: off: not with STRATA_ADAPT_LAG / STRATA_ADAPT_NOWAIT",
+          "strata serve: the adaptive tier's evictions reach the device's table before the next window (STRATA_ADAPT_EVICT_SYNC=0: when its copies land)",
+          "strata serve: after the expert cache was written 1465 MiB were free; 108 MiB were taken since (priced: 7 MiB of draft head and buffers + 192 MiB for the rest), 101 MiB of it for the rest",
+          "strata serve: window warm-up: ms per width 1:15 2:14 3:15 4:16 5:17 6:18 12:32, total 198 ms",
+          "strata serve: --lookup-max-t 12: MTP windows up to 4 tokens, window sizes 1,2,3,4,5,6,12",
+          "strata prefill: chunk 7985 tokens: STRATA_PF_HC_REGION on (the hyper-connection read's scratch is in the shared region);",
+          "prefill gemm: W8A8 INT8 Tensor Core path active (STRATA_PF_GEMM_W8A8=1, per-row symmetric INT8, not bit-exact to FP16)",
+          "dequant: STRATA_DQ_FAST path in use (Q6_K / IQ4_XS to a 16-bit form; first: type 14, 2048 x 4096, ld 4096)",
+          "strata: prompt experts on the fused int8 kernels (STRATA_PF_FUSED=1, #136)",
+          "strata prefill: QSA layers: norm + rope in one pass on, attention gate in the attention epilogue off",
+          "strata serve: prompt 247508 tokens = 0 reused + 247508 read in 79932 ms (3096.5 tok/s), 512 generated in 4201 ms (121.9 tok/s), drafts accepted 349 of 524, 0 checkpoints",
+          "strata serve: decode expert cache hit rate: 96.7% (211822 hits / 219158 lookups); 682 more read by the GPU over PCIe or from another GPU (0.3% of all 219840 routed)",
+          "strata serve: resident RAM: 4.46 GiB of experts in RAM, 1133 exchanged with the VRAM tier, 1 blob reads from the file",
+          "strata serve: KV streaming: 92.77% of 3527770 block reads hit VRAM, 1027.4 MiB read from RAM",
+          "strata serve: prompt 248036 tokens = 248019 reused + 17 read in 63 ms (269.5 tok/s), 496 generated in 4717 ms (105.1 tok/s), drafts accepted 295 of 535, 0 checkpoints",
+          "strata serve: decode expert cache hit rate: 99.2% (233666 hits / 235508 lookups); 12 more read by the GPU over PCIe or from another GPU (0.0% of all 235520 routed)",
+          "strata serve: resident RAM: 4.46 GiB of experts in RAM, 1427 exchanged with the VRAM tier, 1 blob reads from the file",
+          "strata serve: KV streaming: 91.83% of 7389310 block reads hit VRAM, 2431.6 MiB read from RAM"
+        ]
+      }
+    },
+    {
+      "run_tag": "run-02-B",
+      "arm": "B",
+      "label": "cand-W8A8=0",
+      "exe_sha256": "ad49ada19d38da7539e0fcbbdd06d37336ccb0be0213d8e54376ca9809436fe9",
+      "env_overrides": {
+        "STRATA_PF_GEMM_W8A8": "0"
+      },
+      "cold_load_s": 28.34,
+      "gpu_peak_mib": 14701,
+      "wall_s": 122.89,
+      "pre_gpu_mib": 801,
+      "post_gpu_mib": 801,
+      "steps": [
+        {
+          "step": "retrieval-247k",
+          "repeat": 1,
+          "prompt_tokens": 247508,
+          "completion_tokens": 1024,
+          "reasoning_tokens": 528,
+          "prompt_per_s": 2919.4,
+          "decode_per_s": 116.4,
+          "draft_accepted": 647,
+          "draft_total": 986,
+          "first_delta_s": 85.20304839988239,
+          "total_s": 93.97510799998417,
+          "finish_reason": "length",
+          "answer_sha16": "6a27c8078e0a4eeb",
+          "answer_len": 1686,
+          "tool_calls_sha16": "4f53cda18c2baa0c"
+        }
+      ],
+      "engine_highlights": {
+        "line_count": 129,
+        "highlights": [
+          "[strata] 2026-12-30 13:48:14 engine started: F:\\tundra-work\\bin\\base\\strata.exe --serve --pack F:/_AI/models/Qwen4-35B-A3B-GSQ-RCO/SWIFT/prepared079/pack --native F:/_AI/models/Qwen4-35B-A3B-GSQ-RCO/SWIFT/prepared079/Swift-trunk40.gguf --ple-gguf F:/_AI/models/Qwen4-35B-A3B-UD-IQ4_XS/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf --ple-io ram --expert-profile F:/_AI/models/Qwen4-35B-A3B-UD-IQ4_XS/expert-profile-balanced-40x256.bin --expert-cache auto --resident-budget-gib 12 --prefill auto:8192 --kv int8 --vram-reserve-mib 1200 --conversation-cache-mib 0 --prompt-cache 0 --native-dense-gguf F:/_AI/models/Qwen4-35B-A3B-GSQ-RCO/SWIFT/prepared079/Swift-trunk40.gguf --max-context 262144 --spec 4 --mtp D:/AI/models/qwen4-mtp-dec7/rt-q4_0 --mtp-q4 all --spec-min-p 0.35",
+          "strata: sm_89 ADA (Lovelace): 27 speed switches on by default (STRATA_SM89_PERF=0 turns them off, as does STRATA_DEFAULTS=026; a switch you set is kept): ADAPT_LAG ATTN_DAILY GR_UP75 GU_SWIGLU QSA_ROWS B6_MMVQ_ROWS HC_UPMIX Q80_ROWS1 EXP_MODE SIDE_MIXER DEQUANT_SIDE LFUSE PLE_COMPACT PLE_COPY_STREAM PREFILL_CPU_SHARE_NT PREFILL_CPU_SHARE_MAX KQP_CUDA KQP_CUDA_FAST HC_BF16TC K256_CPASYNC PA_I8_TR DQ_FAST AD102_QSA AD102_OPT NV8211 QFUSE SMALL_UNR",
+          "strata: STRATA_HC_Q8=1: 0.33 GiB of Q8_0 hyper-connection projections for the verify read",
+          "strata generate: auto KV-spill: --kv-resident 16384 of 262144 cells (partial_cliff_recovery, 1 session, freed 2.42 GiB VRAM -> est. 6723 -> 8917/10240 experts, 2.58 GiB host RAM; STRATA_KV_AUTO_RESIDENT=0 disables)",
+          "strata generate: KV streaming: 16384 of 262144 cells per QSA layer in VRAM, the K/V in 2.58 GiB of pinned RAM",
+          "strata prefill: warmed the BF16 and FP16 GEMM libraries on GPU 0 in 671 ms (STRATA_PREFILL_WARM=0 skips)",
+          "strata generate: expert cache auto: 11.05 GiB free, 1200 MiB reserved (+7 MiB for the draft head, +192 MiB for what is allocated after the cache) -> 8794 slots",
+          "strata generate: only 1205 MiB free once the slots are written (need 1399 MiB: reserve 1200 MiB + 199 MiB post-cache); shrinking the expert cache",
+          "strata generate: expert cache 8565 slots, 9.43 GiB of VRAM; policy is",
+          "prefill: CPU share rule: the card's link reads 12.9 GB/s and 1675 of 10240 experts are not on it (2.0 GB, a stream floor of 153 ms), 5 pool workers: chunks up to 3072 tokens take the share, experts of up to 8 tokens go to the CPU. STRATA_PREFILL_CPU_SHARE_AUTO=0 keeps 3,072 and 8; STRATA_PREFILL_CPU_SHARE_MAX / _NT set them by hand.",
+          "prefill: the CPU share is ON by default for prompt chunks up to 6144 tokens (the idle CPU takes some of the experts the GPU would stream; answers can differ slightly from 0.1.40.3, mean KL ~0.004 below 1024 tokens, ~0.011 at 1-3K). STRATA_PREFILL_CPU_SHARE=0 turns it off, STRATA_PREFILL_CPU_SHARE_MAX=1024 keeps the old limit.",
+          "strata: prompt kernels: chunks of 6144 tokens or more run 39 of 40 layers on the fused kernels and 1 on the int8 kernels; shorter chunks run 39 on the staged fused entry and 1 on the int8 kernels.",
+          "FileExpertSource: the prompt path's lend region: 2370 of its 2370 slots keep their experts in RAM too (2.61 GiB of the budget's remaining 10.15 GiB)",
+          "FileExpertSource: 2370 of the prompt path's 2370 lendable slots keep their experts in RAM too",
+          "strata generate: resident RAM mode: 4.46 GiB of experts in RAM (page-locked), 8565 in the GPU cache; adaptive swaps exchange them with the GPU cache (no file reads)",
+          "strata: prefill plan: chunk 8192, ring 96 kept: file set 0.3 GiB fits the page cache 27.4 GiB -> about 0.0 GB read from the drive per 32768-token prompt (4 chunks)",
+          "strata: prefill plan inputs: 11.3 GiB experts, 9.4 GiB in the GPU caches, 4.5 GiB RAM copy (2370 lend slots kept), file tier 0.0 GiB; 27.4 GiB available for the page cache; PCIe 12.9 GB/s; drive 1.50 GB/s (assumed); a 32768-token prompt",
+          "strata serve: prompt chunk auto: 8192 tokens, a 96-slot ring",
+          "strata serve: the prompt path borrows 2370 CUDA0 cache slots (2.61 GiB)",
+          "strata prefill: chunk 8192 tokens: STRATA_PF_HC_REGION on (the hyper-connection read's scratch is in the shared region);",
+          "strata hc: CUDA0: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card (STRATA_HC_SPLIT=1 or 0 for the earlier ones)",
+          "strata mtp: --mtp-q4 head/all has no effect: it requantizes the draft head's subset, and none is installed (rt/draft_vocab.bin or --mtp-draft-vocab FILE is absent or empty, or STRATA_MTP_FULL_HEAD=1 excludes it); drafting runs over the full head. Install a subset (tools/draft_vocab.py) to use it",
+          "strata serve: adaptive overlap: off: not with STRATA_ADAPT_LAG / STRATA_ADAPT_NOWAIT",
+          "strata serve: the adaptive tier's evictions reach the device's table before the next window (STRATA_ADAPT_EVICT_SYNC=0: when its copies land)",
+          "strata serve: after the expert cache was written 1465 MiB were free; 108 MiB were taken since (priced: 7 MiB of draft head and buffers + 192 MiB for the rest), 101 MiB of it for the rest",
+          "strata serve: window warm-up: ms per width 1:15 2:14 3:16 4:17 5:19 6:20 12:35, total 211 ms",
+          "strata serve: --lookup-max-t 12: MTP windows up to 4 tokens, window sizes 1,2,3,4,5,6,12",
+          "strata prefill: chunk 7985 tokens: STRATA_PF_HC_REGION on (the hyper-connection read's scratch is in the shared region);",
+          "dequant: STRATA_DQ_FAST path in use (Q6_K / IQ4_XS to a 16-bit form; first: type 14, 2048 x 4096, ld 4096)",
+          "strata: prompt experts on the fused int8 kernels (STRATA_PF_FUSED=1, #136)",
+          "strata prefill: QSA layers: norm + rope in one pass on, attention gate in the attention epilogue off",
+          "strata serve: CpuMoeMissPool: CPU pool takes 60 us/expert (19.8 GB/s), link 12.9 GB/s (rows=1) -> pcie_frac 0.35 (was 0.25; --pcie-frac N or STRATA_CPU_EXPERTS=0|N overrides)",
+          "strata serve: prompt 247508 tokens = 0 reused + 247508 read in 84782 ms (2919.4 tok/s), 512 generated in 4377 ms (117.0 tok/s), drafts accepted 335 of 499, 0 checkpoints",
+          "strata serve: decode expert cache hit rate: 96.7% (208433 hits / 215468 lookups); 852 more read by the GPU over PCIe or from another GPU (0.4% of all 216320 routed)",
+          "strata serve: resident RAM: 4.46 GiB of experts in RAM, 1135 exchanged with the VRAM tier, 1 blob reads from the file",
+          "strata serve: KV streaming: 92.65% of 3471280 block reads hit VRAM, 1027.5 MiB read from RAM",
+          "strata serve: prompt 248036 tokens = 248019 reused + 17 read in 63 ms (270.8 tok/s), 496 generated in 4282 ms (115.8 tok/s), drafts accepted 312 of 487, 0 checkpoints",
+          "strata serve: decode expert cache hit rate: 99.3% (213091 hits / 214692 lookups); 28 more read by the GPU over PCIe or from another GPU (0.0% of all 214720 routed)",
+          "strata serve: resident RAM: 4.46 GiB of experts in RAM, 1402 exchanged with the VRAM tier, 1 blob reads from the file",
+          "strata serve: KV streaming: 91.94% of 6999020 block reads hit VRAM, 2271.6 MiB read from RAM"
+        ]
+      }
+    }
+  ],
+  "comparison": {
+    "retrieval-247k": {
+      "A": {
+        "pp_vals": [
+          3096.5
+        ],
+        "pp_med": 3096.5,
+        "tg_vals": [
+          113.0
+        ],
+        "tg_med": 113.0,
+        "ttft_vals": [
+          80.41
+        ],
+        "ttft_med": 80.41,
+        "answer_shas": [
+          "6b8e2e709d00bd77"
+        ],
+        "tool_shas": [
+          "4f53cda18c2baa0c"
+        ],
+        "finishes": [
+          "length"
+        ]
+      },
+      "B": {
+        "pp_vals": [
+          2919.4
+        ],
+        "pp_med": 2919.4,
+        "tg_vals": [
+          116.4
+        ],
+        "tg_med": 116.4,
+        "ttft_vals": [
+          85.2
+        ],
+        "ttft_med": 85.2,
+        "answer_shas": [
+          "6a27c8078e0a4eeb"
+        ],
+        "tool_shas": [
+          "4f53cda18c2baa0c"
+        ],
+        "finishes": [
+          "length"
+        ]
+      },
+      "delta_B_vs_A": {
+        "pp_pct": -5.72,
+        "tg_pct": 3.01,
+        "exact_output_parity": false
+      }
+    }
+  }
+}

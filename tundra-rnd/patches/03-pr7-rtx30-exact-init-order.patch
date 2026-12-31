@@ -1,0 +1,627 @@
+﻿From 8012dc75603d3b1e4cf4a5fd1ce9d9d972d0e35d Mon Sep 17 00:00:00 2001
+From: unknown <realmagnum@gmail.com>
+Date: Wed, 30 Dec 2026 13:19:24 +0300
+Subject: [PATCH] [Engine] Enable bit-exact STRATA_RTX30_Q4_EXACT on discrete
+ Ada (sm_89) and fix init order
+
+---
+ engine/include/strata/core/nv_defaults.hpp    |   1 +
+ engine/include/strata/core/rtx30_firstuse.hpp | 146 +++++++++++++-----
+ engine/include/strata/core/rtx30_q4.hpp       |  38 ++++-
+ engine/src/core/nv_defaults.cpp               |  16 +-
+ engine/src/core/nv_defaults_test.cpp          |  72 ++++++++-
+ engine/src/core/rtx30_firstuse_test.cpp       |  39 +++++
+ engine/src/core/rtx30_switch_test.cpp         |  44 +++++-
+ engine/src/program/generate.cpp               |  15 +-
+ 8 files changed, 314 insertions(+), 57 deletions(-)
+
+diff --git a/engine/include/strata/core/nv_defaults.hpp b/engine/include/strata/core/nv_defaults.hpp
+index 028269d22..6e9b5ba4c 100644
+--- a/engine/include/strata/core/nv_defaults.hpp
++++ b/engine/include/strata/core/nv_defaults.hpp
+@@ -63,6 +63,7 @@ std::vector<std::pair<std::string, std::string>> nv_default_env(int major, int m
+ /// stderr when it set anything, and returns the names it set.  main_vram_bytes: the engine's main card's memory (see nv_default_env); 0 = not given.
+ /// sm75_tensor_cores: whether the main sm_75 card has FP16 tensor cores (sm75_tensor_core_card); false keeps the sm_75 table off.
+ std::vector<std::string> apply_nv_defaults(int major, int minor, uint64_t main_vram_bytes = 0, int cudart_version = 0, bool sm75_tensor_cores = false, int main_sm_count = 0);
++std::vector<std::string> apply_nv_defaults_for(int major, int minor, bool defaults026, uint64_t main_vram_bytes = 0, int cudart_version = 0, bool sm75_tensor_cores = false, int main_sm_count = 0);
+ /// Whether the engine's main card takes the #8211 (0.1.76) sm_120 additions of the table (STRATA_GRAPH_PRIO, STRATA_LFUSE_PAIR=0, the three STRATA_BATCH_*
+ /// switches, STRATA_DF_PLE): strata/core/nv8211.hpp decides per card (the measured desktop SKUs, STRATA_NV8211 / STRATA_SM120_5070 / STRATA_SM120_UNMEASURED).
+ /// The engine sets it before apply_nv_defaults (0 no, 1 yes); -1 (not set, the table tests) reads as yes.
+diff --git a/engine/include/strata/core/rtx30_firstuse.hpp b/engine/include/strata/core/rtx30_firstuse.hpp
+index 38bb57595..b50599337 100644
+--- a/engine/include/strata/core/rtx30_firstuse.hpp
++++ b/engine/include/strata/core/rtx30_firstuse.hpp
+@@ -25,7 +25,16 @@
+ 
+ #include <cstdint>
+ #include <cstdlib>
+-#if !defined(_WIN32) && STRATA_RTX30_Q4_CUDA_RUNTIME
++#include <cstring>
++#if defined(_WIN32) && STRATA_RTX30_Q4_CUDA_RUNTIME
++#ifndef WIN32_LEAN_AND_MEAN
++#define WIN32_LEAN_AND_MEAN
++#endif
++#ifndef NOMINMAX
++#define NOMINMAX
++#endif
++#include <windows.h>
++#elif !defined(_WIN32) && STRATA_RTX30_Q4_CUDA_RUNTIME
+ #include <dlfcn.h>
+ #endif
+ 
+@@ -34,73 +43,126 @@ namespace strata::core {
+ inline constexpr int64_t kRtx30LazyHeadroomDefaultMib = 48;
+ 
+ /// Pure helper (unit-tested without GPU): whether to set CUDA_MODULE_LOADING=LAZY before context creation.
+-/// Never overrides an explicit CUDA_MODULE_LOADING; never fires when STRATA_RTX30_Q4 is off or sub-switch is 0.
+-inline bool rtx30_want_lazy_modules_from(bool cuda_runtime,
+-                                         const char* rtx30_q4_env,
+-                                         const char* rtx30_exact_env,
+-                                         const char* lazy_sub_env,
+-                                         const char* cuda_mod_loading_env) noexcept {
++/// Never overrides an explicit CUDA_MODULE_LOADING; respects explicit STRATA_RTX30_Q4=0 / _EXACT=0 and
++/// STRATA_RTX30_LAZY_MODULES=0. In a clean environment (neither STRATA_RTX30_Q4 nor _EXACT set), enables LAZY
++/// only when all visible GPUs are Ada (sm_89) and neither STRATA_SM89_PERF=0 nor STRATA_DEFAULTS=026 is set
++/// (leaving sm_86 clean-env behavior untouched).
++inline bool rtx30_want_lazy_modules_ex(bool cuda_runtime,
++                                       const char* rtx30_q4_env,
++                                       const char* rtx30_exact_env,
++                                       const char* lazy_sub_env,
++                                       const char* cuda_mod_loading_env,
++                                       const char* sm89_perf_env,
++                                       const char* defaults_env,
++                                       bool all_sm89_present) noexcept {
+     if (!cuda_runtime) return false;
+     if (cuda_mod_loading_env != nullptr && cuda_mod_loading_env[0] != '\0') return false;
+     const Rtx30Request req = rtx30_q4_resolve(rtx30_q4_env, rtx30_exact_env);
+-    if (req.mode == 0) return false;
++    if (req.explicit_req) {
++        if (req.mode == 0) return false;
++    } else {
++        if (!all_sm89_present) return false;
++        if (sm89_perf_env != nullptr && sm89_perf_env[0] == '0') return false;
++        if (defaults_env != nullptr && std::strcmp(defaults_env, "026") == 0) return false;
++    }
+     if (lazy_sub_env != nullptr && lazy_sub_env[0] != '\0') {
+         return rtx30_q4_env_truthy(lazy_sub_env);
+     }
+     return true;
+ }
+ 
+-/// Pre-CUDA-context NVML check: returns false when NVML is loaded, enumerates >= 1 GPUs, and NONE is sm_86,
+-/// so setting STRATA_RTX30_Q4=1 on an RTX 40/50/A100/H100 machine leaves CUDA_MODULE_LOADING untouched.
+-inline bool rtx30_nvml_may_have_sm86() noexcept {
+-#if !defined(_WIN32) && STRATA_RTX30_Q4_CUDA_RUNTIME
+-    void* h = dlopen("libnvidia-ml.so.1", RTLD_LAZY | RTLD_LOCAL);
+-    if (!h) return true;
++/// Backward-compatible 5-arg pure helper (explicit-flag policy, clean env stays off).
++inline bool rtx30_want_lazy_modules_from(bool cuda_runtime,
++                                         const char* rtx30_q4_env,
++                                         const char* rtx30_exact_env,
++                                         const char* lazy_sub_env,
++                                         const char* cuda_mod_loading_env) noexcept {
++    return rtx30_want_lazy_modules_ex(cuda_runtime, rtx30_q4_env, rtx30_exact_env, lazy_sub_env,
++                                      cuda_mod_loading_env, nullptr, nullptr, false);
++}
++
++struct Rtx30NvmlArch {
++    bool probed = false;
++    bool any_sm86 = false;
++    bool any_sm89 = false;
++    bool all_sm89 = false;
++};
++
++/// Pre-CUDA-context NVML probe (Windows nvml.dll + POSIX libnvidia-ml.so.1) so the early lazy-module
++/// decision can see homogeneous sm_89 before apply_nv_defaults() runs, without creating a CUDA context.
++inline Rtx30NvmlArch rtx30_nvml_probe_arch() noexcept {
++    Rtx30NvmlArch out{};
++#if STRATA_RTX30_Q4_CUDA_RUNTIME
+     using InitFn = int (*)();
+     using ShutFn = int (*)();
+     using CountFn = int (*)(unsigned int*);
+     using HandleFn = int (*)(unsigned int, void**);
+     using CapFn = int (*)(void*, int*, int*);
++#if defined(_WIN32)
++    HMODULE h = LoadLibraryA("nvml.dll");
++    if (!h) return out;
++    auto fn_init = reinterpret_cast<InitFn>(GetProcAddress(h, "nvmlInit_v2"));
++    auto fn_shut = reinterpret_cast<ShutFn>(GetProcAddress(h, "nvmlShutdown"));
++    auto fn_cnt  = reinterpret_cast<CountFn>(GetProcAddress(h, "nvmlDeviceGetCount_v2"));
++    auto fn_dev  = reinterpret_cast<HandleFn>(GetProcAddress(h, "nvmlDeviceGetHandleByIndex_v2"));
++    auto fn_cap  = reinterpret_cast<CapFn>(GetProcAddress(h, "nvmlDeviceGetCudaComputeCapability"));
++#else
++    void* h = dlopen("libnvidia-ml.so.1", RTLD_LAZY | RTLD_LOCAL);
++    if (!h) return out;
+     auto fn_init = reinterpret_cast<InitFn>(dlsym(h, "nvmlInit_v2"));
+     auto fn_shut = reinterpret_cast<ShutFn>(dlsym(h, "nvmlShutdown"));
+     auto fn_cnt  = reinterpret_cast<CountFn>(dlsym(h, "nvmlDeviceGetCount_v2"));
+     auto fn_dev  = reinterpret_cast<HandleFn>(dlsym(h, "nvmlDeviceGetHandleByIndex_v2"));
+     auto fn_cap  = reinterpret_cast<CapFn>(dlsym(h, "nvmlDeviceGetCudaComputeCapability"));
+-    bool allow = true;
++#endif
+     if (fn_init && fn_cnt && fn_dev && fn_cap && fn_init() == 0) {
+         unsigned int n = 0;
+         if (fn_cnt(&n) == 0 && n > 0) {
+-            bool found_86 = false;
++            out.probed = true;
++            bool all89 = true;
+             for (unsigned int i = 0; i < n; ++i) {
+                 void* dev = nullptr;
+                 int maj = 0, min = 0;
+-                if (fn_dev(i, &dev) == 0 && fn_cap(dev, &maj, &min) == 0 && maj == 8 && min == 6) {
+-                    found_86 = true;
+-                    break;
++                if (fn_dev(i, &dev) == 0 && fn_cap(dev, &maj, &min) == 0) {
++                    if (maj == 8 && min == 6) out.any_sm86 = true;
++                    if (maj == 8 && min == 9) out.any_sm89 = true;
++                    else all89 = false;
++                } else {
++                    all89 = false;
+                 }
+             }
+-            allow = found_86;
++            out.all_sm89 = all89;
+         }
+         if (fn_shut) (void) fn_shut();
+     }
+-    dlclose(h);
+-    return allow;
++#if defined(_WIN32)
++    FreeLibrary(h);
+ #else
+-    return true;
++    dlclose(h);
++#endif
+ #endif
++    return out;
++}
++
++/// Pre-CUDA-context NVML check: returns false when NVML enumerates >= 1 GPUs and NONE is sm_86 or sm_89.
++inline bool rtx30_nvml_may_have_sm86() noexcept {
++    const Rtx30NvmlArch a = rtx30_nvml_probe_arch();
++    return !a.probed || a.any_sm86 || a.any_sm89;
+ }
+ 
+ /// Applies CUDA_MODULE_LOADING=LAZY for an already-determined runtime/GPU eligibility (unit-tested without GPU).
+-inline bool rtx30_apply_lazy_module_loading_for(bool cuda_runtime, bool sm86_present) noexcept {
++inline bool rtx30_apply_lazy_module_loading_for(bool cuda_runtime, bool supported_present,
++                                                bool all_sm89_present = false) noexcept {
+     const char* mode = std::getenv("CUDA_MODULE_LOADING");
+-    if (!rtx30_want_lazy_modules_from(cuda_runtime,
+-                                      std::getenv("STRATA_RTX30_Q4"),
+-                                      std::getenv("STRATA_RTX30_Q4_EXACT"),
+-                                      std::getenv("STRATA_RTX30_LAZY_MODULES"),
+-                                      mode)) {
++    const char* q4 = std::getenv("STRATA_RTX30_Q4");
++    const char* ex = std::getenv("STRATA_RTX30_Q4_EXACT");
++    if (!rtx30_want_lazy_modules_ex(cuda_runtime, q4, ex, std::getenv("STRATA_RTX30_LAZY_MODULES"), mode,
++                                    std::getenv("STRATA_SM89_PERF"), std::getenv("STRATA_DEFAULTS"),
++                                    all_sm89_present)) {
+         return false;
+     }
+-    if (!sm86_present) return false;
++    const Rtx30Request req = rtx30_q4_resolve(q4, ex);
++    if (req.explicit_req && !supported_present) return false;
+ #if defined(_WIN32)
+     return _putenv_s("CUDA_MODULE_LOADING", "LAZY") == 0;
+ #else
+@@ -109,22 +171,26 @@ inline bool rtx30_apply_lazy_module_loading_for(bool cuda_runtime, bool sm86_pre
+ #endif
+ }
+ 
+-/// Sets CUDA_MODULE_LOADING=LAZY before the first CUDA call when STRATA_RTX30_Q4 / _EXACT is requested and the
+-/// caller did not explicitly set CUDA_MODULE_LOADING.  Returns true only if this helper actually set LAZY.
++/// Sets CUDA_MODULE_LOADING=LAZY before the first CUDA call when STRATA_RTX30_Q4 / _EXACT is requested
++/// (or on homogeneous sm_89 in a clean environment) and the caller did not explicitly set CUDA_MODULE_LOADING.
+ inline bool rtx30_apply_lazy_module_loading() noexcept {
+ #if STRATA_RTX30_Q4_CUDA_RUNTIME
+     constexpr bool kCudaRt = true;
+ #else
+     constexpr bool kCudaRt = false;
+ #endif
+-    if (!rtx30_want_lazy_modules_from(kCudaRt,
+-                                      std::getenv("STRATA_RTX30_Q4"),
+-                                      std::getenv("STRATA_RTX30_Q4_EXACT"),
+-                                      std::getenv("STRATA_RTX30_LAZY_MODULES"),
+-                                      std::getenv("CUDA_MODULE_LOADING"))) {
+-        return false;
+-    }
+-    return rtx30_apply_lazy_module_loading_for(kCudaRt, rtx30_nvml_may_have_sm86());
++    if (!kCudaRt) return false;
++    const char* mode = std::getenv("CUDA_MODULE_LOADING");
++    if (mode != nullptr && mode[0] != '\0') return false;
++    const char* q4 = std::getenv("STRATA_RTX30_Q4");
++    const char* ex = std::getenv("STRATA_RTX30_Q4_EXACT");
++    const Rtx30Request req = rtx30_q4_resolve(q4, ex);
++    if (req.explicit_req && req.mode == 0) return false;
++    const char* lazy_sub = std::getenv("STRATA_RTX30_LAZY_MODULES");
++    if (lazy_sub != nullptr && lazy_sub[0] != '\0' && !rtx30_q4_env_truthy(lazy_sub)) return false;
++    const Rtx30NvmlArch arch = rtx30_nvml_probe_arch();
++    const bool supported = !arch.probed || arch.any_sm86 || arch.any_sm89;
++    return rtx30_apply_lazy_module_loading_for(kCudaRt, supported, arch.probed && arch.all_sm89);
+ }
+ 
+ /// Pure helper (unit-tested without GPU): extra late-allocation headroom (MiB) reserved for lazy kernel loads.
+diff --git a/engine/include/strata/core/rtx30_q4.hpp b/engine/include/strata/core/rtx30_q4.hpp
+index 11fdc9e1c..c6901e5f0 100644
+--- a/engine/include/strata/core/rtx30_q4.hpp
++++ b/engine/include/strata/core/rtx30_q4.hpp
+@@ -83,16 +83,40 @@ inline Rtx30Request rtx30_q4_resolve(const char* q, const char* ex) {
+     return {0, false};                                                           // unset: OFF by default
+ }
+ 
+-inline Rtx30Request rtx30_q4_request() {
+-    static const Rtx30Request r =
++namespace rtx30_detail {
++inline std::atomic<int>& request_cache() noexcept {
++    // 0 = uninitialized; otherwise 8 | (explicit_req ? 4 : 0) | (mode & 3)
++    static std::atomic<int> v{0};
++    return v;
++}
++inline int pack_request(Rtx30Request r) noexcept {
++    return 8 | (r.explicit_req ? 4 : 0) | (r.mode & 3);
++}
++inline Rtx30Request unpack_request(int packed) noexcept {
++    return {packed & 3, (packed & 4) != 0};
++}
++}  // namespace rtx30_detail
++
++/// Re-reads STRATA_RTX30_Q4 / STRATA_RTX30_Q4_EXACT and updates the cached request.
++/// Called by apply_nv_defaults() after injecting per-architecture defaults so an earlier
++/// query cannot permanently pin a disabled {0, false} state.
++inline Rtx30Request rtx30_q4_refresh_request() noexcept {
++    const Rtx30Request r =
+         rtx30_q4_resolve(std::getenv("STRATA_RTX30_Q4"), std::getenv("STRATA_RTX30_Q4_EXACT"));
++    rtx30_detail::request_cache().store(rtx30_detail::pack_request(r), std::memory_order_release);
+     return r;
+ }
+ 
+-/// Pure card guard (unit-tested without GPU): discrete NVIDIA Ampere GA102/GA104/GA106/GA107 (sm_86).
+-/// Excludes sm_80 (A100/A30), sm_87 (Jetson Orin integrated), sm_89 (Ada), sm_120/121 (Blackwell), Turing/Volta/Pascal.
++inline Rtx30Request rtx30_q4_request() {
++    const int cached = rtx30_detail::request_cache().load(std::memory_order_acquire);
++    if (cached != 0) return rtx30_detail::unpack_request(cached);
++    return rtx30_q4_refresh_request();
++}
++
++/// Pure card guard (unit-tested without GPU): discrete NVIDIA Ampere (sm_86) and Ada (sm_89).
++/// Excludes sm_80 (A100/A30), sm_87 (Jetson Orin integrated), sm_120/121 (Blackwell), Turing/Volta/Pascal.
+ inline bool rtx30_card_props_ok(int major, int minor, int integrated, uint64_t total_mem, int mp_count) {
+-    return major == 8 && minor == 6 && integrated == 0 && mp_count >= kRtx30MinSmCount &&
++    return major == 8 && (minor == 6 || minor == 9) && integrated == 0 && mp_count >= kRtx30MinSmCount &&
+            total_mem >= kRtx30MinVramBytes;
+ }
+ 
+@@ -152,7 +176,7 @@ inline Rtx30CardInfo probe_device(int dev) {
+         if (!info.ok && rtx30_q4_request().mode != 0) {
+             std::fprintf(stderr,
+                          "strata: STRATA_RTX30_Q4 refused on device %d (%s, sm_%d%d, %d SMs, %.1f GiB, %s): "
+-                         "requires discrete NVIDIA Ampere sm_86 GPU; running stock path\n",
++                         "requires discrete NVIDIA Ampere sm_86 or Ada sm_89 GPU; running stock path\n",
+                          dev, got ? p.name : "unknown", info.major, info.minor, info.sm_count,
+                          static_cast<double>(info.vram_bytes) / static_cast<double>(kRtx30GiB),
+                          (got && p.integrated) ? "integrated" : "discrete");
+@@ -167,7 +191,7 @@ inline Rtx30CardInfo probe_device(int dev) {
+         if (rtx30_q4_request().mode != 0) {
+             std::fprintf(stderr,
+                          "strata: STRATA_RTX30_Q4 refused on non-CUDA build (device %d): "
+-                         "requires NVIDIA CUDA sm_86 build; running stock path\n",
++                         "requires NVIDIA CUDA sm_86/sm_89 build; running stock path\n",
+                          dev);
+         }
+     }
+diff --git a/engine/src/core/nv_defaults.cpp b/engine/src/core/nv_defaults.cpp
+index ca0d38e47..59b733544 100644
+--- a/engine/src/core/nv_defaults.cpp
++++ b/engine/src/core/nv_defaults.cpp
+@@ -200,6 +200,9 @@ std::vector<std::pair<std::string, std::string>> nv_default_env(int major, int m
+             {"STRATA_AD102_OPT", "1"},
+             {"STRATA_NV8211", "1"},
+         };
++#ifdef STRATA_RTX30_CUDA
++        t.push_back({"STRATA_RTX30_Q4_EXACT", "1"});
++#endif  // STRATA_RTX30_CUDA
+ #ifdef STRATA_Q4_OPT
+         if (strata::core::q4_opt_enabled()) {
+             t.push_back({"STRATA_QFUSE", "1"});
+@@ -433,11 +436,19 @@ std::vector<std::pair<std::string, std::string>> nv_default_env(int major, int m
+ }
+ 
+ std::vector<std::string> apply_nv_defaults(int major, int minor, uint64_t main_vram_bytes, int cudart_version, bool sm75_tensor_cores, int main_sm_count) {
++    return apply_nv_defaults_for(major, minor, strata::qwen_defaults_026(), main_vram_bytes, cudart_version, sm75_tensor_cores, main_sm_count);
++}
++
++std::vector<std::string> apply_nv_defaults_for(int major, int minor, bool defaults026, uint64_t main_vram_bytes, int cudart_version, bool sm75_tensor_cores, int main_sm_count) {
+     const NvArchClass ac = classify_nv_arch(major, minor, main_sm_count);
+     std::vector<std::string> set;
+     bool fetch_set = false, split_set = false;
+-    for (const auto& kv : nv_default_env(major, minor, strata::qwen_defaults_026(), main_vram_bytes, cudart_version, sm75_tensor_cores, main_sm_count)) {
++    for (const auto& kv : nv_default_env(major, minor, defaults026, main_vram_bytes, cudart_version, sm75_tensor_cores, main_sm_count)) {
+         if (std::getenv(kv.first.c_str()) != nullptr) continue;   // the user's setting wins, whatever it is
++#ifdef STRATA_RTX30_CUDA
++        // Preserve explicit STRATA_RTX30_Q4=1 (fast) or STRATA_RTX30_Q4=0 (off): never silently inject _EXACT=1.
++        if (kv.first == "STRATA_RTX30_Q4_EXACT" && std::getenv("STRATA_RTX30_Q4") != nullptr) continue;
++#endif  // STRATA_RTX30_CUDA
+ #if defined(_WIN32)
+         _putenv_s(kv.first.c_str(), kv.second.c_str());
+ #else
+@@ -447,6 +458,9 @@ std::vector<std::string> apply_nv_defaults(int major, int minor, uint64_t main_v
+         if (kv.first == "STRATA_ADAPT_FETCH") fetch_set = true;
+         if (kv.first == "STRATA_GDN_SPLIT") split_set = true;
+     }
++#ifdef STRATA_RTX30_CUDA
++    strata::core::rtx30_q4_refresh_request();
++#endif  // STRATA_RTX30_CUDA
+     adapt_fetch_default_flag() = fetch_set;
+     gdn_split_default_flag() = split_set;
+     if (!set.empty()) {
+diff --git a/engine/src/core/nv_defaults_test.cpp b/engine/src/core/nv_defaults_test.cpp
+index b6c78dc3c..a38c6b987 100644
+--- a/engine/src/core/nv_defaults_test.cpp
++++ b/engine/src/core/nv_defaults_test.cpp
+@@ -5,6 +5,9 @@
+ #include "strata/core/nv_arch_class.hpp"
+ #include "strata/core/nv_chunk.hpp"
+ #include "strata/core/nv_defaults.hpp"
++#ifdef STRATA_RTX30_CUDA
++#include "strata/core/rtx30_q4.hpp"
++#endif
+ #include "strata/core/q4_arch_switch.hpp"
+ #include "strata/core/q4_opt.hpp"
+ #include "strata/prefill/nvfp4_prefill_mode.hpp"
+@@ -171,24 +174,41 @@ int main() {
+     }
+     // sm_89 (RTX 40 / Ada Lovelace)
+     {
++#ifdef STRATA_RTX30_CUDA
++        constexpr size_t rtx30n = 1;
++#else
++        constexpr size_t rtx30n = 0;
++#endif
+         unset("STRATA_SM89_PERF");
+         const auto t = nv_default_env(8, 9, false);
+-        CHECK(t.size() == 27 + q4n && find(t, "STRATA_HC_UPMIX") && *find(t, "STRATA_HC_UPMIX") == "1");
++        CHECK(t.size() == 27 + q4n + rtx30n && find(t, "STRATA_HC_UPMIX") && *find(t, "STRATA_HC_UPMIX") == "1");
+         CHECK(find(t, "STRATA_ADAPT_LAG") && *find(t, "STRATA_ADAPT_LAG") == "2");
+         CHECK(find(t, "STRATA_ATTN_DAILY") && *find(t, "STRATA_ATTN_DAILY") == "1");
+         CHECK(find(t, "STRATA_PREFILL_CPU_SHARE_MAX") && *find(t, "STRATA_PREFILL_CPU_SHARE_MAX") == "6144");
+         CHECK(find(t, "STRATA_PF_FUSED_KQ") && *find(t, "STRATA_PF_FUSED_KQ") == "1");
+         CHECK(find(t, "STRATA_AD102_QSA") && *find(t, "STRATA_AD102_QSA") == "1");
+         CHECK(find(t, "STRATA_KQP_CUDA") && *find(t, "STRATA_KQP_CUDA") == "1");
++#ifdef STRATA_RTX30_CUDA
++        CHECK(find(t, "STRATA_RTX30_Q4_EXACT") && *find(t, "STRATA_RTX30_Q4_EXACT") == "1");
++        CHECK(!find(t, "STRATA_RTX30_Q4"));
++#endif
+         CHECK(!find(t, "STRATA_L2_PF"));
+         CHECK(!find(t, "STRATA_HC_Q8"));
+         CHECK(!find(t, "STRATA_VERIFY_DEVICE_HITS"));
++        const auto t8 = nv_default_env(8, 9, false, 8ull << 30);
++        CHECK(t8.size() == 28 + q4n + rtx30n && find(t8, "STRATA_ADAPT_FETCH"));
+         const auto t12 = nv_default_env(8, 9, false, 12ull << 30);
+-        CHECK(t12.size() == 28 + q4n && find(t12, "STRATA_ADAPT_FETCH") && *find(t12, "STRATA_ADAPT_FETCH") == "2");
++        CHECK(t12.size() == 28 + q4n + rtx30n && find(t12, "STRATA_ADAPT_FETCH") && *find(t12, "STRATA_ADAPT_FETCH") == "2");
+         CHECK(!find(t12, "STRATA_VERIFY_DEVICE_HITS") && !find(t12, "STRATA_VHEAD_BITPLANE"));
++        const auto t16 = nv_default_env(8, 9, false, 16ull << 30);
++        CHECK(t16.size() == 27 + q4n + rtx30n && !find(t16, "STRATA_ADAPT_FETCH") && !find(t16, "STRATA_VERIFY_DEVICE_HITS"));
++        const auto t20 = nv_default_env(8, 9, false, 20ull << 30);
++        CHECK(t20.size() == 28 + q4n + rtx30n && find(t20, "STRATA_VERIFY_DEVICE_HITS") && !find(t20, "STRATA_VHEAD_BITPLANE"));
+         const auto t24 = nv_default_env(8, 9, false, 24ull << 30);
+-        CHECK(t24.size() == 29 + q4n && find(t24, "STRATA_VERIFY_DEVICE_HITS") && find(t24, "STRATA_VHEAD_BITPLANE"));
++        CHECK(t24.size() == 29 + q4n + rtx30n && find(t24, "STRATA_VERIFY_DEVICE_HITS") && find(t24, "STRATA_VHEAD_BITPLANE"));
+         CHECK(!find(t24, "STRATA_ADAPT_FETCH"));
++        const auto t32 = nv_default_env(8, 9, false, 32ull << 30);
++        CHECK(t32.size() == 29 + q4n + rtx30n && find(t32, "STRATA_VERIFY_DEVICE_HITS") && find(t32, "STRATA_VHEAD_BITPLANE"));
+         CHECK(nv_default_env(8, 9, true).empty());
+         put("STRATA_SM89_PERF", "0");
+         CHECK(nv_default_env(8, 9, false).empty());
+@@ -476,6 +496,52 @@ int main() {
+         unset("STRATA_SM120_PERF");
+         CHECK(nv_default_env(12, 0, true, 32ull << 30, 13000).empty());
+     }
++    {
++#ifdef STRATA_RTX30_CUDA
++        // Verify apply_nv_defaults refreshes rtx30_q4_request() even after an early clean-env query,
++        // and preserves explicit STRATA_RTX30_Q4=1 (fast) / =0 (off) / _EXACT=0 (off).
++        auto clear_applied = [&](const std::vector<std::string>& applied) {
++            for (const auto& k : applied) unset(k.c_str());
++        };
++        unset("STRATA_RTX30_Q4");
++        unset("STRATA_RTX30_Q4_EXACT");
++        CHECK(rtx30_q4_refresh_request().mode == 0);
++        CHECK(rtx30_q4_request().mode == 0);
++        {
++            const auto applied = apply_nv_defaults_for(8, 9, false, 16ull << 30);
++            CHECK(rtx30_q4_request().mode == 1);   // clean env -> exact
++            clear_applied(applied);
++        }
++        put("STRATA_RTX30_Q4", "1");
++        unset("STRATA_RTX30_Q4_EXACT");
++        CHECK(rtx30_q4_refresh_request().mode == 2);
++        {
++            const auto applied = apply_nv_defaults_for(8, 9, false, 16ull << 30);
++            CHECK(std::getenv("STRATA_RTX30_Q4_EXACT") == nullptr);
++            CHECK(rtx30_q4_request().mode == 2);   // explicit fast mode preserved
++            clear_applied(applied);
++        }
++        put("STRATA_RTX30_Q4", "0");
++        unset("STRATA_RTX30_Q4_EXACT");
++        CHECK(rtx30_q4_refresh_request().mode == 0);
++        {
++            const auto applied = apply_nv_defaults_for(8, 9, false, 16ull << 30);
++            CHECK(rtx30_q4_request().mode == 0);   // explicit off preserved
++            clear_applied(applied);
++        }
++        unset("STRATA_RTX30_Q4");
++        put("STRATA_RTX30_Q4_EXACT", "0");
++        CHECK(rtx30_q4_refresh_request().mode == 0);
++        {
++            const auto applied = apply_nv_defaults_for(8, 9, false, 16ull << 30);
++            CHECK(rtx30_q4_request().mode == 0);   // explicit _EXACT=0 preserved
++            clear_applied(applied);
++        }
++        unset("STRATA_RTX30_Q4");
++        unset("STRATA_RTX30_Q4_EXACT");
++        (void) rtx30_q4_refresh_request();
++#endif
++    }
+     if (fails == 0) std::printf("nv_defaults_test: ok\n");
+     return fails == 0 ? 0 : 1;
+ }
+diff --git a/engine/src/core/rtx30_firstuse_test.cpp b/engine/src/core/rtx30_firstuse_test.cpp
+index eafd21a13..48ad55760 100644
+--- a/engine/src/core/rtx30_firstuse_test.cpp
++++ b/engine/src/core/rtx30_firstuse_test.cpp
+@@ -127,6 +127,45 @@ int main() {
+     set_env_var("STRATA_RTX30_LAZY_MODULES", nullptr);
+     set_env_var("STRATA_RTX30_Q4_EXACT", nullptr);
+ 
++    // Clean-env early decision: homogeneous sm_89 enables LAZY; sm_86 / mixed / off-switches stay off.
++    check(rtx30_want_lazy_modules_ex(true, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, true),
++          "clean env on homogeneous sm_89 enables LAZY");
++    check(!rtx30_want_lazy_modules_ex(true, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, false),
++          "clean env on sm_86 or mixed GPUs keeps LAZY off");
++    check(!rtx30_want_lazy_modules_ex(true, nullptr, nullptr, nullptr, nullptr, "0", nullptr, true),
++          "STRATA_SM89_PERF=0 disables clean-env sm_89 LAZY");
++    check(!rtx30_want_lazy_modules_ex(true, nullptr, nullptr, nullptr, nullptr, nullptr, "026", true),
++          "STRATA_DEFAULTS=026 disables clean-env sm_89 LAZY");
++    check(!rtx30_want_lazy_modules_ex(true, "0", nullptr, nullptr, nullptr, nullptr, nullptr, true),
++          "explicit STRATA_RTX30_Q4=0 disables sm_89 LAZY");
++    check(!rtx30_want_lazy_modules_ex(true, nullptr, "0", nullptr, nullptr, nullptr, nullptr, true),
++          "explicit STRATA_RTX30_Q4_EXACT=0 disables sm_89 LAZY");
++    check(!rtx30_want_lazy_modules_ex(true, nullptr, nullptr, "0", nullptr, nullptr, nullptr, true),
++          "explicit STRATA_RTX30_LAZY_MODULES=0 disables sm_89 LAZY");
++    check(!rtx30_want_lazy_modules_ex(true, nullptr, nullptr, nullptr, "EAGER", nullptr, nullptr, true),
++          "explicit CUDA_MODULE_LOADING=EAGER wins on sm_89");
++    check(rtx30_want_lazy_modules_ex(true, "1", nullptr, nullptr, nullptr, nullptr, nullptr, false),
++          "explicit STRATA_RTX30_Q4=1 fast enables LAZY on sm_86");
++    check(rtx30_want_lazy_modules_ex(true, nullptr, "1", nullptr, nullptr, nullptr, nullptr, false),
++          "explicit STRATA_RTX30_Q4_EXACT=1 enables LAZY on sm_86");
++
++    // End-to-end clean-env application on homogeneous sm_89 vs non-sm_89.
++    set_env_var("STRATA_RTX30_Q4", nullptr);
++    set_env_var("STRATA_RTX30_Q4_EXACT", nullptr);
++    set_env_var("STRATA_RTX30_LAZY_MODULES", nullptr);
++    set_env_var("STRATA_SM89_PERF", nullptr);
++    set_env_var("STRATA_DEFAULTS", nullptr);
++    set_env_var("CUDA_MODULE_LOADING", nullptr);
++    check(!rtx30_apply_lazy_module_loading_for(true, true, false), "clean env on sm_86 leaves LAZY unset");
++    check(env_equals("CUDA_MODULE_LOADING", nullptr), "clean env on sm_86 leaves env unset");
++    check(rtx30_apply_lazy_module_loading_for(true, true, true), "clean env on homogeneous sm_89 sets LAZY");
++    check(env_equals("CUDA_MODULE_LOADING", "LAZY"), "clean env on sm_89 sets CUDA_MODULE_LOADING=LAZY");
++    set_env_var("CUDA_MODULE_LOADING", nullptr);
++    set_env_var("STRATA_SM89_PERF", "0");
++    check(!rtx30_apply_lazy_module_loading_for(true, true, true), "STRATA_SM89_PERF=0 blocks clean-env LAZY");
++    check(env_equals("CUDA_MODULE_LOADING", nullptr), "STRATA_SM89_PERF=0 leaves env unset");
++    set_env_var("STRATA_SM89_PERF", nullptr);
++
+     if (g_fail != 0) {
+         std::fprintf(stderr, "rtx30_firstuse_test: %d failure(s)\n", g_fail);
+         return 1;
+diff --git a/engine/src/core/rtx30_switch_test.cpp b/engine/src/core/rtx30_switch_test.cpp
+index 7cd2fda46..40b59285d 100644
+--- a/engine/src/core/rtx30_switch_test.cpp
++++ b/engine/src/core/rtx30_switch_test.cpp
+@@ -7,6 +7,15 @@
+ 
+ #include <cstdint>
+ #include <cstdio>
++#include <cstdlib>
++
++static void set_env_var(const char* k, const char* v) {
++#if defined(_WIN32)
++    _putenv_s(k, v ? v : "");
++#else
++    if (v) setenv(k, v, 1); else unsetenv(k);
++#endif
++}
+ 
+ static int fails = 0;
+ #define CHECK(c) do { if (!(c)) { std::printf("FAIL line %d: %s\n", __LINE__, #c); ++fails; } } while (0)
+@@ -52,7 +61,18 @@ int main() {
+     // --- rejected non-sm_86 / integrated cards
+     CHECK(!sc::rtx30_card_props_ok(8, 0, 0, 80 * GiB, 108)); // A100 sm_80
+     CHECK(!sc::rtx30_card_props_ok(8, 7, 1, 64 * GiB, 16));  // Jetson Orin sm_87 integrated
+-    CHECK(!sc::rtx30_card_props_ok(8, 9, 0, 24 * GiB, 128)); // RTX 4090 sm_89
++    // --- sm_89 (Ada) card guard: discrete 8-48 GiB accepted, integrated / <3 GiB / <16 SMs rejected
++    CHECK(sc::rtx30_card_props_ok(8, 9, 0, 8 * GiB, 24));   // RTX 4060 8GB (24 SMs)
++    CHECK(sc::rtx30_card_props_ok(8, 9, 0, 12 * GiB, 46));  // RTX 4070 12GB (46 SMs)
++    CHECK(sc::rtx30_card_props_ok(8, 9, 0, 16 * GiB, 34));  // RTX 4060 Ti 16GB (34 SMs)
++    CHECK(sc::rtx30_card_props_ok(8, 9, 0, 16 * GiB, 76));  // RTX 4080 16GB (76 SMs)
++    CHECK(sc::rtx30_card_props_ok(8, 9, 0, 20 * GiB, 60));  // Ada 20GB class
++    CHECK(sc::rtx30_card_props_ok(8, 9, 0, 24 * GiB, 128)); // RTX 4090 24GB (128 SMs)
++    CHECK(sc::rtx30_card_props_ok(8, 9, 0, 32 * GiB, 128)); // Ada 32GB class
++    CHECK(sc::rtx30_card_props_ok(8, 9, 0, 48 * GiB, 142)); // RTX 6000 Ada 48GB (142 SMs)
++    CHECK(!sc::rtx30_card_props_ok(8, 9, 1, 16 * GiB, 34)); // integrated sm_89 rejected
++    CHECK(!sc::rtx30_card_props_ok(8, 9, 0, 2 * GiB, 24));  // < 3 GiB sm_89 rejected
++    CHECK(!sc::rtx30_card_props_ok(8, 9, 0, 8 * GiB, 12));  // < 16 SMs sm_89 rejected
+     CHECK(!sc::rtx30_card_props_ok(12, 0, 0, 32 * GiB, 170));// RTX 5090 sm_120
+     CHECK(!sc::rtx30_card_props_ok(12, 1, 1, 128 * GiB, 48));// GB10 sm_121
+     CHECK(!sc::rtx30_card_props_ok(7, 5, 0, 24 * GiB, 72));  // Titan RTX sm_75
+@@ -65,7 +85,27 @@ int main() {
+     CHECK(effective("1", nullptr, 8, 6, 0, 24 * GiB, 84) == 2);
+     CHECK(effective("1", "1", 8, 6, 0, 24 * GiB, 84) == 1);
+     CHECK(effective(nullptr, "1", 8, 6, 0, 12 * GiB, 80) == 1);
+-    CHECK(effective("1", nullptr, 8, 9, 0, 24 * GiB, 128) == 0); // refused on RTX 4090
++    CHECK(effective(nullptr, nullptr, 8, 9, 0, 16 * GiB, 34) == 0);  // clean env off before nv_defaults
++    CHECK(effective(nullptr, "1", 8, 9, 0, 16 * GiB, 34) == 1);      // exact on RTX 4060 Ti 16GB
++    CHECK(effective("1", "1", 8, 9, 0, 24 * GiB, 128) == 1);         // exact on RTX 4090
++    CHECK(effective("1", nullptr, 8, 9, 0, 24 * GiB, 128) == 2);     // fast on RTX 4090
++    CHECK(effective("0", "1", 8, 9, 0, 16 * GiB, 34) == 0);          // =0 wins over _EXACT=1 on sm_89
++
++    // --- rtx30_q4_request() + rtx30_q4_refresh_request() must not stick to an early {0, false}
++    set_env_var("STRATA_RTX30_Q4", nullptr);
++    set_env_var("STRATA_RTX30_Q4_EXACT", nullptr);
++    CHECK(sc::rtx30_q4_refresh_request().mode == 0);
++    CHECK(sc::rtx30_q4_request().mode == 0);
++    set_env_var("STRATA_RTX30_Q4_EXACT", "1");
++    CHECK(sc::rtx30_q4_refresh_request().mode == 1);
++    CHECK(sc::rtx30_q4_request().mode == 1);
++    set_env_var("STRATA_RTX30_Q4", "1");
++    set_env_var("STRATA_RTX30_Q4_EXACT", nullptr);
++    CHECK(sc::rtx30_q4_refresh_request().mode == 2);
++    CHECK(sc::rtx30_q4_request().mode == 2);
++    set_env_var("STRATA_RTX30_Q4", nullptr);
++    set_env_var("STRATA_RTX30_Q4_EXACT", nullptr);
++    CHECK(sc::rtx30_q4_refresh_request().mode == 0);
+     CHECK(effective("1", "1", 12, 0, 0, 32 * GiB, 170) == 0);    // refused on RTX 5090
+     CHECK(effective("1", nullptr, 8, 0, 0, 80 * GiB, 108) == 0); // refused on A100
+ 
+diff --git a/engine/src/program/generate.cpp b/engine/src/program/generate.cpp
+index bfc4e541f..fd740eb4e 100644
+--- a/engine/src/program/generate.cpp
++++ b/engine/src/program/generate.cpp
+@@ -5465,11 +5465,10 @@ int main(int argc, char** argv) {
+         strata::spec::SuffixDrafter::set_sam_default(metal_sfx);
+     }
+ #elif defined(STRATA_RTX30_CUDA)
+-    strata::spec::SuffixDrafter::set_v2_default(strata::core::r9700_q4_draft_part("STRATA_R9700_Q4_SUFFIX", true) || strata::core::kqp_amd_active() ||
+-                                                 strata::core::rtx30_q4_feature_fast("STRATA_RTX30_Q4_SUFFIX", true));   // REVIEW-NV M3: the released suffix index unless R9700 / KQP-AMD / RTX30 or the main card takes the #8211 defaults (below)
++    // Defer rtx30_q4_feature_fast() until after apply_nv_defaults() below so clean-env defaults are applied first.
++    strata::spec::SuffixDrafter::set_v2_default(strata::core::r9700_q4_draft_part("STRATA_R9700_Q4_SUFFIX", true) || strata::core::kqp_amd_active());
+     strata::spec::SuffixDrafter::set_v3_default(false);
+-    strata::spec::SuffixDrafter::set_sam_default(strata::core::r9700_q4_draft_part("STRATA_R9700_Q4_SAM", true) || strata::core::kqp_amd_active() ||
+-                                                 strata::core::rtx30_q4_feature_fast("STRATA_RTX30_Q4_SAM", true));     // 128K Incremental SAM (off unless STRATA_R9700_Q4=1, STRATA_KQP_R9700/STRIX or STRATA_RTX30_Q4=1 fast)
++    strata::spec::SuffixDrafter::set_sam_default(strata::core::r9700_q4_draft_part("STRATA_R9700_Q4_SAM", true) || strata::core::kqp_amd_active());
+ #else  // not STRATA_RTX30_CUDA: the base text
+     strata::spec::SuffixDrafter::set_v2_default(strata::core::r9700_q4_draft_part("STRATA_R9700_Q4_SUFFIX", true) || strata::core::kqp_amd_active());   // REVIEW-NV M3: the released suffix index unless R9700/KQP-AMD or the main card takes the #8211 defaults (below)
+     strata::spec::SuffixDrafter::set_v3_default(false);
+@@ -5595,8 +5594,16 @@ int main(int argc, char** argv) {
+                 const char* pv = ::strata::program::RuntimeConfig::value("STRATA_PRIMARY_DEVICE");
+                 const int pd = pv != nullptr ? std::atoi(pv) : 0;
+                 g_nv8211_main = strata::nv8211_device(pd > 0 && pd < nd ? pd : 0);
++#ifdef STRATA_RTX30_CUDA
++                strata::spec::SuffixDrafter::set_v2_default(g_nv8211_main || strata::core::rtx30_q4_feature_fast("STRATA_RTX30_Q4_SUFFIX", true));
++                strata::spec::SuffixDrafter::set_v3_default(g_nv8211_main);
++                if (strata::core::rtx30_q4_feature_fast("STRATA_RTX30_Q4_SAM", true)) {
++                    strata::spec::SuffixDrafter::set_sam_default(true);
++                }
++#else
+                 strata::spec::SuffixDrafter::set_v2_default(g_nv8211_main);
+                 strata::spec::SuffixDrafter::set_v3_default(g_nv8211_main);
++#endif  // STRATA_RTX30_CUDA
+             }
+ #endif
+             {   // round 0212: the K-quant MMQ prompt kernels, on by default for compute capability 8.0+ (STRATA_MMQ_KQ=0 or STRATA_NV_KQ_DEFAULT=0 turns them off); the lowest compute capability decides
+-- 
+2.55.0.windows.3
+

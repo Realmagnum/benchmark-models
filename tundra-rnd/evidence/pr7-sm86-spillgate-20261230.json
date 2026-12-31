@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-30",
+  "host": "srv-test",
+  "os": "Windows 11",
+  "toolchain": "MSVC 19.44.35226.0 + CUDA 12.8.93",
+  "preset": "ampere-first",
+  "arch": "86-real",
+  "base_sha": "0ffceb1fd",
+  "pr7_sha": "8012dc756",
+  "base_spillgate_passed": true,
+  "pr7_spillgate_upstream_delta_blocked": 349,
+  "pr7_blocked_reason": "changed source or header (transitive host header engine/include/strata/core/rtx30_q4.hpp)",
+  "pr7_blocked_by_tu": {
+    "engine/src/kernels/cuda/native_mmvq.cu": 286,
+    "engine/src/kernels/cuda/iq_kernels.cu": 60,
+    "engine/src/kernels/cuda/qsa_select.cu": 2,
+    "engine/src/kernels/cuda/verify_kernels.cu": 1
+  },
+  "base_objects": 124,
+  "pr7_objects": 124,
+  "base_entries": 9670,
+  "pr7_entries": 9670,
+  "base_spills": 520,
+  "pr7_spills": 520,
+  "added_entries": 0,
+  "removed_entries": 0,
+  "new_spills": 0,
+  "removed_spills": 0,
+  "modular_spillgate_base": {
+    "passed": true,
+    "objects": 10,
+    "entries": 130,
+    "violations": 0,
+    "stack_frame_entries": 0,
+    "outside_spillgate": 0,
+    "errors": 0
+  },
+  "modular_spillgate_pr7": {
+    "passed": true,
+    "objects": 10,
+    "entries": 130,
+    "violations": 0,
+    "stack_frame_entries": 0,
+    "outside_spillgate": 0,
+    "errors": 0
+  }
+}

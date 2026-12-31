@@ -1,0 +1,69 @@
+﻿From c3b4c2697723df0b03b718eebbd863f2a00eff10 Mon Sep 17 00:00:00 2001
+From: unknown <realmagnum@gmail.com>
+Date: Wed, 30 Dec 2026 14:08:31 +0300
+Subject: [PATCH] [Engine] Extend STRATA_ADAPT_FETCH=2 default to <= 16 GiB Ada
+ (sm_89)
+
+---
+ engine/src/core/adapt_fetch_default_test.cpp | 6 ++++--
+ engine/src/core/nv_defaults.cpp              | 3 ++-
+ engine/src/core/nv_defaults_test.cpp         | 5 +++++
+ 3 files changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/engine/src/core/adapt_fetch_default_test.cpp b/engine/src/core/adapt_fetch_default_test.cpp
+index fddae14c0..2e376b133 100644
+--- a/engine/src/core/adapt_fetch_default_test.cpp
++++ b/engine/src/core/adapt_fetch_default_test.cpp
+@@ -68,7 +68,9 @@ int main() {
+     CHECK(!adapt_fetch_default_card(8, 6, 16 * GiB));                    // RTX A4000 16 GB (> 13 GiB)
+     CHECK(adapt_fetch_default_card(8, 9, 8 * GiB));                      // RTX 4060 8 GB (Track 6A)
+     CHECK(adapt_fetch_default_card(8, 9, 12 * GiB));                     // RTX 4070 / 4070 Ti 12 GB (Track 6A)
+-    CHECK(!adapt_fetch_default_card(8, 9, 16 * GiB));                    // RTX 4080 16 GB (> 13 GiB)
++    CHECK(adapt_fetch_default_card(8, 9, 16 * GiB));                     // RTX 4060 Ti / 4080 16 GB (<= 16 GiB)
++    CHECK(!adapt_fetch_default_card(8, 9, 16 * GiB + 1));                // > 16 GiB sm_89 stays off
++    CHECK(!adapt_fetch_default_card(8, 9, 24 * GiB));                    // RTX 4090 24 GB
+     CHECK(!adapt_fetch_default_card(9, 0, 16 * GiB));
+     CHECK(!adapt_fetch_default_card(10, 0, 16 * GiB));
+     CHECK(!adapt_fetch_default_card(6, 0, 16 * GiB));                    // P100 16 GB
+@@ -126,7 +128,7 @@ int main() {
+     CHECK(lacks(nv_default_env(8, 6, false, 24 * GiB), "STRATA_PF_GEMM_W8A8"));   // #10804: opt-in only on sm_86
+     CHECK(has(nv_default_env(8, 9, false, 12 * GiB), "STRATA_ADAPT_FETCH", "2"));
+     CHECK(lacks(nv_default_env(8, 6, false, 16 * GiB), "STRATA_ADAPT_FETCH"));
+-    CHECK(lacks(nv_default_env(8, 9, false, 16 * GiB), "STRATA_ADAPT_FETCH"));
++    CHECK(has(nv_default_env(8, 9, false, 16 * GiB), "STRATA_ADAPT_FETCH", "2"));
+     CHECK(lacks(nv_default_env(7, 0, false, 16 * GiB), "STRATA_ADAPT_FETCH"));
+     CHECK(lacks(nv_default_env(6, 0, false, 16 * GiB), "STRATA_ADAPT_FETCH"));
+     CHECK(lacks(nv_default_env(8, 0, false, 16 * GiB), "STRATA_ADAPT_FETCH"));
+diff --git a/engine/src/core/nv_defaults.cpp b/engine/src/core/nv_defaults.cpp
+index ca0d38e47..2f886a509 100644
+--- a/engine/src/core/nv_defaults.cpp
++++ b/engine/src/core/nv_defaults.cpp
+@@ -51,7 +51,8 @@ bool adapt_fetch_default_card(int major, int minor, uint64_t vram_bytes) {
+     const int cc = strata::cc_of(major, minor);
+     if (vram_bytes == 0) return false;
+     if ((cc / 10) == 12) return vram_bytes <= kAdaptFetchMaxVramBytes;
+-    if (cc == 86 || cc == 89) return vram_bytes <= kAdaptFetchLowVramBytes;
++    if (cc == 86) return vram_bytes <= kAdaptFetchLowVramBytes;
++    if (cc == 89) return vram_bytes <= kAdaptFetchMaxVramBytes;
+     return false;
+ }
+ 
+diff --git a/engine/src/core/nv_defaults_test.cpp b/engine/src/core/nv_defaults_test.cpp
+index b6c78dc3c..908f5ed8c 100644
+--- a/engine/src/core/nv_defaults_test.cpp
++++ b/engine/src/core/nv_defaults_test.cpp
+@@ -186,6 +186,11 @@ int main() {
+         const auto t12 = nv_default_env(8, 9, false, 12ull << 30);
+         CHECK(t12.size() == 28 + q4n && find(t12, "STRATA_ADAPT_FETCH") && *find(t12, "STRATA_ADAPT_FETCH") == "2");
+         CHECK(!find(t12, "STRATA_VERIFY_DEVICE_HITS") && !find(t12, "STRATA_VHEAD_BITPLANE"));
++        const auto t16 = nv_default_env(8, 9, false, 16ull << 30);
++        CHECK(t16.size() == 28 + q4n && find(t16, "STRATA_ADAPT_FETCH") && *find(t16, "STRATA_ADAPT_FETCH") == "2");
++        CHECK(!find(t16, "STRATA_VERIFY_DEVICE_HITS") && !find(t16, "STRATA_VHEAD_BITPLANE"));
++        const auto t20 = nv_default_env(8, 9, false, 20ull << 30);
++        CHECK(t20.size() == 28 + q4n && find(t20, "STRATA_VERIFY_DEVICE_HITS") && !find(t20, "STRATA_ADAPT_FETCH"));
+         const auto t24 = nv_default_env(8, 9, false, 24ull << 30);
+         CHECK(t24.size() == 29 + q4n && find(t24, "STRATA_VERIFY_DEVICE_HITS") && find(t24, "STRATA_VHEAD_BITPLANE"));
+         CHECK(!find(t24, "STRATA_ADAPT_FETCH"));
+-- 
+2.55.0.windows.3
+

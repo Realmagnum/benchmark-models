@@ -1,0 +1,7 @@
+@alesha-pro Thanks for the review! Split #6 into three independent single-change PRs on `0ffceb1fd` (each verified with `nv_defaults_test` / `adapt_fetch_default_test`, all repo gates, and isolated same-day A-B-B-A on RTX 4060 Ti 16 GB, with `sm_86` untouched):
+
+- **#6 (this PR, Ready):** Keep `STRATA_PF_GEMM_W8A8` opt-in on `sm_89` (matching `sm_86` `#10804`). Isolated A-B-B-A confirms this change alone caused the earlier prompt drop: `-3.89%` to `-5.17%` PP on ~5K prompts (`3151-3228 -> 3024-3094 tok/s`) and `-5.72%` at 247K (`3096.5 -> 2919.4 tok/s`), with neutral decode TG (`-0.51%` to `+1.35%`) and 5/6 on `steps-quality` (1312 vs 1377 reasoning tokens).
+- **#55 (Ready):** Enable bit-exact `STRATA_CPU_IQ_ALL_EXACT1=1` on `sm_89` (`+1.36%` TG on `code-edit` at 16 GiB; `+1.87%` `code-edit` / `+4.19%` `diff-edit` TG under simulated ~10 GiB spill, neutral PP, exact parity).
+- **#56 (Draft):** Extend `STRATA_ADAPT_FETCH=2` to `<= 16 GiB` `sm_89`. Kept Draft because isolated 16 GiB A-B-B-A was mixed (`code-edit` `+0.20%`, `diff-edit` `-1.92%`, and `json-write` run 2 hit `finish_reason=length`), so keeping it opt-in at 16 GiB is safer unless further evidence justifies changing it.
+
+`nv_defaults_test.cpp` counts are reconciled for both standalone base `0ffceb1fd` and combined merge with #7 and #55 (tested locally with all 4 CPU unit tests passing). Physical 8 GiB and 24 GiB Ada cards were not available on this host and are explicitly listed under **Not run**.

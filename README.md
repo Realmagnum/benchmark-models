@@ -32,6 +32,7 @@ benchmark-models/
 │   ├── LOG-autonomous.md         — исторический журнал, читать адресно
 │   └── document_writing.md       — правила обновления документации
 ├── templates/model-report.md    — шаблон отчёта
+├── tundra-rnd/                  — R&D-проект по развитию `alesha-pro/Tundra` (`sm_86` + `sm_89`): методология, план, реестр гипотез, патчи, скрипты и компактные evidence
 ├── experiments/<ID>/            — новые планы, manifests и experiment-specific runners
 ├── scripts/                     — shared tools и исторические runners (сырые результаты не отслеживаются)
 │   ├── evaluate_model.py        — legacy smoke-only runner; не использовать для matched benchmark
@@ -81,6 +82,7 @@ Strata sampling, seed и сравнение стеков: [кандидат дл
 
 | Задача | Маршрут |
 |---|---|
+| R&D и PR для движка `alesha-pro/Tundra` | [Обзор](tundra-rnd/README.md) → [методология](tundra-rnd/METHODOLOGY.md) → [реестр гипотез](tundra-rnd/EXPERIMENTS.md) → [стандарты PR](tundra-rnd/STANDARDS.md) → [план](tundra-rnd/PLAN.md) |
 | GigaChat4 quant quality Q3+ | [план](experiments/GIGACHAT4/plan.md) → [manifest](experiments/GIGACHAT4/manifest.yaml) → [quality runner](experiments/GIGACHAT4/quality_suite.py) + [paired comparator](experiments/GIGACHAT4/compare_quality.py) |
 | Оценить новую модель | [Методика](docs/METHODOLOGY.md) → [регламент](docs/SRVTEST_GUIDE.md) → [стенд](docs/RIG.md) → [runner](scripts/evaluate_model.py) |
 | Начать новый эксперимент | [Единый workflow](docs/EXPERIMENT_WORKFLOW.md) → manifest [шаблон](templates/experiment-manifest.yaml) → очередь [TASKS](docs/TASKS.md) |

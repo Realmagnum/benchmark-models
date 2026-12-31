@@ -1,0 +1,33 @@
+﻿From 2a0a8687659f92a21310fbeb1126a9c7811f9360 Mon Sep 17 00:00:00 2001
+From: unknown <realmagnum@gmail.com>
+Date: Tue, 29 Dec 2026 15:33:16 +0300
+Subject: [PATCH] [Engine] Add native ada-89 CMake preset with overlay and
+ companion engines
+
+---
+ engine/CMakePresets.json | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/engine/CMakePresets.json b/engine/CMakePresets.json
+index 875aa3084..5eebe5c88 100644
+--- a/engine/CMakePresets.json
++++ b/engine/CMakePresets.json
+@@ -6,6 +6,7 @@
+     {"name": "ampere-86", "inherits": "ampere-first"},
+     {"name": "ampere-pair", "inherits": "cuda-compile", "cacheVariables": {"CMAKE_PROJECT_strata_INCLUDE": "${sourceDir}/../downstream/cmake/overlay.cmake", "AMPERE_PROFILE": "AMPERE_PAIR", "STRATA_BUILD_TESTS": "OFF", "STRATA_BUILD_CONVERSATION_TESTS": "OFF", "CMAKE_CUDA_ARCHITECTURES": "86-real;80-real", "STRATA_GEOMETRY": "q4_lite", "STRATA_BUILD_NEMOCHONK": "ON", "STRATA_BUILD_DSV41": "ON", "STRATA_BUILD_GLIMMER": "ON"}},
+     {"name": "ampere-80", "inherits": "cuda-compile", "cacheVariables": {"CMAKE_PROJECT_strata_INCLUDE": "${sourceDir}/../downstream/cmake/overlay.cmake", "AMPERE_PROFILE": "AMPERE_80", "STRATA_BUILD_TESTS": "OFF", "STRATA_BUILD_CONVERSATION_TESTS": "OFF", "CMAKE_CUDA_ARCHITECTURES": "80-real", "STRATA_GEOMETRY": "q4_lite", "STRATA_BUILD_NEMOCHONK": "ON", "STRATA_BUILD_DSV41": "ON", "STRATA_BUILD_GLIMMER": "ON"}},
++    {"name": "ada-89", "inherits": "cuda-compile", "cacheVariables": {"CMAKE_PROJECT_strata_INCLUDE": "${sourceDir}/../downstream/cmake/overlay.cmake", "STRATA_BUILD_TESTS": "OFF", "STRATA_BUILD_CONVERSATION_TESTS": "OFF", "CMAKE_CUDA_ARCHITECTURES": "89-real", "STRATA_GEOMETRY": "q4_lite", "STRATA_WINDOW_MAX_T": "16", "STRATA_PORTABLE": "OFF", "STRATA_Q6K_EXPERTS": "ON", "STRATA_BUILD_NEMOCHONK": "ON", "STRATA_BUILD_DSV41": "ON", "STRATA_BUILD_GLIMMER": "ON"}},
+     {"name": "ampere-cpu-only", "inherits": "cpu-check", "cacheVariables": {"CMAKE_PROJECT_strata_INCLUDE": "${sourceDir}/../downstream/cmake/overlay.cmake", "AMPERE_PROFILE": "AMPERE_CPU_ONLY", "STRATA_BUILD_TESTS": "OFF", "STRATA_BUILD_CONVERSATION_TESTS": "OFF"}},
+     {
+       "name": "cpu-check",
+@@ -70,6 +71,7 @@
+     { "name": "cpu-check", "configurePreset": "cpu-check", "jobs": 0 },
+     { "name": "cpu-check-native", "configurePreset": "cpu-check-native", "jobs": 0 },
+     { "name": "cuda-compile", "configurePreset": "cuda-compile", "targets": ["strata"], "jobs": 0 },
++    { "name": "ada-89", "configurePreset": "ada-89", "targets": ["strata", "strata-nemochonk", "strata-dsv41", "strata-glimmer"], "jobs": 0 },
+     { "name": "hip-compile", "configurePreset": "hip-compile", "targets": ["strata"], "jobs": 0 }
+   ],
+   "testPresets": [
+-- 
+2.55.0.windows.3
+

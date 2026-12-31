@@ -8,6 +8,7 @@ Rolling index актуализирован 2026-12-26. Это навигация
 
 ## С чего начать
 
+- [QWEN4-UD-Q4_K_XL (Dynamic v3.5) на Tundra v0.2.0 sm89 (2026-12-29)](2026-12-29_QWEN4-UD-Q4_K_XL-v35-tundra.md). 23,37 GiB шард 1 + 10,73 GiB PLE; 4 624/10 240 экспертов в VRAM (hit rate 93,4–96,9%), остальные 5 616 в RAM; 180K–240K 82,2–82,3 tok/s и 2 325–2 722 tok/s prefill, чистая генерация 8K 82,6 tok/s, агентский lookup 205–249 tok/s, r1–r6 5/6.
 - [MISTRAL5NANO — Mistral 5 Nano Preview (NemoChonk 95B-A7B, GSQ-RCO) на RTX 4060 Ti (partial, 2026-12-20)](2026-12-20_MISTRAL5NANO-intake.md). 51.66 ГБ GSQ-RCO; `--load-mode none -ub 2048 --n-cpu-moe 30`; decode 22–27 tok/s, prefill 650–670 до 64K и 151 на 122K; NIAH 3/3 до 128K; VRAM ≤15.9 ГиБ.
 - [QWEN4IQ4 — первичный запуск и 250K retrieval (partial)](2026-12-05_QWEN4IQ4-intake.md).
 - [GIGACHAT4 — GigaChat 4 37B-A4B Q4_K_M на RustingStrata v1.8.0: скорость и контекст (partial, 2026-12-09)](2026-12-09_GIGACHAT4-engine-context.md). Decode 32–37 tok/s до 18K и 23–29 на 32K; cold prefill 350–470 tok/s. Llama.cpp-контроль, MTP, quality suite и reasoning не измерены.

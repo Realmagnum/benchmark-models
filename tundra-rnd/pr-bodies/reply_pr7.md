@@ -1,0 +1,7 @@
+@alesha-pro Thanks for catching the initialization-order bug! Updated #7 (`8012dc756` on `0ffceb1fd`) to fix all three pieces:
+
+1. **Refreshable request cache (`rtx30_q4.hpp`):** Replaced `static const` in `rtx30_q4_request()` with an atomic cache refreshed by `rtx30_q4_refresh_request()` at the end of `apply_nv_defaults_for()`.
+2. **Deferred `rtx30_q4_feature_fast()` (`generate.cpp`):** Moved the `STRATA_RTX30_Q4_SUFFIX` / `STRATA_RTX30_Q4_SAM` wiring past `apply_nv_defaults()` + `nv8211_device()`, and ensured `apply_nv_defaults_for()` never injects `STRATA_RTX30_Q4_EXACT=1` when the user already set `STRATA_RTX30_Q4` (preserving explicit fast mode `STRATA_RTX30_Q4=1` and explicit off `=0`).
+3. **Early `CUDA_MODULE_LOADING=LAZY` decision (`rtx30_firstuse.hpp`):** Added cross-platform pre-context NVML probe (`nvml.dll` / `libnvidia-ml.so.1`) and `rtx30_want_lazy_modules_ex()`, enabling clean-env `LAZY` only on homogeneous `sm_89` (leaving clean-env `sm_86`, mixed multi-GPU, `STRATA_SM89_PERF=0`, `STRATA_DEFAULTS=026`, and explicit `CUDA_MODULE_LOADING` / `STRATA_RTX30_*` untouched).
+
+Verified on RTX 4060 Ti 16 GB with a 6-mode live matrix (`clean`, `STRATA_RTX30_Q4=0`, `_EXACT=0`, `CUDA_MODULE_LOADING=EAGER`, `STRATA_RTX30_Q4=1` fast, `STRATA_SM89_PERF=0`), same-day A-B-B-A (+254 resident experts `8565 -> 8819`, warm `+2.26%..+3.31%` PP and `+1.70%..+4.32%` TG, exact `code-edit` parity), all 4 CPU unit tests, and combined integration merge with #6 / #55 (`nv_defaults_test.cpp` counts reconciled).

@@ -1,0 +1,6 @@
+@alesha-pro Thanks for the review! Split #8 into two clean PRs on `0ffceb1fd`:
+
+- **#8 (this PR, Ready):** `ada-89` CMake preset only (`engine/CMakePresets.json`, +2 lines), matching `ampere-*` with `downstream/cmake/overlay.cmake` and all 4 targets (`strata`, `strata-nemochonk`, `strata-dsv41`, `strata-glimmer`). Built and verified all 4 downstream-renamed binaries (`tundra*.exe`) with `check_no_mmq.py` (`no MMQ symbol in 4 of 4 files`); `sm_86` presets untouched.
+- **#54 (Draft):** `engine/src/kernels/cuda/native_mmvq.cu` (`ad102_b6_on` `>= 30 MiB` L2 + isolated `cc == 890` AD106/AD107 tables respecting `STRATA_MMVQ_IL_89=0` and `STRATA_DEFAULTS=026`).
+  - **Root cause of the `IQ4_XS` bit mismatch:** Running `mmvq_il_parity.exe` on baseline `0ffceb1fd` vs candidate `63f88e215` with identical clean-env inputs produces byte-for-byte identical 148 `IQ4_XS` `FAIL` lines. It predates this PR: `IQ4XSTraits` multiplies `w->d * (ls - 32)` in FP32 before `sumi`, whereas `IlIQ4XS` multiplies `sumi *= (ls - 32)` in integer before FP32 scaling. `Q4_K`, `Q5_K`, `Q6_K`, and `Q3_K` all pass bitwise (`rc=0`).
+  - Kept #54 Draft because end-to-end A-B-B-A on `Swift-Qwen4-35B-A3B` IQ3_XXS is neutral (`-0.08%` to `+0.41%` TG) and K-quant / 4070 / 4080 hardware verification is still pending.

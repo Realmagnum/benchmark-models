@@ -1,0 +1,3 @@
+Moving #6 to Draft pending a 128K multi-needle recall test on Ada (`sm_89`, matching the #10804 failure mode on `sm_86`).
+
+Isolated same-day A-B-B-A on RTX 4060 Ti 16 GB confirmed that keeping `STRATA_PF_GEMM_W8A8` opt-in reduces prefill throughput by `-3.89%` to `-4.15%` at ~5K context and `-5.72%` at 247K (`3096.5 -> 2919.4 tok/s`), while `steps-quality` scored `5/6` in both modes (`1312` vs `1377` reasoning tokens). Rather than proposing a default prefill slowdown by analogy with `sm_86`, I will keep this Draft until we have direct 128K multi-needle recall numbers on `sm_89` (and close it if `sm_89` shows no recall regression).
