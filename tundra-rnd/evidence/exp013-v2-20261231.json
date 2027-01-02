@@ -1,0 +1,138 @@
+{
+  "base": "2c2b251d6cf02d5f981d0e074efbb23d77af213d",
+  "run": "EXP-013/1798748089698175600",
+  "common": [
+    "07-wide-lora-scope.patch"
+  ],
+  "candidate_patch": "09-iq4-xs-ada-multi.patch",
+  "patch_sha256": {
+    "07-wide-lora-scope.patch": "2d8cdfe13d58fddc9ef3bd583fe3e37f939144e469e9a11e2ce855b0a270324a",
+    "09-iq4-xs-ada-multi.patch": "306a83ea6697510ec2eaa3c968b9ddf4f87c5b0bde9116e8a6d7c45bd7f7d73d"
+  },
+  "A": {
+    "exe_sha256": "dc6ed2d5797cd8810d319e289ee33488745fb2bd4657030802f5911d3649021b",
+    "args": [
+      "--pf",
+      "0,2,3,4,5,6"
+    ],
+    "gpu": {
+      "gpu": "NVIDIA GeForce RTX 4060 Ti",
+      "used_mib": 915,
+      "total_mib": 16380,
+      "driver": "610.88",
+      "clock_gr_mhz": 210,
+      "temp_c": 34,
+      "power_w": 3.17,
+      "compute_apps": [],
+      "util": 0
+    },
+    "rc": 1,
+    "failures": 888,
+    "by_type": {
+      "IQ4_XS": 888
+    },
+    "by_pf": {
+      "0": 148,
+      "2": 148,
+      "3": 148,
+      "4": 148,
+      "5": 148,
+      "6": 148
+    },
+    "log_sha256": "dd1fcb73cc3ddcdd42460133053732752d15ed82e3d9c20e27cf8417fa311f9b",
+    "by_t": {
+      "2": 108,
+      "3": 126,
+      "4": 126,
+      "5": 132,
+      "6": 132,
+      "7": 132,
+      "8": 132
+    },
+    "passed": false
+  },
+  "B": {
+    "exe_sha256": "d523a4bd9d3a741277c59e1266c682373bce84fa3a7693c2260d9f5d8a2b2faa",
+    "args": [
+      "--pf",
+      "0,2,3,4,5,6"
+    ],
+    "gpu": {
+      "gpu": "NVIDIA GeForce RTX 4060 Ti",
+      "used_mib": 915,
+      "total_mib": 16380,
+      "driver": "610.88",
+      "clock_gr_mhz": 1275,
+      "temp_c": 36,
+      "power_w": 34.89,
+      "compute_apps": [],
+      "util": 0
+    },
+    "rc": 0,
+    "failures": 0,
+    "by_type": {},
+    "by_pf": {},
+    "log_sha256": "14e08b29f1f1c7346fe7fd5dcd4e1526fe2fb1a30140573b9a8755d9a0091fe1",
+    "by_t": {},
+    "passed": true
+  },
+  "bench": {
+    "exe_sha256": "d523a4bd9d3a741277c59e1266c682373bce84fa3a7693c2260d9f5d8a2b2faa",
+    "args": [
+      "--bench",
+      "--emit-table",
+      "--rounds",
+      "3",
+      "--pf",
+      "0,2,3,4,5,6"
+    ],
+    "gpu": {
+      "gpu": "NVIDIA GeForce RTX 4060 Ti",
+      "used_mib": 915,
+      "total_mib": 16380,
+      "driver": "610.88",
+      "clock_gr_mhz": 930,
+      "temp_c": 36,
+      "power_w": 20.87,
+      "compute_apps": [],
+      "util": 3
+    },
+    "rc": 0,
+    "failures": 0,
+    "by_type": {},
+    "by_pf": {},
+    "log_sha256": "d78a2e6874f2aaa4afbf47bbbf90113ac082775f11de5193b3714aa7126991fa",
+    "by_t": {},
+    "passed": true,
+    "cells": 768
+  },
+  "sm86": {
+    "baseline_gate": true,
+    "candidate_gate": false,
+    "entries": 1170,
+    "spilling_before": 285,
+    "spilling_after": 286,
+    "new": 1,
+    "growth": 12,
+    "changed": 17,
+    "A": {
+      "sha256": "394763124b7a062a7750b03a43ce8bd9845800e2d041b8a0a7616c4337852303",
+      "changed_source_blocked": 0,
+      "errors": 0,
+      "modular_passed": true,
+      "modular_entries": 168,
+      "violations": 0
+    },
+    "B": {
+      "sha256": "6b4caa360156f328cba5a6264bdf8588264671231183534223bf4713517b063f",
+      "changed_source_blocked": 286,
+      "errors": 0,
+      "modular_passed": true,
+      "modular_entries": 168,
+      "violations": 0
+    },
+    "passed": false
+  },
+  "no_mmq_clean": 10,
+  "status": "BLOCKED"
+}

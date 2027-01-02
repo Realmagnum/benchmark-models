@@ -1,0 +1,69 @@
+{
+  "good": "0ffceb1fd1bf147ccd928183bc078485f1e9edf6",
+  "bad": "c45443fc4e85abad72cf1b936d838a300753f86a",
+  "points": [
+    {
+      "sha": "735c6c378bf54c96477f8fc62683a0718c2709e6",
+      "state": "bad"
+    },
+    {
+      "sha": "78b57d713f07b0cf1bb166ce0ab54495696e0a46",
+      "state": "good"
+    },
+    {
+      "sha": "8f2d21416759abc2b4d1e9852ccc2c5403163cf7",
+      "state": "bad"
+    },
+    {
+      "sha": "2eec4b99ea028805b7ebe2f43bfd807c78058416",
+      "state": "bad"
+    },
+    {
+      "sha": "d5e13cc4d435799ae00619e682c581b6f3b07107",
+      "state": "good"
+    }
+  ],
+  "run": "regressions/1798784064920167900",
+  "status": "LOCATED",
+  "first_bad": "2eec4b99ea028805b7ebe2f43bfd807c78058416",
+  "probe": "WIN-01 shared_expert.cu blob identity only",
+  "windows": {
+    "patch": "10-windows-ci-portability.patch",
+    "suites": [
+      "tools/ampere_gate",
+      "downstream"
+    ],
+    "passed": 365,
+    "skipped": 10,
+    "log": "win-ci-c45443fc4-test.log",
+    "sha256": "40efcae4a6870391e31ec8cb5d6cc57539a01ab234d203d51b0bacbb15492f01"
+  },
+  "ada": {
+    "base": "c45443fc4e85abad72cf1b936d838a300753f86a",
+    "arch": "ada",
+    "patches": {
+      "07-wide-lora-scope.patch": "2d8cdfe13d58fddc9ef3bd583fe3e37f939144e469e9a11e2ce855b0a270324a"
+    },
+    "cpu_passed": [
+      "nv_defaults_test",
+      "adapt_fetch_default_test",
+      "rtx30_switch_test",
+      "rtx30_firstuse_test"
+    ],
+    "no_mmq_clean": 6,
+    "sha256": {
+      "CMakeCache.txt": "3e29f5bcf93e4e802cba05f462804aeb84fc27628b1c13bdc0dd64668807d91a",
+      "build.ninja": "86ae774d8ed52044ec476c586240a5946f0017357ba976bad32e6d269a1d6212",
+      "cudart64_12.dll": "c2c9a9c22a9bcba90e261825968836787b331038047a26770cffb7a583c28344",
+      "cublas64_12.dll": "9513540e4ec4c51ee9e7304138c2cc255c29a8c181f9e80c38efa25738becd99",
+      "cublasLt64_12.dll": "b199d1ff892a81b7fd3d57ba1781549609b41500b36008fef326038393ad46c7",
+      "VCOMP140.DLL": "55aba23cdcd6484fbb06f4155b8ca75adfce7a881f10afd0c49457165e677164",
+      "rtx30_switch_test.exe": "bbeaeee1dc5e875992afc691929d0aa10d0404894be4f33ef8253ae2a62e0602",
+      "rtx30_firstuse_test.exe": "8b559f35639fa2302c602146e4f13719a9a47bc3dd3b563f85af30eeecc17d1c",
+      "nv_defaults_test.exe": "ac7d001e1490020f1455a7a6272d805adfb07004deb3822f7532c9f942447e38",
+      "adapt_fetch_default_test.exe": "9346a270a7e45bdc64341e6c026204673d091e39ada66bec43f8612f86388688",
+      "mmvq_il_parity.exe": "24e3670442c30d684608cb3d45984622d5a098c8b8ec5e4fcafcd38a790cdc0c",
+      "strata.exe": "bc84804f8bf3cf9fc4b2a523e0ec550a85b2947dba67ab5d6c9dc13bcc551ba4"
+    }
+  }
+}

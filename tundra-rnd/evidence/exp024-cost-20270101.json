@@ -1,0 +1,118 @@
+{
+  "base": "2c2b251d6cf02d5f981d0e074efbb23d77af213d",
+  "host": "EXP-024/1798789382200525100",
+  "bench": "EXP-025/1798788948495293700",
+  "bench_sha256": "f3788bd3ae95be9d995a7b8edc9a673056ab884b0b7bba6073bc3e38e827ee36",
+  "probe_sha256": {
+    "base": "40d4cb62c3260d1e2ddca290e1cc5450abfa8325d45d8ee6eecd85a1a01d447d",
+    "draft": "7404f87df0ee1fb35bb90bc9ea3a46a71c3790dcf5dd5c3535b0e7bff011ea9b",
+    "alias": "1bd7ddc90b843da60725d7a3e2e9012bcd856010cb8b5a2bf1e3728201900034"
+  },
+  "scope": "rounded PF0 us on one B6=1 binary, not end-to-end deltas",
+  "measured": 256,
+  "changed": 79,
+  "restored": 3,
+  "faster_3pct": 52,
+  "slower_3pct": [
+    {
+      "shape": "Q6_K 4096x2048",
+      "t": 5,
+      "base": 2,
+      "draft": 0,
+      "fixed": 0,
+      "base_us": 29.2,
+      "draft_us": 31.3,
+      "delta_pct": 7.19
+    },
+    {
+      "shape": "Q6_K 2560x512",
+      "t": 2,
+      "base": 0,
+      "draft": 1,
+      "fixed": 1,
+      "base_us": 8.0,
+      "draft_us": 8.6,
+      "delta_pct": 7.5
+    },
+    {
+      "shape": "Q6_K 2560x512",
+      "t": 4,
+      "base": 0,
+      "draft": 1,
+      "fixed": 1,
+      "base_us": 10.0,
+      "draft_us": 12.0,
+      "delta_pct": 20.0
+    },
+    {
+      "shape": "Q5_K 2560x640",
+      "t": 5,
+      "base": 0,
+      "draft": 2,
+      "fixed": 2,
+      "base_us": 7.5,
+      "draft_us": 8.2,
+      "delta_pct": 9.33
+    },
+    {
+      "shape": "Q5_K 2560x512",
+      "t": 2,
+      "base": 0,
+      "draft": 4,
+      "fixed": 4,
+      "base_us": 7.7,
+      "draft_us": 8.1,
+      "delta_pct": 5.19
+    },
+    {
+      "shape": "Q5_K 2560x512",
+      "t": 7,
+      "base": 0,
+      "draft": 1,
+      "fixed": 1,
+      "base_us": 8.5,
+      "draft_us": 9.0,
+      "delta_pct": 5.88
+    },
+    {
+      "shape": "Q6_K 2560x640",
+      "t": 4,
+      "base": 0,
+      "draft": 1,
+      "fixed": 1,
+      "base_us": 7.5,
+      "draft_us": 8.3,
+      "delta_pct": 10.67
+    },
+    {
+      "shape": "Q3_K 2560x10240",
+      "t": 1,
+      "base": 1,
+      "draft": 0,
+      "fixed": 1,
+      "base_us": 45.9,
+      "draft_us": 49.6,
+      "delta_pct": 8.06
+    },
+    {
+      "shape": "Q3_K 2560x12288",
+      "t": 1,
+      "base": 1,
+      "draft": 0,
+      "fixed": 1,
+      "base_us": 52.9,
+      "draft_us": 59.5,
+      "delta_pct": 12.48
+    },
+    {
+      "shape": "Q3_K 2560x6144",
+      "t": 1,
+      "base": 1,
+      "draft": 0,
+      "fixed": 1,
+      "base_us": 28.1,
+      "draft_us": 31.0,
+      "delta_pct": 10.32
+    }
+  ]
+}

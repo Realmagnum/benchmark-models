@@ -1,0 +1,674 @@
+{
+  "run": "slots-1798846397818965900",
+  "sha256": "7a53e24ccd57ac959998df37985b2588e66c692250334cc0f62dad990f665268",
+  "candidate": "26dfb7ec5612e51a5f6f4e279d0f538b95ac4788",
+  "comparison": {
+    "sequence": {
+      "A": {
+        "wall": {
+          "vals": [
+            2.15,
+            2.09,
+            2.16,
+            2.2
+          ],
+          "med": 2.1557653499912703,
+          "mad": 0.028,
+          "mad_pct": 1.3209137072997632,
+          "cv_pct": 1.96
+        },
+        "validated": true,
+        "pp_vals": [
+          135.7,
+          146.7,
+          128.9,
+          114.6
+        ],
+        "pp_med": 132.3,
+        "pp_mad": 8.9,
+        "pp_mad_pct": 6.727135298563863,
+        "pp_cv_pct": 9.97,
+        "tg_vals": [
+          165.1,
+          167.6,
+          164.6,
+          165.5
+        ],
+        "tg_med": 165.3,
+        "tg_mad": 0.45,
+        "tg_mad_pct": 0.2722323049001918,
+        "tg_cv_pct": 0.4,
+        "ttft_vals": [
+          0.39,
+          0.36,
+          0.4,
+          0.45
+        ],
+        "ttft_med": 0.3977596999902744,
+        "ttft_mad": 0.02,
+        "answer_shas": [
+          "ac4aac48ff9202a1",
+          "ac4aac48ff9202a1",
+          "ac4aac48ff9202a1",
+          "ac4aac48ff9202a1"
+        ],
+        "tool_shas": [
+          "4f53cda18c2baa0c",
+          "4f53cda18c2baa0c",
+          "4f53cda18c2baa0c",
+          "4f53cda18c2baa0c"
+        ],
+        "finishes": [
+          "stop",
+          "stop",
+          "stop",
+          "stop"
+        ]
+      },
+      "B": {
+        "wall": {
+          "vals": [
+            2.19,
+            2.16,
+            2.16,
+            2.14
+          ],
+          "med": 2.160792799986666,
+          "mad": 0.009,
+          "mad_pct": 0.39818718400170955,
+          "cv_pct": 0.59
+        },
+        "validated": true,
+        "pp_vals": [
+          149.6,
+          126.7,
+          130.9,
+          131.4
+        ],
+        "pp_med": 131.15,
+        "pp_mad": 2.35,
+        "pp_mad_pct": 1.7918414029736953,
+        "pp_cv_pct": 2.66,
+        "tg_vals": [
+          159.1,
+          165.5,
+          165.0,
+          165.8
+        ],
+        "tg_med": 165.25,
+        "tg_mad": 0.4,
+        "tg_mad_pct": 0.24205748865355867,
+        "tg_cv_pct": 0.36,
+        "ttft_vals": [
+          0.36,
+          0.41,
+          0.4,
+          0.4
+        ],
+        "ttft_med": 0.3999041499919258,
+        "ttft_mad": 0.007,
+        "answer_shas": [
+          "ac4aac48ff9202a1",
+          "ac4aac48ff9202a1",
+          "ac4aac48ff9202a1",
+          "ac4aac48ff9202a1"
+        ],
+        "tool_shas": [
+          "4f53cda18c2baa0c",
+          "4f53cda18c2baa0c",
+          "4f53cda18c2baa0c",
+          "4f53cda18c2baa0c"
+        ],
+        "finishes": [
+          "stop",
+          "stop",
+          "stop",
+          "stop"
+        ]
+      },
+      "status": "INCONCLUSIVE",
+      "delta_B_vs_A": {
+        "wall_pct": 0.23,
+        "wall_threshold_pct": 2.64,
+        "validated": true,
+        "pp_pct": -0.87,
+        "pp_noise_floor_pct": 13.45,
+        "pp_verdict": "neutral_or_noise",
+        "tg_pct": -0.03,
+        "tg_noise_floor_pct": 0.54,
+        "tg_verdict": "neutral_or_noise",
+        "exact_output_parity": true
+      }
+    }
+  },
+  "runs": [
+    {
+      "arm": "A",
+      "exe": "13ebcf2b0a819b851c788d3034fd4324616a7075c53005c190dfa45669c6ea42",
+      "env": {
+        "STRATA_CPU_IQ_ALL_EXACT1": "1",
+        "STRATA_RTX30_SYNC_WARM": "0"
+      },
+      "warmups": [
+        {
+          "step": "warmup",
+          "total_s": 0.33260240001254715,
+          "quality": {
+            "cycle": null,
+            "passed": true,
+            "validated": true
+          },
+          "finish_reason": "stop",
+          "answer_sha256": "565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3"
+        }
+      ],
+      "steps": [
+        {
+          "step": "sequence",
+          "quality": {
+            "cycle": null,
+            "passed": true,
+            "validated": true
+          },
+          "payload_sha256": "1e25a0ed3489e17fd97da118bf7422a41af613b1115557ee3ed141cec7483835",
+          "cached_tokens": 0,
+          "repeat": 1,
+          "prompt_tokens": 49,
+          "completion_tokens": 292,
+          "reasoning_tokens": 0,
+          "prompt_per_s": 135.7,
+          "decode_per_s": 165.1,
+          "draft_accepted": 218,
+          "draft_total": 219,
+          "first_delta_s": 0.3919803999888245,
+          "total_s": 2.1477859999868087,
+          "finish_reason": "stop",
+          "answer_sha16": "ac4aac48ff9202a1",
+          "answer_len": 291,
+          "tool_calls_sha16": "4f53cda18c2baa0c"
+        }
+      ],
+      "gpu": {
+        "samples_n": 16,
+        "peak_mib": 8058,
+        "clock_gr_med_mhz": 337.5,
+        "clock_gr_min_mhz": 210,
+        "clock_gr_max_mhz": 2745,
+        "clock_mem_med_mhz": 607.5,
+        "temp_med_c": 39.0,
+        "temp_max_c": 54,
+        "power_med_w": 13.5,
+        "power_max_w": 129.0
+      },
+      "slots": 3212,
+      "cache_mib": 3620,
+      "kv": 16384,
+      "hits": 84619,
+      "lookups": 92684,
+      "direct": 1076,
+      "routed": 93760
+    },
+    {
+      "arm": "B",
+      "exe": "13ebcf2b0a819b851c788d3034fd4324616a7075c53005c190dfa45669c6ea42",
+      "env": {
+        "STRATA_CPU_IQ_ALL_EXACT1": "1",
+        "STRATA_RTX30_SYNC_WARM": "0"
+      },
+      "warmups": [
+        {
+          "step": "warmup",
+          "total_s": 0.299878699996043,
+          "quality": {
+            "cycle": null,
+            "passed": true,
+            "validated": true
+          },
+          "finish_reason": "stop",
+          "answer_sha256": "565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3"
+        }
+      ],
+      "steps": [
+        {
+          "step": "sequence",
+          "quality": {
+            "cycle": null,
+            "passed": true,
+            "validated": true
+          },
+          "payload_sha256": "1e25a0ed3489e17fd97da118bf7422a41af613b1115557ee3ed141cec7483835",
+          "cached_tokens": 0,
+          "repeat": 1,
+          "prompt_tokens": 49,
+          "completion_tokens": 292,
+          "reasoning_tokens": 0,
+          "prompt_per_s": 149.6,
+          "decode_per_s": 159.1,
+          "draft_accepted": 218,
+          "draft_total": 219,
+          "first_delta_s": 0.3623242999892682,
+          "total_s": 2.1853877999819815,
+          "finish_reason": "stop",
+          "answer_sha16": "ac4aac48ff9202a1",
+          "answer_len": 291,
+          "tool_calls_sha16": "4f53cda18c2baa0c"
+        }
+      ],
+      "gpu": {
+        "samples_n": 16,
+        "peak_mib": 8346,
+        "clock_gr_med_mhz": 757.5,
+        "clock_gr_min_mhz": 210,
+        "clock_gr_max_mhz": 2730,
+        "clock_mem_med_mhz": 5001.0,
+        "temp_med_c": 40.0,
+        "temp_max_c": 53,
+        "power_med_w": 19.7,
+        "power_max_w": 120.5
+      },
+      "slots": 3467,
+      "cache_mib": 3908,
+      "kv": 16384,
+      "hits": 85109,
+      "lookups": 92522,
+      "direct": 1238,
+      "routed": 93760
+    },
+    {
+      "arm": "B",
+      "exe": "13ebcf2b0a819b851c788d3034fd4324616a7075c53005c190dfa45669c6ea42",
+      "env": {
+        "STRATA_CPU_IQ_ALL_EXACT1": "1",
+        "STRATA_RTX30_SYNC_WARM": "0"
+      },
+      "warmups": [
+        {
+          "step": "warmup",
+          "total_s": 0.2932291000033729,
+          "quality": {
+            "cycle": null,
+            "passed": true,
+            "validated": true
+          },
+          "finish_reason": "stop",
+          "answer_sha256": "565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3"
+        }
+      ],
+      "steps": [
+        {
+          "step": "sequence",
+          "quality": {
+            "cycle": null,
+            "passed": true,
+            "validated": true
+          },
+          "payload_sha256": "1e25a0ed3489e17fd97da118bf7422a41af613b1115557ee3ed141cec7483835",
+          "cached_tokens": 0,
+          "repeat": 1,
+          "prompt_tokens": 49,
+          "completion_tokens": 292,
+          "reasoning_tokens": 0,
+          "prompt_per_s": 126.7,
+          "decode_per_s": 165.5,
+          "draft_accepted": 218,
+          "draft_total": 219,
+          "first_delta_s": 0.4104298999882303,
+          "total_s": 2.160818599979393,
+          "finish_reason": "stop",
+          "answer_sha16": "ac4aac48ff9202a1",
+          "answer_len": 291,
+          "tool_calls_sha16": "4f53cda18c2baa0c"
+        }
+      ],
+      "gpu": {
+        "samples_n": 16,
+        "peak_mib": 8346,
+        "clock_gr_med_mhz": 1695.0,
+        "clock_gr_min_mhz": 210,
+        "clock_gr_max_mhz": 2730,
+        "clock_mem_med_mhz": 4780.5,
+        "temp_med_c": 40.5,
+        "temp_max_c": 55,
+        "power_med_w": 16.3,
+        "power_max_w": 135.8
+      },
+      "slots": 3467,
+      "cache_mib": 3908,
+      "kv": 16384,
+      "hits": 85165,
+      "lookups": 92749,
+      "direct": 1011,
+      "routed": 93760
+    },
+    {
+      "arm": "A",
+      "exe": "13ebcf2b0a819b851c788d3034fd4324616a7075c53005c190dfa45669c6ea42",
+      "env": {
+        "STRATA_CPU_IQ_ALL_EXACT1": "1",
+        "STRATA_RTX30_SYNC_WARM": "0"
+      },
+      "warmups": [
+        {
+          "step": "warmup",
+          "total_s": 0.2958424000244122,
+          "quality": {
+            "cycle": null,
+            "passed": true,
+            "validated": true
+          },
+          "finish_reason": "stop",
+          "answer_sha256": "565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3"
+        }
+      ],
+      "steps": [
+        {
+          "step": "sequence",
+          "quality": {
+            "cycle": null,
+            "passed": true,
+            "validated": true
+          },
+          "payload_sha256": "1e25a0ed3489e17fd97da118bf7422a41af613b1115557ee3ed141cec7483835",
+          "cached_tokens": 0,
+          "repeat": 1,
+          "prompt_tokens": 49,
+          "completion_tokens": 292,
+          "reasoning_tokens": 0,
+          "prompt_per_s": 146.7,
+          "decode_per_s": 167.6,
+          "draft_accepted": 218,
+          "draft_total": 219,
+          "first_delta_s": 0.3631584999966435,
+          "total_s": 2.091898599988781,
+          "finish_reason": "stop",
+          "answer_sha16": "ac4aac48ff9202a1",
+          "answer_len": 291,
+          "tool_calls_sha16": "4f53cda18c2baa0c"
+        }
+      ],
+      "gpu": {
+        "samples_n": 15,
+        "peak_mib": 8058,
+        "clock_gr_med_mhz": 480,
+        "clock_gr_min_mhz": 210,
+        "clock_gr_max_mhz": 2730,
+        "clock_mem_med_mhz": 810,
+        "temp_med_c": 41,
+        "temp_max_c": 46,
+        "power_med_w": 13.0,
+        "power_max_w": 36.2
+      },
+      "slots": 3212,
+      "cache_mib": 3620,
+      "kv": 16384,
+      "hits": 84652,
+      "lookups": 92715,
+      "direct": 1045,
+      "routed": 93760
+    },
+    {
+      "arm": "A",
+      "exe": "13ebcf2b0a819b851c788d3034fd4324616a7075c53005c190dfa45669c6ea42",
+      "env": {
+        "STRATA_CPU_IQ_ALL_EXACT1": "1",
+        "STRATA_RTX30_SYNC_WARM": "0"
+      },
+      "warmups": [
+        {
+          "step": "warmup",
+          "total_s": 0.3352191000012681,
+          "quality": {
+            "cycle": null,
+            "passed": true,
+            "validated": true
+          },
+          "finish_reason": "stop",
+          "answer_sha256": "565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3"
+        }
+      ],
+      "steps": [
+        {
+          "step": "sequence",
+          "quality": {
+            "cycle": null,
+            "passed": true,
+            "validated": true
+          },
+          "payload_sha256": "1e25a0ed3489e17fd97da118bf7422a41af613b1115557ee3ed141cec7483835",
+          "cached_tokens": 0,
+          "repeat": 1,
+          "prompt_tokens": 49,
+          "completion_tokens": 292,
+          "reasoning_tokens": 0,
+          "prompt_per_s": 128.9,
+          "decode_per_s": 164.6,
+          "draft_accepted": 218,
+          "draft_total": 219,
+          "first_delta_s": 0.40353899999172427,
+          "total_s": 2.163744699995732,
+          "finish_reason": "stop",
+          "answer_sha16": "ac4aac48ff9202a1",
+          "answer_len": 291,
+          "tool_calls_sha16": "4f53cda18c2baa0c"
+        }
+      ],
+      "gpu": {
+        "samples_n": 15,
+        "peak_mib": 8058,
+        "clock_gr_med_mhz": 570,
+        "clock_gr_min_mhz": 210,
+        "clock_gr_max_mhz": 2730,
+        "clock_mem_med_mhz": 810,
+        "temp_med_c": 41,
+        "temp_max_c": 43,
+        "power_med_w": 16.7,
+        "power_max_w": 35.0
+      },
+      "slots": 3212,
+      "cache_mib": 3620,
+      "kv": 16384,
+      "hits": 84600,
+      "lookups": 92435,
+      "direct": 1325,
+      "routed": 93760
+    },
+    {
+      "arm": "B",
+      "exe": "13ebcf2b0a819b851c788d3034fd4324616a7075c53005c190dfa45669c6ea42",
+      "env": {
+        "STRATA_CPU_IQ_ALL_EXACT1": "1",
+        "STRATA_RTX30_SYNC_WARM": "0"
+      },
+      "warmups": [
+        {
+          "step": "warmup",
+          "total_s": 0.29393320000963286,
+          "quality": {
+            "cycle": null,
+            "passed": true,
+            "validated": true
+          },
+          "finish_reason": "stop",
+          "answer_sha256": "565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3"
+        }
+      ],
+      "steps": [
+        {
+          "step": "sequence",
+          "quality": {
+            "cycle": null,
+            "passed": true,
+            "validated": true
+          },
+          "payload_sha256": "1e25a0ed3489e17fd97da118bf7422a41af613b1115557ee3ed141cec7483835",
+          "cached_tokens": 0,
+          "repeat": 1,
+          "prompt_tokens": 49,
+          "completion_tokens": 292,
+          "reasoning_tokens": 0,
+          "prompt_per_s": 130.9,
+          "decode_per_s": 165.0,
+          "draft_accepted": 218,
+          "draft_total": 219,
+          "first_delta_s": 0.40408159999060445,
+          "total_s": 2.160766999993939,
+          "finish_reason": "stop",
+          "answer_sha16": "ac4aac48ff9202a1",
+          "answer_len": 291,
+          "tool_calls_sha16": "4f53cda18c2baa0c"
+        }
+      ],
+      "gpu": {
+        "samples_n": 15,
+        "peak_mib": 8346,
+        "clock_gr_med_mhz": 450,
+        "clock_gr_min_mhz": 210,
+        "clock_gr_max_mhz": 2730,
+        "clock_mem_med_mhz": 810,
+        "temp_med_c": 42,
+        "temp_max_c": 48,
+        "power_med_w": 15.7,
+        "power_max_w": 45.0
+      },
+      "slots": 3467,
+      "cache_mib": 3908,
+      "kv": 16384,
+      "hits": 85165,
+      "lookups": 92749,
+      "direct": 1011,
+      "routed": 93760
+    },
+    {
+      "arm": "B",
+      "exe": "13ebcf2b0a819b851c788d3034fd4324616a7075c53005c190dfa45669c6ea42",
+      "env": {
+        "STRATA_CPU_IQ_ALL_EXACT1": "1",
+        "STRATA_RTX30_SYNC_WARM": "0"
+      },
+      "warmups": [
+        {
+          "step": "warmup",
+          "total_s": 0.3153736000240315,
+          "quality": {
+            "cycle": null,
+            "passed": true,
+            "validated": true
+          },
+          "finish_reason": "stop",
+          "answer_sha256": "565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3"
+        }
+      ],
+      "steps": [
+        {
+          "step": "sequence",
+          "quality": {
+            "cycle": null,
+            "passed": true,
+            "validated": true
+          },
+          "payload_sha256": "1e25a0ed3489e17fd97da118bf7422a41af613b1115557ee3ed141cec7483835",
+          "cached_tokens": 0,
+          "repeat": 1,
+          "prompt_tokens": 49,
+          "completion_tokens": 292,
+          "reasoning_tokens": 0,
+          "prompt_per_s": 131.4,
+          "decode_per_s": 165.8,
+          "draft_accepted": 218,
+          "draft_total": 219,
+          "first_delta_s": 0.39572669999324717,
+          "total_s": 2.143610599974636,
+          "finish_reason": "stop",
+          "answer_sha16": "ac4aac48ff9202a1",
+          "answer_len": 291,
+          "tool_calls_sha16": "4f53cda18c2baa0c"
+        }
+      ],
+      "gpu": {
+        "samples_n": 15,
+        "peak_mib": 8346,
+        "clock_gr_med_mhz": 495,
+        "clock_gr_min_mhz": 210,
+        "clock_gr_max_mhz": 2730,
+        "clock_mem_med_mhz": 810,
+        "temp_med_c": 42,
+        "temp_max_c": 45,
+        "power_med_w": 24.0,
+        "power_max_w": 38.5
+      },
+      "slots": 3467,
+      "cache_mib": 3908,
+      "kv": 16384,
+      "hits": 85165,
+      "lookups": 92749,
+      "direct": 1011,
+      "routed": 93760
+    },
+    {
+      "arm": "A",
+      "exe": "13ebcf2b0a819b851c788d3034fd4324616a7075c53005c190dfa45669c6ea42",
+      "env": {
+        "STRATA_CPU_IQ_ALL_EXACT1": "1",
+        "STRATA_RTX30_SYNC_WARM": "0"
+      },
+      "warmups": [
+        {
+          "step": "warmup",
+          "total_s": 0.3311233000131324,
+          "quality": {
+            "cycle": null,
+            "passed": true,
+            "validated": true
+          },
+          "finish_reason": "stop",
+          "answer_sha256": "565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3"
+        }
+      ],
+      "steps": [
+        {
+          "step": "sequence",
+          "quality": {
+            "cycle": null,
+            "passed": true,
+            "validated": true
+          },
+          "payload_sha256": "1e25a0ed3489e17fd97da118bf7422a41af613b1115557ee3ed141cec7483835",
+          "cached_tokens": 0,
+          "repeat": 1,
+          "prompt_tokens": 49,
+          "completion_tokens": 292,
+          "reasoning_tokens": 0,
+          "prompt_per_s": 114.6,
+          "decode_per_s": 165.5,
+          "draft_accepted": 218,
+          "draft_total": 219,
+          "first_delta_s": 0.4538728999905288,
+          "total_s": 2.2047375999973156,
+          "finish_reason": "stop",
+          "answer_sha16": "ac4aac48ff9202a1",
+          "answer_len": 291,
+          "tool_calls_sha16": "4f53cda18c2baa0c"
+        }
+      ],
+      "gpu": {
+        "samples_n": 16,
+        "peak_mib": 8058,
+        "clock_gr_med_mhz": 517.5,
+        "clock_gr_min_mhz": 210,
+        "clock_gr_max_mhz": 2730,
+        "clock_mem_med_mhz": 2905.5,
+        "temp_med_c": 42.5,
+        "temp_max_c": 56,
+        "power_med_w": 20.0,
+        "power_max_w": 135.9
+      },
+      "slots": 3212,
+      "cache_mib": 3620,
+      "kv": 16384,
+      "hits": 84622,
+      "lookups": 92680,
+      "direct": 1080,
+      "routed": 93760
+    }
+  ]
+}

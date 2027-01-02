@@ -1,0 +1,310 @@
+{
+  "id": "EXP-011",
+  "base_sha": "2c2b251d6cf02d5f981d0e074efbb23d77af213d",
+  "patches": {
+    "07-wide-lora-scope.patch": "2d8cdfe13d58fddc9ef3bd583fe3e37f939144e469e9a11e2ce855b0a270324a"
+  },
+  "profile_sha256": "517e98b478374713c40c7cce3d3e8a5f501402b2f6d4e967370f42b6428e6f2f",
+  "exe_sha256": "dbe9d7de8d408a0d4a6268b46c9d9236b8ef3a442bf345840f79a4221c945287",
+  "scripts": {
+    "ab_tundra.py": "2deab1402d81d388d40724787bb2f7ff9632835d52d351d3d998db87dacc13e4",
+    "campaign.py": "2536e29dbe9eaca03ba68a11f4cc4f0a7fc8441d1ed4b04aae2c12f4e535a719",
+    "canary_quality.py": "e3118cda3e656328580212e992c38815db2c39a6486a253d1b81750b4852e685",
+    "gates.py": "95d98f4db3e5e3d643ae705453c55ed1501424462919dbc17db70a1919f6be3b"
+  },
+  "run": "EXP-011/20261231/1798746862234157400",
+  "protocol": "tundra-abba-v3",
+  "started_at": "2026-12-31T22:54:22+0300",
+  "status": "QUALITY_FAILED",
+  "gpu": "NVIDIA GeForce RTX 4060 Ti",
+  "driver": "610.88",
+  "comparison": {
+    "needle128": {
+      "A": {
+        "invalid": 2,
+        "finishes": [
+          "stop",
+          "stop"
+        ]
+      },
+      "B": {
+        "invalid": 2,
+        "finishes": [
+          "stop",
+          "stop"
+        ]
+      },
+      "status": "QUALITY_FAILED"
+    }
+  },
+  "runs": [
+    {
+      "arm": "A",
+      "load_s": 45.46,
+      "gpu": {
+        "samples_n": 42,
+        "peak_mib": 15008,
+        "clock_gr_med_mhz": 2655.0,
+        "clock_gr_min_mhz": 210,
+        "clock_gr_max_mhz": 2730,
+        "clock_mem_med_mhz": 8751.0,
+        "temp_med_c": 42.0,
+        "temp_max_c": 60,
+        "power_med_w": 35.3,
+        "power_max_w": 146.5
+      },
+      "expert_slots": 8703,
+      "kv_cells": 16384,
+      "steps": [
+        {
+          "step": "needle128",
+          "quality": {
+            "cycle": null,
+            "hits": {
+              "alpha_code": false,
+              "beta_port": false,
+              "gamma_date": false,
+              "delta_mass": false,
+              "epsilon_city": false
+            },
+            "context_ok": true,
+            "recall_score": "0/5",
+            "recall_passed": false,
+            "passed": false,
+            "validated": true
+          },
+          "payload_sha256": "aa605ad6074bfd98d705a4539138e0611ed6c685cf4ac315fde86216b00504b3",
+          "cached_tokens": 0,
+          "repeat": 1,
+          "prompt_tokens": 131045,
+          "completion_tokens": 82,
+          "reasoning_tokens": 0,
+          "prompt_per_s": 3457.0,
+          "decode_per_s": 59.7,
+          "draft_accepted": 58,
+          "draft_total": 77,
+          "first_delta_s": 38.153444899988244,
+          "total_s": 39.45495279999159,
+          "finish_reason": "stop",
+          "answer_sha16": "c50e2d2bfad68b8c",
+          "answer_len": 159,
+          "tool_calls_sha16": "4f53cda18c2baa0c"
+        }
+      ],
+      "recall_replay": {
+        "hits": {
+          "alpha_code": true,
+          "beta_port": true,
+          "gamma_date": true,
+          "delta_mass": true,
+          "epsilon_city": true
+        },
+        "context_ok": true,
+        "recall_score": "5/5",
+        "strict_json": false,
+        "recall_passed": false
+      }
+    },
+    {
+      "arm": "B",
+      "load_s": 44.39,
+      "gpu": {
+        "samples_n": 42,
+        "peak_mib": 14975,
+        "clock_gr_med_mhz": 2655.0,
+        "clock_gr_min_mhz": 210,
+        "clock_gr_max_mhz": 2745,
+        "clock_mem_med_mhz": 8751.0,
+        "temp_med_c": 41.0,
+        "temp_max_c": 62,
+        "power_med_w": 38.5,
+        "power_max_w": 148.3
+      },
+      "expert_slots": 8703,
+      "kv_cells": 16384,
+      "steps": [
+        {
+          "step": "needle128",
+          "quality": {
+            "cycle": null,
+            "hits": {
+              "alpha_code": false,
+              "beta_port": false,
+              "gamma_date": false,
+              "delta_mass": false,
+              "epsilon_city": false
+            },
+            "context_ok": true,
+            "recall_score": "0/5",
+            "recall_passed": false,
+            "passed": false,
+            "validated": true
+          },
+          "payload_sha256": "aa605ad6074bfd98d705a4539138e0611ed6c685cf4ac315fde86216b00504b3",
+          "cached_tokens": 0,
+          "repeat": 1,
+          "prompt_tokens": 131045,
+          "completion_tokens": 82,
+          "reasoning_tokens": 0,
+          "prompt_per_s": 3230.2,
+          "decode_per_s": 72.6,
+          "draft_accepted": 59,
+          "draft_total": 74,
+          "first_delta_s": 40.780069600004936,
+          "total_s": 41.86665850000281,
+          "finish_reason": "stop",
+          "answer_sha16": "c50e2d2bfad68b8c",
+          "answer_len": 159,
+          "tool_calls_sha16": "4f53cda18c2baa0c"
+        }
+      ],
+      "recall_replay": {
+        "hits": {
+          "alpha_code": true,
+          "beta_port": true,
+          "gamma_date": true,
+          "delta_mass": true,
+          "epsilon_city": true
+        },
+        "context_ok": true,
+        "recall_score": "5/5",
+        "strict_json": false,
+        "recall_passed": false
+      }
+    },
+    {
+      "arm": "B",
+      "load_s": 36.35,
+      "gpu": {
+        "samples_n": 39,
+        "peak_mib": 14911,
+        "clock_gr_med_mhz": 2715,
+        "clock_gr_min_mhz": 210,
+        "clock_gr_max_mhz": 2745,
+        "clock_mem_med_mhz": 8751,
+        "temp_med_c": 52,
+        "temp_max_c": 62,
+        "power_med_w": 95.8,
+        "power_max_w": 151.2
+      },
+      "expert_slots": 8644,
+      "kv_cells": 16384,
+      "steps": [
+        {
+          "step": "needle128",
+          "quality": {
+            "cycle": null,
+            "hits": {
+              "alpha_code": false,
+              "beta_port": false,
+              "gamma_date": false,
+              "delta_mass": false,
+              "epsilon_city": false
+            },
+            "context_ok": true,
+            "recall_score": "0/5",
+            "recall_passed": false,
+            "passed": false,
+            "validated": true
+          },
+          "payload_sha256": "aa605ad6074bfd98d705a4539138e0611ed6c685cf4ac315fde86216b00504b3",
+          "cached_tokens": 0,
+          "repeat": 1,
+          "prompt_tokens": 131045,
+          "completion_tokens": 82,
+          "reasoning_tokens": 0,
+          "prompt_per_s": 3226.8,
+          "decode_per_s": 72.2,
+          "draft_accepted": 59,
+          "draft_total": 74,
+          "first_delta_s": 40.795215099991765,
+          "total_s": 41.903716299988446,
+          "finish_reason": "stop",
+          "answer_sha16": "c50e2d2bfad68b8c",
+          "answer_len": 159,
+          "tool_calls_sha16": "4f53cda18c2baa0c"
+        }
+      ],
+      "recall_replay": {
+        "hits": {
+          "alpha_code": true,
+          "beta_port": true,
+          "gamma_date": true,
+          "delta_mass": true,
+          "epsilon_city": true
+        },
+        "context_ok": true,
+        "recall_score": "5/5",
+        "strict_json": false,
+        "recall_passed": false
+      }
+    },
+    {
+      "arm": "A",
+      "load_s": 38.37,
+      "gpu": {
+        "samples_n": 38,
+        "peak_mib": 15006,
+        "clock_gr_med_mhz": 2625.0,
+        "clock_gr_min_mhz": 210,
+        "clock_gr_max_mhz": 2730,
+        "clock_mem_med_mhz": 8751.0,
+        "temp_med_c": 42.5,
+        "temp_max_c": 61,
+        "power_med_w": 45.2,
+        "power_max_w": 147.1
+      },
+      "expert_slots": 8703,
+      "kv_cells": 16384,
+      "steps": [
+        {
+          "step": "needle128",
+          "quality": {
+            "cycle": null,
+            "hits": {
+              "alpha_code": false,
+              "beta_port": false,
+              "gamma_date": false,
+              "delta_mass": false,
+              "epsilon_city": false
+            },
+            "context_ok": true,
+            "recall_score": "0/5",
+            "recall_passed": false,
+            "passed": false,
+            "validated": true
+          },
+          "payload_sha256": "aa605ad6074bfd98d705a4539138e0611ed6c685cf4ac315fde86216b00504b3",
+          "cached_tokens": 0,
+          "repeat": 1,
+          "prompt_tokens": 131045,
+          "completion_tokens": 82,
+          "reasoning_tokens": 0,
+          "prompt_per_s": 3458.8,
+          "decode_per_s": 65.4,
+          "draft_accepted": 58,
+          "draft_total": 77,
+          "first_delta_s": 38.12990040000295,
+          "total_s": 39.32779209999717,
+          "finish_reason": "stop",
+          "answer_sha16": "c50e2d2bfad68b8c",
+          "answer_len": 159,
+          "tool_calls_sha16": "4f53cda18c2baa0c"
+        }
+      ],
+      "recall_replay": {
+        "hits": {
+          "alpha_code": true,
+          "beta_port": true,
+          "gamma_date": true,
+          "delta_mass": true,
+          "epsilon_city": true
+        },
+        "context_ok": true,
+        "recall_score": "5/5",
+        "strict_json": false,
+        "recall_passed": false
+      }
+    }
+  ]
+}

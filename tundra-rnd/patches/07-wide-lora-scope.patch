@@ -1,0 +1,28 @@
+diff --git a/engine/src/kernels/cuda/shared_expert.cu b/engine/src/kernels/cuda/shared_expert.cu
+index 7ad2dadb0..f417b49fd 100644
+--- a/engine/src/kernels/cuda/shared_expert.cu
++++ b/engine/src/kernels/cuda/shared_expert.cu
+@@ -1868,6 +1868,11 @@ void shared_expert_multi(int n_tok, const float* x, const uint16_t* x_bf16, cons
+     const bool has_loop_sh_lora = false;
+ #endif
+ #ifdef TUNDRA_WITH_LORA
++    auto check_rt_lora = [](cudaError_t ce, const char* which) {
++        if (ce != cudaSuccess) {
++            throw std::runtime_error(std::string("shared_expert_multi (") + which + "): " + cudaGetErrorString(ce));
++        }
++    };
+     const auto& rt_lora = tundra::gpu_plugins::global_lora_bank();
+     const int32_t rt_layer = static_cast<int32_t>(loop_layer);
+     const bool has_rt_sh_lora = loop_layer >= 0 && rt_lora.has_shared(rt_layer);
+@@ -1977,11 +1982,6 @@ void shared_expert_multi(int n_tok, const float* x, const uint16_t* x_bf16, cons
+     const bool has_loop_down_lora = false;
+ #endif
+ #ifdef TUNDRA_WITH_LORA
+-    auto check_rt_lora = [](cudaError_t ce, const char* which) {
+-        if (ce != cudaSuccess) {
+-            throw std::runtime_error(std::string("shared_expert_multi (") + which + "): " + cudaGetErrorString(ce));
+-        }
+-    };
+     if (has_rt_sh_lora) {
+         check_rt_lora(rt_lora.apply_f32(rt_layer, tundra::core::LoraTarget::SharedGate, x, n_embd, gate, n_ff, n_tok, cs,
+                                         tundra::gpu_plugins::LoraStreamLane::SharedAux),

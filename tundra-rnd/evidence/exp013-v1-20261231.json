@@ -1,0 +1,91 @@
+{
+  "base": "2c2b251d6cf02d5f981d0e074efbb23d77af213d",
+  "run": "EXP-013/1798747713037804900",
+  "common": [
+    "07-wide-lora-scope.patch"
+  ],
+  "candidate_patch": "08-iq4-xs-il-parity.patch",
+  "A": {
+    "exe_sha256": "dc6ed2d5797cd8810d319e289ee33488745fb2bd4657030802f5911d3649021b",
+    "args": [
+      "--pf",
+      "0,2,3,4,5,6"
+    ],
+    "gpu": {
+      "gpu": "NVIDIA GeForce RTX 4060 Ti",
+      "used_mib": 915,
+      "total_mib": 16380,
+      "driver": "610.88",
+      "clock_gr_mhz": 210,
+      "temp_c": 35,
+      "power_w": 2.56,
+      "compute_apps": [],
+      "util": 7
+    },
+    "rc": 1,
+    "failures": 888,
+    "by_type": {
+      "IQ4_XS": 888
+    },
+    "by_pf": {
+      "0": 148,
+      "2": 148,
+      "3": 148,
+      "4": 148,
+      "5": 148,
+      "6": 148
+    },
+    "log_sha256": "dd1fcb73cc3ddcdd42460133053732752d15ed82e3d9c20e27cf8417fa311f9b",
+    "passed": false
+  },
+  "B": {
+    "exe_sha256": "e10bb9669c150f3532c1f3e8c56bf5a1578edeb3053e664823ad069efa693f47",
+    "args": [
+      "--pf",
+      "0,2,3,4,5,6"
+    ],
+    "gpu": {
+      "gpu": "NVIDIA GeForce RTX 4060 Ti",
+      "used_mib": 916,
+      "total_mib": 16380,
+      "driver": "610.88",
+      "clock_gr_mhz": 930,
+      "temp_c": 37,
+      "power_w": 18.3,
+      "compute_apps": [],
+      "util": 3
+    },
+    "rc": 1,
+    "failures": 108,
+    "by_type": {
+      "IQ4_XS": 108
+    },
+    "by_pf": {
+      "0": 18,
+      "2": 18,
+      "3": 18,
+      "4": 18,
+      "5": 18,
+      "6": 18
+    },
+    "log_sha256": "07b186675694318b6d6551d90ab082b1e3f72d6d87253a2e7fc841802dc4bf65",
+    "passed": false
+  },
+  "sm86": {
+    "baseline_gate": true,
+    "candidate_gate": false,
+    "entries": 1170,
+    "spilling_before": 285,
+    "spilling_after": 285,
+    "new": 3,
+    "growth": 28,
+    "changed": 73
+  },
+  "status": "KILL",
+  "nsys_iq4_only": {
+    "raw": "nsys/20261231-224537-exp013-parity/capture.sqlite",
+    "native_mmvq_il_pf_kernel_pct": 68.14,
+    "native_mmvq_il_kernel_pct": 20.82,
+    "native_mmvq_multi_kernel_pct": 9.14
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "base": "c30b4d86bd0122eda90d9762a34ab31863e3a636",
+  "arch": "ampere",
+  "patches": {},
+  "mmvq": {
+    "baseline_gate": true,
+    "candidate_gate": true,
+    "entries": 1170,
+    "spilling_before": 285,
+    "spilling_after": 285,
+    "new": 1,
+    "growth": 11,
+    "changed": 23
+  },
+  "spillgate": {
+    "passed": true,
+    "strict_passed": false,
+    "policy": "upstream-delta",
+    "objects": 128,
+    "byte_changes": 16,
+    "byte_growth": 7,
+    "entries": 9829,
+    "products": 7,
+    "spilling": 503,
+    "modular_passed": true,
+    "modular_objects": 11,
+    "modular_entries": 168,
+    "violations": 0
+  },
+  "no_mmq_clean": 9,
+  "sha256": {
+    "CMakeCache.txt": "9ce24dd2eb66fd126d560d5e9480b5febbc51f3bc56557ce954ed732bd4420fe",
+    "build.ninja": "ae8a626e68fc7666da775bbf8376df26b8c49c4017bfd73c3faa371c9d0a41e4",
+    "modular-spills.json": "fc5de370c2979e49bc0a17e7d3d484b8fbaafc9ebd5224ceddfae3d78de22f58",
+    "spills.json": "fd5cca7dfaf5a32317a14a1e5e0726434f6664dcdc80980de36d485361cc4260",
+    "spills.md": "02e97c758c250d63a5117cff5016fc7fa959285a8519dd238a5fa8e6ad90885d",
+    "tundra-dsv41.exe": "33e1382ae8c2e02c1cd6bf830cbad01d031977c730daede0d96a2e6e38bfff03",
+    "tundra-glimmer.exe": "e6de9409a07be1a8d1918a282b8d6f6c057cb6a202014ac35e970d24c0d35118",
+    "tundra-hy4.exe": "9139dab60a24ffee0e722cd3a5dfef782e2457aa7df236b91b7437cde86bbcdf",
+    "tundra.exe": "c2d159fc7e8ebb7e273c4c6d088dfbbb752357078e0c0c7799552eae05fd9830",
+    "tundra-vision.exe": "c7da72f92fc01f907bb23f31deed61a805815855e428fc3992ea90a3c9790ee7",
+    "tundra-nemochonk.exe": "7ade978aa99e325407d6f056430243ad2303d7192fdc2f28c55f06c7a048c3ae",
+    "adapter_glimmer_nano_test.exe": "5cd39fa24daafeacd9ed5191e1a2183bdeb5a94272f525e3dc7f8d7231fef84f",
+    "adapter_qwen4_test.exe": "0ff44f281ff7c8565c291cdb5829c7f49ad57b2f57e55709b70517ab267797f2",
+    "tundra-inkling.exe": "1873e21acca21f6d8cedfc6235c85a819ded6edc383aca40b518ae8a52984124"
+  }
+}

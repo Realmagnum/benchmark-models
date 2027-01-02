@@ -1,0 +1,18 @@
+diff --git a/engine/src/kernels/cuda/native_mmvq.cu b/engine/src/kernels/cuda/native_mmvq.cu
+index a03b78f22..2decfe961 100644
+--- a/engine/src/kernels/cuda/native_mmvq.cu
++++ b/engine/src/kernels/cuda/native_mmvq.cu
+@@ -1211,7 +1211,13 @@ struct IQ4XSTraits {
+             sumi = STRATA_DP4A(r.v[j].x, u0, sumi);
+             sumi = STRATA_DP4A(r.v[j].y, u1, sumi);
+         }
++#if defined(__CUDA_ARCH__) && __CUDA_ARCH__ == 890
++        // Match iq4_xs_q8_dot, B6X and IlIQ4XS: apply the signed scale before conversion.
++        sumi *= r.ls - 32;
++        const float d = r.dw * __low2float(x[iqs / 4].ds);
++#else
+         const float d = r.d * __low2float(x[iqs / 4].ds);
++#endif
+         return d * sumi;
+     }
+ };

@@ -8,6 +8,8 @@ Rolling index актуализирован 2026-12-26. Это навигация
 
 ## С чего начать
 
+- [Tundra Ada AutoResearch, 2026-12-31 — 2027-01-01](../../tundra-rnd/EXPERIMENTS.md) — аудит 38 логов и 102 ответов, 131K recall, IQ4_XS и таблицы AD106 (#54), контрольная сборка Ampere, резидентность в #79, [сверка v0.3.1](../../tundra-rnd/RESEARCH.md) и [Windows CI / bisect](../../tundra-rnd/evidence/integration-c45443fc4.json).
+
 - [QWEN4-UD-Q4_K_XL (Dynamic v3.5) на Tundra v0.2.0 sm89 (2026-12-29)](2026-12-29_QWEN4-UD-Q4_K_XL-v35-tundra.md). 23,37 GiB шард 1 + 10,73 GiB PLE; 4 624/10 240 экспертов в VRAM (hit rate 93,4–96,9%), остальные 5 616 в RAM; 180K–240K 82,2–82,3 tok/s и 2 325–2 722 tok/s prefill, чистая генерация 8K 82,6 tok/s, агентский lookup 205–249 tok/s, r1–r6 5/6.
 - [MISTRAL5NANO — Mistral 5 Nano Preview (NemoChonk 95B-A7B, GSQ-RCO) на RTX 4060 Ti (partial, 2026-12-20)](2026-12-20_MISTRAL5NANO-intake.md). 51.66 ГБ GSQ-RCO; `--load-mode none -ub 2048 --n-cpu-moe 30`; decode 22–27 tok/s, prefill 650–670 до 64K и 151 на 122K; NIAH 3/3 до 128K; VRAM ≤15.9 ГиБ.
 - [QWEN4IQ4 — первичный запуск и 250K retrieval (partial)](2026-12-05_QWEN4IQ4-intake.md).

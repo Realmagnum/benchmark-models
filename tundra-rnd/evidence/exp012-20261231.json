@@ -1,0 +1,310 @@
+{
+  "id": "EXP-012",
+  "base_sha": "2c2b251d6cf02d5f981d0e074efbb23d77af213d",
+  "patches": {
+    "07-wide-lora-scope.patch": "2d8cdfe13d58fddc9ef3bd583fe3e37f939144e469e9a11e2ce855b0a270324a"
+  },
+  "profile_sha256": "517e98b478374713c40c7cce3d3e8a5f501402b2f6d4e967370f42b6428e6f2f",
+  "exe_sha256": "dbe9d7de8d408a0d4a6268b46c9d9236b8ef3a442bf345840f79a4221c945287",
+  "scripts": {
+    "ab_tundra.py": "a0eb0cdd37d3ed49b274ea77fdfdde6d44f106c8c4a035bd58ab0c843bd27178",
+    "campaign.py": "d54c3ff273fac1eaa3835ea0604e07bedf11451816d6e6beca68827747577359",
+    "canary_quality.py": "4960190b14be96fb8c74534b961abc10ac5d653f543a0553eeafbebe8069871e",
+    "gates.py": "95d98f4db3e5e3d643ae705453c55ed1501424462919dbc17db70a1919f6be3b"
+  },
+  "run": "EXP-012/20261231/1798747229793098800",
+  "protocol": "tundra-abba-v3",
+  "started_at": "2026-12-31T23:00:30+0300",
+  "status": "MEASURED",
+  "gpu": "NVIDIA GeForce RTX 4060 Ti",
+  "driver": "610.88",
+  "comparison": {
+    "sequence": {
+      "A": {
+        "wall": {
+          "vals": [
+            4.2,
+            4.54
+          ],
+          "med": 4.37,
+          "mad": 0.173,
+          "mad_pct": 3.96,
+          "cv_pct": 5.88
+        },
+        "validated": true,
+        "pp_vals": [
+          41.0,
+          48.4
+        ],
+        "pp_med": 44.7,
+        "pp_mad": 3.7,
+        "pp_mad_pct": 8.28,
+        "pp_cv_pct": 12.27,
+        "tg_vals": [
+          97.7,
+          82.9
+        ],
+        "tg_med": 90.3,
+        "tg_mad": 7.4,
+        "tg_mad_pct": 8.19,
+        "tg_cv_pct": 12.15,
+        "ttft_vals": [
+          1.23,
+          1.07
+        ],
+        "ttft_med": 1.15,
+        "ttft_mad": 0.081,
+        "answer_shas": [
+          "ac4aac48ff9202a1",
+          "ac4aac48ff9202a1"
+        ],
+        "tool_shas": [
+          "4f53cda18c2baa0c",
+          "4f53cda18c2baa0c"
+        ],
+        "finishes": [
+          "stop",
+          "stop"
+        ]
+      },
+      "B": {
+        "wall": {
+          "vals": [
+            3.92,
+            3.8
+          ],
+          "med": 3.86,
+          "mad": 0.063,
+          "mad_pct": 1.63,
+          "cv_pct": 2.41
+        },
+        "validated": true,
+        "pp_vals": [
+          50.9,
+          47.0
+        ],
+        "pp_med": 48.95,
+        "pp_mad": 1.95,
+        "pp_mad_pct": 3.98,
+        "pp_cv_pct": 5.91,
+        "tg_vals": [
+          98.9,
+          106.5
+        ],
+        "tg_med": 102.7,
+        "tg_mad": 3.8,
+        "tg_mad_pct": 3.7,
+        "tg_cv_pct": 5.49,
+        "ttft_vals": [
+          1.05,
+          1.09
+        ],
+        "ttft_med": 1.07,
+        "ttft_mad": 0.021,
+        "answer_shas": [
+          "ac4aac48ff9202a1",
+          "ac4aac48ff9202a1"
+        ],
+        "tool_shas": [
+          "4f53cda18c2baa0c",
+          "4f53cda18c2baa0c"
+        ],
+        "finishes": [
+          "stop",
+          "stop"
+        ]
+      },
+      "status": "INCONCLUSIVE",
+      "delta_B_vs_A": {
+        "wall_pct": -11.67,
+        "wall_threshold_pct": 7.92,
+        "validated": true,
+        "pp_pct": 9.51,
+        "pp_noise_floor_pct": 16.56,
+        "pp_verdict": "neutral_or_noise",
+        "tg_pct": 13.73,
+        "tg_noise_floor_pct": 16.38,
+        "tg_verdict": "neutral_or_noise",
+        "exact_output_parity": true
+      }
+    }
+  },
+  "runs": [
+    {
+      "arm": "A",
+      "load_s": 36.91,
+      "gpu": {
+        "samples_n": 21,
+        "peak_mib": 8682,
+        "clock_gr_med_mhz": 225,
+        "clock_gr_min_mhz": 210,
+        "clock_gr_max_mhz": 2745,
+        "clock_mem_med_mhz": 810,
+        "temp_med_c": 38,
+        "temp_max_c": 49,
+        "power_med_w": 15.0,
+        "power_max_w": 79.8
+      },
+      "expert_slots": 3212,
+      "kv_cells": 16384,
+      "steps": [
+        {
+          "step": "sequence",
+          "quality": {
+            "cycle": null,
+            "passed": true,
+            "validated": true
+          },
+          "payload_sha256": "1e25a0ed3489e17fd97da118bf7422a41af613b1115557ee3ed141cec7483835",
+          "cached_tokens": 0,
+          "repeat": 1,
+          "prompt_tokens": 49,
+          "completion_tokens": 292,
+          "reasoning_tokens": 0,
+          "prompt_per_s": 41.0,
+          "decode_per_s": 97.7,
+          "draft_accepted": 218,
+          "draft_total": 219,
+          "first_delta_s": 1.2317223999998532,
+          "total_s": 4.197678399999859,
+          "finish_reason": "stop",
+          "answer_sha16": "ac4aac48ff9202a1",
+          "answer_len": 291,
+          "tool_calls_sha16": "4f53cda18c2baa0c"
+        }
+      ]
+    },
+    {
+      "arm": "B",
+      "load_s": 40.37,
+      "gpu": {
+        "samples_n": 22,
+        "peak_mib": 8682,
+        "clock_gr_med_mhz": 322.5,
+        "clock_gr_min_mhz": 210,
+        "clock_gr_max_mhz": 2730,
+        "clock_mem_med_mhz": 2905.5,
+        "temp_med_c": 38.0,
+        "temp_max_c": 43,
+        "power_med_w": 14.4,
+        "power_max_w": 53.7
+      },
+      "expert_slots": 3212,
+      "kv_cells": 16384,
+      "steps": [
+        {
+          "step": "sequence",
+          "quality": {
+            "cycle": null,
+            "passed": true,
+            "validated": true
+          },
+          "payload_sha256": "1e25a0ed3489e17fd97da118bf7422a41af613b1115557ee3ed141cec7483835",
+          "cached_tokens": 0,
+          "repeat": 1,
+          "prompt_tokens": 49,
+          "completion_tokens": 292,
+          "reasoning_tokens": 0,
+          "prompt_per_s": 50.9,
+          "decode_per_s": 98.9,
+          "draft_accepted": 218,
+          "draft_total": 219,
+          "first_delta_s": 1.053258599989931,
+          "total_s": 3.9246374999929685,
+          "finish_reason": "stop",
+          "answer_sha16": "ac4aac48ff9202a1",
+          "answer_len": 291,
+          "tool_calls_sha16": "4f53cda18c2baa0c"
+        }
+      ]
+    },
+    {
+      "arm": "B",
+      "load_s": 40.34,
+      "gpu": {
+        "samples_n": 22,
+        "peak_mib": 8682,
+        "clock_gr_med_mhz": 337.5,
+        "clock_gr_min_mhz": 210,
+        "clock_gr_max_mhz": 2730,
+        "clock_mem_med_mhz": 810.0,
+        "temp_med_c": 39.0,
+        "temp_max_c": 47,
+        "power_med_w": 9.9,
+        "power_max_w": 66.3
+      },
+      "expert_slots": 3212,
+      "kv_cells": 16384,
+      "steps": [
+        {
+          "step": "sequence",
+          "quality": {
+            "cycle": null,
+            "passed": true,
+            "validated": true
+          },
+          "payload_sha256": "1e25a0ed3489e17fd97da118bf7422a41af613b1115557ee3ed141cec7483835",
+          "cached_tokens": 0,
+          "repeat": 1,
+          "prompt_tokens": 49,
+          "completion_tokens": 292,
+          "reasoning_tokens": 0,
+          "prompt_per_s": 47.0,
+          "decode_per_s": 106.5,
+          "draft_accepted": 218,
+          "draft_total": 219,
+          "first_delta_s": 1.0947087999957148,
+          "total_s": 3.7989348999981303,
+          "finish_reason": "stop",
+          "answer_sha16": "ac4aac48ff9202a1",
+          "answer_len": 291,
+          "tool_calls_sha16": "4f53cda18c2baa0c"
+        }
+      ]
+    },
+    {
+      "arm": "A",
+      "load_s": 42.39,
+      "gpu": {
+        "samples_n": 24,
+        "peak_mib": 8682,
+        "clock_gr_med_mhz": 210.0,
+        "clock_gr_min_mhz": 210,
+        "clock_gr_max_mhz": 2730,
+        "clock_mem_med_mhz": 405.0,
+        "temp_med_c": 39.0,
+        "temp_max_c": 50,
+        "power_med_w": 7.1,
+        "power_max_w": 96.3
+      },
+      "expert_slots": 3212,
+      "kv_cells": 16384,
+      "steps": [
+        {
+          "step": "sequence",
+          "quality": {
+            "cycle": null,
+            "passed": true,
+            "validated": true
+          },
+          "payload_sha256": "1e25a0ed3489e17fd97da118bf7422a41af613b1115557ee3ed141cec7483835",
+          "cached_tokens": 0,
+          "repeat": 1,
+          "prompt_tokens": 49,
+          "completion_tokens": 292,
+          "reasoning_tokens": 0,
+          "prompt_per_s": 48.4,
+          "decode_per_s": 82.9,
+          "draft_accepted": 218,
+          "draft_total": 219,
+          "first_delta_s": 1.069276499998523,
+          "total_s": 4.54410879999341,
+          "finish_reason": "stop",
+          "answer_sha16": "ac4aac48ff9202a1",
+          "answer_len": 291,
+          "tool_calls_sha16": "4f53cda18c2baa0c"
+        }
+      ]
+    }
+  ]
+}

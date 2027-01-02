@@ -1,0 +1,28 @@
+{
+  "base": "9930b1f240b46ad2803916000a61415510615d35",
+  "arch": "ada",
+  "patches": {
+    "07-wide-lora-scope.patch": "2d8cdfe13d58fddc9ef3bd583fe3e37f939144e469e9a11e2ce855b0a270324a"
+  },
+  "cpu_passed": [
+    "nv_defaults_test",
+    "adapt_fetch_default_test",
+    "rtx30_switch_test",
+    "rtx30_firstuse_test"
+  ],
+  "no_mmq_clean": 6,
+  "sha256": {
+    "CMakeCache.txt": "3ad16279dcafb06c11b217c09a3b0c4b5b9cca765664fbf690045f9ed7fa2b51",
+    "build.ninja": "0ff9281ddcb92136bfa159b4de488f4a8f7e4eb307685fc98c3bb95705d24c37",
+    "cudart64_12.dll": "c2c9a9c22a9bcba90e261825968836787b331038047a26770cffb7a583c28344",
+    "cublas64_12.dll": "9513540e4ec4c51ee9e7304138c2cc255c29a8c181f9e80c38efa25738becd99",
+    "cublasLt64_12.dll": "b199d1ff892a81b7fd3d57ba1781549609b41500b36008fef326038393ad46c7",
+    "VCOMP140.DLL": "55aba23cdcd6484fbb06f4155b8ca75adfce7a881f10afd0c49457165e677164",
+    "rtx30_switch_test.exe": "015d9173ea70fc22f31024d9c34ea9fd4802883f11a368d307840de5236f852e",
+    "rtx30_firstuse_test.exe": "5775743854b0ced585f582279da9fea408e550552789bd1eddb3a2f0d8c3a4bc",
+    "nv_defaults_test.exe": "e2afb8e0cb035542eb5aa2b366aa08412c58bdaaf48bc28dc2d86bd6c2c4efe8",
+    "adapt_fetch_default_test.exe": "f02a594cc9aaf0fed27585a8e033525ee59c78ceb2024d084a4341d0c5b12609",
+    "mmvq_il_parity.exe": "67f86f293fb44b0e5d8b83e3b800557e19d699a45feb679988ea339a3ec4ccf6",
+    "strata.exe": "59ed9655a8c6a3fe14cce7d026c581f071d8bdd816f15cf9c3f0d01b31df71bb"
+  }
+}

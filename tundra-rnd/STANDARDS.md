@@ -41,14 +41,14 @@ python -m pytest terminal/tests/terminal terminal/serve/
 - [ ] `python tools/check_no_mmq.py <binary>` на каждом собранном бинарнике → `CLEAN`.
 - [ ] Для правок CUDA-ядер: `mmvq_il_parity.exe` / профильный тест паритета.
 
-## 4. Протокол бенчмаркинга (`scripts/ab_tundra.py`, `tundra-abba-v2`)
+## 4. Протокол бенчмаркинга (`scripts/ab_tundra.py`, `tundra-abba-v3`, исторические прогоны — v2)
 
 - [ ] **A** = точный `upstream/main` SHA, **B** = кандидат поверх этого же SHA. Зафиксированы SHA-256 обоих бинарников.
 - [ ] Повторная последовательность **A-B-B-A в один день** при идентичных условиях.
 - [ ] GPU до и после каждого прогона свободна (выгружены `llama-swap` и любые модели).
 - [ ] Чистое окружение (срезаны все сторонние `STRATA_*`, `CUDA_MODULE_LOADING`, `GGML_*`) + изолированный `STRATA_DRAFT_COSTS_DIR` на каждый запуск.
 - [ ] Зафиксирована телеметрия GPU (`clocks.gr`, `clocks.mem`, `temperature.gpu`, `power.draw`, `peak_mib`) и при возможности `--lock-clocks`.
-- [ ] Разделены cold load (1-й запрос) и warm запросы.
+- [ ] Разделены cold load (до health), прогрев и warm запросы. Проверены `STRATA_MANIFEST`, фактические флаги, сопоставимость токенов, слоты экспертов и `total_s`.
 - [ ] Расчёт через **`median ± MAD`** и робастный CV (`cv_pct`). Проходной порог для speed-PR: прирост **`>= +2.0%` И `>= 2.0 × MAD%`** без регрессии на других шагах.
 - [ ] Проверены паритет ответов (`answer_sha16`, `tool_calls_sha16`) и `finish_reason`.
 - [ ] Для Tier 3 (численно-неточные изменения и дефолты): прогон `scripts/canary_quality.py` (smoke parity + loop detector + 5-needle 128K recall).

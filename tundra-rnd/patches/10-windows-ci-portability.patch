@@ -1,0 +1,26 @@
+diff --git a/downstream/ci/test_assets.py b/downstream/ci/test_assets.py
+index deedd36b3..649174dd1 100644
+--- a/downstream/ci/test_assets.py
++++ b/downstream/ci/test_assets.py
+@@ -181,7 +181,7 @@ def test_nightly_workflow_and_docker_smoke(tmp_path):
+     subprocess.run(["bash", "-n", str(script)], check=True)
+     archive = tmp_path / "tundra-0.3.0-linux-x86_64-cuda12.8.tar.gz"
+     archive.write_bytes(b"")
+-    done = subprocess.run([str(script), str(archive), "--dry-run"], check=True, capture_output=True, text=True)
++    done = subprocess.run(["bash", script.as_posix(), archive.as_posix(), "--dry-run"], check=True, capture_output=True, text=True)
+     assert "DRY RUN: docker run" in done.stdout
+     assert "nvidia/cuda:12.8.1-runtime-ubuntu22.04" in done.stdout
+     script_text = script.read_text(encoding="utf-8")
+diff --git a/downstream/ci/test_modular_cmake.py b/downstream/ci/test_modular_cmake.py
+index cc74030b8..60df57abf 100644
+--- a/downstream/ci/test_modular_cmake.py
++++ b/downstream/ci/test_modular_cmake.py
+@@ -187,7 +187,7 @@ def test_ampere_closure_and_gate_wiring(tmp_path):
+     gate = [line for line in run("ninja", "-C", build, "-t", "commands", "SpillGate").splitlines()
+             if "modular_spills.py" in line]
+     assert len(gate) == 1
+-    for part in ("--cuobjdump /cuda/bin/cuobjdump", "--arch 86-real", f"--source {engine}",
++    for part in ("--cuobjdump /cuda/bin/cuobjdump", "--arch 86-real", f"--source {engine.as_posix()}",
+                  "tundra_core", "plugin_registry", "core_cli_test", "plugin_registry_test"):
+         assert part in gate[0], part
+     assert "--report-stack-frames" not in gate[0]

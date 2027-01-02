@@ -1,0 +1,298 @@
+{
+  "base": "2c2b251d6cf02d5f981d0e074efbb23d77af213d",
+  "run": "EXP-025/1798788948495293700",
+  "common": [
+    "07-wide-lora-scope.patch"
+  ],
+  "candidate_patch": null,
+  "patch_sha256": {
+    "07-wide-lora-scope.patch": "2d8cdfe13d58fddc9ef3bd583fe3e37f939144e469e9a11e2ce855b0a270324a"
+  },
+  "A": {
+    "exe_sha256": "dc6ed2d5797cd8810d319e289ee33488745fb2bd4657030802f5911d3649021b",
+    "args": [
+      "--pf",
+      "0,2,3,4,5,6"
+    ],
+    "gpu": {
+      "gpu": "NVIDIA GeForce RTX 4060 Ti",
+      "used_mib": 789,
+      "total_mib": 16380,
+      "driver": "610.88",
+      "clock_gr_mhz": 210,
+      "temp_c": 36,
+      "power_w": 2.25,
+      "compute_apps": [],
+      "util": 0
+    },
+    "env": {},
+    "rc": 1,
+    "failures": 888,
+    "by_type": {
+      "IQ4_XS": 888
+    },
+    "by_pf": {
+      "0": 148,
+      "2": 148,
+      "3": 148,
+      "4": 148,
+      "5": 148,
+      "6": 148
+    },
+    "log_sha256": "dd1fcb73cc3ddcdd42460133053732752d15ed82e3d9c20e27cf8417fa311f9b",
+    "by_t": {
+      "2": 108,
+      "3": 126,
+      "4": 126,
+      "5": 132,
+      "6": 132,
+      "7": 132,
+      "8": 132
+    },
+    "passed": false
+  },
+  "B": {
+    "exe_sha256": "dc6ed2d5797cd8810d319e289ee33488745fb2bd4657030802f5911d3649021b",
+    "args": [
+      "--pf",
+      "0,2,3,4,5,6"
+    ],
+    "gpu": {
+      "gpu": "NVIDIA GeForce RTX 4060 Ti",
+      "used_mib": 789,
+      "total_mib": 16380,
+      "driver": "610.88",
+      "clock_gr_mhz": 1095,
+      "temp_c": 37,
+      "power_w": 24.86,
+      "compute_apps": [],
+      "util": 0
+    },
+    "env": {
+      "STRATA_B6_MMVQ_ROWS": "1"
+    },
+    "rc": 0,
+    "failures": 0,
+    "by_type": {},
+    "by_pf": {},
+    "log_sha256": "14e08b29f1f1c7346fe7fd5dcd4e1526fe2fb1a30140573b9a8755d9a0091fe1",
+    "by_t": {},
+    "passed": true
+  },
+  "bench": {
+    "exe_sha256": "dc6ed2d5797cd8810d319e289ee33488745fb2bd4657030802f5911d3649021b",
+    "args": [
+      "--bench",
+      "--emit-table",
+      "--rounds",
+      "3",
+      "--pf",
+      "0,2,3,4,5,6"
+    ],
+    "gpu": {
+      "gpu": "NVIDIA GeForce RTX 4060 Ti",
+      "used_mib": 783,
+      "total_mib": 16380,
+      "driver": "610.88",
+      "clock_gr_mhz": 900,
+      "temp_c": 38,
+      "power_w": 19.52,
+      "compute_apps": [],
+      "util": 0
+    },
+    "env": {
+      "STRATA_B6_MMVQ_ROWS": "1"
+    },
+    "rc": 0,
+    "failures": 0,
+    "by_type": {},
+    "by_pf": {},
+    "log_sha256": "f3788bd3ae95be9d995a7b8edc9a673056ab884b0b7bba6073bc3e38e827ee36",
+    "by_t": {},
+    "passed": true,
+    "cells": 768
+  },
+  "unpadded": {
+    "base": "2c2b251d6cf02d5f981d0e074efbb23d77af213d",
+    "run": "EXP-025/1798789550318437100",
+    "common": [
+      "07-wide-lora-scope.patch"
+    ],
+    "candidate_patch": null,
+    "patch_sha256": {
+      "07-wide-lora-scope.patch": "2d8cdfe13d58fddc9ef3bd583fe3e37f939144e469e9a11e2ce855b0a270324a"
+    },
+    "trace": {
+      "exe_sha256": "dc6ed2d5797cd8810d319e289ee33488745fb2bd4657030802f5911d3649021b",
+      "args": [
+        "--pf",
+        "0,2,3,4,5,6"
+      ],
+      "env": {
+        "STRATA_B6_MMVQ_ROWS": "1",
+        "STRATA_IL_PAD": "0"
+      },
+      "gpu": {
+        "gpu": "NVIDIA GeForce RTX 4060 Ti",
+        "used_mib": 783,
+        "total_mib": 16380,
+        "driver": "610.88",
+        "clock_gr_mhz": 210,
+        "temp_c": 37,
+        "power_w": 4.23,
+        "compute_apps": [],
+        "util": 9
+      },
+      "trace": "nsys/1798789550318437100-exp025-unpadded",
+      "parity": {
+        "exe_sha256": "dc6ed2d5797cd8810d319e289ee33488745fb2bd4657030802f5911d3649021b",
+        "args": [
+          "--pf",
+          "0,2,3,4,5,6"
+        ],
+        "gpu": {
+          "gpu": "NVIDIA GeForce RTX 4060 Ti",
+          "used_mib": 783,
+          "total_mib": 16380,
+          "driver": "610.88",
+          "clock_gr_mhz": 210,
+          "temp_c": 37,
+          "power_w": 4.23,
+          "compute_apps": [],
+          "util": 9
+        },
+        "env": {
+          "STRATA_B6_MMVQ_ROWS": "1",
+          "STRATA_IL_PAD": "0"
+        },
+        "rc": 0,
+        "failures": 0,
+        "by_type": {},
+        "by_pf": {},
+        "log_sha256": "14e08b29f1f1c7346fe7fd5dcd4e1526fe2fb1a30140573b9a8755d9a0091fe1",
+        "by_t": {},
+        "passed": true
+      },
+      "b6_iq4_xs": {
+        "2": 42,
+        "3": 24,
+        "4": 24,
+        "5": 18,
+        "6": 18,
+        "7": 18,
+        "8": 18
+      },
+      "t5_iq4_xs": {
+        "r1_pf0": 6,
+        "r1_pf2": 6,
+        "r1_pf3": 6,
+        "r1_pf4": 6,
+        "r1_pf5": 6,
+        "r1_pf6": 6,
+        "r2_pf0": 16,
+        "r2_pf2": 16,
+        "r2_pf3": 16,
+        "r2_pf4": 16,
+        "r2_pf5": 16,
+        "r2_pf6": 16
+      },
+      "padded_t5": 0,
+      "ad102": 0,
+      "log_sha256": "318cbe7e77724d5f7f2c70d3cddc7e1d770f82445f49975823a2f9a6958f4980",
+      "sqlite_sha256": "902357248f48386d9a4607d3a5057090d99ff0d3e04eaed85eeb247af410ef23",
+      "passed": true
+    }
+  },
+  "table_review": {
+    "run": "EXP-025/1798788948495293700",
+    "base": "2c2b251d6cf02d5f981d0e074efbb23d77af213d",
+    "patch54_sha256": "b530eaf1b7465de5101a740849d1dcc4176f8b6aec6c48d662112e99fe548fe6",
+    "bench_sha256": "f3788bd3ae95be9d995a7b8edc9a673056ab884b0b7bba6073bc3e38e827ee36",
+    "groups": {
+      "kIlRows_89": {
+        "IQ4_XS": {
+          "observed": 15,
+          "rows": "101001100012000",
+          "different_from_main": 12,
+          "different_from_pr54": 12
+        },
+        "Q4_K": {
+          "observed": 12,
+          "rows": "2021-1011-2011-",
+          "different_from_main": 4,
+          "different_from_pr54": 2
+        },
+        "Q5_K": {
+          "observed": 15,
+          "rows": "000001011010112",
+          "different_from_main": 6,
+          "different_from_pr54": 4
+        },
+        "Q6_K": {
+          "observed": 15,
+          "rows": "000001000000111",
+          "different_from_main": 3,
+          "different_from_pr54": 2
+        },
+        "Q3_K": {
+          "observed": 15,
+          "rows": "111112112221222",
+          "different_from_main": 10,
+          "different_from_pr54": 8
+        }
+      },
+      "kIlRows58_89": {
+        "IQ4_XS": {
+          "observed": 20,
+          "rows": "10422404420111101111",
+          "different_from_main": 8,
+          "different_from_pr54": 8
+        },
+        "Q4_K": {
+          "observed": 16,
+          "rows": "2012-2042-2224-4142-",
+          "different_from_main": 8,
+          "different_from_pr54": 4
+        },
+        "Q5_K": {
+          "observed": 20,
+          "rows": "00422404424044201422",
+          "different_from_main": 5,
+          "different_from_pr54": 6
+        },
+        "Q6_K": {
+          "observed": 20,
+          "rows": "20111104440024211412",
+          "different_from_main": 11,
+          "different_from_pr54": 5
+        },
+        "Q3_K": {
+          "observed": 20,
+          "rows": "12222021114244442444",
+          "different_from_main": 8,
+          "different_from_pr54": 2
+        }
+      }
+    },
+    "q3_k_t1_us": {
+      "10240": {
+        "native": 49.6,
+        "rows1_pf0": 45.9,
+        "min": 45.0,
+        "max": 48.1
+      },
+      "12288": {
+        "native": 59.5,
+        "rows1_pf0": 52.9,
+        "min": 52.7,
+        "max": 52.9
+      },
+      "6144": {
+        "native": 31.0,
+        "rows1_pf0": 28.1,
+        "min": 28.0,
+        "max": 28.3
+      }
+    }
+  }
+}

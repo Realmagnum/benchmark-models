@@ -67,17 +67,23 @@ FILLER_PARAGRAPH = (
 )
 
 
-def detect_repetition_loop(text: str, min_block: int = 32, repeats: int = 4) -> bool:
-    """Detect degenerate tail repetition loops (e.g., Issue #29 finish_reason=length loops)."""
-    s = (text or "").strip()
-    if len(s) < min_block * repeats:
-        return False
-    tail = s[-(min_block * repeats * 2):]
-    for block_len in range(min_block, min(256, len(tail) // repeats) + 1, 8):
-        chunk = tail[-block_len:]
-        if tail.count(chunk) >= repeats:
-            return True
-    return False
+def tail_cycle(text: str, repeats: int = 4) -> dict | None:
+    """Exact adjacent cycles, including a cutoff part way through a JSON string."""
+    tail = (text or "").strip()[-32768:]
+    for period in range(1, min(2048, len(tail) // repeats) + 1):
+        unit = tail[-period:]
+        if unit != tail[-2 * period:-period]:
+            continue
+        copies = 2
+        while tail[-(copies + 1) * period:-copies * period] == unit:
+            copies += 1
+        if copies >= repeats and copies * period >= 128:
+            return {"period_chars": period, "copies": copies}
+    return None
+
+
+def detect_repetition_loop(text: str) -> bool:
+    return tail_cycle(text) is not None
 
 
 def chat_complete(base_url: str, model: str, prompt: str, max_tokens: int, timeout_s: int) -> dict:
@@ -87,6 +93,7 @@ def chat_complete(base_url: str, model: str, prompt: str, max_tokens: int, timeo
         "temperature": 0.0,
         "top_p": 1.0,
         "seed": 42,
+        "reasoning_effort": "off",
         "max_tokens": max_tokens,
         "stream": False,
     }
@@ -117,10 +124,7 @@ def chat_complete(base_url: str, model: str, prompt: str, max_tokens: int, timeo
     }
 
 
-def build_haystack(target_tokens: int) -> str:
-    # Approximate ~4 chars per token for English prose filler
-    target_chars = max(4000, int(target_tokens * 3.8))
-    n_paras = max(20, target_chars // len(FILLER_PARAGRAPH))
+def build_haystack(n_paras: int) -> str:
     depths = [0.10, 0.30, 0.50, 0.70, 0.90]
     insert_at = {int(n_paras * d): NEEDLES[i][2] for i, d in enumerate(depths)}
 
@@ -131,9 +135,26 @@ def build_haystack(target_tokens: int) -> str:
         parts.append(f"[{idx:05d}] {FILLER_PARAGRAPH}")
     parts.append(
         "\nQUESTION: Extract all 5 sector facts from the archive above and return ONLY a JSON object with keys "
-        '"alpha_code", "beta_port", "gamma_date", "delta_mass", "epsilon_city".\n'
+        '"alpha_code", "beta_port", "gamma_date", "delta_mass", "epsilon_city". Include the mass unit. '
+        'No Markdown or code fences. Start with { and end with }.\n'
     )
     return "".join(parts)
+
+
+def needle_payload(base_url, model, target_tokens, timeout_s):
+    # Use the actual chat template and tokenizer, including native Strata packs.
+    rows = 100
+    for _ in range(5):
+        payload = {"model": model, "messages": [{"role": "user", "content": build_haystack(rows)}],
+                   "temperature": 0, "seed": 42, "reasoning_effort": "off", "max_tokens": 512}
+        req = urllib.request.Request(base_url.rstrip('/') + '/tokenize', data=json.dumps(payload).encode(),
+                                     headers={'Content-Type': 'application/json'})
+        with urllib.request.urlopen(req, timeout=timeout_s) as response:
+            count = json.load(response)['count']
+        if abs(count - target_tokens) <= target_tokens * 0.01:
+            return payload
+        rows = max(20, round(rows * target_tokens / count))
+    raise ValueError(f'Cannot calibrate {target_tokens} prompt tokens; last count {count}')
 
 
 def run_smoke(base_url: str, model: str, timeout_s: int) -> list:
@@ -145,13 +166,13 @@ def run_smoke(base_url: str, model: str, timeout_s: int) -> list:
         ok = res["finish_reason"] == "stop" and bool(ans.strip()) and not loop
         if item.get("expect_json"):
             try:
-                clean = re.sub(r"^```(?:json)?\s*|\s*```$", "", ans.strip())
-                parsed = json.loads(clean)
-                ok = ok and isinstance(parsed, dict) and parsed.get("ampere_first") is True
+                parsed = json.loads(ans)
+                ok = (ok and isinstance(parsed, dict) and set(parsed) == {'engine', 'arch', 'ports', 'ampere_first'}
+                      and parsed['ampere_first'] is True and parsed['ports'] == [8080, 8081, 8082])
             except Exception:
                 ok = False
         if item.get("expect_substr"):
-            ok = ok and (item["expect_substr"] in ans)
+            ok = ok and ans.rstrip().endswith('FINAL: ' + item['expect_substr'])
         rows.append({
             "id": item["id"],
             "ok": ok,
@@ -165,14 +186,36 @@ def run_smoke(base_url: str, model: str, timeout_s: int) -> list:
     return rows
 
 
-def run_needles(base_url: str, model: str, target_tokens: int, timeout_s: int) -> dict:
-    prompt = build_haystack(target_tokens)
-    res = chat_complete(base_url, model, prompt, max_tokens=256, timeout_s=timeout_s)
-    ans = res["content"]
-    hits = {}
-    for key, expected, _ in NEEDLES:
-        hits[key] = expected.lower() in ans.lower()
+def unique_keys(items):
+    result = dict(items)
+    if len(result) != len(items):
+        raise ValueError('Duplicate JSON keys')
+    return result
+
+
+def score_needles(ans, actual, target_tokens, finish):
+    # Measure retrieval independently of strict JSON compliance. Only a single
+    # complete fence can be removed for diagnostics, never for a passing result.
+    fenced = re.fullmatch(r'```(?:json)?\s*(\{.*\})\s*```', ans.strip(), re.DOTALL | re.I)
+    try:
+        parsed = json.loads(fenced[1] if fenced else ans, object_pairs_hook=unique_keys)
+    except ValueError:
+        parsed = None
+    hits = {key: isinstance(parsed, dict) and str(parsed.get(key)) == expected
+            for key, expected, _ in NEEDLES}
     score = sum(1 for v in hits.values() if v)
+    context_ok = isinstance(actual, int) and abs(actual - target_tokens) <= target_tokens * 0.01
+    strict = not fenced and isinstance(parsed, dict) and set(parsed) == set(hits)
+    return {"hits": hits, "context_ok": context_ok, "recall_score": f"{score}/{len(NEEDLES)}",
+            "strict_json": strict,
+            "recall_passed": context_ok and all(hits.values()) and strict and finish == 'stop'
+            and not detect_repetition_loop(ans)}
+
+
+def run_needles(base_url: str, model: str, target_tokens: int, timeout_s: int) -> dict:
+    payload = needle_payload(base_url, model, target_tokens, timeout_s)
+    res = chat_complete(base_url, model, payload['messages'][0]['content'], max_tokens=512, timeout_s=timeout_s)
+    ans = res["content"]
     return {
         "target_context_tokens": target_tokens,
         "actual_prompt_tokens": res["prompt_tokens"],
@@ -182,9 +225,7 @@ def run_needles(base_url: str, model: str, target_tokens: int, timeout_s: int) -
         "prompt_per_s": res["prompt_per_s"],
         "decode_per_s": res["decode_per_s"],
         "wall_s": res["wall_s"],
-        "recall_score": f"{score}/{len(NEEDLES)}",
-        "recall_passed": score == len(NEEDLES) and res["finish_reason"] == "stop",
-        "hits": hits,
+        **score_needles(ans, res['prompt_tokens'], target_tokens, res['finish_reason']),
         "answer_sha16": hashlib.sha256(ans.encode("utf-8")).hexdigest()[:16],
     }
 
@@ -200,7 +241,7 @@ def main():
     args = ap.parse_args()
 
     report = {
-        "protocol_id": "tundra-canary-v1",
+        "protocol_id": "tundra-canary-v2",
         "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "base_url": args.base_url,
         "model": args.model,

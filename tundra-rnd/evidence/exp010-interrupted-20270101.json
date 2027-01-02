@@ -1,0 +1,46 @@
+{
+  "run": "EXP-010/20270101/1798788758287773900",
+  "base": "2c2b251d6cf02d5f981d0e074efbb23d77af213d",
+  "exe_sha256": "dbe9d7de8d408a0d4a6268b46c9d9236b8ef3a442bf345840f79a4221c945287",
+  "status": "INVALID_SMOKE",
+  "manifest_sha256": "51bc3beb7811c5994d8af35031a17ea4e6f4bc2df06eeca71f23a81625e068b2",
+  "interrupted_sha256": "fed64a3ce1b0bf3184effecf733c55f9411535bff923764fb1ecc21fa54a4890",
+  "arms": [
+    {
+      "tag": "run-01-A",
+      "slots": 8649,
+      "warmup_finish": "stop",
+      "warmup_prompt": 29,
+      "cached": 0,
+      "generated": 2,
+      "passed": true
+    },
+    {
+      "tag": "run-02-B",
+      "slots": 8624,
+      "warmup_finish": "stop",
+      "warmup_prompt": 29,
+      "cached": 0,
+      "generated": 2,
+      "passed": true
+    },
+    {
+      "tag": "run-03-B",
+      "slots": 8624,
+      "warmup_finish": "stop",
+      "warmup_prompt": 29,
+      "cached": 0,
+      "generated": 2,
+      "passed": true
+    },
+    {
+      "tag": "run-04-A",
+      "slots": 8797,
+      "warmup_finish": "length",
+      "warmup_prompt": 29,
+      "cached": 0,
+      "generated": 16,
+      "passed": false
+    }
+  ]
+}

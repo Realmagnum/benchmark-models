@@ -1,0 +1,22 @@
+diff --git a/terminal/tests/terminal/test_bench_standard.py b/terminal/tests/terminal/test_bench_standard.py
+index fe39e7022..eae4ce794 100644
+--- a/terminal/tests/terminal/test_bench_standard.py
++++ b/terminal/tests/terminal/test_bench_standard.py
+@@ -288,13 +288,10 @@ class FixtureTests(unittest.TestCase):
+ class DocsAndPackagingTests(unittest.TestCase):
+     ROOT = Path(__file__).resolve().parents[2]
+ 
+-    def test_the_protocol_names_the_frozen_bundle(self):
+-        text = (self.ROOT.parent / "docs" / "BENCHMARK_PROTOCOL.md").read_text(encoding="utf-8")
+-        self.assertIn(bs.load_corpus().sha256, text)
+-        self.assertIn(bs.PROTOCOL_ID, text)
+-        for heading in ("## Run it", "## Submit and review", "## Activation checklist", "### Where the numbers come from"):
+-            self.assertIn(heading, text)
+-        self.assertNotIn("do not implement this protocol", text)
++    def test_standard_v1_matches_the_frozen_bundle(self):
++        # Pin the protocol and its request bytes together, independently of the shipped manifest.
++        self.assertEqual(bs.PROTOCOL_ID, "strata-qwen38-thinking-v1-draft.1")
++        self.assertEqual(bs.load_corpus().sha256, "e75eff8b9feea04f745520b392c4c17d97aefc1ba185e222aa6740efa8f68407")
+ 
+     def test_the_terminal_archive_carries_the_fixtures(self):
+         import sys

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -153,6 +154,8 @@ def main() -> int:
     sys.stdout.reconfigure(errors="backslashreplace")
     mode = "pre" if args.pre else "post" if args.post else "ci" if args.ci else "report"
 
+    if mode == "pre" and not args.no_fetch:
+        fetched = subprocess.run(["git", "fetch", "--quiet", "origin"], cwd=ROOT).returncode == 0
     state = branch_state()
     rows: list[tuple[str, str, str]] = []
 
@@ -175,7 +178,6 @@ def main() -> int:
 
     if mode in ("pre", "post"):
         if mode == "pre" and not args.no_fetch:
-            fetched = publish_check.git("fetch", "--quiet", "origin", check=False).returncode == 0
             add(False, "fetch", "", "origin fetched" if fetched else "origin not reached; comparing with known refs")
         behind = state["behind"] if state["head"] == "main" else int(
             git("rev-list", "--count", "main..origin/main", check=False).strip() or 0)

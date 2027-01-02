@@ -1,0 +1,1008 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2027-01-02",
+  "sources": {
+    "strategy_workspace": "d:\\!Projects\\tundra-rd",
+    "live_autoresearch_lab": "srv-test:D:\\!Projects\\benchmark-models\\tundra-rnd",
+    "local_fork": "D:\\Tundra-fork",
+    "upstream_repo": "alesha-pro/Tundra"
+  },
+  "upstream": {
+    "release": "v0.3.2",
+    "head_sha": "26c83a6f6101f981fb4fc450ecd64d7c336621f2",
+    "lab_pinned_base": "2c2b251d6cf02d5f981d0e074efbb23d77af213d",
+    "latest_integrated_sha": "c30b4d86bd0122eda90d9762a34ab31863e3a636",
+    "wide_lora_fix_sha": "03983ee11"
+  },
+  "environment": {
+    "host": "srv-test",
+    "gpu": "NVIDIA GeForce RTX 4060 Ti 16 GB",
+    "arch": "sm_89",
+    "chip": "AD106",
+    "sms": 34,
+    "l2_mib": 32,
+    "driver": "610.88",
+    "os": "Windows 11",
+    "toolchain": {
+      "msvc": "19.44.35226.0",
+      "cuda": "12.8.93",
+      "ninja": true,
+      "python": "3.12",
+      "pytest": "9.1.1"
+    },
+    "gpu_lock_policy": "single-GPU mutual exclusion: only 1 GPU/build task at a time; CPU/git/GitHub tasks may run in parallel"
+  },
+  "global_invariants": [
+    "Ampere-first: sm_86 SpillGate + ModularSpillGate with 0 novel spills relative to upstream/main",
+    "Atomic PRs: <= 15 files and <= 600 LOC per PR",
+    "Activation verification: confirm target path via manifest + engine.log before counting any benchmark",
+    "Strict output & parity check: exact JSON/stop/SHA-256 parity required for speed KEEP",
+    "Speed KEEP requires 2x ABBA with >= 2% delta and >= 2x MAD",
+    "Explicit Not run honesty: never claim untested GPUs or OSes",
+    "Windows PowerShell guard: always use --body-file with UTF-8 files for gh pr/issue commands"
+  ],
+  "pr_queue": [
+    {
+      "number": 5,
+      "status": "MERGED",
+      "branch": "pr/lookup-default-cuda-wide",
+      "verdict": "MERGED",
+      "next_action": "None (landed in v0.2.2, 972e020ee)"
+    },
+    {
+      "number": 8,
+      "status": "MERGED",
+      "branch": "pr/ada-sm89-preset-and-mmvq",
+      "verdict": "MERGED",
+      "next_action": "None (landed 96d54b65e; wide T=16 LoRA issue tracked separately)"
+    },
+    {
+      "number": 55,
+      "status": "MERGED",
+      "branch": "pr/ada-sm89-cpu-iq-exact1",
+      "verdict": "MERGED",
+      "next_action": "None (landed 7e52affce; retest with explicit 0->1 on 26c83a6f6)"
+    },
+    {
+      "number": 93,
+      "status": "MERGED",
+      "branch": "pr/terminal-payload-drop-removed-docs",
+      "verdict": "MERGED",
+      "next_action": "None (landed 0ca93b442)"
+    },
+    {
+      "number": 6,
+      "status": "CLOSED",
+      "branch": "pr/ada-sm89-defaults",
+      "verdict": "KILL",
+      "next_action": "None (closed 2027-01-01 after 5/5 128K recall parity and +7.09% slowdown when W8A8 disabled)"
+    },
+    {
+      "number": 56,
+      "status": "CLOSED",
+      "branch": "pr/ada-sm89-adapt-fetch-16g",
+      "verdict": "INVALID",
+      "next_action": "None (closed 2026-12-30; true file-tier check moved to EXP-020-ADAPT-FETCH-FILETIER)"
+    },
+    {
+      "number": 7,
+      "status": "CHANGES_REQUESTED",
+      "branch": "pr/ada-sm89-rtx30-exact",
+      "verdict": "IN_PROGRESS",
+      "next_action": "Finish #7/host-v1 stability check, rebase onto 26c83a6f6 with #55 counts, decouple host policy from rtx30_q4.hpp, rerun SpillGate, push & reply"
+    },
+    {
+      "number": 54,
+      "status": "DRAFT",
+      "branch": "pr/ada-sm89-mmvq-l2-ad106",
+      "verdict": "BLOCKED",
+      "next_action": "Apply patch 11 (Q3_K T=1 key 890 fix), run CUDA + sm_86 SpillGate + K-quant dispatch trace, coordinate native_mmvq.cu with #53"
+    },
+    {
+      "number": 107,
+      "status": "OPEN",
+      "branch": "fix/docker-terminal-paths",
+      "verdict": "READY",
+      "next_action": "Monitor reviews/CI; respond if alesha-pro requests changes"
+    },
+    {
+      "number": 108,
+      "status": "OPEN",
+      "branch": "fix/terminal-readme-guide",
+      "verdict": "READY",
+      "next_action": "Monitor reviews/CI; respond if alesha-pro requests changes"
+    },
+    {
+      "number": 109,
+      "status": "OPEN",
+      "branch": "test/frozen-bench-protocol",
+      "verdict": "READY",
+      "next_action": "Monitor reviews/CI; respond if alesha-pro requests changes"
+    }
+  ],
+  "items": [
+    {
+      "id": "PR-007-HOST-DECOUPLE",
+      "priority": "P0",
+      "tier": 1,
+      "category": "pr_unblock",
+      "status": "in_progress",
+      "verdict": "INCONCLUSIVE",
+      "title": "Finish #7/host-v1 decouple, rebase onto 26c83a6f6, and pass sm_86 SpillGate",
+      "hypothesis": "Decoupling host policy from rtx30_q4.hpp eliminates the 350 blocked sm_86 SpillGate entries while preserving 317.5 MiB VRAM savings and startup behavior on Ada.",
+      "depends_on": [],
+      "related_prs": [7, 55],
+      "related_issues": [],
+      "target_arch": ["sm_86", "sm_89"],
+      "requires_gpu": true,
+      "can_run_in_parallel": false,
+      "recommended_role": "CUDA/Host Engineer (GPU-lock)",
+      "acceptance_criteria": [
+        "0 blocked and 0 novel spills on sm_86 SpillGate + ModularSpillGate",
+        "Rebased cleanly onto upstream/main (26c83a6f6) keeping STRATA_CPU_IQ_ALL_EXACT1 and +1 Ada counts",
+        "2x ABBA with locked clocks or 3rd control resolves auto-mode variance"
+      ],
+      "kill_criteria": [
+        "Any new sm_86 spill or unexplained auto-mode regression > 2% with locked clocks"
+      ],
+      "verification_commands": [
+        "cmake --preset ampere-first -S engine -B F:\\tundra-work\\build-pr7-sm86",
+        "cmake --build F:\\tundra-work\\build-pr7-sm86 --target SpillGate,ModularSpillGate -j 6",
+        "python -B tundra-rnd/scripts/ab_tundra.py"
+      ],
+      "evidence_refs": [
+        "srv-test:D:\\!Projects\\benchmark-models\\tundra-rnd\\evidence\\pr7-26dfb7ec5-ampere.json",
+        "srv-test:D:\\!Projects\\benchmark-models\\tundra-rnd\\evidence\\pr7-26dfb7ec5-auto-repeat.json"
+      ],
+      "notes": "26dfb7ec5 on c30b4d86b passed SpillGate upstream-delta + ModularSpillGate (0 novel spills) and saved 317.5 MiB at 128K, but auto ABBA was bad (+3.27%) and auto-repeat was INCONCLUSIVE."
+    },
+    {
+      "id": "SYNC-BASE-26C83A6F6",
+      "priority": "P0",
+      "tier": 1,
+      "category": "infra_sync",
+      "status": "ready",
+      "verdict": "PENDING",
+      "title": "Acknowledge radar and integrate upstream/main 26c83a6f6 in live lab",
+      "hypothesis": "Moving lab pin from 2c2b251d6 to 26c83a6f6 drops superseded 07-wide-lora-scope.patch and aligns all benchmarks with v0.3.2+.",
+      "depends_on": [],
+      "related_prs": [93],
+      "related_issues": [],
+      "target_arch": ["sm_86", "sm_89"],
+      "requires_gpu": true,
+      "can_run_in_parallel": false,
+      "recommended_role": "Release Integrator (GPU-lock)",
+      "acceptance_criteria": [
+        "radar.py --ack completed",
+        "integration.py 26c83a6f6 next passes ada, ampere, parity, and 2x control ABBA",
+        "campaign.json base updated to 26c83a6f6 and 07-wide-lora-scope.patch removed"
+      ],
+      "kill_criteria": [
+        "Parity FAIL or unattributed control regression on 26c83a6f6"
+      ],
+      "verification_commands": [
+        "python -B tundra-rnd/scripts/radar.py --ack <digest>",
+        "python -B tundra-rnd/scripts/integration.py 26c83a6f6101f981fb4fc450ecd64d7c336621f2 next"
+      ],
+      "evidence_refs": [
+        "srv-test:D:\\!Projects\\benchmark-models\\tundra-rnd\\evidence\\radar-c30b4d86b.json"
+      ],
+      "notes": "Wait for active strata PID 30284 on srv-test to finish before running."
+    },
+    {
+      "id": "PR-095-FOLLOWUPS",
+      "priority": "P0",
+      "tier": 1,
+      "category": "pr_maintenance",
+      "status": "in_progress",
+      "verdict": "READY",
+      "title": "Monitor and shepherd #107, #108, #109 (#95 follow-ups)",
+      "hypothesis": "All three #95 follow-up PRs pass GitHub SpillGate and fix reproduced packaging/bench issues.",
+      "depends_on": [],
+      "related_prs": [93, 107, 108, 109],
+      "related_issues": [95],
+      "target_arch": ["host"],
+      "requires_gpu": false,
+      "can_run_in_parallel": true,
+      "recommended_role": "PR Shepherd (CPU/GitHub)",
+      "acceptance_criteria": [
+        "All three PRs merged or reviewer feedback addressed within 24h"
+      ],
+      "kill_criteria": [
+        "Superseded by upstream commit"
+      ],
+      "verification_commands": [
+        "gh pr view 107 --repo alesha-pro/Tundra --json state,reviewDecision,mergeable",
+        "gh pr view 108 --repo alesha-pro/Tundra --json state,reviewDecision,mergeable",
+        "gh pr view 109 --repo alesha-pro/Tundra --json state,reviewDecision,mergeable"
+      ],
+      "evidence_refs": [],
+      "notes": "Ready for review as of 2027-01-02."
+    },
+    {
+      "id": "WIN-02-CI-PORTABILITY",
+      "priority": "P0",
+      "tier": 1,
+      "category": "ci_portability",
+      "status": "ready",
+      "verdict": "DRAFT",
+      "title": "Re-verify Windows pytest portability (patch 10) and check #112 on 26c83a6f6",
+      "hypothesis": "Fixing Windows Bash/CMake path handling in tests (and checking #112 ink_attn.cuh include) unblocks clean Windows CI.",
+      "depends_on": [],
+      "related_prs": [],
+      "related_issues": [112],
+      "target_arch": ["host"],
+      "requires_gpu": false,
+      "can_run_in_parallel": true,
+      "recommended_role": "Windows CI Engineer (CPU)",
+      "acceptance_criteria": [
+        "pytest tools/ampere_gate downstream passes 100% on Windows without skips/hacks",
+        "Atomic PR submitted if still broken on 26c83a6f6"
+      ],
+      "kill_criteria": [
+        "Already fixed on upstream/main 26c83a6f6"
+      ],
+      "verification_commands": [
+        "powershell -NoProfile -File tundra-rnd/scripts/build_tundra.ps1 -SourceDir D:\\!Projects\\Tundra -TestWindows"
+      ],
+      "evidence_refs": [
+        "srv-test:D:\\!Projects\\benchmark-models\\tundra-rnd\\patches\\10-windows-ci-portability.patch"
+      ],
+      "notes": "WIN-02/replay had 365 passed, 10 skipped on c45443fc4."
+    },
+    {
+      "id": "EXP-010-MTP-SUBSET",
+      "priority": "P1",
+      "tier": 2,
+      "category": "specdec",
+      "status": "needs_revalidation",
+      "verdict": "INCONCLUSIVE",
+      "title": "MTP full head vs Q4 Cyrillic subset on non-JSON, RU, and code workloads",
+      "hypothesis": "MTP Q4_0 subset (58,963 IDs) gave -16.17% on sequence but failed math strict-JSON format (0/8); testing non-JSON/RU/code separates true quality from JSON-format artifact.",
+      "depends_on": [],
+      "related_prs": [],
+      "related_issues": [],
+      "target_arch": ["sm_89"],
+      "requires_gpu": true,
+      "can_run_in_parallel": false,
+      "recommended_role": "Eval & SpecDec Researcher (GPU-lock)",
+      "acceptance_criteria": [
+        "2x ABBA with >= 2% speed gain and >= 2x MAD",
+        "Pass non-JSON math, RU prose, and code quality checks"
+      ],
+      "kill_criteria": [
+        "Quality degradation on non-JSON math or RU prose"
+      ],
+      "verification_commands": [
+        "python -B tundra-rnd/scripts/campaign.py run --only EXP-010 --cycles 2"
+      ],
+      "evidence_refs": [
+        "srv-test:D:\\!Projects\\benchmark-models\\tundra-rnd\\evidence\\exp010-fixed-20270101.json"
+      ],
+      "notes": "sequence: 1.738 +- 0.016 -> 1.457 +- 0.006 s (-16.17%), TG 189.7 -> 233.5 tok/s."
+    },
+    {
+      "id": "EXP-014-FROST-DFLASH2",
+      "priority": "P1",
+      "tier": 2,
+      "category": "frost_specdec",
+      "status": "in_progress",
+      "verdict": "INCONCLUSIVE",
+      "title": "FROST3.5 + DFlash-2 fixed vs adaptive ABBA and #110 pinned-memory check",
+      "hypothesis": "Rebuilt FROST3.5 pack (3ec676be6) with aligned DFlash-2 args enables clean fixed vs adaptive comparison on single GPU.",
+      "depends_on": [],
+      "related_prs": [92],
+      "related_issues": [36, 110],
+      "target_arch": ["sm_86", "sm_89"],
+      "requires_gpu": true,
+      "can_run_in_parallel": false,
+      "recommended_role": "FROST/SpecDec Engineer (GPU-lock)",
+      "acceptance_criteria": [
+        "2x ABBA completed with matching pack, weights, and DFlash-2 args",
+        "Check whether #110 pinned-memory-exhausted reproduces under FROST3 on Windows"
+      ],
+      "kill_criteria": [
+        "OOM/pinned-memory crash or < 2% delta"
+      ],
+      "verification_commands": [
+        "python -B tundra-rnd/scripts/frost_audit.py"
+      ],
+      "evidence_refs": [
+        "srv-test:D:\\!Projects\\benchmark-models\\tundra-rnd\\evidence\\exp014-frost-20270101.json",
+        "srv-test:D:\\!Projects\\benchmark-models\\tundra-rnd\\evidence\\exp014-install-20270101.json"
+      ],
+      "notes": "Pack rebuilt on 2027-01-01 after +32 B offset shift in FROST3.5."
+    },
+    {
+      "id": "EXP-015-AUTO-DRAFTER",
+      "priority": "P1",
+      "tier": 2,
+      "category": "specdec",
+      "status": "ready",
+      "verdict": "PENDING",
+      "title": "Auto MTP/DFlash-2 picker vs best fixed drafter",
+      "hypothesis": "Upstream dual drafter picker matches or beats best fixed drafter without latency regression.",
+      "depends_on": ["EXP-014-FROST-DFLASH2"],
+      "related_prs": [92],
+      "related_issues": [],
+      "target_arch": ["sm_86", "sm_89"],
+      "requires_gpu": true,
+      "can_run_in_parallel": false,
+      "recommended_role": "SpecDec Researcher (GPU-lock)",
+      "acceptance_criteria": [
+        "2x ABBA with >= 2% gain or parity with best fixed drafter"
+      ],
+      "kill_criteria": [
+        "Slower than fixed drafter by >= 2%"
+      ],
+      "verification_commands": [
+        "python -B tundra-rnd/scripts/ab_tundra.py"
+      ],
+      "evidence_refs": [],
+      "notes": "Upstream commit d421e099c added opt-in adaptive DFlash2 width and dual drafter picker."
+    },
+    {
+      "id": "EXP-018-ISSUE79-RESIDENCY",
+      "priority": "P1",
+      "tier": 2,
+      "category": "residency",
+      "status": "in_progress",
+      "verdict": "INCONCLUSIVE",
+      "title": "Issue #79 same-pack v0.2.2 vs v0.3.2 residency & latency on Ada (64/128/256K)",
+      "hypothesis": "Controlling pack, weights, and reserve isolates true expert_slots_all and kv_resident_cells delta between v0.2.2 and v0.3.2.",
+      "depends_on": ["SYNC-BASE-26C83A6F6"],
+      "related_prs": [],
+      "related_issues": [79],
+      "target_arch": ["sm_86", "sm_89"],
+      "requires_gpu": true,
+      "can_run_in_parallel": false,
+      "recommended_role": "Residency Analyst (GPU-lock)",
+      "acceptance_criteria": [
+        "Same-pack ABBA at 64K, 128K, 256K with exact expert_slots_all and kv_resident_cells logged"
+      ],
+      "kill_criteria": [
+        "No residency or speed difference on identical pack"
+      ],
+      "verification_commands": [
+        "python -B tundra-rnd/scripts/gates.py D:/AI/evidence/benchmark-models/tundra-rnd/EXP-018/issue79 --issue79"
+      ],
+      "evidence_refs": [
+        "srv-test:D:\\!Projects\\benchmark-models\\tundra-rnd\\evidence\\exp018-issue79-20270101.json"
+      ],
+      "notes": "RTX 3060 logs showed +34.7% bytes/slot came from pack change; same-pack delta was 2 slots."
+    },
+    {
+      "id": "EXP-030-CPU-IQ-RETEST",
+      "priority": "P1",
+      "tier": 2,
+      "category": "cpu_offload",
+      "status": "needs_revalidation",
+      "verdict": "INCONCLUSIVE",
+      "title": "Re-verify merged #55 (CPU_IQ_ALL_EXACT1=0->1) on 26c83a6f6 across workloads",
+      "hypothesis": "Since #55 is merged, explicit 0->1 testing with fixed --pcie-frac 0.25 vs auto across code/prose/RU/spill confirms no regression on main.",
+      "depends_on": ["SYNC-BASE-26C83A6F6"],
+      "related_prs": [55],
+      "related_issues": [],
+      "target_arch": ["sm_89"],
+      "requires_gpu": true,
+      "can_run_in_parallel": false,
+      "recommended_role": "CPU/GPU Offload Researcher (GPU-lock)",
+      "acceptance_criteria": [
+        "2x ABBA with explicit STRATA_CPU_IQ_ALL_EXACT1=0 vs 1 and exact parity"
+      ],
+      "kill_criteria": [
+        "Confirmed >= 2% sequence regression on 26c83a6f6"
+      ],
+      "verification_commands": [
+        "python -B tundra-rnd/scripts/campaign.py run --only EXP-030 --cycles 2"
+      ],
+      "evidence_refs": [
+        "srv-test:D:\\!Projects\\benchmark-models\\tundra-rnd\\evidence\\exp030-fixed-20270101.json",
+        "srv-test:D:\\!Projects\\benchmark-models\\tundra-rnd\\evidence\\exp012-fixed-20270101.json"
+      ],
+      "notes": "EXP-012/fixed on 2c2b251d6 showed +4.36% slower sequence with auto PCIe; EXP-030/fixed with --pcie-frac 0.25 was -0.61% INCONCLUSIVE."
+    },
+    {
+      "id": "EXP-038-MOE-LORA-16G",
+      "priority": "P1",
+      "tier": 1,
+      "category": "lora",
+      "status": "ready",
+      "verdict": "PENDING",
+      "title": "3D MoE GGUF LoRA (--lora + ordered JSON profiles) on 16 GB partial residency",
+      "hypothesis": "3D MoE routed-expert LoRA works cleanly under expert spill on 16 GB Ada with bounded VRAM overhead.",
+      "depends_on": ["SYNC-BASE-26C83A6F6"],
+      "related_prs": [60, 94],
+      "related_issues": [3],
+      "target_arch": ["sm_86", "sm_89"],
+      "requires_gpu": true,
+      "can_run_in_parallel": false,
+      "recommended_role": "LoRA & Residency Engineer (GPU-lock)",
+      "acceptance_criteria": [
+        "VRAM overhead, PP/TG delta, and spill compatibility measured on 16 GB"
+      ],
+      "kill_criteria": [
+        "OOM or broken output under partial residency"
+      ],
+      "verification_commands": [
+        "python -B tundra-rnd/scripts/ab_tundra.py"
+      ],
+      "evidence_refs": [],
+      "notes": "26c83a6f6 added ordered LoRA adapters from JSON run profiles."
+    },
+    {
+      "id": "EXP-013-IQ4XS-PARITY",
+      "priority": "P2",
+      "tier": 1,
+      "category": "kernel_parity",
+      "status": "blocked",
+      "verdict": "BLOCKED",
+      "title": "Zero-spill-delta sm_86 fix for IlIQ4XS vs IQ4XSTraits (or document B6=1)",
+      "hypothesis": "Patch 09 fixed all 888 IQ4_XS parity fails on Ada but was blocked by sm_86 SpillGate; either isolate a zero-spill fix or document STRATA_B6_MMVQ_ROWS=1 parity.",
+      "depends_on": [],
+      "related_prs": [54],
+      "related_issues": [],
+      "target_arch": ["sm_86", "sm_89"],
+      "requires_gpu": true,
+      "can_run_in_parallel": false,
+      "recommended_role": "CUDA Kernel Engineer (GPU-lock)",
+      "acceptance_criteria": [
+        "mmvq_il_parity.exe 0 FAIL across all formats + sm_86 SpillGate PASS (0 novel spills)"
+      ],
+      "kill_criteria": [
+        "Any new sm_86 spill relative to same-dir control union"
+      ],
+      "verification_commands": [
+        "python -B tundra-rnd/scripts/parity.py --bench",
+        "python -B tundra-rnd/scripts/parity.py --spills"
+      ],
+      "evidence_refs": [
+        "srv-test:D:\\!Projects\\benchmark-models\\tundra-rnd\\evidence\\exp013-v2-20261231.json",
+        "srv-test:D:\\!Projects\\benchmark-models\\tundra-rnd\\evidence\\exp013-control-20270101.json"
+      ],
+      "notes": "EXP-025 proved STRATA_B6_MMVQ_ROWS=1 already gives 0 FAIL on IQ4_XS without patch 09."
+    },
+    {
+      "id": "EXP-024-PR54-KQUANT",
+      "priority": "P2",
+      "tier": 2,
+      "category": "mmvq_ad106",
+      "status": "blocked",
+      "verdict": "BLOCKED",
+      "title": "Verify #54 + patch 11 (Q3_K T=1) on CUDA, sm_86 SpillGate, and real K-quant model",
+      "hypothesis": "Patch 11 restores Q3_K T=1 on key 890; testing on a dense K-quant model decides Ready vs Close for #54.",
+      "depends_on": ["EXP-013-IQ4XS-PARITY"],
+      "related_prs": [53, 54],
+      "related_issues": [],
+      "target_arch": ["sm_86", "sm_89"],
+      "requires_gpu": true,
+      "can_run_in_parallel": false,
+      "recommended_role": "CUDA Kernel Engineer (GPU-lock)",
+      "acceptance_criteria": [
+        "Real MMVQ dispatch trace on K-quant model + sm_86 SpillGate PASS + >= 2% E2E gain",
+        "Coordinate native_mmvq.cu with #53"
+      ],
+      "kill_criteria": [
+        "E2E delta < 2% on K-quant model -> close #54"
+      ],
+      "verification_commands": [
+        "./tundra-rnd/scripts/build_tundra.ps1 -TestDispatch",
+        "python -B tundra-rnd/scripts/dispatch.py --cost 1798789382200525100 1798788948495293700"
+      ],
+      "evidence_refs": [
+        "srv-test:D:\\!Projects\\benchmark-models\\tundra-rnd\\evidence\\exp024-fix-20270101.json",
+        "srv-test:D:\\!Projects\\benchmark-models\\tundra-rnd\\evidence\\exp024-shapes-20270101.json"
+      ],
+      "notes": "UD-Q4_K_XL-v35 trunk has no dense K-matrices (only Q6_K head T=5)."
+    },
+    {
+      "id": "EXP-025-B6-AD102",
+      "priority": "P2",
+      "tier": 2,
+      "category": "mmvq_ad106",
+      "status": "ready",
+      "verdict": "INCONCLUSIVE",
+      "title": "Measure STRATA_AD102_OPT / ad102_b6_on E2E speed separately on AD106 (32 MiB L2)",
+      "hypothesis": "B6 parity is already PASS (EXP-025); separate E2E ABBA isolates whether AD102_OPT helps or hurts 32 MiB L2 AD106.",
+      "depends_on": [],
+      "related_prs": [54],
+      "related_issues": [],
+      "target_arch": ["sm_89"],
+      "requires_gpu": true,
+      "can_run_in_parallel": false,
+      "recommended_role": "CUDA Performance Analyst (GPU-lock)",
+      "acceptance_criteria": [
+        "2x ABBA with >= 2% delta and >= 2x MAD"
+      ],
+      "kill_criteria": [
+        "Neutral or < 2% delta"
+      ],
+      "verification_commands": [
+        "python -B tundra-rnd/scripts/parity.py --b6 --bench",
+        "python -B tundra-rnd/scripts/parity.py --trace-b6"
+      ],
+      "evidence_refs": [
+        "srv-test:D:\\!Projects\\benchmark-models\\tundra-rnd\\evidence\\exp025-b6-20270101.json"
+      ],
+      "notes": "EXP-025 confirmed 888->0 IQ4_XS FAILs with B6=1."
+    },
+    {
+      "id": "EXP-026-W4A8-PREFILL-SM89",
+      "priority": "P2",
+      "tier": 2,
+      "category": "prefill",
+      "status": "ready",
+      "verdict": "PENDING",
+      "title": "Opt-in TUNDRA_W4A8_PREFILL=1 port to sm_89 (distinct from #6 W8A8)",
+      "hypothesis": "Enabling W4A8 MoE INT8 Tensor Core prefill (__CUDA_ARCH__ >= 800) behind opt-in on sm_89 speeds up prefill without hurting 128K recall.",
+      "depends_on": ["SYNC-BASE-26C83A6F6"],
+      "related_prs": [],
+      "related_issues": [],
+      "target_arch": ["sm_86", "sm_89"],
+      "requires_gpu": true,
+      "can_run_in_parallel": false,
+      "recommended_role": "Prefill Kernel Engineer (GPU-lock)",
+      "acceptance_criteria": [
+        "sm_86 SpillGate PASS + 128K recall parity + >= 2% prefill speedup"
+      ],
+      "kill_criteria": [
+        "128K recall loss or sm_86 spill regression"
+      ],
+      "verification_commands": [
+        "python -B tundra-rnd/scripts/ab_tundra.py"
+      ],
+      "evidence_refs": [],
+      "notes": "Currently gated to major==8 && minor==6 in engine/src/prefill/prefill.cpp."
+    },
+    {
+      "id": "EXP-020-ADAPT-FETCH-FILETIER",
+      "priority": "P2",
+      "tier": 3,
+      "category": "serving",
+      "status": "ready",
+      "verdict": "PENDING",
+      "title": "Test STRATA_ADAPT_FETCH=2 on active file tier (12-16 GiB budget) and check #29",
+      "hypothesis": "EXP-007 was INVALID because resident RAM mode turned fetch off; testing on active file tier measures true delta and checks #29 loop trigger.",
+      "depends_on": [],
+      "related_prs": [56],
+      "related_issues": [29],
+      "target_arch": ["sm_86", "sm_89"],
+      "requires_gpu": true,
+      "can_run_in_parallel": false,
+      "recommended_role": "Serving & Residency Engineer (GPU-lock)",
+      "acceptance_criteria": [
+        "engine.log confirms ADAPT_FETCH=2 active on file tier; 2x ABBA with loop check"
+      ],
+      "kill_criteria": [
+        "Neutral/negative delta or confirmed loop trigger"
+      ],
+      "verification_commands": [
+        "python -B tundra-rnd/scripts/ab_tundra.py"
+      ],
+      "evidence_refs": [
+        "srv-test:D:\\!Projects\\benchmark-models\\tundra-rnd\\evidence\\audit-20261231.json"
+      ],
+      "notes": "Requires non-resident file tier."
+    },
+    {
+      "id": "EXP-016-CORPUS-DRAFT",
+      "priority": "P2",
+      "tier": 2,
+      "category": "specdec",
+      "status": "ready",
+      "verdict": "PENDING",
+      "title": "Corpus draft on repeated single-user requests with cache",
+      "hypothesis": "Corpus lookup ring improves repeated-pattern coding/editing throughput.",
+      "depends_on": [],
+      "related_prs": [],
+      "related_issues": [],
+      "target_arch": ["sm_89"],
+      "requires_gpu": true,
+      "can_run_in_parallel": false,
+      "recommended_role": "SpecDec Researcher (GPU-lock)",
+      "acceptance_criteria": ["2x ABBA >= 2% gain + exact parity"],
+      "kill_criteria": ["< 2% gain"],
+      "verification_commands": ["python -B tundra-rnd/scripts/ab_tundra.py"],
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "id": "EXP-017-SUFFIX-LOOKUP",
+      "priority": "P2",
+      "tier": 2,
+      "category": "specdec",
+      "status": "ready",
+      "verdict": "PENDING",
+      "title": "Suffix lookup width and threshold on copy vs new-code",
+      "hypothesis": "Tuning suffix lookup threshold avoids wasted draft overhead on new-code.",
+      "depends_on": [],
+      "related_prs": [],
+      "related_issues": [],
+      "target_arch": ["sm_89"],
+      "requires_gpu": true,
+      "can_run_in_parallel": false,
+      "recommended_role": "SpecDec Researcher (GPU-lock)",
+      "acceptance_criteria": ["2x ABBA >= 2% gain + exact parity"],
+      "kill_criteria": ["< 2% gain"],
+      "verification_commands": ["python -B tundra-rnd/scripts/ab_tundra.py"],
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "id": "EXP-021-PREFIX-CACHE",
+      "priority": "P2",
+      "tier": 2,
+      "category": "kv_cache",
+      "status": "ready",
+      "verdict": "PENDING",
+      "title": "Prefix cache TTFT on repeated queries at 64K-256K",
+      "hypothesis": "Quantifying TTFT savings and KV-spill interaction at 64K-256K.",
+      "depends_on": [],
+      "related_prs": [],
+      "related_issues": [],
+      "target_arch": ["sm_89"],
+      "requires_gpu": true,
+      "can_run_in_parallel": false,
+      "recommended_role": "KV Cache Analyst (GPU-lock)",
+      "acceptance_criteria": ["2x ABBA TTFT + parity"],
+      "kill_criteria": ["Prefix cache miss or quality regression"],
+      "verification_commands": ["python -B tundra-rnd/scripts/ab_tundra.py"],
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "id": "EXP-027-CUDA-34SM",
+      "priority": "P2",
+      "tier": 2,
+      "category": "ada_microarch",
+      "status": "ready",
+      "verdict": "PENDING",
+      "title": "CUDA launch geometry tuning for 34 SMs (AD106)",
+      "hypothesis": "Wave-aligned grid/CTA sizing for 34 SMs improves occupancy over 82-SM Ampere defaults.",
+      "depends_on": [],
+      "related_prs": [],
+      "related_issues": [],
+      "target_arch": ["sm_89"],
+      "requires_gpu": true,
+      "can_run_in_parallel": false,
+      "recommended_role": "CUDA Kernel Engineer (GPU-lock)",
+      "acceptance_criteria": ["nsys triage + 2x ABBA >= 2% + sm_86 SpillGate PASS"],
+      "kill_criteria": ["< 2% gain or sm_86 regression"],
+      "verification_commands": ["powershell -NoProfile -File tundra-rnd/scripts/nsys_triage.ps1"],
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "id": "EXP-028-L2-32MB",
+      "priority": "P2",
+      "tier": 2,
+      "category": "ada_microarch",
+      "status": "ready",
+      "verdict": "PENDING",
+      "title": "32 MiB L2 persistence: hot/gap/persist policy on AD106",
+      "hypothesis": "32 MiB L2 persistence tuned for AD106 improves decode hit rate without thrashing.",
+      "depends_on": [],
+      "related_prs": [],
+      "related_issues": [],
+      "target_arch": ["sm_89"],
+      "requires_gpu": true,
+      "can_run_in_parallel": false,
+      "recommended_role": "CUDA Kernel Engineer (GPU-lock)",
+      "acceptance_criteria": ["2x ABBA >= 2% + sm_86 SpillGate PASS"],
+      "kill_criteria": ["< 2% gain"],
+      "verification_commands": ["python -B tundra-rnd/scripts/ab_tundra.py"],
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "id": "EXP-031-PLE-PLACEMENT",
+      "priority": "P2",
+      "tier": 2,
+      "category": "residency",
+      "status": "ready",
+      "verdict": "PENDING",
+      "title": "PLE and embeddings placement on 16 GB Ada",
+      "hypothesis": "Measuring RAM vs VRAM PLE placement trade-off on 16 GB.",
+      "depends_on": [],
+      "related_prs": [53],
+      "related_issues": [],
+      "target_arch": ["sm_89"],
+      "requires_gpu": true,
+      "can_run_in_parallel": false,
+      "recommended_role": "Residency Analyst (GPU-lock)",
+      "acceptance_criteria": ["2x ABBA >= 2% + parity"],
+      "kill_criteria": ["Neutral or OOM"],
+      "verification_commands": ["python -B tundra-rnd/scripts/ab_tundra.py"],
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "id": "EXP-032-GLIMMER-WIN-ADA",
+      "priority": "P3",
+      "tier": 1,
+      "category": "companion_engines",
+      "status": "ready",
+      "verdict": "PENDING",
+      "title": "Muse-Glimmer Windows Ada (#15, #19, #52, #53, #96, 09229090c)",
+      "hypothesis": "Validate native ada-89 Glimmer build on Windows RTX 4060 Ti 16 GB and coordinate #19/#52/#53.",
+      "depends_on": ["SYNC-BASE-26C83A6F6"],
+      "related_prs": [19, 52, 53, 96],
+      "related_issues": [15],
+      "target_arch": ["sm_89"],
+      "requires_gpu": true,
+      "can_run_in_parallel": false,
+      "recommended_role": "Companion Engine Validator (GPU-lock)",
+      "acceptance_criteria": ["Clean build + coherent output + 2x ABBA"],
+      "kill_criteria": ["Degenerate output or build failure"],
+      "verification_commands": ["cmake --preset ada-89 -S engine -B F:\\tundra-work\\build-glimmer"],
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "id": "EXP-033-PASTREE16-ADA",
+      "priority": "P3",
+      "tier": 2,
+      "category": "companion_engines",
+      "status": "ready",
+      "verdict": "PENDING",
+      "title": "PASTree-16 on Windows Ada (fast runner + #96 Philox Gumbel-max)",
+      "hypothesis": "PASTree-16 with #96 GPU-native sampling improves Glimmer decode on Ada.",
+      "depends_on": ["EXP-032-GLIMMER-WIN-ADA"],
+      "related_prs": [96],
+      "related_issues": [],
+      "target_arch": ["sm_89"],
+      "requires_gpu": true,
+      "can_run_in_parallel": false,
+      "recommended_role": "Companion Engine Validator (GPU-lock)",
+      "acceptance_criteria": ["2x ABBA >= 2% + exact parity"],
+      "kill_criteria": ["< 2% gain"],
+      "verification_commands": ["python -B tundra-rnd/scripts/ab_tundra.py"],
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "id": "EXP-034-GLIMMER-PACKED-EMB",
+      "priority": "P3",
+      "tier": 2,
+      "category": "companion_engines",
+      "status": "ready",
+      "verdict": "PENDING",
+      "title": "Glimmer Q4_K packed embeddings on 16 GB",
+      "hypothesis": "Packed embeddings save VRAM on 16 GB Ada without quality loss.",
+      "depends_on": ["EXP-032-GLIMMER-WIN-ADA"],
+      "related_prs": [],
+      "related_issues": [],
+      "target_arch": ["sm_89"],
+      "requires_gpu": true,
+      "can_run_in_parallel": false,
+      "recommended_role": "Companion Engine Validator (GPU-lock)",
+      "acceptance_criteria": ["VRAM savings + parity"],
+      "kill_criteria": ["Quality loss"],
+      "verification_commands": [],
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "id": "EXP-035-INKLING-PREFILL",
+      "priority": "P3",
+      "tier": 2,
+      "category": "companion_engines",
+      "status": "ready",
+      "verdict": "PENDING",
+      "title": "Inkling-2-Mini fast prefill and DSpark on Ada",
+      "hypothesis": "Validate 224908537 fast prefill on 16 GB Ada.",
+      "depends_on": ["SYNC-BASE-26C83A6F6"],
+      "related_prs": [],
+      "related_issues": [],
+      "target_arch": ["sm_89"],
+      "requires_gpu": true,
+      "can_run_in_parallel": false,
+      "recommended_role": "Companion Engine Validator (GPU-lock)",
+      "acceptance_criteria": ["Clean run + 2x ABBA"],
+      "kill_criteria": ["Regression"],
+      "verification_commands": [],
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "id": "EXP-036-FLASH-NEXT-DRAFT",
+      "priority": "P3",
+      "tier": 2,
+      "category": "companion_engines",
+      "status": "ready",
+      "verdict": "PENDING",
+      "title": "Flash-Next adaptive drafting on Ada",
+      "hypothesis": "Evaluate adaptive drafting on Flash-Next.",
+      "depends_on": ["SYNC-BASE-26C83A6F6"],
+      "related_prs": [],
+      "related_issues": [],
+      "target_arch": ["sm_89"],
+      "requires_gpu": true,
+      "can_run_in_parallel": false,
+      "recommended_role": "Companion Engine Validator (GPU-lock)",
+      "acceptance_criteria": ["2x ABBA >= 2%"],
+      "kill_criteria": ["< 2%"],
+      "verification_commands": [],
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "id": "EXP-037-KVARN-REVIEW",
+      "priority": "P3",
+      "tier": 3,
+      "category": "kv_cache",
+      "status": "ready",
+      "verdict": "PENDING",
+      "title": "Independent check of KVarN / Precision Tail (#63-#68)",
+      "hypothesis": "Asymmetric KVarN KV cache + rolling precision tail improves 128K-256K memory/quality balance on 16 GB.",
+      "depends_on": [],
+      "related_prs": [63, 64, 65, 66, 67, 68],
+      "related_issues": [62],
+      "target_arch": ["sm_86", "sm_89"],
+      "requires_gpu": true,
+      "can_run_in_parallel": false,
+      "recommended_role": "KV Cache Analyst (GPU-lock)",
+      "acceptance_criteria": ["128K recall + VRAM delta measured"],
+      "kill_criteria": ["Recall drop"],
+      "verification_commands": [],
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "id": "EXP-039-MULTISLOT-16G",
+      "priority": "P3",
+      "tier": 2,
+      "category": "serving",
+      "status": "ready",
+      "verdict": "PENDING",
+      "title": "Two-slot concurrency: p95 TTFT and throughput on 16 GB",
+      "hypothesis": "Measure 2-slot serving behavior under 16 GB VRAM budget.",
+      "depends_on": [],
+      "related_prs": [],
+      "related_issues": [],
+      "target_arch": ["sm_89"],
+      "requires_gpu": true,
+      "can_run_in_parallel": false,
+      "recommended_role": "Serving Engineer (GPU-lock)",
+      "acceptance_criteria": ["p95 TTFT + total tok/s without OOM"],
+      "kill_criteria": ["OOM or severe tail latency"],
+      "verification_commands": [],
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "id": "EXP-040-AUTOTUNE-ADA",
+      "priority": "P3",
+      "tier": 1,
+      "category": "autotune",
+      "status": "ready",
+      "verdict": "PENDING",
+      "title": "Extend Tundra autotune for Qwen4 and Ada defaults",
+      "hypothesis": "Feed verified EXP rules into Tundra's built-in autotuner.",
+      "depends_on": ["EXP-014-FROST-DFLASH2", "EXP-018-ISSUE79-RESIDENCY"],
+      "related_prs": [],
+      "related_issues": [],
+      "target_arch": ["sm_86", "sm_89"],
+      "requires_gpu": true,
+      "can_run_in_parallel": false,
+      "recommended_role": "Autotune Engineer (GPU-lock)",
+      "acceptance_criteria": ["CPU unit tests + sm_86/sm_89 validation"],
+      "kill_criteria": ["Regresses existing presets"],
+      "verification_commands": [],
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "id": "EXP-022-QUANT-MATRIX",
+      "priority": "P3",
+      "tier": 3,
+      "category": "eval",
+      "status": "ready",
+      "verdict": "PENDING",
+      "title": "Qwen4 IQ3_XXS, IQ3_S, IQ4_XS quality/VRAM matrix",
+      "hypothesis": "Establish Pareto frontier across quants on 16 GB.",
+      "depends_on": [],
+      "related_prs": [],
+      "related_issues": [40],
+      "target_arch": ["sm_89"],
+      "requires_gpu": true,
+      "can_run_in_parallel": false,
+      "recommended_role": "Eval Researcher (GPU-lock)",
+      "acceptance_criteria": ["Quality + VRAM + speed table"],
+      "kill_criteria": ["None (reference matrix)"],
+      "verification_commands": [],
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "id": "EXP-029-FP8-PREFILL-PR53",
+      "priority": "P3",
+      "tier": 3,
+      "category": "prefill",
+      "status": "ready",
+      "verdict": "PENDING",
+      "title": "Test #53 FP8 prefill split on AD106 (16 GB)",
+      "hypothesis": "Verify dexloom's FP8 prefill split on smaller Ada card once #53 is split.",
+      "depends_on": [],
+      "related_prs": [53],
+      "related_issues": [],
+      "target_arch": ["sm_89"],
+      "requires_gpu": true,
+      "can_run_in_parallel": false,
+      "recommended_role": "Prefill Reviewer (GPU-lock)",
+      "acceptance_criteria": ["unset/off/exact/fast matrix + 2x ABBA"],
+      "kill_criteria": ["Quality loss or < 2%"],
+      "verification_commands": [],
+      "evidence_refs": [],
+      "notes": "Waiting for dexloom to split #53."
+    }
+  ],
+  "closed_items": [
+    {
+      "id": "EXP-001",
+      "verdict": "MERGED",
+      "related_prs": [5],
+      "reason": "Merged in v0.2.2 (972e020ee): --lookup-max-t 12 on wide CUDA builds."
+    },
+    {
+      "id": "EXP-002",
+      "verdict": "MERGED",
+      "related_prs": [8],
+      "reason": "Merged (96d54b65e): minimal ada-89 CMake preset."
+    },
+    {
+      "id": "EXP-004",
+      "verdict": "MERGED",
+      "related_prs": [55],
+      "reason": "Merged (7e52affce): STRATA_CPU_IQ_ALL_EXACT1=1 default on Ada."
+    },
+    {
+      "id": "PR-093",
+      "verdict": "MERGED",
+      "related_prs": [93],
+      "reason": "Merged (0ca93b442): dropped two removed docs from Terminal payload."
+    },
+    {
+      "id": "EXP-008",
+      "verdict": "KEEP",
+      "related_prs": [],
+      "reason": "Completed activation audit (manifest + engine.log) across 38 logs."
+    },
+    {
+      "id": "EXP-009",
+      "verdict": "KEEP",
+      "related_prs": [],
+      "reason": "Completed loop detector and strict output audit across 102 responses."
+    },
+    {
+      "id": "EXP-011-W8A8",
+      "verdict": "KILL",
+      "related_prs": [6],
+      "reason": "PR #6 closed 2027-01-01: 5/5 facts across 8/8 identical strict JSON runs at 131,063 tokens in both modes; disabling W8A8 slowed response by +7.09%."
+    },
+    {
+      "id": "EXP-007-PR56",
+      "verdict": "INVALID",
+      "related_prs": [56],
+      "reason": "PR #56 closed 2026-12-30: engine forced ADAPT_FETCH off in resident RAM mode. File-tier test moved to EXP-020-ADAPT-FETCH-FILETIER."
+    },
+    {
+      "id": "EXP-013-V1-PATCH08",
+      "verdict": "KILL",
+      "related_prs": [],
+      "reason": "Patch 08 broke T=1 and introduced 3 new sm_86 spills."
+    },
+    {
+      "id": "EXP-019-CPU-POOL",
+      "verdict": "INCONCLUSIVE",
+      "related_prs": [],
+      "reason": "5 vs 6 CPU workers on i5-12500 gave +1.77% within 2.91% MAD threshold."
+    },
+    {
+      "id": "WIN-01-PATCH07",
+      "verdict": "SUPERSEDED",
+      "related_prs": [],
+      "reason": "Merged upstream in 03983ee11; no longer needed on main >= 03983ee11."
+    }
+  ]
+}

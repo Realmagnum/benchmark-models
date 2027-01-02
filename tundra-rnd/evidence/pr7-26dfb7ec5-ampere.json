@@ -1,0 +1,205 @@
+{
+  "base": "c30b4d86bd0122eda90d9762a34ab31863e3a636",
+  "candidate": "26dfb7ec5612e51a5f6f4e279d0f538b95ac4788",
+  "method": "Same checkout and build path, forced native_mmvq.cu rebuild for each main control. Arrays follow run order. No hardware throughput measured.",
+  "runs": [
+    {
+      "run": "control",
+      "sha256": "dba48e43ace64be5151f6ebeb28b09f3ab2cfce09c133c0fe676116c3c13dbfc",
+      "passed": true,
+      "strict": false,
+      "modular": true,
+      "total": 9829,
+      "spilling": 285,
+      "deps": [
+        "d29384f70d5c492f082a643630facf40c3c7cc9e05fd4384c2917c175c4ad8f2"
+      ]
+    },
+    {
+      "run": "control2",
+      "sha256": "dbbe477fa34bb631873bf87ed017dd8f4964669f88564eaec43b2d7424ea8ae6",
+      "passed": true,
+      "strict": false,
+      "modular": true,
+      "total": 9829,
+      "spilling": 284,
+      "deps": [
+        "d29384f70d5c492f082a643630facf40c3c7cc9e05fd4384c2917c175c4ad8f2"
+      ]
+    },
+    {
+      "run": "control3",
+      "sha256": "3f84799383684800b3ce183888f35c1ed44e601dcf6b232d96dbd09344468a9e",
+      "passed": true,
+      "strict": false,
+      "modular": true,
+      "total": 9829,
+      "spilling": 284,
+      "deps": [
+        "d29384f70d5c492f082a643630facf40c3c7cc9e05fd4384c2917c175c4ad8f2"
+      ]
+    },
+    {
+      "run": "control4",
+      "sha256": "e9a02dbacfefa474aadc5f610380547cac540b81e7f7ceed2ee8e00fb165d8e7",
+      "passed": true,
+      "strict": false,
+      "modular": true,
+      "total": 9829,
+      "spilling": 285,
+      "deps": [
+        "d29384f70d5c492f082a643630facf40c3c7cc9e05fd4384c2917c175c4ad8f2"
+      ]
+    },
+    {
+      "run": "ampere-26dfb7ec5",
+      "sha256": "5bda9d4bf55335d482871e93a6acb4ddc47964d316c5717813746edb117eb10e",
+      "passed": true,
+      "strict": false,
+      "modular": true,
+      "total": 9829,
+      "spilling": 286,
+      "deps": [
+        "d29384f70d5c492f082a643630facf40c3c7cc9e05fd4384c2917c175c4ad8f2"
+      ]
+    }
+  ],
+  "new_vs_first": {
+    "_ZN6strata7kernels47_GLOBAL__N__ec943b5f_14_native_mmvq_cu_02b5bc2824native_mmvq_il_pf_kernelINS1_5IlQ4KELi4ELi2ELi0ELi4ELb0EEEvPKNT_1F5BlockEPKiPKfPfii": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        8,
+        4
+      ]
+    ]
+  },
+  "above_control_max": {
+    "_ZN6strata7kernels47_GLOBAL__N__ec943b5f_14_native_mmvq_cu_02b5bc2824native_mmvq_il_pf_kernelINS1_5IlQ5KELi7ELi2ELi0ELi4ELb0EEEvPKNT_1F5BlockEPKiPKfPfii": [
+      [
+        368,
+        364
+      ],
+      [
+        384,
+        380
+      ],
+      [
+        364,
+        360
+      ],
+      [
+        376,
+        372
+      ],
+      [
+        424,
+        420
+      ]
+    ],
+    "_ZN6strata7kernels47_GLOBAL__N__ec943b5f_14_native_mmvq_cu_02b5bc2824native_mmvq_il_pf_kernelINS1_5IlQ4KELi8ELi2ELi0ELi4ELb0EEEvPKNT_1F5BlockEPKiPKfPfii": [
+      [
+        356,
+        352
+      ],
+      [
+        356,
+        352
+      ],
+      [
+        348,
+        344
+      ],
+      [
+        356,
+        352
+      ],
+      [
+        372,
+        368
+      ]
+    ],
+    "_ZN6strata7kernels47_GLOBAL__N__ec943b5f_14_native_mmvq_cu_02b5bc2824native_mmvq_il_pf_kernelINS1_5IlQ4KELi6ELi2ELi0ELi4ELb0EEEvPKNT_1F5BlockEPKiPKfPfii": [
+      [
+        132,
+        128
+      ],
+      [
+        124,
+        120
+      ],
+      [
+        132,
+        128
+      ],
+      [
+        132,
+        128
+      ],
+      [
+        152,
+        148
+      ]
+    ],
+    "_ZN6strata7kernels47_GLOBAL__N__ec943b5f_14_native_mmvq_cu_02b5bc2824native_mmvq_il_pf_kernelINS1_7IlIQ4XSELi3ELi2ELi2ELi5ELb1EEEvPKNT_1F5BlockEPKiPKfPfii": [
+      [
+        860,
+        872
+      ],
+      [
+        864,
+        880
+      ],
+      [
+        876,
+        888
+      ],
+      [
+        860,
+        872
+      ],
+      [
+        900,
+        908
+      ]
+    ],
+    "_ZN6strata7kernels47_GLOBAL__N__ec943b5f_14_native_mmvq_cu_02b5bc2824native_mmvq_il_pf_kernelINS1_7IlIQ4XSELi4ELi4ELi2ELi4ELb1EEEvPKNT_1F5BlockEPKiPKfPfii": [
+      [
+        1924,
+        1680
+      ],
+      [
+        1924,
+        1680
+      ],
+      [
+        1924,
+        1680
+      ],
+      [
+        1924,
+        1680
+      ],
+      [
+        1932,
+        1688
+      ]
+    ]
+  },
+  "novel_vs_union": 0,
+  "status": "REVIEW"
+}

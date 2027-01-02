@@ -1,0 +1,69 @@
+{
+  "scope": "offline engine_args only; no inference",
+  "profile_sha256": "07b169aca533e183c1f1c5cb2a0cf00d93c0b14967a652a956ba45f6e929449c",
+  "terminals": {
+    "2c2b251d6": {
+      "engine": "2c2b251d6",
+      "engine_sha256": "dbe9d7de8d408a0d4a6268b46c9d9236b8ef3a442bf345840f79a4221c945287",
+      "server_sha256": "42f1a867d6896a391623fa697465390cf00c0e562cd7e7769e19d32ea63c2980"
+    },
+    "c45443fc4": {
+      "engine": "c45443fc4",
+      "engine_sha256": "bc84804f8bf3cf9fc4b2a523e0ec550a85b2947dba67ab5d6c9dc13bcc551ba4",
+      "server_sha256": "42f1a867d6896a391623fa697465390cf00c0e562cd7e7769e19d32ea63c2980"
+    },
+    "9930b1f24": {
+      "engine": "627c54b6a",
+      "engine_sha256": "daf5e796b3f23cf14d1afa42570ae7af86e0fcfcb69b2ae263ad8adf989b122e",
+      "server_sha256": "42f1a867d6896a391623fa697465390cf00c0e562cd7e7769e19d32ea63c2980"
+    }
+  },
+  "plans": {
+    "default": {
+      "--max-context": "262144",
+      "--kv": "int8",
+      "--draft": "dflash2",
+      "--draft-fallback": "none",
+      "--spec": "6",
+      "--draft-conf": "0.35",
+      "--draft-tap": "block-input",
+      "vocab_sha256": "25d7fd1670a2e0ec885868d1718d410a3baab03bceeacf0a156cf93ffe4e1ef4"
+    },
+    "args8": {
+      "--max-context": "262144",
+      "--kv": "int8",
+      "--draft": "dflash2",
+      "--draft-fallback": "none",
+      "--spec": "6",
+      "--draft-conf": "0.35",
+      "--draft-tap": "block-input",
+      "vocab_sha256": "25d7fd1670a2e0ec885868d1718d410a3baab03bceeacf0a156cf93ffe4e1ef4"
+    },
+    "user8": {
+      "--max-context": "262144",
+      "--kv": "int8",
+      "--spec": "8",
+      "--draft": "dflash2",
+      "--draft-fallback": "none",
+      "--draft-conf": "0.35",
+      "--draft-tap": "block-input",
+      "vocab_sha256": "25d7fd1670a2e0ec885868d1718d410a3baab03bceeacf0a156cf93ffe4e1ef4"
+    },
+    "plain": {
+      "--max-context": "262144",
+      "--kv": "int8"
+    }
+  },
+  "dry_run": {
+    "revision": "92556e2207e49fdeddb5cb1892525d1bbdeb60f4",
+    "log_sha256": "4a11e81260ab6ffb7fae3b3e2759a67d4c2c10f2bafd07b8bcb75654180e00cc",
+    "reproduced": [
+      "native_experts.txt",
+      "index.txt",
+      "dense.bin",
+      "conversions.json",
+      "tokenizer/* (5 files)"
+    ],
+    "packer_sha256": "d319d56278add7ba31f4de2344d9462e336d5958de86760ab4ef1905325d2438"
+  }
+}

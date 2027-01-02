@@ -12,6 +12,7 @@ import argparse
 import hashlib
 import json
 import os
+import socket
 import statistics
 import subprocess
 import sys
@@ -20,7 +21,10 @@ import time
 import urllib.request
 from pathlib import Path
 
-EXP_DIR = Path(r"D:\!Projects\benchmark-models\experiments\SWIFTQWEN4")
+from canary_quality import needle_payload
+from gates import check_path, quality
+
+EXP_DIR = Path(__file__).resolve().parents[2] / 'experiments' / 'SWIFTQWEN4'
 CONTROL_DIR = Path(r"D:\!Projects\Tundra\terminal")
 sys.path.insert(0, str(EXP_DIR.parent / "QWEN4IQ4"))
 try:
@@ -46,6 +50,8 @@ def make_clean_env(arm_env: dict, draft_dir: Path) -> dict:
     env["STRATA_NO_ARENA_THP"] = "1"
     env["PYTHONIOENCODING"] = "utf-8"
     env["STRATA_DRAFT_COSTS_DIR"] = str(draft_dir)
+    env['TEMP'] = env['TMP'] = str(draft_dir.parent)
+    env['PYTHONDONTWRITEBYTECODE'] = '1'
     for k, v in (arm_env or {}).items():
         if v is None:
             env.pop(k, None)
@@ -145,7 +151,7 @@ def gpu_idle_check(max_used_mib: int = 2500, timeout_s: int = 45) -> dict:
         r = subprocess.run(
             [
                 "nvidia-smi",
-                "--query-gpu=name,memory.used,memory.total,driver_version,clocks.gr,temperature.gpu,power.draw",
+                "--query-gpu=name,memory.used,memory.total,driver_version,clocks.gr,temperature.gpu,power.draw,utilization.gpu",
                 "--format=csv,noheader,nounits",
             ],
             capture_output=True, text=True, timeout=10,
@@ -154,6 +160,8 @@ def gpu_idle_check(max_used_mib: int = 2500, timeout_s: int = 45) -> dict:
             ["nvidia-smi", "--query-compute-apps=pid,process_name,used_memory", "--format=csv,noheader"],
             capture_output=True, text=True, timeout=10,
         )
+        r.check_returncode()
+        apps.check_returncode()
         parts = [x.strip() for x in r.stdout.strip().splitlines()[0].split(",")]
         used = int(parts[1])
         comp = [
@@ -170,8 +178,9 @@ def gpu_idle_check(max_used_mib: int = 2500, timeout_s: int = 45) -> dict:
             "temp_c": _parse_int(parts[5]) if len(parts) > 5 else None,
             "power_w": _parse_float(parts[6]) if len(parts) > 6 else None,
             "compute_apps": comp,
+            'util': int(parts[7]),
         }
-        if used <= max_used_mib and not comp:
+        if used <= max_used_mib and last['util'] <= 10 and not comp:
             return last
         time.sleep(1.5)
     raise RuntimeError(f"GPU not idle before/after run: {last}")
@@ -189,9 +198,9 @@ def robust_stats(vals: list) -> dict:
     cv_pct = (1.4826 * mad / med * 100.0) if med else None
     return {
         "vals": [round(x, 2) for x in vals],
-        "med": round(med, 2),
+        "med": med,
         "mad": round(mad, 3),
-        "mad_pct": round(mad_pct, 2) if mad_pct is not None else None,
+        "mad_pct": mad_pct,
         "cv_pct": round(cv_pct, 2) if cv_pct is not None else None,
     }
 
@@ -221,6 +230,19 @@ def sha256_file(path: Path) -> str:
         for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def verify_inputs(spec, exe):
+    for name, (size, mtime, digest) in spec.get('model_inputs', {}).items():
+        path = Path(name)
+        stamp = path.stat()
+        if ((size, mtime) != (stamp.st_size, stamp.st_mtime_ns)
+                or (digest and sha256_file(path) != digest)):
+            raise ValueError(f'INVALID_INPUT: model changed mid-run: {name}')
+    if 'runtime_dlls' in spec:
+        actual = {f.name: sha256_file(f) for f in exe.parent.glob('*.dll')}
+        if actual != spec['runtime_dlls']:
+            raise ValueError('INVALID_INPUT: runtime DLLs changed mid-run')
 
 
 def apply_arg_overrides(args: list, overrides: dict) -> list:
@@ -253,7 +275,7 @@ def extract_engine_highlights(log_path: Path) -> dict:
     keys = (
         "STRATA_", "CUDA_MODULE_LOADING", "ADAPT_FETCH", "MMVQ", "AD102", "expert cache",
         "resident RAM", "filling the GPU", "prefill", "warm_gemm", "window warm-up",
-        "lookup-max-t", "KV streaming", "prompt ", "rtx30", "RTX30"
+        "lookup-max-t", "KV streaming", "prompt ", "rtx30", "RTX30", "draft head", "suffix drafts"
     )
     for ln in lines:
         if any(k in ln for k in keys):
@@ -262,12 +284,14 @@ def extract_engine_highlights(log_path: Path) -> dict:
 
 
 def run_one_arm(run_tag: str, arm_key: str, arm: dict, base_profile: dict, prof_ov: dict,
-                steps: list, run_dir: Path, port: int, load_timeout: int, exe_sha: str) -> dict:
+                steps: list, run_dir: Path, port: int, load_timeout: int, exe_sha: str, control=CONTROL_DIR) -> dict:
     if sse_run is None:
         raise RuntimeError(f"sse_capture module not found in {EXP_DIR.parent / 'QWEN4IQ4'}")
 
-    run_dir.mkdir(parents=True, exist_ok=False)
     pre_gpu = gpu_idle_check()
+    with socket.socket() as sock:
+        sock.bind(('127.0.0.1', port))
+    run_dir.mkdir(parents=True, exist_ok=False)
     bench_out = run_dir / "bench"
     bench_out.mkdir(parents=True, exist_ok=False)
 
@@ -279,24 +303,24 @@ def run_one_arm(run_tag: str, arm_key: str, arm: dict, base_profile: dict, prof_
     prof["port"] = port
     prof["log"] = str(bench_out / "engine.log")
     prof["open_browser"] = False
-    prof["args"] = apply_arg_overrides(base_profile["args"], {**prof_ov, **(arm.get("profile_overrides") or {})})
-    if arm.get("env"):
-        prof["env"] = {k: str(v) for k, v in arm["env"].items() if v is not None}
+    prof["args"] = apply_arg_overrides(apply_arg_overrides(base_profile["args"], prof_ov), arm.get('profile_overrides'))
+    prof["env"] = {k: str(v) for k, v in arm.get('env', {}).items() if v is not None}
+    prof['env']['STRATA_MANIFEST'] = str(bench_out / 'engine-manifest.json')
     cfg_path = bench_out / "profile.json"
     cfg_path.write_text(json.dumps(prof, ensure_ascii=False, indent=2), encoding="utf-8")
 
     draft_dir = run_dir / "draft-costs"
     draft_dir.mkdir()
-    clean_env = make_clean_env(arm.get("env") or {}, draft_dir)
+    clean_env = make_clean_env(prof['env'], draft_dir)
 
     cmd = [
-        sys.executable, "-u", str(CONTROL_DIR / "serve" / "server.py"),
+        sys.executable, "-u", str(control / "serve" / "server.py"),
         "--engine", "strata", "--config", str(cfg_path),
         "--host", "127.0.0.1", "--port", str(port), "--no-api-key",
     ]
     flags = subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0
     log_fh = open(bench_out / "server.log", "wb")
-    proc = subprocess.Popen(cmd, cwd=str(CONTROL_DIR), env=clean_env, stdout=log_fh, stderr=subprocess.STDOUT, creationflags=flags)
+    proc = subprocess.Popen(cmd, cwd=str(control), env=clean_env, stdout=log_fh, stderr=subprocess.STDOUT, creationflags=flags)
 
     samples = []
     stop = threading.Event()
@@ -327,10 +351,17 @@ def run_one_arm(run_tag: str, arm_key: str, arm: dict, base_profile: dict, prof_
         if health is None:
             raise RuntimeError(f"{run_tag}: server health timeout after {load_timeout}s")
         cold_load_s = round(time.time() - t0, 2)
+        startup = check_path(bench_out, arm.get('startup', {}))
+        warmups = []
 
         for i, step in enumerate(steps):
-            pfile = EXP_DIR / step["payload"] if not Path(step["payload"]).is_absolute() else Path(step["payload"])
-            payload = json.loads(pfile.read_text(encoding="utf-8-sig"))
+            if 'needles' in step:
+                payload = needle_payload(base_url, prof['model_name'], step['needles'], 120)
+            elif 'request' in step:
+                payload = dict(step['request'])
+            else:
+                pfile = EXP_DIR / step['payload']
+                payload = json.loads(pfile.read_text(encoding='utf-8-sig'))
             payload.setdefault("stream", True)
             payload.setdefault("model", prof.get("model_name"))
             if step.get("reasoning_effort"):
@@ -343,11 +374,21 @@ def run_one_arm(run_tag: str, arm_key: str, arm: dict, base_profile: dict, prof_
                 if res.get("error") or not res.get("done"):
                     raise RuntimeError(f"{run_tag} step {step['id']} failed: {res.get('error')}")
                 ans = res.get("answer") or ""
+                gate = quality(res, step)
+                if step.get('warmup') and not gate['passed']:
+                    raise ValueError(f"INVALID_SMOKE: {step['id']} {gate}")
+                if step.get('warmup'):
+                    warmups.append({'step': step['id'], 'total_s': res['total_s'], 'quality': gate,
+                                    'finish_reason': res['finish_reason'], 'answer_sha256': hashlib.sha256(ans.encode()).hexdigest()})
+                    continue
                 t = res.get("timings") or {}
                 u = res.get("usage") or {}
                 rtok = (u.get("completion_tokens_details") or {}).get("reasoning_tokens")
                 step_rows.append({
                     "step": step["id"],
+                    "quality": gate,
+                    "payload_sha256": hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest(),
+                    "cached_tokens": (u.get('prompt_tokens_details') or {}).get('cached_tokens'),
                     "repeat": r + 1,
                     "prompt_tokens": u.get("prompt_tokens"),
                     "completion_tokens": u.get("completion_tokens"),
@@ -363,23 +404,28 @@ def run_one_arm(run_tag: str, arm_key: str, arm: dict, base_profile: dict, prof_
                     "answer_len": len(ans),
                     "tool_calls_sha16": hashlib.sha256(json.dumps(res.get("tool_calls") or [], sort_keys=True).encode("utf-8")).hexdigest()[:16],
                 })
+        active = check_path(bench_out, arm.get('active', {}))
     finally:
         stop.set()
         th.join(timeout=5)
-        if os.name == "nt":
+        if proc.poll() is None and os.name == "nt":
             subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"], capture_output=True)
-        else:
+        elif proc.poll() is None:
             proc.terminate()
         try:
             proc.wait(timeout=15)
-        except Exception:
+        except subprocess.TimeoutExpired:
             proc.kill()
+            proc.wait()
         log_fh.close()
+        (bench_out / 'process.json').write_text(json.dumps(dict(pid=proc.pid, cmd=cmd, start=t0,
+            end=time.time(), rc=proc.returncode)), encoding='utf-8')
 
     post_gpu = gpu_idle_check(timeout_s=45)
     telemetry = summarize_gpu_samples(samples)
     return {
         "run_tag": run_tag,
+        "startup": startup, "active": active, 'warmups': warmups,
         "arm": arm_key,
         "label": arm.get("label", arm_key),
         "exe_sha256": exe_sha,
@@ -395,6 +441,12 @@ def run_one_arm(run_tag: str, arm_key: str, arm: dict, base_profile: dict, prof_
     }
 
 
+def store(path, data):
+    temp = path.with_suffix('.tmp')
+    temp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding='utf-8')
+    temp.replace(path)
+
+
 def main():
     ap = argparse.ArgumentParser(description="Clean A-B-B-A benchmark runner for Tundra/Strata")
     ap.add_argument("--spec", required=True, help="Path to JSON benchmark spec")
@@ -404,13 +456,24 @@ def main():
     args = ap.parse_args()
 
     spec = json.loads(Path(args.spec).read_text(encoding="utf-8-sig"))
-    out_dir = Path(spec["out_dir"])
-    out_dir.mkdir(parents=True, exist_ok=True)
+    out_dir = Path(spec["out_dir"]).resolve()
+    if out_dir.is_relative_to(EXP_DIR.parents[1]):
+        ap.error('Use an evidence directory outside Git')
+    control = Path(spec.get('terminal', CONTROL_DIR)).resolve()
     base_profile = json.loads(Path(spec["base_profile"]).read_text(encoding="utf-8-sig"))
     prof_ov = spec.get("profile_overrides") or {}
     steps = json.loads(Path(spec["steps"]).read_text(encoding="utf-8-sig")) if isinstance(spec["steps"], str) else spec["steps"]
     arms = spec["arms"]
     seq = spec.get("sequence", ["A", "B", "B", "A"])
+    if not seq or any(k not in arms for k in seq) or not any(not s.get('warmup') for s in steps):
+        ap.error('Missing arm or workload')
+    if len(set(s['id'] for s in steps)) != len(steps):
+        ap.error('Duplicate step IDs')
+    for arm in arms.values():
+        if str(arm.get('env', {}).get('STRATA_ADAPT_FETCH')) == '2':
+            rules = arm.setdefault('startup', {})
+            rules.setdefault('require', []).append('STRATA_ADAPT_FETCH=2: the PCIe share takes')
+            rules.setdefault('reject', []).append('STRATA_ADAPT_FETCH is off')
     port_base = int(spec.get("port", 18120))
     load_timeout = int(spec.get("load_timeout", 1200))
     min_effect_pct = float(args.min_effect_pct if args.min_effect_pct is not None else spec.get("min_effect_pct", 2.0))
@@ -418,11 +481,18 @@ def main():
     lock_mhz = int(args.lock_clocks or spec.get("lock_gpu_clocks_mhz") or 0)
 
     arm_hashes = {k: sha256_file(Path(a["exe"])) for k, a in arms.items()}
+    if 'arm_sha256' in spec and arm_hashes != spec['arm_sha256']:
+        ap.error('Control executables differ from their reviewed hashes')
+    if 'exe_sha256' in spec and set(arm_hashes.values()) != {spec['exe_sha256']}:
+        ap.error('Executable differs from the campaign manifest')
+    if 'profile_sha256' in spec and sha256_file(Path(spec['base_profile'])) != spec['profile_sha256']:
+        ap.error('Profile differs from the campaign manifest')
+    out_dir.mkdir(parents=True, exist_ok=False)
     clocks_locked = lock_gpu_clocks(lock_mhz) if lock_mhz else False
 
     try:
         manifest = {
-            "protocol_id": "tundra-abba-v2",
+            "protocol_id": "tundra-abba-v3",
             "spec": spec,
             "arm_sha256": arm_hashes,
             "significance": {"min_effect_pct": min_effect_pct, "mad_multiplier": mad_multiplier},
@@ -430,12 +500,23 @@ def main():
             "started_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
             "gpu_initial": gpu_idle_check(),
         }
-        (out_dir / "abba-manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+        store(out_dir / 'abba-manifest.json', manifest)
 
         runs = []
         for idx, arm_key in enumerate(seq):
+            if time.strftime('%Y-%m-%d') != manifest['started_at'][:10]:
+                raise ValueError('INVALID_INPUT: ABBA crossed midnight')
+            if sha256_file(Path(arms[arm_key]['exe'])) != arm_hashes[arm_key]:
+                raise ValueError('INVALID_INPUT: engine changed mid-run')
+            verify_inputs(spec, Path(arms[arm_key]['exe']))
             run_tag = f"run-{idx+1:02d}-{arm_key}"
-            r = run_one_arm(run_tag, arm_key, arms[arm_key], base_profile, prof_ov, steps, out_dir / run_tag, port_base + idx, load_timeout, arm_hashes[arm_key])
+            r = run_one_arm(run_tag, arm_key, arms[arm_key], base_profile, prof_ov, steps, out_dir / run_tag,
+                            port_base + idx, load_timeout, arm_hashes[arm_key], control)
+            store(out_dir / run_tag / 'arm.json', r)
+            if idx == len(seq) - 1:
+                verify_inputs(spec, Path(arms[arm_key]['exe']))
+            if time.strftime('%Y-%m-%d') != manifest['started_at'][:10]:
+                raise ValueError('INVALID_INPUT: ABBA crossed midnight')
             runs.append(r)
             tel = r.get("gpu_telemetry") or {}
             print(
@@ -443,10 +524,25 @@ def main():
                 f"clk={tel.get('clock_gr_med_mhz')}MHz temp_max={tel.get('temp_max_c')}C steps={len(r['steps'])}",
                 flush=True,
             )
+    except BaseException as e:
+        store(out_dir / 'interrupted.json', {'error': str(e), 'type': type(e).__name__})
+        raise
     finally:
         if clocks_locked:
             reset_gpu_clocks()
 
+    comparison = compare(runs, min_effect_pct, mad_multiplier)
+    invalid = any(not s['quality']['passed'] for r in runs for s in r['steps'])
+    mismatch = any(c.get('status') == 'INVALID_INPUT' for c in comparison.values())
+    summary = {'protocol_id': 'tundra-abba-v3', 'significance': manifest['significance'],
+               'runs': runs, 'comparison': comparison,
+               'status': 'INVALID_INPUT' if mismatch else 'QUALITY_FAILED' if invalid else 'MEASURED'}
+    store(out_dir / 'abba-summary.json', summary)
+    print(json.dumps(comparison, indent=2))
+    return 2 if invalid or mismatch else 0
+
+
+def compare(runs, min_effect_pct=2., mad_multiplier=2.):
     by_step = {}
     for r in runs:
         for s in r["steps"]:
@@ -456,10 +552,16 @@ def main():
     for step_id, arm_map in by_step.items():
         comparison[step_id] = {}
         for ak, items in arm_map.items():
+            clean = [x for x in items if x['quality']['passed']]
+            if len(clean) != len(items):
+                comparison[step_id][ak] = {'invalid': len(items)-len(clean), 'finishes': [x['finish_reason'] for x in items]}
+                continue
             pp = robust_stats([x["prompt_per_s"] for x in items if x["prompt_per_s"] is not None])
             tg = robust_stats([x["decode_per_s"] for x in items if x["decode_per_s"] is not None])
             ttft = robust_stats([x["first_delta_s"] for x in items if x["first_delta_s"] is not None])
             comparison[step_id][ak] = {
+                'wall': robust_stats([x['total_s'] for x in items]),
+                'validated': all(x['quality']['validated'] for x in items),
                 "pp_vals": pp["vals"],
                 "pp_med": pp["med"],
                 "pp_mad": pp["mad"],
@@ -479,13 +581,33 @@ def main():
             }
         if "A" in comparison[step_id] and "B" in comparison[step_id]:
             ca, cb = comparison[step_id]["A"], comparison[step_id]["B"]
+            if ca.get('invalid') or cb.get('invalid'):
+                comparison[step_id]['status'] = 'QUALITY_FAILED'
+                continue
+            keys = ('payload_sha256', 'prompt_tokens', 'cached_tokens')
+            first = arm_map['A'][0]
+            if (not first['payload_sha256'] or not first['prompt_tokens'] or first['cached_tokens'] is None
+                    or not 0 <= first['cached_tokens'] <= first['prompt_tokens']
+                    or any(len({s[k] for s in arm_map['A'] + arm_map['B']}) != 1 for k in keys)):
+                comparison[step_id]['status'] = 'INVALID_INPUT'
+                continue
             pp_d = ((cb["pp_med"] - ca["pp_med"]) / ca["pp_med"] * 100.0) if ca["pp_med"] and cb["pp_med"] else None
             tg_d = ((cb["tg_med"] - ca["tg_med"]) / ca["tg_med"] * 100.0) if ca["tg_med"] and cb["tg_med"] else None
             parity = (len(set(ca["answer_shas"] + cb["answer_shas"])) == 1 and
-                      len(set(ca["tool_shas"] + cb["tool_shas"])) == 1)
+                      len(set(ca["tool_shas"] + cb["tool_shas"])) == 1 and ca['finishes'] == cb['finishes'])
             pp_sig = classify_delta(pp_d, ca["pp_mad_pct"], cb["pp_mad_pct"], min_effect_pct, mad_multiplier)
             tg_sig = classify_delta(tg_d, ca["tg_mad_pct"], cb["tg_mad_pct"], min_effect_pct, mad_multiplier)
+            wall_gain = 100 * (1 - cb['wall']['med'] / ca['wall']['med']) if ca['wall']['med'] else None
+            wall = classify_delta(wall_gain, ca['wall']['mad_pct'], cb['wall']['mad_pct'], min_effect_pct, mad_multiplier)
+            order = ''.join(r['arm'] for r in runs)
+            comparable = (parity and ca['validated'] and cb['validated'] and len(order) >= 8
+                          and order == 'ABBA' * (len(order) // 4) and len(arm_map['A']) == len(order) // 2)
+            comparison[step_id]['status'] = ({'pass_gain': 'KEEP', 'regression': 'KILL'}.get(
+                wall['verdict'], 'INCONCLUSIVE') if comparable else 'INCONCLUSIVE')
             comparison[step_id]["delta_B_vs_A"] = {
+                'wall_pct': -wall['delta_pct'] if wall_gain is not None else None,
+                'wall_threshold_pct': wall.get('threshold_pct'),
+                'validated': ca['validated'] and cb['validated'],
                 "pp_pct": pp_sig["delta_pct"],
                 "pp_noise_floor_pct": pp_sig["noise_floor_pct"],
                 "pp_verdict": pp_sig["verdict"],
@@ -495,15 +617,8 @@ def main():
                 "exact_output_parity": parity,
             }
 
-    out_summary = {
-        "protocol_id": "tundra-abba-v2",
-        "significance": {"min_effect_pct": min_effect_pct, "mad_multiplier": mad_multiplier},
-        "runs": runs,
-        "comparison": comparison,
-    }
-    (out_dir / "abba-summary.json").write_text(json.dumps(out_summary, indent=2), encoding="utf-8")
-    print(json.dumps(comparison, indent=2))
+    return comparison
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

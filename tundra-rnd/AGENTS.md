@@ -20,7 +20,7 @@
   - GPU: NVIDIA GeForce RTX 4060 Ti 16 GB (`sm_89`, AD106, 34 SMs, 32 MiB L2), драйвер `610.88`, Windows 11.
   - Тулчейн: VS 2022 Community (MSVC `19.44.35226.0`), CUDA `12.8.93` (всегда пиновать `nvcc` на `v12.8`, не брать `v13.x`), Ninja, Python 3.12.
   - Репозиторий движка на `srv-test`: `D:\!Projects\Tundra`.
-  - Сборки, бинарники, `TEMP`/`TMP`, `.nsys-rep` и сырые логи: **только вне Git — на `F:\tundra-work\` или `D:\AI\evidence\benchmark-models\tundra-rnd\`** (`C:\` почти заполнен — не писать туда сборки и временные файлы). Удалять громоздкие `build-*` каталоги после копирования бинарников в `F:\tundra-work\bin\`.
+  - Интеграционные сборки и их `TEMP`/`TMP`: `C:\tundra-work\` (разрешено 01.01.2027), резерв — `F:\tundra-work\`. Проверять место на диске сборки (Ada 12 ГиБ, Ampere 24 ГиБ). Бинарники, `.nsys-rep` и сырые логи — вне Git на `F:\tundra-work\` или `D:\AI\evidence\benchmark-models\tundra-rnd\`. Удалять `build-*` только после проверки архива и SHA-256 в `F:\tundra-work\bin\`.
   - Нагрузки `Swift-Qwen4-35B-A3B`: `D:\!Projects\benchmark-models\experiments\SWIFTQWEN4\`.
 
 ## 3. Обязательные инженерные правила

@@ -1,0 +1,72 @@
+{
+  "scope": "offline GGUF descriptors and host decisions; no runtime activation or timing",
+  "base": "2c2b251d6cf02d5f981d0e074efbb23d77af213d",
+  "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+  "revision": "e1bd2361e113c6445bcacb4f1f9c8b99e46a2dda",
+  "pinned_revision": "252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c",
+  "pinned_shard1_bytes": 24719106144,
+  "inputs": {
+    "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf": {
+      "bytes": 25096552544,
+      "sha256": "a890a0e126b81d9718d67d35f848c6e92d63d25e34984d4d2d663cedb40fd9ce"
+    },
+    "trunk40.gguf": {
+      "bytes": 24502672512,
+      "sha256": "1fa37e33ab7a61a7b10ed744487d826c186cdcd072f7086d315a5ba4e190518d"
+    },
+    "native_experts.txt": {
+      "bytes": 2693,
+      "sha256": "250cd3f7982763b767877ec0ee97297111f32c6c46a8454887ee8d12bf6b3a4e"
+    }
+  },
+  "shared_ple": {
+    "size": 11520258240,
+    "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+  },
+  "trunk_expert_types": {
+    "Q4_K": 48,
+    "Q5_K": 48,
+    "Q6_K": 24
+  },
+  "verified_offsets": 120,
+  "trunk_2d": {
+    "F32": 70,
+    "Q8_0": 554,
+    "F16": 1,
+    "BF16": 22
+  },
+  "shard_2d_il_candidates": {
+    "40": 14
+  },
+  "host": "EXP-024/1798789382200525100",
+  "frost_head": {
+    "revision": "3ec676be6268b963138c0e74964d27db99da1f88",
+    "type": "Q6_K",
+    "shape": [
+      2048,
+      248320
+    ],
+    "rows_pf0": {
+      "89": [
+        0,
+        0,
+        0,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "890": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        2
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "counts": {
+    "logs": 38,
+    "mtp_full_head_warning": 38,
+    "responses": 102,
+    "stop": 97,
+    "length": 5
+  },
+  "inactive_fetch": [
+    "pr6-adapt-fetch/abba-16g-20261230/run-02-B/bench/engine.log",
+    "pr6-adapt-fetch/abba-16g-20261230/run-03-B/bench/engine.log"
+  ],
+  "cycles": [
+    {
+      "source": "pr6-adapt-fetch/abba-16g-20261230/run-03-B/bench/02-json-write/r1/result.json",
+      "period_chars": 376,
+      "copies": 31,
+      "answer_sha256": "0c9c09c23ed02653bb06f18a5c7b03f5a43fd423eb205d39bf3f73081dc31d1f"
+    }
+  ]
+}

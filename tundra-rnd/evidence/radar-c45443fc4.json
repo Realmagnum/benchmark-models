@@ -1,0 +1,155 @@
+{
+  "base": "2c2b251d6cf02d5f981d0e074efbb23d77af213d",
+  "head": "c45443fc4e85abad72cf1b936d838a300753f86a",
+  "files": 44,
+  "watch": {
+    "serving": {
+      "review": [
+        "EXP-010",
+        "EXP-011",
+        "EXP-012",
+        "EXP-019",
+        "EXP-024",
+        "EXP-030"
+      ],
+      "paths": [
+        "engine/src/program/generate.cpp",
+        "terminal/data/settings-register.json",
+        "terminal/serve/test_lifecycle.py",
+        "terminal/serve/test_server.py",
+        "terminal/serve/test_web_monitor_notes.py",
+        "terminal/serve/web/app.js",
+        "terminal/serve/web/index.html"
+      ]
+    },
+    "experts": {
+      "review": [
+        "EXP-012",
+        "EXP-018",
+        "EXP-019",
+        "EXP-020",
+        "EXP-030"
+      ],
+      "paths": [
+        "engine/include/strata/core/kqp_switches.hpp",
+        "engine/src/core/expert_source.cpp"
+      ]
+    },
+    "frost": {
+      "review": [
+        "EXP-014",
+        "EXP-015",
+        "EXP-018",
+        "EXP-038"
+      ],
+      "paths": [
+        "configs/prepare.py",
+        "engine/src/q4_lite/frost_kernel.cuh",
+        "engine/src/q4_lite/frost_prompt.cu",
+        "engine/tests/modular/frost_gpu_test.cu"
+      ]
+    },
+    "build": {
+      "review": [
+        "WIN-01",
+        "WIN-02",
+        "EXP-013"
+      ],
+      "paths": [
+        "downstream/ci/package.py",
+        "downstream/ci/test_assets.py",
+        "downstream/ci/test_guides.py",
+        "downstream/ci/test_package_programs.py",
+        "downstream/ci/test_prepare_ux.py",
+        "downstream/ci/test_product_version.py"
+      ]
+    }
+  },
+  "patches": {
+    "01-pr8-ada89-preset.patch": {
+      "check": "applies",
+      "overlap": [],
+      "sha256_lf": "082e73acf7a178ee68039135bfc8400cbd07a68a6b071df3100a9e9d824536cf"
+    },
+    "02-pr54-mmvq-l2-ad106.patch": {
+      "check": "applies",
+      "overlap": [],
+      "sha256_lf": "0f771279795a1def04c07187d2ff685b66d64410a71f9d8fa6d2de0bb5300288"
+    },
+    "03-pr7-rtx30-exact-init-order.patch": {
+      "check": "applies",
+      "overlap": [
+        "engine/src/program/generate.cpp"
+      ],
+      "sha256_lf": "9823787df25b2cf523e8a1bc344d1f517afe7bbd9a1c50aea0b04f5890e2670e"
+    },
+    "04-pr6-w8a8-optin.patch": {
+      "check": "applies",
+      "overlap": [],
+      "sha256_lf": "2e111bf7521f0b9f4fc060be1b9713e4a872d20f1c1f782ca1b15e21998d1b2d"
+    },
+    "05-pr55-cpu-iq-exact1.patch": {
+      "check": "applies",
+      "overlap": [],
+      "sha256_lf": "48d19aa845de8ea3e566f0f7d90b0364f42d16284b8e4bb18d2564826bb3b964"
+    },
+    "06-pr56-adapt-fetch-16g.patch": {
+      "check": "applies",
+      "overlap": [],
+      "sha256_lf": "59ddd8953a293bee8d27b464ddea8615ba3ba458fed7b58562f8dfcb4d8b0d16"
+    },
+    "07-wide-lora-scope.patch": {
+      "check": "applies",
+      "overlap": [],
+      "sha256_lf": "2d8cdfe13d58fddc9ef3bd583fe3e37f939144e469e9a11e2ce855b0a270324a"
+    },
+    "08-iq4-xs-il-parity.patch": {
+      "check": "applies",
+      "overlap": [],
+      "sha256_lf": "a23e81842332f3f3d850c083af89863ccea24cc9754100188331aaf8d8b09d59"
+    },
+    "09-iq4-xs-ada-multi.patch": {
+      "check": "applies",
+      "overlap": [],
+      "sha256_lf": "306a83ea6697510ec2eaa3c968b9ddf4f87c5b0bde9116e8a6d7c45bd7f7d73d"
+    },
+    "10-windows-ci-portability.patch": {
+      "check": "applies",
+      "overlap": [
+        "downstream/ci/test_assets.py"
+      ],
+      "sha256_lf": "43a12f0f5e70e441df9525402aa3c56aea420fa3da53ebf4d4bd2be6e59ac16a"
+    },
+    "11-pr54-ada-t1.patch": {
+      "check": "applies",
+      "overlap": [],
+      "sha256_lf": "acb3c9665fc7c213923c2cfd6fdb992ce6a0069a5f72cde073cab69d7bb1f4fb",
+      "after": [
+        "02-pr54-mmvq-l2-ad106.patch"
+      ]
+    },
+    "12-terminal-readme-docs.patch": {
+      "check": "applies",
+      "overlap": [],
+      "sha256_lf": "fd564ed590a3b216802f923ebd574c0a961d5422b16188442087058a2aca55ad"
+    },
+    "13-docker-context-docs.patch": {
+      "check": "applies",
+      "overlap": [],
+      "sha256_lf": "7b9fe80e12037d337165f546d5fbb4565d1884a96ebfe7283676a4162c7ca4a9"
+    },
+    "14-bench-model-quant.patch": {
+      "check": "applies",
+      "overlap": [],
+      "sha256_lf": "4c6ab04987e8550bf1f37da2eef034bcfd48e45a081073f316a51f37e3498995"
+    },
+    "15-bench-frozen-bundle.patch": {
+      "check": "applies",
+      "overlap": [],
+      "sha256_lf": "3aad6e8948b10b7839985626bf45b25e8bede6b9919faa78dfdb9b617138d15f"
+    }
+  },
+  "other_engine_paths": [
+    "engine/include/strata/platform/product.hpp"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "run": "EXP-013/1798748089698175600",
+  "base": "2c2b251d6cf02d5f981d0e074efbb23d77af213d",
+  "patch54_sha256": "b530eaf1b7465de5101a740849d1dcc4176f8b6aec6c48d662112e99fe548fe6",
+  "bench_sha256": "d78a2e6874f2aaa4afbf47bbbf90113ac082775f11de5193b3714aa7126991fa",
+  "groups": {
+    "kIlRows_89": {
+      "IQ4_XS": {
+        "observed": 15,
+        "rows": "101001111122111",
+        "different_from_main": 6,
+        "different_from_pr54": 6
+      },
+      "Q4_K": {
+        "observed": 12,
+        "rows": "2022-1011-1011-",
+        "different_from_main": 5,
+        "different_from_pr54": 2
+      },
+      "Q5_K": {
+        "observed": 15,
+        "rows": "101101011010122",
+        "different_from_main": 5,
+        "different_from_pr54": 3
+      },
+      "Q6_K": {
+        "observed": 15,
+        "rows": "100011011020111",
+        "different_from_main": 6,
+        "different_from_pr54": 4
+      },
+      "Q3_K": {
+        "observed": 15,
+        "rows": "111114121141222",
+        "different_from_main": 9,
+        "different_from_pr54": 6
+      }
+    },
+    "kIlRows58_89": {
+      "IQ4_XS": {
+        "observed": 20,
+        "rows": "20242041424111101111",
+        "different_from_main": 8,
+        "different_from_pr54": 8
+      },
+      "Q4_K": {
+        "observed": 16,
+        "rows": "4044-4144-0444-0144-",
+        "different_from_main": 5,
+        "different_from_pr54": 4
+      },
+      "Q5_K": {
+        "observed": 20,
+        "rows": "00422214441442401244",
+        "different_from_main": 4,
+        "different_from_pr54": 3
+      },
+      "Q6_K": {
+        "observed": 20,
+        "rows": "20111124224444411414",
+        "different_from_main": 8,
+        "different_from_pr54": 2
+      },
+      "Q3_K": {
+        "observed": 20,
+        "rows": "02224021114444444424",
+        "different_from_main": 8,
+        "different_from_pr54": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+diff --git a/engine/src/kernels/cuda/native_mmvq.cu b/engine/src/kernels/cuda/native_mmvq.cu
+index a03b78f22..cb2ca6697 100644
+--- a/engine/src/kernels/cuda/native_mmvq.cu
++++ b/engine/src/kernels/cuda/native_mmvq.cu
+@@ -2932,8 +2932,8 @@ struct IlIQ4XS {
+                 sumi = STRATA_DP4A(r.v[j].x, u0[j][c], sumi);
+                 sumi = STRATA_DP4A(r.v[j].y, u1[j][c], sumi);
+             }
+-            sumi *= r.ls - 32;
+-            const float d = r.dw * d8[c];
++            // Match IQ4XSTraits::apply: round the two scales together before multiplying by the dot.
++            const float d = r.d * d8[c];
+             out[c] = d * sumi;
+         }
+     }
+@@ -2974,11 +2974,11 @@ struct IlIQ4XS {
+         for (int j = 0; j < 4; ++j) r.v[j] = iq4_table_lookup(rr.q[j]);
+         r.ls = ((rr.sl >> (iqs & 0x04)) & 0x0f) | (((rr.sh >> (iqs / 2)) & 0x03) << 4);
+         r.dw = __half2float(__ushort_as_half((unsigned short) rr.d));
++        r.d = r.dw * (r.ls - 32);
+         if constexpr (!FAST) {
+             apply<NC>(r, x, kby, iqs, out);
+         } else {
+-            // P2: sumi (|sumi| <= 32 * 127 * 127 = 516K < 2^22) through i2f_small, then times (float)(ls - 32): the product
+-            // |sumi * (ls - 32)| < 2^24 is exact in fp32, so it is the float of the int apply() converts; the same d * sumi
++            // P2: only the integer conversion differs from apply; |sumi| < 2^22.
+             const int b = kby + iqs / 4;
+             int u0[4][NC], u1[4][NC];
+ #pragma unroll
+@@ -2988,7 +2988,6 @@ struct IlIQ4XS {
+             }
+             float d8[NC];
+             x.scales(b, d8);
+-            const float fls = float(r.ls - 32);
+ #pragma unroll
+             for (int c = 0; c < NC; ++c) {
+                 int sumi = 0;
+@@ -2997,8 +2996,8 @@ struct IlIQ4XS {
+                     sumi = STRATA_DP4A(r.v[j].x, u0[j][c], sumi);
+                     sumi = STRATA_DP4A(r.v[j].y, u1[j][c], sumi);
+                 }
+-                const float fsumi = i2f_small(sumi + kI2fMagic) * fls;
+-                const float d = r.dw * d8[c];
++                const float fsumi = i2f_small(sumi + kI2fMagic);
++                const float d = r.d * d8[c];
+                 out[c] = d * fsumi;
+             }
+         }

@@ -1,0 +1,20 @@
+{
+  "base": "2c2b251d6cf02d5f981d0e074efbb23d77af213d",
+  "toolchain": "Windows 11 x64, MSVC 19.44, CUDA 12.8.93, Ninja, Python 3.12",
+  "compile_fix": {
+    "patch": "07-wide-lora-scope.patch",
+    "before": "shared_expert.cu:2035,2045,2057: identifier check_rt_lora is undefined",
+    "after": "strata and mmvq_il_parity linked (89-real, STRATA_WINDOW_MAX_T=16)",
+    "logs_under_F_tundra_work": ["ada-build-2c2b251d6.log", "ada-build-2c2b251d6-lora.log", "ampere-2c2b251d6.log"],
+    "strata_sha256": "dbe9d7de8d408a0d4a6268b46c9d9236b8ef3a442bf345840f79a4221c945287",
+    "cpu_passed": ["rtx30_switch_test", "rtx30_firstuse_test", "nv_defaults_test", "adapt_fetch_default_test"],
+    "no_mmq_clean": 15,
+    "ampere_first": {"entries":9808,"spills":503,"blocked":0,"errors":0,"byte_changes":15,"increases":8,"shared_expert_spills":0,"modular_entries":168,"modular_violations":0},
+    "spills_sha256": "394763124b7a062a7750b03a43ce8bd9845800e2d041b8a0a7616c4337852303"
+  },
+  "pytest": {
+    "suites": ["tools/ampere_gate", "downstream"],
+    "before": {"patches":["07-wide-lora-scope.patch"],"passed":362,"failed":2,"skipped":10,"log":"pytest-ampere-vc-ntfs-2c2b251d6.log","sha256":"15cf187e7a4e6718424f5b40d685c48958a7d06c6a9c546acbd24a22308c93cd"},
+    "after": {"patches":["10-windows-ci-portability.patch"],"passed":364,"failed":0,"skipped":10,"log":"pytest-win-ci-2c2b251d6.log","sha256":"401bc13fcadad6d426e9cc917bc59e85ae319773ac64908b52cbeb0b6acf84ab"}
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "base": "2c2b251d6cf02d5f981d0e074efbb23d77af213d",
+  "target": "c30b4d86bd0122eda90d9762a34ab31863e3a636",
+  "run": "integration/2c2b251d6cf02d5f981d0e074efbb23d77af213d/c30b4d86bd0122eda90d9762a34ab31863e3a636/1798838295198660300",
+  "reference": {
+    "unset": {
+      "exe_sha256": "dc6ed2d5797cd8810d319e289ee33488745fb2bd4657030802f5911d3649021b",
+      "args": [
+        "--pf",
+        "0,2,3,4,5,6"
+      ],
+      "gpu": {
+        "gpu": "NVIDIA GeForce RTX 4060 Ti",
+        "used_mib": 628,
+        "total_mib": 16380,
+        "driver": "610.88",
+        "clock_gr_mhz": 210,
+        "temp_c": 31,
+        "power_w": 2.04,
+        "compute_apps": [],
+        "util": 0
+      },
+      "env": {},
+      "rc": 1,
+      "failures": 888,
+      "by_type": {
+        "IQ4_XS": 888
+      },
+      "by_pf": {
+        "0": 148,
+        "2": 148,
+        "3": 148,
+        "4": 148,
+        "5": 148,
+        "6": 148
+      },
+      "log_sha256": "dd1fcb73cc3ddcdd42460133053732752d15ed82e3d9c20e27cf8417fa311f9b",
+      "by_t": {
+        "2": 108,
+        "3": 126,
+        "4": 126,
+        "5": 132,
+        "6": 132,
+        "7": 132,
+        "8": 132
+      },
+      "passed": false
+    },
+    "off": {
+      "exe_sha256": "dc6ed2d5797cd8810d319e289ee33488745fb2bd4657030802f5911d3649021b",
+      "args": [
+        "--pf",
+        "0,2,3,4,5,6"
+      ],
+      "gpu": {
+        "gpu": "NVIDIA GeForce RTX 4060 Ti",
+        "used_mib": 628,
+        "total_mib": 16380,
+        "driver": "610.88",
+        "clock_gr_mhz": 1305,
+        "temp_c": 33,
+        "power_w": 30.34,
+        "compute_apps": [],
+        "util": 0
+      },
+      "env": {
+        "STRATA_B6_MMVQ_ROWS": "0"
+      },
+      "rc": 1,
+      "failures": 888,
+      "by_type": {
+        "IQ4_XS": 888
+      },
+      "by_pf": {
+        "0": 148,
+        "2": 148,
+        "3": 148,
+        "4": 148,
+        "5": 148,
+        "6": 148
+      },
+      "log_sha256": "dd1fcb73cc3ddcdd42460133053732752d15ed82e3d9c20e27cf8417fa311f9b",
+      "by_t": {
+        "2": 108,
+        "3": 126,
+        "4": 126,
+        "5": 132,
+        "6": 132,
+        "7": 132,
+        "8": 132
+      },
+      "passed": false
+    },
+    "b6": {
+      "exe_sha256": "dc6ed2d5797cd8810d319e289ee33488745fb2bd4657030802f5911d3649021b",
+      "args": [
+        "--pf",
+        "0,2,3,4,5,6"
+      ],
+      "gpu": {
+        "gpu": "NVIDIA GeForce RTX 4060 Ti",
+        "used_mib": 628,
+        "total_mib": 16380,
+        "driver": "610.88",
+        "clock_gr_mhz": 1215,
+        "temp_c": 34,
+        "power_w": 31.44,
+        "compute_apps": [],
+        "util": 0
+      },
+      "env": {
+        "STRATA_B6_MMVQ_ROWS": "1"
+      },
+      "rc": 0,
+      "failures": 0,
+      "by_type": {},
+      "by_pf": {},
+      "log_sha256": "14e08b29f1f1c7346fe7fd5dcd4e1526fe2fb1a30140573b9a8755d9a0091fe1",
+      "by_t": {},
+      "passed": true
+    },
+    "unpadded": {
+      "exe_sha256": "dc6ed2d5797cd8810d319e289ee33488745fb2bd4657030802f5911d3649021b",
+      "args": [
+        "--pf",
+        "0,2,3,4,5,6"
+      ],
+      "gpu": {
+        "gpu": "NVIDIA GeForce RTX 4060 Ti",
+        "used_mib": 628,
+        "total_mib": 16380,
+        "driver": "610.88",
+        "clock_gr_mhz": 1215,
+        "temp_c": 35,
+        "power_w": 31.69,
+        "compute_apps": [],
+        "util": 0
+      },
+      "env": {
+        "STRATA_B6_MMVQ_ROWS": "1",
+        "STRATA_IL_PAD": "0"
+      },
+      "rc": 0,
+      "failures": 0,
+      "by_type": {},
+      "by_pf": {},
+      "log_sha256": "14e08b29f1f1c7346fe7fd5dcd4e1526fe2fb1a30140573b9a8755d9a0091fe1",
+      "by_t": {},
+      "passed": true
+    }
+  },
+  "unset": {
+    "exe_sha256": "aec9eeb990be669bf666203b7e7ccd06e6ed93851779bbf5004ad5f2a18c1f1c",
+    "args": [
+      "--pf",
+      "0,2,3,4,5,6"
+    ],
+    "gpu": {
+      "gpu": "NVIDIA GeForce RTX 4060 Ti",
+      "used_mib": 628,
+      "total_mib": 16380,
+      "driver": "610.88",
+      "clock_gr_mhz": 1215,
+      "temp_c": 36,
+      "power_w": 34.34,
+      "compute_apps": [],
+      "util": 0
+    },
+    "env": {},
+    "rc": 1,
+    "failures": 888,
+    "by_type": {
+      "IQ4_XS": 888
+    },
+    "by_pf": {
+      "0": 148,
+      "2": 148,
+      "3": 148,
+      "4": 148,
+      "5": 148,
+      "6": 148
+    },
+    "log_sha256": "dd1fcb73cc3ddcdd42460133053732752d15ed82e3d9c20e27cf8417fa311f9b",
+    "by_t": {
+      "2": 108,
+      "3": 126,
+      "4": 126,
+      "5": 132,
+      "6": 132,
+      "7": 132,
+      "8": 132
+    },
+    "passed": false
+  },
+  "off": {
+    "exe_sha256": "aec9eeb990be669bf666203b7e7ccd06e6ed93851779bbf5004ad5f2a18c1f1c",
+    "args": [
+      "--pf",
+      "0,2,3,4,5,6"
+    ],
+    "gpu": {
+      "gpu": "NVIDIA GeForce RTX 4060 Ti",
+      "used_mib": 628,
+      "total_mib": 16380,
+      "driver": "610.88",
+      "clock_gr_mhz": 1230,
+      "temp_c": 36,
+      "power_w": 30.31,
+      "compute_apps": [],
+      "util": 0
+    },
+    "env": {
+      "STRATA_B6_MMVQ_ROWS": "0"
+    },
+    "rc": 1,
+    "failures": 888,
+    "by_type": {
+      "IQ4_XS": 888
+    },
+    "by_pf": {
+      "0": 148,
+      "2": 148,
+      "3": 148,
+      "4": 148,
+      "5": 148,
+      "6": 148
+    },
+    "log_sha256": "dd1fcb73cc3ddcdd42460133053732752d15ed82e3d9c20e27cf8417fa311f9b",
+    "by_t": {
+      "2": 108,
+      "3": 126,
+      "4": 126,
+      "5": 132,
+      "6": 132,
+      "7": 132,
+      "8": 132
+    },
+    "passed": false
+  },
+  "b6": {
+    "exe_sha256": "aec9eeb990be669bf666203b7e7ccd06e6ed93851779bbf5004ad5f2a18c1f1c",
+    "args": [
+      "--pf",
+      "0,2,3,4,5,6"
+    ],
+    "gpu": {
+      "gpu": "NVIDIA GeForce RTX 4060 Ti",
+      "used_mib": 628,
+      "total_mib": 16380,
+      "driver": "610.88",
+      "clock_gr_mhz": 1320,
+      "temp_c": 36,
+      "power_w": 30.85,
+      "compute_apps": [],
+      "util": 0
+    },
+    "env": {
+      "STRATA_B6_MMVQ_ROWS": "1"
+    },
+    "rc": 0,
+    "failures": 0,
+    "by_type": {},
+    "by_pf": {},
+    "log_sha256": "14e08b29f1f1c7346fe7fd5dcd4e1526fe2fb1a30140573b9a8755d9a0091fe1",
+    "by_t": {},
+    "passed": true
+  },
+  "unpadded": {
+    "exe_sha256": "aec9eeb990be669bf666203b7e7ccd06e6ed93851779bbf5004ad5f2a18c1f1c",
+    "args": [
+      "--pf",
+      "0,2,3,4,5,6"
+    ],
+    "gpu": {
+      "gpu": "NVIDIA GeForce RTX 4060 Ti",
+      "used_mib": 628,
+      "total_mib": 16380,
+      "driver": "610.88",
+      "clock_gr_mhz": 1260,
+      "temp_c": 37,
+      "power_w": 32.68,
+      "compute_apps": [],
+      "util": 0
+    },
+    "env": {
+      "STRATA_B6_MMVQ_ROWS": "1",
+      "STRATA_IL_PAD": "0"
+    },
+    "rc": 0,
+    "failures": 0,
+    "by_type": {},
+    "by_pf": {},
+    "log_sha256": "14e08b29f1f1c7346fe7fd5dcd4e1526fe2fb1a30140573b9a8755d9a0091fe1",
+    "by_t": {},
+    "passed": true
+  },
+  "matches_reference": {
+    "unset": true,
+    "off": true,
+    "b6": true,
+    "unpadded": true
+  },
+  "passed": false
+}

@@ -1,0 +1,29 @@
+diff --git a/engine/src/kernels/cuda/native_mmvq.cu b/engine/src/kernels/cuda/native_mmvq.cu
+--- a/engine/src/kernels/cuda/native_mmvq.cu
++++ b/engine/src/kernels/cuda/native_mmvq.cu
+@@ -6664,6 +6664,7 @@ constexpr Il1Arch kIl1Arch[] = {
+     {861, kIl1Rows_86, sizeof(kIl1Rows_86) / sizeof(Il1Rows)},   // sm_86 under STRATA_RTX30_Q4=1
+ #endif  // STRATA_RTX30_CUDA
+     {89, kIl1Rows_89, sizeof(kIl1Rows_89) / sizeof(Il1Rows)},   // Ada: the RTX 4070 and 4080 agree
++    {890, kIl1Rows_89, sizeof(kIl1Rows_89) / sizeof(Il1Rows)},  // AD106/AD107 differ only for multiple columns
+ };
+ bool il_env_on(const char* name) {
+     const char* v = std::getenv(name);
+diff --git a/engine/src/kernels/mmvq_il_parity.cpp b/engine/src/kernels/mmvq_il_parity.cpp
+--- a/engine/src/kernels/mmvq_il_parity.cpp
++++ b/engine/src/kernels/mmvq_il_parity.cpp
+@@ -440,6 +440,14 @@ int check_tables() {
+         ++bad;
+         std::printf("FAIL table: the sm_89 one-column row is not Q3_K only\n");
+     }
++    for (int type : {23, 12, 13, 14, 11})
++        for (int width : {512, 2048, 4095, 4096, 8192, 12288, 248320})
++            if (native_mmvq_il_rows_for(890, type, 1, width) !=
++                native_mmvq_il_rows_for(89, type, 1, width)) {
++                ++bad;
++                std::printf("FAIL table: AD106 one-column dispatch differs from Ada: type=%d width=%d\n",
++                            type, width);
++            }
+     // sm_80 has its own tables (kIlRows_80 / kIlRows58_80 / kIl1Rows_80: a CMP 170HX's); the key 81 is what STRATA_MMVQ_IL_SM80=0
+     // gives an sm_80 card: no table of its own, so the shared one (and no one-column table).  Every answer is 0, 1, 2 or 4.
+     {

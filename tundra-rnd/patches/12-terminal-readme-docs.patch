@@ -1,0 +1,27 @@
+diff --git a/terminal/tests/terminal/test_tuiqa_version.py b/terminal/tests/terminal/test_tuiqa_version.py
+index 35f4f9262..f891dd78a 100644
+--- a/terminal/tests/terminal/test_tuiqa_version.py
++++ b/terminal/tests/terminal/test_tuiqa_version.py
+@@ -50,6 +50,9 @@ class Readme(unittest.TestCase):
+
+-    def test_the_launch_doc_it_points_at_is_in_the_archive(self):
+-        self.assertIn("docs/TERMINAL_LAUNCH.md", self.readme("linux-x86_64"))
+-        self.assertIn("docs/TERMINAL_LAUNCH.md", package_terminal.PAYLOAD)
+-        self.assertTrue((ROOT.parent / "docs" / "TERMINAL_LAUNCH.md").is_file())
++    def test_readme_only_points_at_bundled_docs(self):
++        for target in ("windows-x86_64", "linux-x86_64", "darwin-arm64"):
++            text = self.readme(target)
++            self.assertIn("strata launch", text)
++            for doc in re.findall(r"docs/[\w./-]+\.md", text):
++                self.assertIn(doc, package_terminal.PAYLOAD)
++                self.assertTrue((ROOT.parent / doc).is_file())
+
+diff --git a/tools/packaging/package_terminal.py b/tools/packaging/package_terminal.py
+index e56f42154..89f53a683 100644
+--- a/tools/packaging/package_terminal.py
++++ b/tools/packaging/package_terminal.py
+@@ -708,3 +708,3 @@ Useful commands
+ ---------------
+-    strata launch                     choose a model, tune it, serve it and watch it (guided screens; docs/TERMINAL_LAUNCH.md)
++    strata launch                     choose a model, tune it, serve it and watch it (guided screens)
+     strata connect opencode           the setup for a coding app on the running server (also codex, claude-code, omp, pi, hermes, openclaw)

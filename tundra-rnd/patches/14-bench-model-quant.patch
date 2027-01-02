@@ -1,0 +1,62 @@
+diff --git a/terminal/strata_cli/bench_facts.py b/terminal/strata_cli/bench_facts.py
+index 8f0adff56..f2caa2b2f 100644
+--- a/terminal/strata_cli/bench_facts.py
++++ b/terminal/strata_cli/bench_facts.py
+@@ -512,7 +512,8 @@ def software(why: Why, machine: dict, *, engine_version: str | None, build_optio
+ 
+ 
+ # ------------------------------------------------------------------------------------------------------------ model
+-QUANT = re.compile(r"(?i)(?:^|[-_.])((?:UD-)?(?:IQ\d_[A-Z]+|Q\d_[A-Z0-9_]+|Q\d_K(?:_[A-Z]+)?|IQ\d_?[A-Z]*|BF16|F16|NVFP4|Q\d))(?=[-_.]|$)")
++QUANT = re.compile(r"(?i)(?:^|[-_.])((?:UD-)?(?:FROST\d+(?:\.\d+)?|IQ\d_[A-Z]+|Q\d_[A-Z0-9_]+|Q\d_K(?:_[A-Z]+)?|IQ\d_?[A-Z]*|BF16|F16|NVFP4|Q\d))(?=[-_.]|$)")
++SIDECAR = re.compile(r"(?i)(?:^(?:dflash2?|mtp)|(?:^|[-_.])(?:ngram|engram|mmproj))[-_.]")
+ SHARD = re.compile(r"^(.*)-(\d{5})-of-(\d{5})(\.gguf)$")
+ 
+ 
+@@ -539,6 +540,9 @@ def model_files_from(paths: list[str]) -> list[Path]:
+ 
+ def detect_quantization(names: list[str]) -> str | None:
+     for name in names:
++        # Keep sidecars in the file hashes, but not as evidence of the model's quant (#36).
++        if SIDECAR.search(name):
++            continue
+         match = QUANT.search(name)
+         if match:
+             return match.group(1).upper()
+diff --git a/terminal/tests/terminal/test_bench_standard.py b/terminal/tests/terminal/test_bench_standard.py
+index fe39e7022..1321b0b09 100644
+--- a/terminal/tests/terminal/test_bench_standard.py
++++ b/terminal/tests/terminal/test_bench_standard.py
+@@ -1136,6 +1136,33 @@ class RealServerTests(unittest.TestCase):
+         self.assertEqual(doc["run"]["status"], "nonconforming")          # no model file to hash, so the identity is incomplete
+ 
+ 
++class ModelQuantizationTests(unittest.TestCase):
++    def test_qwen4_sidecars_are_hashed_but_do_not_name_the_model(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            names = ["Qwen4-35B-A3B-ngram-IQ4_NL.gguf", "dflash2-q4_0-sel4.pack", "mmproj-F16.gguf",
++                     "Swift-Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf"]
++            for name in names:
++                (Path(tmp) / name).write_bytes(name.encode())
++            files = bench_facts.model_files_from([str(Path(tmp) / name) for name in names])
++
++            def report(**declared):
++                return bench_facts.model(bench_facts.Why(), props={}, status={}, files=files, declared=declared, log=lambda _: None)
++
++            block = report()
++            self.assertEqual(block["quantization"], "IQ3_XXS")
++            self.assertCountEqual([row["path"] for row in block["files"]], names)
++            self.assertEqual(report(quantization="custom")["quantization"], "custom")
++            self.assertIsNone(bench_facts.detect_quantization(names[:-1]))
++
++    def test_frost_and_ordinary_quants(self):
++        for quant in ("FROST3", "FROST3.5", "FROST4", "UD-Q4_K_XL", "IQ4_NL"):
++            with self.subTest(quant=quant):
++                shard = f"Qwen4-35B-A3B-{quant}-00001-of-00002.gguf"
++                self.assertEqual(bench_facts.detect_quantization([shard]), quant)
++        self.assertEqual(bench_facts.detect_quantization(["mtp-q2_0.gguf", "DeepSeek-Engram-IQ4_NL.gguf",
++                                                          "Model-MTP-Q8_0.gguf"]), "Q8_0")
++
++
+ class RealRunFindingsTests(StandardBase):
+     """What the first run on release engines (RTX 3060, 2x RTX A4000, 0.1.46) got wrong."""
+ 
